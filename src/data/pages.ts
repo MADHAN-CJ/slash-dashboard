@@ -15,7 +15,7 @@ export type PageEntry = {
 const CARRIED_OVER = { by: "carried over unchanged from the old site", on: "2026-11-25" };
 
 export const PAGES: PageEntry[] = [
-  { path: "/", title: "/markets · Search the market like the web", description: "/markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like you search the web.", nav: "none", status: "live", signoff: CARRIED_OVER },
+  { path: "/", title: "/markets · Search the market like the web", description: "/markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like the web", nav: "none", status: "live", signoff: CARRIED_OVER },
   { path: "/how-it-works", title: "", description: "", h1: "", nav: "header", status: "planned" },
   { path: "/use-cases", title: "", description: "", h1: "", nav: "header", status: "planned" },
   { path: "/markets-covered", title: "", description: "", h1: "", nav: "footer", status: "planned" },

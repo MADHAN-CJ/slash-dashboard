@@ -77,6 +77,33 @@ sources:
   - name: "Anthropic: custom connectors using remote MCP"
     url: "https://support.claude.com/en/articles/11175166"
     note: "custom connectors, switching tools off, and the Allow always advice; updated 24 Nov 2026, read 28 Nov 2026"
+  - name: "GitHub: dhanhq-skills README"
+    url: "https://github.com/dhan-oss/dhanhq-skills"
+    note: "what the skill covers, the agents it works with, its order defaults and what it needs; read 1 Dec 2026"
+  - name: "Dhan Support: What is Dhan Cloud?"
+    url: "https://dhan.co/support/platforms/dhanhq-api/what-is-dhan-cloud/"
+    note: "Dhan's definition of Dhan Cloud; read 1 Dec 2026"
+  - name: "Dhan Support: live orders through Dhan Cloud"
+    url: "https://dhan.co/support/platforms/dhanhq-api/can-i-place-live-orders-through-dhan-cloud/"
+    note: "strategies on Dhan Cloud can place live orders; read 1 Dec 2026"
+  - name: "Dhan Support: static IP and Dhan Cloud"
+    url: "https://dhan.co/support/platforms/dhanhq-api/is-a-static-ip-required-for-dhan-cloud/"
+    note: "Dhan Cloud needs no static IP; read 1 Dec 2026"
+  - name: "Dhan Support: scheduling a strategy on Dhan Cloud"
+    url: "https://dhan.co/support/platforms/dhanhq-api/can-i-schedule-my-strategy-to-run-automatically/"
+    note: "scheduled runs; read 1 Dec 2026"
+  - name: "DhanHQ docs: Dhan Cloud execution environment"
+    url: "https://docs.dhanhq.co/markdown/cloud/core-concepts/execution-environment.md"
+    note: "strategies run on Python 3.11; read 1 Dec 2026"
+  - name: "DhanHQ docs: Dhan Cloud AI Strategy Agent"
+    url: "https://docs.dhanhq.co/markdown/cloud/using-dhan-cloud/ai-strategy-agent.md"
+    note: "plain English to Python, and the simulation-or-real-orders question; read 1 Dec 2026"
+  - name: "DhanHQ docs: Dhan Cloud credits"
+    url: "https://docs.dhanhq.co/markdown/cloud/core-concepts/credits.md"
+    note: "100 free credits at sign-up, no published per-credit price; read 1 Dec 2026"
+  - name: "Dhan Support: Dhan Cloud charges"
+    url: "https://dhan.co/support/platforms/dhanhq-api/what-are-the-charges-for-deploying-my-algo-on-dhan-cloud/"
+    note: "pay-per-use pricing and the cost estimator; read 1 Dec 2026"
 faqs:
   - q: "What is the Dhan MCP server URL?"
     a: "It's https://mcp.dhan.co/mcp. It's a remote server that signs you in with OAuth, so you paste the address into your AI app and log in with Dhan. There is nothing to download and no token to keep in a file."
@@ -97,7 +124,7 @@ faqs:
 draft: true
 ---
 
-This guide is for Dhan traders who want to give Claude, ChatGPT, Cursor or Codex access to their account through Dhan MCP, Dhan's own server. It covers the nine tools Dhan documents, what they cost, the setup in each app, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026, and each fact names its source. We build slash.markets, an analysis tool that also connects to Claude, and the section near the end says where it fits.
+This guide is for Dhan traders who want to give Claude, ChatGPT, Cursor or Codex access to their account through Dhan MCP, Dhan's own server. It covers the nine tools Dhan documents, what they cost, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026 and its Dhan Skills and Dhan Cloud pages on 1 December. Each fact names its source. We build slash.markets, an analysis tool that also connects to Claude, and the section near the end says where it fits.
 
 ## What is Dhan MCP?
 
@@ -107,7 +134,20 @@ This guide is for Dhan traders who want to give Claude, ChatGPT, Cursor or Codex
 - **New this year.** Dhan introduced it at its dhan.dev meetup in Mumbai on 23 May 2026, together with Dhan Cloud and Dhan Skills. A staff post on 18 May had billed the three as new launches.
 - **No public code.** We found no repository for it: Dhan's GitHub account, dhan-oss, publishes its SDKs and a skills pack, not the MCP server.
 
-Dhan Skills are separate: the open [dhanhq-skills](https://github.com/dhan-oss/dhanhq-skills) pack guides an AI when it uses Dhan's APIs. It isn't part of the MCP server.
+## Dhan MCP, Dhan Skills or Dhan Cloud?
+
+**Dhan launched three AI products together, and each does a different job.** Dhan MCP lets an AI app work with your account in a chat. Dhan Skills teaches a coding agent to write code against Dhan's APIs. Dhan Cloud runs that kind of code on Dhan's servers.
+
+| What to know | Dhan MCP | Dhan Skills | Dhan Cloud |
+|---|---|---|---|
+| What it is | Dhan's hosted MCP server | An open skill pack, [dhanhq-skills](https://github.com/dhan-oss/dhanhq-skills), under the MIT licence | A hosted service that runs your Python strategies |
+| Where you use it | Claude, ChatGPT, Cursor, Codex and other MCP apps | Claude Code, Codex and any agent that reads SKILL.md files | Dhan's own editor and dashboard |
+| Places orders? | Yes, after showing you the details | Yes, after a preview and your confirmation | Yes, from a running strategy |
+| What it needs | A Dhan sign-in, plus the Data API for live data | A Dhan access token, a static IP for orders and a Data Plan for data | Credits: 100 free when you sign up, then pay per use |
+
+- **Dhan Skills is for traders who code with an AI agent.** Its README covers orders, portfolio, market data, option chains, margins and the live feed, plus backtesting on historical data. With no quantity given, it defaults to 1 share or 1 lot, and it places a market order only if you ask for one.
+- **Dhan Cloud runs your strategy for you.** Dhan calls it "a managed cloud execution environment" for trading strategies. Strategies run on Python 3.11, and you can schedule them. Its AI Strategy Agent writes the Python from a plain-English description and asks whether to run in simulation mode first or place real orders. Dhan's support pages say strategies on Dhan Cloud "can place live orders", with no static IP needed. Dhan doesn't publish a price per credit; its developer portal has an estimator.
+- **All three can trade.** Whichever you use, read the order preview before you confirm.
 
 ## What can Dhan MCP do?
 

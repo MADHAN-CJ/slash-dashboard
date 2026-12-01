@@ -1,0 +1,10 @@
+/* The slash.markets footer (the previous landing page's "Important information"), in the app's tokens and type. */
+@scope (html.home-v2) {
+.site-foot{position:relative;z-index:2;background:var(--bg);padding:0 24px 56px}
+.site-foot .in{max-width:1160px;margin:0 auto;padding-top:28px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
+.site-foot h4{font-family:TS,system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--body);margin-bottom:12px}
+.site-foot p+p{margin-top:12px}
+.site-foot a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.site-foot a:hover{color:var(--ink)}
+:scope.lt820 .site-foot{padding:0 16px 40px}
+}

@@ -46,7 +46,7 @@ sources:
     note: "search_agent_tool, which resolves names to Dhan security IDs; read 4 Dec 2026"
   - name: "DhanHQ docs: Alerts tool"
     url: "https://docs.dhanhq.co/markdown/mcp/tools/alerts.md"
-    note: "equities and indices only, and linked orders; read 28 Nov 2026"
+    note: "equities and indices only, linked orders, and prompts to list and delete alerts; read 28 Nov and 4 Dec 2026"
   - name: "DhanHQ docs: Error codes (annexure)"
     url: "https://docs.dhanhq.co/markdown/api/v2/annexure.md"
     note: "DH-901, DH-902 and 806; read 28 Nov 2026"
@@ -103,7 +103,7 @@ sources:
     note: "rules for MCP tools, such as mcp__puppeteer__* for every tool of one server; read 4 Dec 2026"
   - name: "GitHub: repository search for \"dhan mcp\""
     url: "https://github.com/search?q=dhan+mcp&type=repositories"
-    note: "15 repositories from developers other than Dhan, 13 of them created before 23 May 2026; searched 4 Dec 2026"
+    note: "15 repositories from developers other than Dhan, 13 of them created before 23 May 2026, the oldest on 29 Apr 2025; searched 4 Dec 2026"
   - name: "GitHub: dhanhq-skills README"
     url: "https://github.com/dhan-oss/dhanhq-skills"
     note: "what the skill covers, the agents it works with, its order defaults and what it needs; read 1 Dec 2026"
@@ -245,7 +245,7 @@ The "Unclear" is Dhan's own. Its feature matrix puts historical candles in the p
   caption="From Dhan's installation page, read 28 Nov 2026."
 />
 
-Dhan files these steps under "Claude Web", and a custom connector you add there also works on claude.ai. Two things differ in Claude's December 2026 apps. Connectors sit under Plugins, as we saw when we connected Kite MCP on 4 December. And on Team and Enterprise plans, Anthropic's help article says an Owner or Primary Owner adds the connector for the whole organization; each member then connects their own Dhan account.
+Dhan's installation page files these steps under "Claude Web" but writes them for the Claude desktop app. Either works: Anthropic says custom connectors run in Claude on the web and in Claude Desktop. Two things differ in Claude's December 2026 apps. Connectors sit under Plugins, as we saw when we connected Kite MCP on 4 December. And on Team and Enterprise plans, Anthropic's help article says an Owner or Primary Owner adds the connector for the whole organization; each member then connects their own Dhan account.
 
 For Claude Code, run:
 
@@ -291,6 +291,7 @@ Dhan's page also covers OpenCode, and gives the details for any other MCP app: t
   - In Claude, open the connector's page under Plugins, then Permissions, and set `trading_agent_tool` to Blocked. That's the page we used for Kite MCP on 4 December. You can also switch tools off chat by chat in the Search and tools menu.
   - Anthropic's advice is to "only click 'Allow always' when using a server and tool that you trust to run unsupervised". Don't click it for `trading_agent_tool`.
   - In Claude Code, add `mcp__dhan__trading_agent_tool` to the deny list in its permission settings.
+  - Dhan's installation page doesn't say how to switch off one tool in ChatGPT, Cursor or Codex, and we haven't tested them. If your app has no switch for each tool, remove the connector when you're not using it.
 - **The preview is your check.** Read the order details the assistant shows before you confirm: symbol, quantity, price, order type and product.
 
 <Compare
@@ -329,7 +330,7 @@ Since 1 April 2026, Dhan has required a static IP for trading through its APIs, 
 **OAuth keeps your Dhan credentials out of the AI app, but not your account data.** You sign in on Dhan's page, and the session lives on Dhan's server, not in a file on your computer. Everything a tool returns (your funds, holdings, positions and orders) goes to the AI company that runs your chat.
 
 1. **Check what your AI app keeps.** That company's data policy applies to everything Dhan MCP returns. In Claude, each connector call shows in the chat and stays in your chat history, as it did for our Kite MCP test, so delete a chat you don't want kept.
-2. **Sign in again when tools fail.** Dhan doesn't say how long an MCP sign-in lasts. The 24-hour limit in its support pages is for API access tokens, and Dhan doesn't say it applies to MCP. If tools start failing with an expired-token error, sign in again, as under DH-901 below.
+2. **Sign in again when tools fail.** Dhan doesn't say how long an MCP sign-in lasts. The 24-hour limit in its support pages is for API access tokens, and Dhan doesn't say it applies to MCP. If tools start failing with an expired-token error, sign in again, as under "An expired sign-in" below.
 3. **Remove the connector to cut access.** In Claude Code, run `claude mcp remove dhan`; in other apps, remove Dhan MCP in the connector or MCP settings. Dhan publishes no other way to revoke access. Its account menu docs list a Dhan MCP entry, "Dhan MCP for your account", without saying whether it withdraws an app's access, so ask Dhan support before you rely on it.
 4. **Compare figures with the Dhan app before you act.** An AI can misread a position or a margin figure, so check any number you'll trade on against the Holdings or Positions screen in the Dhan app.
 
@@ -395,11 +396,11 @@ An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 20
 
 If you also have a Zerodha account, our [Kite MCP guide](/guides/zerodha-kite-mcp) covers the same ground for Zerodha's server.
 
-## Fixing common Dhan MCP errors
+## If Dhan MCP isn't working
 
-- **"Unauthorized" when you ask for prices or the option chain.** Your Data API subscription isn't active. Dhan's market data page says that without it, "all actions return Unauthorized."
-- **DH-901.** Dhan's error list describes it as "Client ID or user generated access token is invalid or expired". Sign in to Dhan again: in Claude Code, run `/mcp`, pick dhan and choose Authenticate; in Claude, connect Dhan MCP again from its page in your settings.
-- **DH-902 or error 806.** Dhan's API reference uses these when an account has no Data API subscription. Subscribe through [Dhan's plans page](https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/), then try again.
+- **"Unauthorized" when you ask for prices or the option chain.** Your Data API subscription isn't active. Dhan's market data page says that without it, "all actions return Unauthorized." Subscribe through [Dhan's plans page](https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/), then try again.
+- **An expired sign-in.** If tools fail with an invalid or expired token error, sign in again: in Claude Code, run `/mcp`, pick dhan and choose Authenticate; in Claude, connect Dhan MCP again from its page in your settings.
+- **DH-901, DH-902 or 806 in a reply.** These are Dhan's REST API codes: DH-901 is "Client ID or user generated access token is invalid or expired", and DH-902 and 806 mean no Data API subscription. Dhan doesn't say whether its MCP server passes them through, and we haven't seen it, so treat them as the two cases above.
 - **A rejected order.** Check the margin with the margin tool first. Dhan converts API market orders into limit orders with price protection; its docs don't say whether that applies to MCP orders.
 - **A missing tool.** Check which tools are switched on in your AI app, then ask "What tools do you have from Dhan?"
 
@@ -411,5 +412,5 @@ If you also have a Zerodha account, our [Kite MCP guide](/guides/zerodha-kite-mc
 4. **Check which tools you got.** Ask "What tools do you have from Dhan?" Done when you know whether `trading_agent_tool` is in the list.
 5. **Block the trading tool if you only want to read.** Done when you ask for the tool list again and `trading_agent_tool` is gone.
 6. **Test with "Check my holdings with Dhan MCP".** Done when it answers with your holdings and asks to place nothing.
-7. **Check your alerts for linked orders.** Ask "Which of my Dhan alerts carry an order?" Done when you know which alerts would place an order when they trigger.
+7. **Check your alerts for linked orders.** Ask "Show all my active alerts", one of the prompts on Dhan's alerts page, and look for any that carry an order. Done when you know which alerts would place an order, and you've deleted the ones you don't want ("Delete alert" and its number, another of Dhan's example prompts).
 8. **Subscribe to the Data API only if you need live quotes or option chains.** Done when the market data tool answers instead of returning Unauthorized.

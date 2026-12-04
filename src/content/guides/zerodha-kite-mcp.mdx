@@ -40,7 +40,13 @@ sources:
     note: "no Greeks, quotes are snapshots, servers may exclude transaction tools; read 28 Nov 2026"
   - name: "Kite MCP docs: Clients"
     url: "https://mcp.kite.trade/clients/claude-web/"
-    note: "setup steps for Claude, ChatGPT, Cursor, VS Code and Windsurf; read 28 Nov 2026"
+    note: "setup pages for 12 clients, among them Claude, ChatGPT, Cursor, VS Code and Windsurf, each with the same test prompt; read 28 Nov 2026"
+  - name: "Kite MCP docs: Claude Code"
+    url: "https://mcp.kite.trade/clients/claude-code/"
+    note: "the claude mcp add command, --scope user and the /mcp sign-in; read 28 Nov 2026"
+  - name: "Kite MCP docs: ChatGPT"
+    url: "https://mcp.kite.trade/clients/chatgpt/"
+    note: "the ChatGPT steps, and custom connections enabled for your account or workspace; read 28 Nov 2026"
   - name: "GitHub: zerodha/kite-mcp-server"
     url: "https://github.com/zerodha/kite-mcp-server"
     note: "MIT licence, releases, self-hosting, Kite view, and the README lines on tool availability and EXCLUDED_TOOLS; read 28 Nov and 4 Dec 2026"
@@ -65,6 +71,9 @@ sources:
   - name: "Anthropic: use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164"
     note: "adding connectors on mobile is in beta, and connectors sync to the phone apps; updated 24 Nov 2026, read 28 Nov 2026"
+  - name: "Claude Code docs: Configure permissions"
+    url: "https://code.claude.com/docs/en/permissions"
+    note: "rules for MCP tools, such as mcp__puppeteer__* for every tool of one server; read 4 Dec 2026"
   - name: "VS Code docs: tools in chat"
     url: "https://code.visualstudio.com/docs/agents/run/tools"
     note: "turning off single MCP tools under Chat: Open Customizations, then Tools; page dated 2 Dec 2026, read 4 Dec 2026"
@@ -76,7 +85,7 @@ sources:
     note: "gave /sse on 28 Nov 2026; on 4 Dec 2026 it led with /mcp and noted that the README also lists /sse"
 faqs:
   - q: "How do I add my Zerodha MCP to Claude?"
-    a: "Add a custom connector with the URL https://mcp.kite.trade/mcp, then sign in with Kite. In Claude's apps from December 2026, connectors sit under Plugins, and on Team and Enterprise plans an Owner adds the connector in Admin settings for the whole organization. Kite then shows a consent page listing what Claude can reach, followed by Zerodha's own login, where you type your password and TOTP."
+    a: "Add a custom connector with the URL https://mcp.kite.trade/mcp, then sign in with Kite. In Claude's apps from December 2026, connectors sit under Plugins, and on Team and Enterprise plans an Owner or Primary Owner adds the connector in Admin settings for the whole organization. Kite then shows a consent page listing what Claude can reach, followed by Zerodha's own login, where you type your password and TOTP."
   - q: "What is the URL for the Zerodha Kite MCP server?"
     a: "It's https://mcp.kite.trade/mcp, the same in every AI app. Older guides give https://mcp.kite.trade/sse, which returned 404 when we checked on 28 November and again on 4 December 2026, while /mcp answered 401 until we signed in, as it should. Analytics Vidhya's June 2025 guide still gave /sse on 4 December, so check the address in any guide you follow."
   - q: "How do I connect my Zerodha account to AI?"
@@ -167,7 +176,7 @@ Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the mar
 
 What we clicked on 4 December 2026, in a Claude Team workspace on the web:
 
-1. **Open Admin settings, then Connectors, then Add custom connector.** On Team and Enterprise plans only an Owner can do this, and the connector then appears for everyone in the organization.
+1. **Open Admin settings, then Connectors, then Add custom connector.** On Team plans only Owners and Primary Owners can do this; Enterprise plans can also allow a custom role. The connector then appears for everyone in the organization.
 2. **Enter the server URL** `https://mcp.kite.trade/mcp` and click Continue. Claude filled in the name Kite MCP and detected OAuth as the sign-in method.
 3. **Add the connector,** then open its Tool permissions tab and click Connect. Each member connects their own Kite account this way.
 4. **Allow access on Kite MCP's consent page,** then approve on Zerodha's page.
@@ -222,14 +231,14 @@ Save the file, restart Claude Desktop, and finish the Kite sign-in in your brows
 Run:
 
 ```bash
-claude mcp add kite --transport http https://mcp.kite.trade/mcp
+claude mcp add --transport http kite https://mcp.kite.trade/mcp
 ```
 
-Then start Claude Code, run `/mcp`, and choose Authenticate for kite to sign in to Kite in your browser. Add `--scope user` to the command to make it available in every project.
+Then start Claude Code, run `/mcp`, and choose Authenticate for kite to sign in to Kite in your browser. To make it available in every project, add `--scope user` before the name: `claude mcp add --transport http --scope user kite https://mcp.kite.trade/mcp`. Zerodha's Claude Code page puts `--transport` after the name; we follow `claude mcp add --help`, which lists the options first (checked 4 December 2026). We didn't add Kite MCP to Claude Code ourselves.
 
 ### Which Claude plans allow it
 
-Anthropic's help article (updated 24 November 2026) says custom connectors work on the Free, Pro, Max, Ultra, Team and Enterprise plans. A Free account can add one custom connector. On Team plans, only Owners and Primary Owners can add them.
+Anthropic's help article (updated 24 November 2026) says custom connectors work on the Free, Pro, Max, Ultra, Team and Enterprise plans. A Free account can add one custom connector. On Team plans, only Owners and Primary Owners can add them; on Enterprise plans, so can people with a custom role that includes Manage access to Libraries.
 
 ## How do I connect Kite MCP to ChatGPT, Cursor, VS Code or Windsurf?
 
@@ -241,7 +250,7 @@ Anthropic's help article (updated 24 November 2026) says custom connectors work 
   title="One address, six apps: where https://mcp.kite.trade/mcp goes"
   tiles={[
     { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Admin settings." },
-    { title: "Claude Code", text: "claude mcp add kite --transport http, then the address." },
+    { title: "Claude Code", text: "claude mcp add ‑‑transport http kite, then the address." },
     { title: "ChatGPT", text: "A custom connector, where your account or workspace allows custom connections." },
     { title: "Cursor", text: "The url field in .cursor/mcp.json, or Cursor's MCP settings." },
     { title: "VS Code", text: "The url field in .vscode/mcp.json, with type set to http." },
@@ -250,7 +259,7 @@ Anthropic's help article (updated 24 November 2026) says custom connectors work 
   caption="From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026."
 />
 
-**ChatGPT on the web.** We haven't connected Kite MCP in ChatGPT; these steps are Zerodha's. Its guide says ChatGPT connects "when the feature is enabled for your account". Open ChatGPT's settings, find connectors, integrations or developer tools (the label depends on the version), create a custom connector or MCP server with the URL, choose OAuth, then complete the Zerodha login in your browser.
+**ChatGPT on the web.** We haven't connected Kite MCP in ChatGPT; these steps are from Zerodha's ChatGPT page, read 28 November 2026. It says ChatGPT connects "when the feature is enabled for your account", and that custom connections must be enabled for your account or workspace. It names no single menu: open ChatGPT's settings and go to "connectors, integrations, or developer tools depending on the current UI". Create a custom connector or MCP server with the URL, choose OAuth, then complete the Zerodha login in your browser.
 
 **Cursor.** Add the server in Cursor's MCP settings, or create `.cursor/mcp.json` in your project:
 
@@ -403,10 +412,10 @@ We build slash.markets, so this section is about our own product.
 
 Zerodha's server does better at what it's for. It's official and free, it works inside the AI app you already use, it places orders once you approve them, and it sets GTTs and price alerts. slash.markets places no orders, so it can't replace any of that.
 
-[slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then answers with the numbers, a chart and the code it ran. Where it differs from Kite MCP:
+[slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from Kite MCP:
 
 - **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, as in the answer below, rather than leaving the maths to a chat.
-- **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out: the answer below drew its OI levels on a chart.
+- **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out, in the answer's Chart tab; the answer below drew its OI levels there.
 - **Watching a condition you describe.** Kite MCP can set Kite price alerts and GTTs. In slash.markets, the AI writes the check in Python from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 
 What to know before you sign up:
@@ -437,7 +446,7 @@ Top 3 puts by OI (OI, change since open)
 25,000 PE  1,29,63,860  +11,46,145
 ```
 
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST. The full answer also drew the levels on a chart.
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST. The answer's Chart tab drew the same levels.
 
 ## If Kite MCP isn't working
 

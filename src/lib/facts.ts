@@ -14,6 +14,9 @@ const Facts = z.object({
   alerts: z.object({ how: z.string().min(20), lasts: z.string() }),
   kite: z.object({ account: z.string(), logout: z.string(), access: z.string().min(20) }),
   analytics: z.object({ optionChain: z.array(z.string()).min(1) }),
+  // The tabs each answer in the app shows, seen on 3 Dec 2026 and confirmed by Prefer for the team:
+  // "then shows the result in <Fact name="agent.answerTabs" /> tabs".
+  agent: z.object({ answerTabs: z.array(z.string()).min(1) }),
   integrations: z.array(z.object({ id: z.string(), name: z.string(), status: z.enum(["live", "coming"]) })),
   company: z.object({
     legalName: z.string().nullable(),

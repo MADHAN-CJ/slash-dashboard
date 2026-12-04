@@ -24,11 +24,11 @@
     "page": "/guides/dhan-mcp-explained"
   },
   "kite-one-url-six-apps": {
-    "hash": "37813e02d01d",
+    "hash": "f1c791a1e8e6",
     "n": 2,
     "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
     "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
-    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add kite --transport http, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-order-answers": {

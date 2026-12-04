@@ -124,7 +124,7 @@ faqs:
 draft: true
 ---
 
-This guide is for Dhan traders who want to give Claude, ChatGPT, Cursor or Codex access to their account through Dhan MCP, Dhan's own server. It covers the nine tools Dhan documents, what they cost, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026 and its Dhan Skills and Dhan Cloud pages on 1 December. Each fact names its source. We build slash.markets, an analysis tool that also connects to Claude, and the section near the end says where it fits.
+This guide is for Dhan traders who want to give Claude, ChatGPT, Cursor or Codex access to their account through Dhan MCP, Dhan's own server. It covers the nine tools Dhan documents, what they cost, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026 and its Dhan Skills and Dhan Cloud pages on 1 December. Each fact names its source. We build slash.markets, a web app where an AI agent answers market questions, and the section near the end says where it fits.
 
 ## What is Dhan MCP?
 
@@ -261,24 +261,27 @@ That token is the risk. Dhan's support pages say an API access token stays valid
 
 ## Where slash.markets fits for Dhan traders
 
-**We make slash.markets, so treat this section as our pitch and judge it on the facts.**
+We build slash.markets, so this section is about our own product.
 
-Dhan MCP is the right tool for anything that touches your account: it reads your portfolio, places orders, and costs nothing until you need live data. slash.markets places no orders and never sees your account, so it can't replace any of that.
+Dhan MCP is the right tool for anything that touches your account: it reads your portfolio, places orders, and costs nothing until you need live data. slash.markets places no orders and doesn't connect to Dhan accounts, so it can't replace any of that.
 
-What it adds fills the gaps listed above:
+[slash.markets](/) is a web app with its own AI agent. You type a market question. The agent writes and runs code next to the market data, then answers with the numbers, a chart and the code it ran. What it adds fills some of the gaps listed above:
 
-- **Alerts beyond equities.** slash.markets watches F&O and MCX contracts, which Dhan MCP's alerts don't cover. Its alerts can be delayed, and they arrive by email and as app or browser notifications.
-- **Numbers Dhan's chain doesn't compute.** PCR, max pain and OI build-ups, across expiries.
-- **Indicators without the legwork.** Dhan MCP returns candles and leaves the maths to your AI. slash.markets gives your AI a Python sandbox to compute RSI or a moving average from market data, and draws charts with levels marked.
-- **A pre-market brief** before the open.
+- **Alerts beyond equities.** slash.markets can watch F&O and MCX contracts, which Dhan MCP's alerts don't cover. It checks every minute in market hours and emails you each time your condition is true. Alerts can be delayed.
+- **Numbers Dhan's chain doesn't compute.** PCR, max pain, OI walls, IV and the straddle price.
+- **Indicators without the legwork.** Dhan MCP returns candles and leaves the maths to your AI. The slash.markets agent works out indicators such as a moving average itself, and answers with a chart.
 
-It works with Claude through an MCP server and a skill file, in a closed beta with a waitlist, and returns data, computed results and charts to your AI. Market data in [slash.markets](/) is delayed by at least <Fact name="data.delayMinutes" /> minutes. Both can sit in Claude side by side: Dhan MCP for your account, slash.markets for the analysis.
+What to know before you sign up:
+
+- **Live data needs a Zerodha account.** slash.markets gets live data through a Kite login, and a free Zerodha account is enough. Without one, it uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Price.** <Fact name="access.price" />, and sign-up is open.
+- **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app, next to Dhan MCP in your AI app.
 
 ```prompt
 Which NIFTY strikes saw the biggest put OI build-up today?
 ```
 
-> **TBD before publishing:** run this prompt in Claude with slash.markets connected, paste the real answer here as an `output` block, and add a caption with the data date, such as "Past data, 27 Nov 2026".
+> **TBD before publishing:** run this prompt in the slash.markets web app, paste the real answer here as an `output` block, and add a caption with the data date, such as "Past data, 27 Nov 2026".
 
 If you also have a Zerodha account, our [Kite MCP guide](/guides/zerodha-kite-mcp) covers the same ground for Zerodha's server.
 

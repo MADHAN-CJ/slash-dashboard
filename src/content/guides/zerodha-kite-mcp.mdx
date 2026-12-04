@@ -73,7 +73,7 @@ faqs:
 draft: true
 ---
 
-This guide is for Zerodha traders who want to connect their account to Claude, ChatGPT or another AI app through Kite MCP. It covers what the server can read, how to add it in each app, whether it can place orders, and where it stops. We checked every fact against Zerodha's own pages, and the server itself, on 28 November 2026. We build slash.markets, an analysis tool that also connects to Claude. The last section covers where it fits, and where Zerodha's server is the better choice.
+This guide is for Zerodha traders who want to connect their account to Claude, ChatGPT or another AI app through Kite MCP. It covers what the server can read, how to add it in each app, whether it can place orders, and where it stops. We checked every fact against Zerodha's own pages, and the server itself, on 28 November 2026. We build slash.markets, a web app where an AI agent answers market questions and can use your Kite login for live data. The last section covers where it fits, and where Zerodha's server is the better choice.
 
 ## What is Zerodha Kite MCP?
 
@@ -268,26 +268,31 @@ Never paste an API key, API secret or TOTP code into a chat, whichever server yo
 
 ## Where slash.markets fits for Zerodha traders
 
-**We build slash.markets, so this section is about our own product.**
+We build slash.markets, so this section is about our own product.
 
-Zerodha's server does better at what it's for. It's official and free, it reads your own account, and it handles GTT orders, plus regular orders where the docs allow them. slash.markets does none of that: it places no orders and never sees your account.
+Zerodha's server does better at what it's for. It's official and free, it works inside the AI app you already use, and it handles GTT orders, plus regular orders where the docs allow them. slash.markets places no orders, so it can't replace any of that.
 
-What [slash.markets](/) adds starts where Zerodha's tools stop:
+[slash.markets](/) is a web app with its own AI agent. You type a market question. The agent writes and runs code next to the market data, then answers with the numbers, a chart and the code it ran. It adds what Zerodha's tools leave out:
 
-- Zerodha's option chain tool lists contracts without prices. slash.markets returns the computed numbers: PCR, max pain and OI build-ups, across expiries.
-- Zerodha's server returns candles. slash.markets draws charts with your levels marked.
-- Zerodha's server answers only when you ask. slash.markets watches F&O and MCX and sends alerts by email and as app or browser notifications, though alerts can be delayed.
-- It also gives your AI a Python sandbox for its own calculations on market data, and a pre-market brief.
+- **Option chain numbers.** Zerodha's option chain tool lists contracts without prices. slash.markets works out PCR, max pain, OI walls, IV and the straddle price from the chain.
+- **Charts.** Zerodha's server returns candles. slash.markets answers with a chart.
+- **Watching.** Zerodha's server answers only when you ask. slash.markets can check a condition every minute in market hours and email you each time it's true. Alerts can be delayed.
 
-It connects to Claude as an MCP server plus a skill file, and it's in a closed beta with a waitlist. Your AI gets data and computed results back, plus charts. Market data in slash.markets is delayed by at least <Fact name="data.delayMinutes" /> minutes.
+What to know before you sign up:
 
-The short version: Zerodha's server connects your AI to your Zerodha account. slash.markets connects it to market analysis. You can add both to Claude.
+- **Live data needs a Kite login.** A free Zerodha account is enough. Without the login, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Read-only access.** With Kite connected, it can read your holdings and positions.
+- **A daily login.** Kite logs everyone out at 6 AM, so you reconnect once each morning.
+- **Price.** <Fact name="access.price" />, and sign-up is open.
+- **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app.
+
+The short version: Kite MCP puts your Zerodha account inside your AI app. slash.markets is a separate web app for market analysis, and your Kite login gives it live data.
 
 ```prompt
 For NIFTY's weekly expiry, show the top 3 call and put strikes by OI, change in OI since the open, PCR and max pain.
 ```
 
-> **TBD before publishing:** run this prompt in Claude with slash.markets connected, paste the real answer here as an `output` block, and add a caption with the data date, such as "Past data, 27 Nov 2026".
+> **TBD before publishing:** run this prompt in the slash.markets web app, paste the real answer here as an `output` block, and add a caption with the data date, such as "Past data, 27 Nov 2026".
 
 ## Common mistakes
 

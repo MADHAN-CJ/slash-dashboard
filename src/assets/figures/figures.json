@@ -16,11 +16,11 @@
     "page": "/guides/dhan-mcp-explained"
   },
   "dhan-setup-steps": {
-    "hash": "28e8cb759e07",
+    "hash": "f2631642c268",
     "n": 2,
     "title": "Setting up Dhan MCP in Claude",
     "caption": "From Dhan's installation page, read 28 Nov 2026.",
-    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. In the Claude desktop app. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
+    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. Plugins, in Claude's December 2026 apps. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
     "page": "/guides/dhan-mcp-explained"
   },
   "kite-one-url-six-apps": {

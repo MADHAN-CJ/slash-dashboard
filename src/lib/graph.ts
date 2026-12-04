@@ -85,6 +85,19 @@ export const faqPage = (path: string, items: { q: string; a: string }[]): Node =
   mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
+// An article figure that has a PNG twin (src/lib/figures.ts): the image, its words and its caption.
+export const imageObject = (p: { path: string; id: string; url: string; width: number; height: number; caption: string; description: string }): Node => ({
+  "@type": "ImageObject",
+  "@id": `${abs(p.path)}#${p.id}`,
+  contentUrl: abs(p.url),
+  url: abs(p.url),
+  width: p.width,
+  height: p.height,
+  caption: p.caption,
+  description: p.description,
+  isPartOf: { "@id": `${abs(p.path)}#article` },
+});
+
 export const softwareApplication = (): Node => ({
   "@type": "SoftwareApplication",
   "@id": `${SITE.url}/#software`,

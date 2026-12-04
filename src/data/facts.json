@@ -3,6 +3,9 @@
   "descriptionLocked": false,
   "access": { "status": "open", "price": "Free for now" },
   "data": { "delayMinutes": 15, "exchanges": ["NSE", "MCX"], "liveWithKite": true },
+  "alerts": { "how": "checks your condition every minute in market hours and emails you each time it is true", "lasts": "30 days" },
+  "kite": { "account": "a free Zerodha account", "logout": "6 AM", "access": "reads your holdings and positions, and never places orders" },
+  "analytics": { "optionChain": ["PCR", "max pain", "OI walls"] },
   "integrations": [
     { "id": "claude", "name": "Claude", "status": "coming" },
     { "id": "chatgpt", "name": "ChatGPT", "status": "coming" },

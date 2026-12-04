@@ -16,8 +16,11 @@ interface Props {
   outcome?: string;
 }
 const { n, title, caption, id, steps, outcome } = Astro.props;
+// Every word the drawing shows, as sentences: the image's alt text and its hidden text copy.
+const end = (s: string) => (/[.?!:]$/.test(s) ? s : `${s}.`);
+const alt = [`Figure ${n}: ${end(title)}`, `${steps.length} steps.`, ...steps.map((s, i) => `${i + 1}. ${end(s.label)}${s.note ? ` ${end(s.note)}` : ""}`), ...(outcome ? [`Result: ${end(outcome)}`] : [])].join(" ");
 ---
-<Figure n={n} title={title} caption={caption} id={id}>
+<Figure n={n} title={title} caption={caption} id={id} alt={alt}>
   <ol class="path">
     {steps.map((s, i) => (
       <li class="step">

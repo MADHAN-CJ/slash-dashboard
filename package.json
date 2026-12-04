@@ -12,6 +12,8 @@
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "figures": "node scripts/images/figures.mjs",
+    "og": "node scripts/images/og.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

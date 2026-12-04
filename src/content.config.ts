@@ -26,6 +26,9 @@ const article = z.object({
   description: z.string().min(70).max(160),
   answer: z.string().min(80).max(320), // the lead under the H1: says plainly what the page answers
   keyTakeaways: z.array(z.string().min(20).max(220)).min(2).max(5).optional(), // the "Key takeaways" box: 2 to 5 one-line points
+  // Questions people type into search and AI apps, in their words. The first heads the short-answer box;
+  // all of them form the "People also ask" list near the end, linked to the answer on this page.
+  peopleAlsoAsk: z.array(z.string().trim().min(10).max(120).endsWith("?")).min(3).max(6).optional(),
   publishedAt: z.coerce.date(),
   updatedAt: z.coerce.date().optional(),
   author: reference("authors"),

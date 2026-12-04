@@ -1,0 +1,58 @@
+{
+  "dhan-free-vs-data-api": {
+    "hash": "5fc360268445",
+    "n": 1,
+    "title": "What's free in Dhan MCP, and what needs the Data API",
+    "caption": "From Dhan's feature matrix, MCP pages and support pages, read 28 Nov 2026. Data APIs Pro costs ₹999 plus GST a month.",
+    "alt": "Figure 1: What's free in Dhan MCP, and what needs the Data API. Two columns. Free: the Trading APIs tier (No subscription needed): The Dhan MCP server itself. Portfolio, order book, tradebook, margins, alerts and search. Placing orders. Data API: ₹499 plus GST a month (Renews every 30 days): Live prices and full quotes with depth. Option chains with Greeks, IV and OI. Historical candles: Dhan's docs disagree.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "dhan-order-paths": {
+    "hash": "cb630ceacec2",
+    "n": 3,
+    "title": "Two ways an order leaves Dhan MCP",
+    "caption": "From Dhan's orders and alerts pages, read 28 Nov 2026.",
+    "alt": "Figure 3: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "dhan-setup-steps": {
+    "hash": "28e8cb759e07",
+    "n": 2,
+    "title": "Setting up Dhan MCP in Claude",
+    "caption": "From Dhan's installation page, read 28 Nov 2026.",
+    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. In the Claude desktop app. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "kite-one-url-six-apps": {
+    "hash": "37813e02d01d",
+    "n": 2,
+    "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
+    "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
+    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add kite --transport http, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-order-answers": {
+    "hash": "6f9b547497c8",
+    "n": 3,
+    "title": "Can Kite MCP place orders? Zerodha's pages against the server itself",
+    "caption": "Zerodha's pages and the hosted server, both on 4 Dec 2026. Your own connection's tool list is the one to trust.",
+    "alt": "Figure 3: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-setup-steps": {
+    "hash": "f088f66771fb",
+    "n": 1,
+    "title": "Connecting Kite MCP to Claude",
+    "caption": "From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans.",
+    "alt": "Figure 1: Connecting Kite MCP to Claude. 5 steps. 1. Add a custom connector. In Claude's settings, under Connectors or, from December 2026, Plugins. 2. Enter the server URL. https://mcp.kite.trade/mcp. Claude names it and detects the sign-in. 3. Allow access on Kite's consent page. It lists what the app can reach, on mcp.kite.trade. 4. Sign in on Zerodha's page. Or just authorize, if your browser is already logged in to Kite. 5. Check the tools. Ask: Which Kite MCP tools can you use? Result: Your AI reads your Zerodha account and Kite's market data when you ask.",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-who-sees-what": {
+    "hash": "e9f549cc6157",
+    "n": 4,
+    "title": "Who sees what when you connect Kite MCP",
+    "caption": "From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026, and our connection on 4 Dec 2026.",
+    "alt": "Figure 4: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
+    "page": "/guides/zerodha-kite-mcp"
+  }
+}

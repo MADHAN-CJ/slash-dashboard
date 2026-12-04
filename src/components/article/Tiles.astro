@@ -14,8 +14,11 @@ interface Props {
   tiles: Tile[];
 }
 const { n, title, caption, id, tiles } = Astro.props;
+// Every word the drawing shows, as sentences: the image's alt text and its hidden text copy.
+const end = (s: string) => (/[.?!:]$/.test(s) ? s : `${s}.`);
+const alt = [`Figure ${n}: ${end(title)}`, `${tiles.length} tiles.`, ...tiles.map((t) => `${t.title}: ${end(t.text)}`)].join(" ");
 ---
-<Figure n={n} title={title} caption={caption} id={id}>
+<Figure n={n} title={title} caption={caption} id={id} alt={alt}>
   <ul class="tiles">
     {tiles.map((t) => (
       <li class="tile">

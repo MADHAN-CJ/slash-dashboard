@@ -1,26 +1,54 @@
 ---
 // A numbered figure for articles: "Figure N", a title, the drawing (the slot) and a caption that names
-// the source and its date. StepPath, Compare and Tiles wrap their drawings in it. Server-rendered,
-// no client JavaScript (.claude/rules/design-system.md). Number figures in reading order: 1, 2, 3.
+// the source and its date. StepPath, Compare and Tiles wrap their drawings in it and pass `alt`: every word
+// the drawing shows, as plain sentences. Number figures in reading order: 1, 2, 3.
 // `id` is the figure's anchor (kite-setup-steps): give every figure one, first among its props.
+//
+// Once `npm run figures` has made its PNGs (src/lib/figures.ts), the figure shows as an image: a desktop and
+// a phone version, its words as alt text and as a visually hidden copy, and the caption as live text.
+// Before that, and in the build that makes them, it draws as HTML. Server-rendered, no client JavaScript.
+import { figureRaster, rasterMode } from "../../lib/figures";
+
 interface Props {
   n: number;
   title: string;
   caption: string;
   id?: string;
+  alt?: string;
 }
-const { n, title, caption, id } = Astro.props;
+const { n, title, caption, id, alt } = Astro.props;
 const headId = `${id ?? `figure-${n}`}-title`;
+const capId = `${id ?? `figure-${n}`}-caption`;
+const raster = id && alt ? await figureRaster(id, alt) : null;
+// The PNG build reads these to name, caption and check each figure.
+const shot = rasterMode() && id ? { "data-figure-shot": id, "data-figure-n": n, "data-figure-title": title, "data-figure-caption": caption, "data-figure-alt": alt } : {};
 ---
-<figure class="fig" id={id} aria-labelledby={headId}>
-  <p class="fig-head" id={headId}><span class="fig-n">Figure {n}</span> {title}</p>
-  <slot />
-  <figcaption>{caption}</figcaption>
-</figure>
+{raster ? (
+  <figure class="fig" id={id} aria-labelledby={capId}>
+    <picture>
+      <source media="(max-width: 560px)" srcset={raster.phone.src} width={raster.phone.width} height={raster.phone.height} type="image/webp" />
+      <img class="fig-img" src={raster.desktop.src} alt={alt} width={raster.desktop.width} height={raster.desktop.height} loading="lazy" decoding="async" />
+    </picture>
+    <p class="fig-sr" aria-hidden="true">{alt}</p>
+    <figcaption id={capId}>{caption}</figcaption>
+  </figure>
+) : (
+  <figure class="fig" id={id} aria-labelledby={headId}>
+    <div class="fig-card" {...shot}>
+      <p class="fig-head" id={headId}><span class="fig-n">Figure {n}</span> {title}</p>
+      <slot />
+    </div>
+    <figcaption id={capId}>{caption}</figcaption>
+  </figure>
+)}
 
 <style>
-  .fig { margin: 28px 0; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+  .fig { position: relative; margin: 28px 0; }
+  .fig-card { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
   .fig-head { margin: 0 0 14px; font: 500 17px/1.4 var(--font-serif); color: var(--head); text-wrap: balance; }
   .fig-n { display: block; margin-bottom: 2px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
-  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .fig-img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  /* The drawing's words, for readers and crawlers that don't see the image; screen readers get the alt text. */
+  .fig-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 </style>

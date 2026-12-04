@@ -17,8 +17,12 @@ interface Props {
   right: Side;
 }
 const { n, title, caption, id, left, right } = Astro.props;
+// Every word the drawing shows, as sentences: the image's alt text and its hidden text copy.
+const end = (s: string) => (/[.?!:"”]$/.test(s) ? s : `${s}.`);
+const side = (s: Side) => [`${s.title}${s.note ? ` (${s.note})` : ""}:`, ...s.items.map(end)].join(" ");
+const alt = [`Figure ${n}: ${end(title)}`, "Two columns.", side(left), side(right)].join(" ");
 ---
-<Figure n={n} title={title} caption={caption} id={id}>
+<Figure n={n} title={title} caption={caption} id={id} alt={alt}>
   <div class="cmp">
     {[left, right].map((s) => (
       <section class="side">

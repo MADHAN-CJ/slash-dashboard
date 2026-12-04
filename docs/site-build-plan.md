@@ -38,7 +38,7 @@ Prefer benchmarked articles #1 and #2 against its own 17 guides and made these d
 
 | Topic | Decision |
 |---|---|
-| Guide template | Article #1 (Zerodha Kite MCP) is the reference guide. It was frozen at `d8dc412` after both content reviews passed. `content-model.md` ("The guide template") and `/new-guide` describe it. #2 (Dhan MCP) is brought up to it next. Both stay drafts until Sahil signs off |
+| Guide template | Article #1 (Zerodha Kite MCP) is the reference guide. It was frozen at `d8dc412` after both content reviews passed. `content-model.md` ("The guide template") and `/new-guide` describe it. #2 (Dhan MCP) was brought up to it and passes both reviews (`fbc5232`, last fixes `87628cd`). It is written from Dhan's pages, since nobody connected Dhan MCP. Both stay drafts until Sahil signs off |
 | Answer box | Prefer's set: a short-answer box headed by the first `peopleAlsoAsk` question, a "People also ask" list near the end, and one pull quote |
 | Figures | Drawn in HTML and served as images: desktop and phone PNGs, WebP on the page, full alt text, a hidden text copy and an ImageObject each. Setup guides get no data charts |
 | Share cards | Each article gets its own 1200 by 630 card from `npm run og`, ahead of Phase 4. Core pages keep the default |

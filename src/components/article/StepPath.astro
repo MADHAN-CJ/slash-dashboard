@@ -29,7 +29,7 @@ const alt = [`Figure ${n}: ${end(title)}`, `${steps.length} steps.`, ...steps.ma
       </li>
     ))}
   </ol>
-  {outcome && <p class="outcome"><span class="tag">Result</span> {outcome}</p>}
+  {outcome && <p class="outcome"><span class="outcome-tag">Result</span> {outcome}</p>}
 </Figure>
 
 <style>
@@ -41,5 +41,6 @@ const alt = [`Figure ${n}: ${end(title)}`, `${steps.length} steps.`, ...steps.ma
   .label { font-weight: 500; color: var(--head); line-height: 1.45; }
   .note { font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
   .outcome { margin: 2px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); font-size: 15px; line-height: 1.5; color: var(--head); }
-  .tag { margin-right: 6px; font: 500 12px/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  /* Not ".tag": theme-v2.css darkens every .tag for the hubs' peach Draft tag, which hid this label. */
+  .outcome-tag { margin-right: 6px; font: 500 12px/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
 </style>

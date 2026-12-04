@@ -19,7 +19,15 @@ paths:
    - **Naming beats both.** CLAUDE.md hard rule 1 overrides the guide's "Identity and inline /markets" section and the homepage's inline badge: text always says slash.markets.
    - Sunny updates the guide in Phase 4.
 
-Preserve the style. Do not introduce a dashboard look, a dark terminal theme, a blue or purple SaaS gradient, stock photos of trading desks, or a grid of identical feature cards.
+Preserve the style. Do not introduce a dashboard look, a dark terminal theme, a blue or purple SaaS gradient, stock photos of trading desks, or a grid of identical feature cards. The one exception is the v2 look below.
+
+## The v2 look: articles, from 4 Dec 2026
+
+- **Decision.** The user decided on 4 Dec 2026 that articles ship in the v2 dark look of the app and the homepage (since 1 Dec). Sunny decides whether the rest of the site follows (questionnaire q10). Until then, hubs, legal pages and `/404` keep the light look below.
+- **How.** `Base.astro` takes `theme="v2"`, and `Article.astro` passes it. `src/styles/theme-v2.css` sets `html[data-theme="v2"]` and remaps the light token names (`--ink`, `--head`, `--muted`, `--line`, `--soft`, `--warm`, `--yellow` and the three font variables) to v2's values, so the templates' CSS works in both looks.
+- **Values.** Every colour and font comes from `public/home/tokens.css` and `public/home/home.css`: Timeless Sans for text, Source Serif 4 for headings, the system monospace for code. Never invent new ones there either.
+- **Code blocks.** Shiki writes both colour sets: `github-light` inline and `github-dark` as `--shiki-dark` (`astro.config.mjs`), so code suits either look.
+- **Review.** Sunny reviews the v2 article template, and the figures built in it, on the deploy preview.
 
 ## Tokens (from the homepage `:root`)
 

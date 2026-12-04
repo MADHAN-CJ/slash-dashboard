@@ -1,0 +1,50 @@
+/* The v2 look: the dark style of the app and of the homepage since 1 Dec 2026.
+   Base.astro sets html[data-theme="v2"] for pages that ask for it; today that's articles only
+   (user's decision, 4 Dec 2026). Sunny decides whether the rest of the site follows (design-system.md).
+   Every value comes from public/home/tokens.css and public/home/home.css. The light token names are
+   remapped here, so the templates' own CSS works unchanged in both looks. */
+@font-face { font-family: TS; src: url(/home/fonts/TimelessSans-SansRegular.otf); font-weight: 400; font-display: swap; }
+@font-face { font-family: TS; src: url(/home/fonts/TimelessSans-SansMedium.otf); font-weight: 500; font-display: swap; }
+@font-face { font-family: TS; src: url(/home/fonts/TimelessSans-SansSemibold.otf); font-weight: 600; font-display: swap; }
+@font-face { font-family: SS4; src: url(/home/fonts/SourceSerif4-latin.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+
+html[data-theme="v2"] {
+  color-scheme: dark;
+  /* v2's own names, for rules below */
+  --bg: #0f1114;
+  --panel: color-mix(in srgb, #0f1114 95%, #fff);
+  --raised: color-mix(in srgb, #0f1114 91%, #fff);
+  --sky: #8cb8ff;
+  /* the light names, remapped: --ink is body text, --head is headings */
+  --ink: #a9b1bd; /* v2 --body */
+  --head: #f5f7fa; /* v2 --ink */
+  --muted: #7d8591;
+  --line: rgba(255, 255, 255, 0.1);
+  --soft: var(--panel);
+  --warm: var(--raised);
+  --btn: #f5f7fa;
+  --yellow: #f2c38b; /* v2 --peach: the draft banner and the "We make this" pill */
+  --font-serif: SS4, Georgia, serif;
+  --font-sans: TS, -apple-system, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[data-theme="v2"] body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+html[data-theme="v2"] h1 { letter-spacing: -0.02em; }
+html[data-theme="v2"] a { color: var(--sky); text-underline-offset: 3px; }
+html[data-theme="v2"] a:hover { color: var(--head); }
+/* Dark text on the peach surfaces. */
+html[data-theme="v2"] .draft-banner,
+html[data-theme="v2"] .ours { color: var(--bg); }
+/* Prompts: v2's blue-tinted chip instead of the yellow bubble. Outputs keep the raised surface. */
+html[data-theme="v2"] .body pre[data-language="prompt"] {
+  background-color: rgba(61, 107, 255, 0.12) !important;
+  border: 1px solid rgba(140, 184, 255, 0.45);
+  color: var(--head) !important;
+}
+/* Code and setup blocks: Shiki's dark colours on v2's code surface. */
+html[data-theme="v2"] .astro-code,
+html[data-theme="v2"] .astro-code span { color: var(--shiki-dark) !important; }
+html[data-theme="v2"] .astro-code { background-color: #0b0d10 !important; }
+/* Prompts and outputs are Shiki blocks too; their text keeps the block's own colour. */
+html[data-theme="v2"] pre[data-language="prompt"] span,
+html[data-theme="v2"] pre[data-language="output"] span { color: inherit !important; }

@@ -4,8 +4,9 @@ description: "slash.markets is a charting and analytics application, not a SEBI-
 lastUpdated: 2026-12-04
 # Built by Prefer from the homepage's "Important information" block and .claude/rules/compliance.md.
 # Sahil signed it off on 28 Nov 2026; the sign-off is recorded in src/data/pages.ts.
-# 4 Dec 2026: the market data sentence changed (live with a Kite login, delayed without one) on
-# Prefer's call, without waiting for Sahil; he reviews it on the PR #5 preview. Any other change needs his sign-off.
+# 4 Dec 2026: the market data sentence (live with a Kite login, delayed without one) and the lines about
+# the AI (the app's own agent, not your AI app, per Sahil's web-app framing) changed on Prefer's call,
+# without waiting for Sahil; he reviews them on the PR #5 preview. Any other change needs his sign-off.
 ---
 
 slash.markets is a charting and analytics application. Everything on this website and in the product is for research and education.
@@ -18,7 +19,7 @@ Trading involves risk, including loss of capital. Your trading decisions are you
 
 ## Orders and access
 
-slash.markets places no orders and has read-only access. Python code that your AI sends to slash.markets runs in a sandbox on its own servers. The code can read market data and draw on charts. It cannot place orders or reach the internet.
+slash.markets places no orders and has read-only access: with a Kite login, it can read your holdings and positions. The slash.markets agent answers by writing Python code, which runs in a sandbox on slash.markets' own servers. The code can read market data and draw on charts. It cannot place orders or reach the internet.
 
 slash.markets does not train AI models on market data.
 
@@ -26,9 +27,9 @@ slash.markets does not train AI models on market data.
 
 Market data in slash.markets is live when you log in with your Zerodha account through Kite. Without that login, it is delayed by at least <Fact name="data.delayMinutes" /> minutes. Data, calculations and alerts may contain errors, and alerts can be delayed.
 
-## Answers from your AI
+## Answers from the AI agent
 
-Your AI app writes its own answers from the data and results slash.markets returns. AI apps can make mistakes, so check important numbers yourself before you rely on them.
+The slash.markets agent writes its answers from market data and the results of the code it runs. AI can make mistakes, so check important numbers yourself before you rely on them.
 
 ## Examples on this website
 

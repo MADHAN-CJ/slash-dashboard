@@ -82,8 +82,8 @@ export const PAGES: PageEntry[] = [
     label: "Disclaimer",
     nav: "footer",
     status: "live",
-    // Prefer's text, signed off on 28 Nov. The market data sentence and this description changed on 4 Dec
-    // (live with a Kite login) on Prefer's call, without waiting for Sahil; he reviews them on the PR #5 preview.
+    // Prefer's text, signed off on 28 Nov. On 4 Dec the market data sentence, this description and the lines
+    // about the AI agent changed on Prefer's call, without waiting for Sahil; he reviews them on the PR #5 preview.
     signoff: SAHIL_28_NOV,
   },
   { path: "/privacy", title: "Privacy Policy · slash.markets", description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023.", h1: "Privacy Policy", nav: "footer", status: "live", signoff: RENAMED },

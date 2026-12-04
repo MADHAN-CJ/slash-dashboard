@@ -37,6 +37,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `seoTitle` | up to 60 characters, optional. Required when `title` is over 60 | the `<title>` when it differs from the H1 |
 | `description` | 70 to 160 characters | the meta description |
 | `answer` | 80 to 320 characters | the lead under the H1: two plain lines that answer the page's question. Also used in llms.txt and RSS |
+| `keyTakeaways` | optional: 2 to 5 strings of 20 to 220 characters | the "Key takeaways" box under the byline, one plain point each |
 | `publishedAt` | date | the go-live date |
 | `updatedAt` | date, optional | only for real content changes, not typo fixes |
 | `author` | an id from `authors.json` | byline and Article schema |
@@ -64,6 +65,11 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   Sample data, 12 Nov 2026.
   ````
 
+- **Figures and callouts** (`src/components/article/`, available in `.mdx` without an import, like `<Fact>`). Prefer's guides set the bar: 3 or more figures and 1 or 2 callouts per article.
+  - `<StepPath>` (a setup flow: `steps` of `{ label, note? }`, optional `outcome`), `<Compare>` (two sides: `left` and `right`, each `{ title, note?, items }`) and `<Tiles>` (`tiles` of `{ title, text }`). Each takes `id` (written first: a kebab-case anchor prefixed by the guide, such as `kite-setup-steps`), `n` (number figures in reading order), `title` and `caption`.
+  - Every caption names its source and the date it was read.
+  - `<Callout>` (`type` is `note` or `warning`, optional `title`) sets apart the one line a reader must not miss. Reuse a sentence from the text rather than repeating it.
+  - All of it is server-rendered text, with no client JavaScript and no images.
 - **Images.**
   - Put them next to the entry or in `src/assets/`, so Astro optimises them.
   - Use descriptive file names (`nifty-oi-by-strike.webp`) and alt text that says what the image shows.
@@ -98,6 +104,7 @@ The build refuses `draft: false` without `signoff`. An entry also needs its hub 
 
 - Articles are bylined to Raunaq Vaisoha (`author: raunaq`), starting with articles #1 and #2 (decided 28 Nov 2026). `markets-team` is the slash.markets team, for anything without a named author.
 - Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline shows the name, role and bio.
+  - Exception for #1 and #2 (decided 4 Dec 2026, because Raunaq is unavailable): Sahil reviewed Raunaq's bio on PR #5, and Sahil's sign-off is enough to publish. Raunaq reads both articles when available.
 - A Person author's structured data uses the `@id` `https://slash.markets/about#<id>`, the same node as the founder in the Organization. The team author refers to the one Organization.
 
 ## Adding a collection

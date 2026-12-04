@@ -1,0 +1,41 @@
+---
+// Two things side by side: two sources that disagree, two plans, two paths an order can take.
+// Each side has a title, an optional note (such as a source and its date) and a list of points.
+// Two columns from 560 px; stacked below that.
+import Figure from "./Figure.astro";
+interface Side {
+  title: string;
+  note?: string;
+  items: string[];
+}
+interface Props {
+  n: number;
+  title: string;
+  caption: string;
+  id?: string;
+  left: Side;
+  right: Side;
+}
+const { n, title, caption, id, left, right } = Astro.props;
+---
+<Figure n={n} title={title} caption={caption} id={id}>
+  <div class="cmp">
+    {[left, right].map((s) => (
+      <section class="side">
+        <p class="side-title">{s.title}</p>
+        {s.note && <p class="side-note">{s.note}</p>}
+        <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Figure>
+
+<style>
+  .cmp { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .cmp { grid-template-columns: 1fr 1fr; } }
+  .side { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); }
+  .side-title { margin: 0; font-weight: 600; line-height: 1.4; color: var(--head); }
+  .side-note { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.55; }
+  li + li { margin-top: 4px; }
+</style>

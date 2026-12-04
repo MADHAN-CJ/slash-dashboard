@@ -6,6 +6,10 @@ import { getEntry, render } from "astro:content";
 import Base from "./Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Fact from "../components/Fact.astro";
+import Callout from "../components/article/Callout.astro";
+import Compare from "../components/article/Compare.astro";
+import StepPath from "../components/article/StepPath.astro";
+import Tiles from "../components/article/Tiles.astro";
 import { SITE } from "../config/site";
 import { articlePath, crumb, hubPage, isoDate, related, showDate, type ArticleEntry } from "../lib/content";
 import { articleNode, breadcrumbs, faqPage, graph, itemList, webPage, type Author } from "../lib/graph";
@@ -74,6 +78,13 @@ const g = graph(
       {products.length > 0 && <p class="compared">Compared: {products.map((p, i) => <><a href={productUrl(p)}>{p.name}</a>{separator(i, products.length)}</>)}</p>}
     </div>
 
+    {d.keyTakeaways && (
+      <section class="takeaways" aria-labelledby="key-takeaways">
+        <h2 id="key-takeaways">Key takeaways</h2>
+        <ul>{d.keyTakeaways.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
     {contents.length >= 2 && (
       <nav class="toc" aria-labelledby="toc-title">
         <p id="toc-title" class="toc-title">On this page</p>
@@ -97,7 +108,7 @@ const g = graph(
     )}
 
     <div class="body">
-      <Content components={{ Fact }} />
+      <Content components={{ Fact, StepPath, Compare, Tiles, Callout }} />
     </div>
 
     {d.faqs.length > 0 && (
@@ -140,6 +151,10 @@ const g = graph(
   .dates { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .author { color: var(--ink); font-weight: 500; }
   .bio { line-height: 1.6; }
+  .takeaways { margin: 24px 0 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--warm); }
+  .takeaways h2 { margin: 0 0 6px; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  .takeaways ul { margin: 0; padding-left: 20px; color: var(--head); }
+  .takeaways li + li { margin-top: 6px; }
   .toc { margin: 28px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); font-size: 15px; }
   .toc-title { margin: 0 0 6px; font-weight: 500; color: var(--head); }
   .toc ol { margin: 0; padding-left: 20px; }

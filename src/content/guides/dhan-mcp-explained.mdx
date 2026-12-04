@@ -3,6 +3,11 @@ title: "Dhan MCP explained: what it does and how to set it up"
 seoTitle: "Dhan MCP: set it up in Claude, what it costs, limits"
 description: "Dhan MCP is Dhan's official MCP server for Claude, ChatGPT and Cursor. How to set it up, what it costs, how it places orders, and its limits."
 answer: "Dhan MCP is Dhan's official MCP server, launched in May 2026. Add https://mcp.dhan.co/mcp to Claude, ChatGPT or Cursor and sign in with Dhan. Your AI can then read your portfolio and place orders after showing you the details. Live market data needs Dhan's paid Data API."
+keyTakeaways:
+  - "Dhan MCP is Dhan's own server at https://mcp.dhan.co/mcp, launched on 23 May 2026. Add it as a custom connector and sign in on Dhan's page."
+  - "The server is free, but live quotes and option chains need the Data API, at ₹499 plus GST a month."
+  - "It places real orders on your live account, and there's no read-only sign-in, so switch the trading tool off if you only want to read."
+  - "Alerts cover equities and indices only, and an alert can fire a linked order on its own when it triggers."
 publishedAt: 2026-12-04
 author: raunaq
 group: connect-your-ai
@@ -171,6 +176,31 @@ The "Unclear" is Dhan's own. Its feature matrix puts historical candles in the p
 
 **The server itself is free, but live data isn't.**
 
+<Compare
+  id="dhan-free-vs-data-api"
+  n={1}
+  title="What's free in Dhan MCP, and what needs the Data API"
+  left={{
+    title: "Free: the Trading APIs tier",
+    note: "No subscription needed",
+    items: [
+      "The Dhan MCP server itself",
+      "Portfolio, order book, tradebook, margins, alerts and search",
+      "Placing orders",
+    ],
+  }}
+  right={{
+    title: "Data API: ₹499 plus GST a month",
+    note: "Renews every 30 days",
+    items: [
+      "Live prices and full quotes with depth",
+      "Option chains with Greeks, IV and OI",
+      "Historical candles: Dhan's docs disagree",
+    ],
+  }}
+  caption="From Dhan's feature matrix, MCP pages and support pages, read 28 Nov 2026. Data APIs Pro costs ₹999 plus GST a month."
+/>
+
 - **The MCP server is free.** Dhan's feature matrix lists the Dhan MCP server on the free Trading APIs tier. Dhan's support team adds that orders need no Data API: "Order placement is available free of charge through the Trading API channel, irrespective of the platform you use."
 - **Live data costs ₹499 plus GST a month.** That's the Data API, which covers live quotes and option chains with Greeks, IV and OI. It renews every 30 days.
 - **The next tier costs ₹999 plus GST a month.** The feature matrix calls it Data APIs Pro; the support pages call it the Pro Traders API.
@@ -180,12 +210,21 @@ The "Unclear" is Dhan's own. Its feature matrix puts historical candles in the p
 
 **Add a custom connector, then sign in to Dhan.** These steps follow Dhan's installation page.
 
-1. In the Claude desktop app, open Settings, then Connectors.
-2. Click Add at the top right, then choose Add custom connector.
-3. Set the Name to `dhan_mcp`.
-4. Set the MCP server URL to `https://mcp.dhan.co/mcp`.
-5. Click Continue, then Connect, and finish the Dhan sign-in.
-6. If the Dhan tools don't appear, restart the app.
+<StepPath
+  id="dhan-setup-steps"
+  n={2}
+  title="Setting up Dhan MCP in Claude"
+  steps={[
+    { label: "Open Settings, then Connectors", note: "In the Claude desktop app." },
+    { label: "Click Add, then Add custom connector", note: "Add is at the top right." },
+    { label: "Set the Name to dhan_mcp" },
+    { label: "Set the MCP server URL", note: "https://mcp.dhan.co/mcp" },
+    { label: "Click Continue, then Connect", note: "Finish the sign-in on Dhan's page." },
+    { label: "Restart the app if the Dhan tools don't appear" },
+  ]}
+  outcome="Claude can call the Dhan tools you leave switched on."
+  caption="From Dhan's installation page, read 28 Nov 2026."
+/>
 
 Dhan files these steps under "Claude Web", and a custom connector you add there also works on claude.ai. For Claude Code, run:
 
@@ -229,7 +268,34 @@ Dhan's page also covers OpenCode, and gives the details for any other MCP app: t
 - **Alerts can place orders too.** The alerts tool can attach "a linked order that fires automatically when the condition is met". That order goes out when the alert triggers, not when you next look at the chat.
 - **The preview is your check.** Read the order details the assistant shows before you confirm: symbol, quantity, price, order type and product.
 
+<Compare
+  id="dhan-order-paths"
+  n={3}
+  title="Two ways an order leaves Dhan MCP"
+  left={{
+    title: "An order you ask for",
+    note: "Dhan's orders page",
+    items: [
+      "The assistant shows the full order details.",
+      "It runs a pre-trade margin check by default.",
+      "You confirm, and the order goes to your live account.",
+    ],
+  }}
+  right={{
+    title: "An alert with a linked order",
+    note: "Dhan's alerts page",
+    items: [
+      "You set an alert and attach an order to it.",
+      "The alert's condition is met.",
+      "The order goes out then, not when you next open the chat.",
+    ],
+  }}
+  caption="From Dhan's orders and alerts pages, read 28 Nov 2026."
+/>
+
+<Callout title="The static IP rule">
 Since 1 April 2026, Dhan has required a static IP for trading through its APIs, and it turns API market orders into limit orders with price protection, according to a staff post on its forum. Dhan hasn't said whether either rule applies to orders placed through MCP, so don't assume either way.
+</Callout>
 
 ## Is it safe to connect your Dhan account to an AI?
 
@@ -257,7 +323,9 @@ Since 1 April 2026, Dhan has required a static IP for trading through its APIs, 
 
 **Use the official server.** Before May 2026, "Dhan MCP" meant community projects. Some are still on GitHub, and some are still updated, but the ones built before Dhan's server existed typically run on your own computer and read a Dhan API access token from a file.
 
-That token is the risk. Dhan's support pages say an API access token stays valid for up to 24 hours, and until it expires, anything that can read the file can call Dhan's APIs as you, orders included. The official server needs no token file: as Dhan's docs put it, "Your session stays on the server."
+<Callout type="warning" title="That token is the risk">
+Dhan's support pages say an API access token stays valid for up to 24 hours, and until it expires, anything that can read the file can call Dhan's APIs as you, orders included. The official server needs no token file: as Dhan's docs put it, "Your session stays on the server."
+</Callout>
 
 ## Where slash.markets fits for Dhan traders
 

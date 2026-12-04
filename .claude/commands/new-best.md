@@ -23,6 +23,8 @@ title: ""           # the H1, up to 70 characters. Over 60 needs a seoTitle
 seoTitle: ""        # optional: the <title>, up to 60 characters
 description: ""     # 70 to 160 characters
 answer: ""          # 80 to 320 characters: which tool suits which trader, in two plain lines
+keyTakeaways:       # optional: 2 to 5 points of 20 to 220 characters, shown in a "Key takeaways" box under the byline
+  - ""
 publishedAt: 2026-12-02
 author: raunaq      # raunaq or markets-team
 reviewedOn: 2026-11-28    # the date you checked every price and feature. Shows "Reviewed on"

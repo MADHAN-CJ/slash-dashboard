@@ -3,6 +3,11 @@ title: "Zerodha Kite MCP explained: what it does, how to set it up, its limits"
 seoTitle: "Zerodha Kite MCP: what it does, setup and limits"
 description: "Kite MCP connects Claude, Cursor and other AI apps to your Zerodha account. What it can read, how to set it up, whether it places orders, and its limits."
 answer: "Kite MCP is Zerodha's free, official MCP server. Add https://mcp.kite.trade/mcp to Claude or another AI app and log in with Kite. Your AI can then read your holdings, positions, margins and market quotes. Zerodha's pages say it can't place regular orders; its newest docs add orders you approve first."
+keyTakeaways:
+  - "Kite MCP is Zerodha's free, official MCP server at https://mcp.kite.trade/mcp. Add it to Claude, ChatGPT, Cursor, VS Code or Windsurf."
+  - "You sign in on Kite's own page, so your password and TOTP never reach the AI app. Everything the tools return does go to your AI provider."
+  - "Zerodha's pages disagree on orders: the support article says read-only except GTT, while the v0.4 docs add orders you approve. Ask your AI which Kite MCP tools it can use."
+  - "It computes no PCR, max pain or Greeks, and it acts only when you ask, so it can't watch a level for you."
 publishedAt: 2026-12-04
 author: raunaq
 group: connect-your-ai
@@ -102,6 +107,20 @@ The README on the repository's `develop` branch says "Tool availability depends 
 ## How do I add Kite MCP to Claude?
 
 **Add it as a custom connector, then sign in on Kite's page.** The steps below come from Zerodha's own pages.
+
+<StepPath
+  id="kite-setup-steps"
+  n={1}
+  title="Connecting Kite MCP to Claude"
+  steps={[
+    { label: "Add a custom connector", note: "In Claude's connector settings." },
+    { label: "Enter the server URL", note: "https://mcp.kite.trade/mcp" },
+    { label: "Sign in on Kite's page", note: "With your password and TOTP, never in the chat." },
+    { label: "Check the tools", note: "Ask: Which Kite MCP tools can you use?" },
+  ]}
+  outcome="Your AI reads your Zerodha account and Kite's market data when you ask."
+  caption="The hosted setup, from Zerodha's pages, read 28 Nov 2026. Labels vary between Claude apps."
+/>
 
 ### Claude on the web and desktop
 
@@ -219,8 +238,28 @@ Every guide on Zerodha's site suggests the same first test: "Use Kite MCP to sho
 
 **Zerodha's pages give two answers, so check your own connection.** Here is what each said on 28 November 2026.
 
-- **Zerodha's product page** promises "Read-only access." Its support article (updated 4 November 2026) says: "All operations are read-only. Order placement is not available except for GTT orders."
-- **Zerodha's Kite MCP docs**, which follow the v0.4 pre-release, describe an `orders` tool: "When you ask Kite MCP to place, modify, or cancel an order, it asks you to review the action unless you have already allowed future orders for this connection."
+<Compare
+  id="kite-order-answers"
+  n={2}
+  title="Can Kite MCP place orders? Zerodha's two answers"
+  left={{
+    title: "Product page and support article",
+    note: "Support article updated 4 Nov 2026",
+    items: [
+      `Product page: "Read-only access."`,
+      `Support article: "All operations are read-only. Order placement is not available except for GTT orders."`,
+    ],
+  }}
+  right={{
+    title: "Kite MCP docs",
+    note: "Following the v0.4 pre-release",
+    items: [
+      "An orders tool places, modifies and cancels orders.",
+      `"When you ask Kite MCP to place, modify, or cancel an order, it asks you to review the action unless you have already allowed future orders for this connection."`,
+    ],
+  }}
+  caption="Both as read on 28 Nov 2026. Your own connection decides which is true for you."
+/>
 
 To see what your connection allows, ask your AI: "Which Kite MCP tools can you use?" If the list has no tool for placing or changing regular orders, your connection is read-only apart from GTT and alerts.
 
@@ -232,7 +271,9 @@ If your connection does list order tools, Zerodha's order approvals page describ
 4. **"Allow future orders" turns the check off.** The box reads "Let this client place, modify, and cancel orders without asking", and it's unchecked by default. Leave it unchecked: Zerodha warns that "Instructions the client follows unintentionally can also lead to orders while this is enabled."
 5. **GTT and alerts skip the check.** The FAQ says "GTT and Alerts/ATO mutations are outside this guard and can create future trades."
 
+<Callout title="The static IP rule">
 Since 1 April 2026, Zerodha has required a static IP for orders placed through its APIs. Nothing official says how that rule applies to the hosted Kite MCP server, so don't assume either way.
+</Callout>
 
 If you want no order tools at all, you can run the open-source server yourself, with your own Kite Connect API key and secret, and remove the order tools with the `EXCLUDED_TOOLS` setting. Zerodha's README calls it "useful for creating read-only instances". The tool names depend on the version: the stable v0.3.2 README's example is `place_order,modify_order,cancel_order`, to which you'd add the GTT tools (`place_gtt_order`, `modify_gtt_order`, `delete_gtt_order`), while the v0.4 develop branch uses `orders,gtt,alerts`. Then ask "Which Kite MCP tools can you use?" to confirm they're gone.
 
@@ -248,13 +289,27 @@ To end access sooner, ask your AI to log out of Kite MCP, which uses its session
 
 **Your login stays with Zerodha, but everything the tools return goes to your AI provider.**
 
+<Tiles
+  id="kite-who-sees-what"
+  n={3}
+  title="Who sees what when you connect Kite MCP"
+  tiles={[
+    { title: "Kite's sign-in page", text: "Sees your password and TOTP. You type them there, never in the chat." },
+    { title: "Zerodha's server", text: "Holds your Kite session until it expires or you log out." },
+    { title: "Your AI provider", text: "Sees everything the tools return: holdings, positions, margins and your profile." },
+  ]}
+  caption="From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026."
+/>
+
 1. **Your AI provider sees the results.** Holdings, positions, margins and your profile pass through Claude, ChatGPT or whichever app you use, under that company's data policy.
 2. **Your credentials don't.** You sign in on Kite's page, so the app never sees your password or TOTP.
 3. **The AI can misread a number.** Zerodha's own docs warn that "AI systems are unpredictable and non-deterministic." Before you act on a figure, compare it with the Holdings or Positions screen in Kite.
 4. **Switch off the tools you don't want.** In a Claude chat, open the Search and tools menu and switch off any Kite MCP tool you don't want used, such as the order tools. The setting is per conversation, so check it in each new chat. When Claude asks to use a tool, Anthropic's advice is to "only click 'Allow always' when using a server and tool that you trust to run unsupervised". Never click it for order tools.
 5. **Use only Zerodha's server.** The official pieces are the hosted server at `mcp.kite.trade` and the `zerodha/kite-mcp-server` repository. Treat anything else called Kite MCP, on PyPI, Docker Hub or an MCP directory, as someone else's code until you've checked who publishes it, especially if it asks for your API secret.
 
+<Callout type="warning" title="Never paste secrets">
 Never paste an API key, API secret or TOTP code into a chat, whichever server you use.
+</Callout>
 
 ## What Kite MCP doesn't do
 

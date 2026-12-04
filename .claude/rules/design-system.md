@@ -110,6 +110,18 @@ New pages read these from `src/styles/tokens.css`, lifted unchanged from the hom
   - lazy-loaded below the fold;
   - descriptive file names and alt text.
 - **Legacy images.** Homepage images stay in `public/assets/` at their current paths until the new Home lands.
+- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as Prefer's own guides do (decided 4 Dec 2026).
+  - `npm run figures` (`scripts/images/figures.mjs`) captures each one at 2x in a 1280 px window and at 390 px for phones. The page shows WebP through `<picture>`, with the phone image below 560 px.
+  - Every word stays on the page as alt text and a visually hidden copy, and the caption stays live text.
+  - Keep each PNG under 200 KB.
+  - Figure text is plain, and browsers break lines after hyphens, so a command flag in a figure uses non-breaking hyphens (U+2011). Code blocks keep normal ones.
+- **Screenshots** of other products (`<Screenshot>`):
+  - PNG in `src/assets/guides/<slug>/`, shown as WebP at up to 672 px.
+  - Crop to what matters, and cover personal data with a solid box, never a blur. No account data at all.
+  - Put the app, the plan, the date and the time in the caption.
+- **Share cards.** `npm run og` (`scripts/images/og.mjs`) draws each article's 1200 by 630 card in the v2 look.
+  - It writes "slash.markets" as text: the logo mark is drawn for light backgrounds.
+  - It shows no date, because shared cards are cached.
 - **Art direction:** soft pastel surfaces, organic curves, gentle light, quiet text areas. Reuse approved WebP assets rather than generating new art.
 
 ## Every visual change is checked

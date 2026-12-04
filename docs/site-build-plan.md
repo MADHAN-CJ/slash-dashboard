@@ -32,6 +32,20 @@ Last updated 28 Nov 2026. Update the page tracker and the open items as work lan
 | Disclaimer | Prefer drafts a temporary `/disclaimer` from what slash.markets does today: the homepage's "Important information" block and `.claude/rules/compliance.md`. Sahil edits it and signs off before it goes live. His final text replaces it |
 | Competitors in articles | Kite MCP and Dhan MCP may be named. Sahil's sign-off on each page records it. Other competitors still need approval |
 
+## Decided (4 Dec 2026)
+
+Prefer benchmarked articles #1 and #2 against its own 17 guides and made these decisions.
+
+| Topic | Decision |
+|---|---|
+| Guide template | Article #1 (Zerodha Kite MCP) is the reference guide. It was frozen at `d8dc412` after both content reviews passed. `content-model.md` ("The guide template") and `/new-guide` describe it. #2 (Dhan MCP) is brought up to it next. Both stay drafts until Sahil signs off |
+| Answer box | Prefer's set: a short-answer box headed by the first `peopleAlsoAsk` question, a "People also ask" list near the end, and one pull quote |
+| Figures | Drawn in HTML and served as images: desktop and phone PNGs, WebP on the page, full alt text, a hidden text copy and an ImageObject each. Setup guides get no data charts |
+| Share cards | Each article gets its own 1200 by 630 card from `npm run og`, ahead of Phase 4. Core pages keep the default |
+| Content review | Two reviews against Prefer's rubric before sign-off; both must pass (`quality-gates.md`) |
+| Product facts | New `facts.json` keys, seen in the app on 3 and 4 Dec: `alerts`, `kite`, `analytics` and `agent`. Prefer confirmed them for the team |
+| Look | The whole site moves to the v2 dark look (`design-system.md`) |
+
 ## Timeline
 
 | Week | Dates | By the end of the week |
@@ -172,7 +186,7 @@ Branch: `astro-foundation`. One pull request.
 
 - **CI.** Playwright, axe and Lighthouse CI, if not already in. Add the warning baseline ratchet.
 - **Images and icons.**
-  - Per-page social images generated at build time with satori and @resvg/resvg-js. This needs TTF or WOFF copies of Libre Baskerville and Onest (OFL; keep the licences).
+  - Per-page social images. Articles have had their own since 4 Dec (`npm run og` draws them in Chrome; the files are committed). Core pages still need theirs. Either extend that script, or generate them at build time with satori and @resvg/resvg-js, which needs TTF or WOFF copies of the fonts (OFL; keep the licences).
   - PNG favicons, an apple-touch icon, and a 512 px PNG logo for the Organization schema.
 - **Content Security Policy.** Start in report-only mode and allow Google Analytics.
 - **Legacy files.**

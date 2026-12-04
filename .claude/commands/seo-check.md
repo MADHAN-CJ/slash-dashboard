@@ -22,4 +22,13 @@ Read `.claude/rules/seo-aeo.md` and the sign-off checklist in `.claude/rules/qua
    10. It links up to its hub, to at least one live core page and to related articles, and the footer links `/disclaimer`. Anchor text names the target.
    11. Works at 1440, 390 and 320 px with no sideways scrolling: check on the deploy preview or with `npm run dev`.
    12. Sahil's sign-off is recorded (`signoff` in the frontmatter, or in the registry) before it goes live.
-4. **Report** a short table of the 12 items with pass or fail, then the fixes in order of importance.
+   13. Guides follow "The guide template" in `content-model.md`. Check each part:
+       - the bold answer opens the intro;
+       - the short-answer box and the "People also ask" list are present, and each question links to its answer;
+       - every figure shows as an image, with an ImageObject in the JSON-LD;
+       - `og:image` is the article's own card;
+       - the FAQ answers run 60 to 80 words;
+       - every checklist step has a "Done when";
+       - every outside fact has a dated source;
+       - the page says what wasn't tested.
+4. **Report** a short table of the 13 items with pass or fail, then the fixes in order of importance.

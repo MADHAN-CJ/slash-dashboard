@@ -36,6 +36,18 @@ Every rule that a machine can check is checked on every build. A rule that lives
 
 The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `src/content.config.ts` and by the checks at the top of `src/data/pages.ts`.
 
+**Figures** are checked during the build, not by a gate. `src/lib/figures.ts` fails a production build when a figure's text no longer matches the PNG made from it (fix: `npm run figures`), and `npm run figures` warns about any PNG over 200 KB.
+
+## Content review before sign-off
+
+- **Two reviews.** Prefer reviews every article against its content-quality rubric before Sahil sees it.
+  - A first pass grades the page as a reader would.
+  - A stricter pass checks every number and claim against its source, and the page's own screenshots.
+- **Where the rubric lives.** Prefer keeps it and runs the reviews; it isn't in this repo. Its harness also reports specificity, AI tells and instruction density as a cross-check.
+- **The bar.** A guide goes to Sahil, or is frozen as a template, only with a PASS from both reviews.
+- **After a fix,** run the review again on the new version.
+- **Reference.** Article #1 (`zerodha-kite-mcp`) passed both on 4 Dec 2026 (`content-model.md`, "The guide template").
+
 ## Budgets (per page, first-party code only)
 
 - **JavaScript:**

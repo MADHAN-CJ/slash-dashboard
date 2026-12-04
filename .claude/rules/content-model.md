@@ -36,12 +36,14 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `title` | up to 70 characters | the H1 |
 | `seoTitle` | up to 60 characters, optional. Required when `title` is over 60 | the `<title>` when it differs from the H1 |
 | `description` | 70 to 160 characters | the meta description |
-| `answer` | 80 to 320 characters | the lead under the H1: two plain lines that answer the page's question. Also used in llms.txt and RSS |
+| `answer` | 80 to 320 characters | the short answer under the H1: two plain lines that answer the page's question. Also used in llms.txt and RSS |
+| `keyTakeaways` | optional: 2 to 5 points of 20 to 220 characters (guides use 5) | the "Key takeaways" in the short-answer box |
+| `peopleAlsoAsk` | optional: 3 to 6 questions of 10 to 120 characters, each ending in "?" | the first heads the short-answer box; all of them form the "People also ask" list near the end, each linked to the heading or FAQ with the same words |
 | `keyTakeaways` | optional: 2 to 5 strings of 20 to 220 characters | the "Key takeaways" box under the byline, one plain point each |
 | `publishedAt` | date | the go-live date |
 | `updatedAt` | date, optional | only for real content changes, not typo fixes |
 | `author` | an id from `authors.json` | byline and Article schema |
-| `faqs` | up to 8 `{ q, a }` | FAQ block and FAQPage schema |
+| `faqs` | up to 8 `{ q, a }`; `a` is 40 to 500 characters, and in guides 60 to 80 words that stand alone | FAQ block and FAQPage schema |
 | `draft` | true or false | drafts render only on deploy previews |
 | `signoff` | `{ by, on }` | Sahil's compliance sign-off. Required before `draft: false` |
 
@@ -74,16 +76,51 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   - Put them next to the entry or in `src/assets/`, so Astro optimises them.
   - Use descriptive file names (`nifty-oi-by-strike.webp`) and alt text that says what the image shows.
   - Screenshots show sample or past data, with the date.
+  - **Screenshots** go in `src/assets/guides/<slug>/` and on the page through `<Screenshot src={...} alt="..." caption="..." />`, with the file imported at the top of the `.mdx`. Crop to what matters, cover personal data with a solid box (never a blur), and give the app, the plan, and the date and time in the caption.
+  - **Figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images. After adding or changing one, run `npm run figures`. Commit `src/assets/figures/figures.json` and the PNGs of the figures whose text changed, and restore the others with `git checkout`: the capture redraws every figure, with small pixel shifts. The build fails when a figure's text no longer matches its PNG.
+  - **Share cards.** Run `npm run og` after adding an article or changing a title, and commit the JPEG it writes to `public/og/<hub>/<slug>.jpg`.
 - **Product facts.** Never type the data delay, prices, markets or integration status into an article.
   - In `.mdx`, write `<Fact name="data.delayMinutes" />`. Articles and legal pages get the component without an import. Lists read as prose (`data.exchanges` gives "NSE, BSE and MCX"), `link` turns an email into a mailto link, and an unknown name fails the build.
   - In `.md`, describe the feature in words that carry no number that can change.
 - **Year in titles.** Allowed ("in 2027"). Never in the slug.
 
+## The guide template (frozen 4 Dec 2026)
+
+Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. It passed both content reviews (`quality-gates.md`, "Content review before sign-off") and was frozen at commit `d8dc412`. New guides follow its pattern, and `/new-guide` starts one from it.
+
+- **The top.**
+  - The intro's first sentence is the answer, in bold.
+  - Then say who the guide is for, what we checked ourselves and when, and link the hub.
+  - If slash.markets appears later, the intro discloses that we build it.
+  - `answer` is the short answer to `peopleAlsoAsk[0]`. Five `keyTakeaways` sit under it.
+- **Sections.**
+  - Use question-shaped `##` headings, each opening with a bold one-sentence answer.
+  - Explain in prose. Keep lists for steps, sets of items and checklists.
+- **First-hand evidence.**
+  - Test the product yourself and date what you saw. Screenshots name the app, plan, date and time in the caption. Prompt and output blocks get a dated caption.
+  - Say plainly what you didn't test, for example "We placed no order, so we haven't seen the approval form ourselves."
+  - When a vendor's own pages disagree with its product, show both, dated, as #1's `Compare` figure does.
+- **Figures.** Use 3 or 4, each with an `id`, a number and a caption naming its source and date.
+- **One `PullQuote`.** Choose a line worth quoting on its own, and keep it away from the sentence it restates.
+- **Sources.**
+  - Every fact from someone else's page gets a `sources` entry, with the date you read it in the note. Name and date third-party guides too.
+  - Quote fewer than 15 words at a time. Never copy another site's steps: write what you clicked, in your own words.
+- **Product claims** come from `facts.json` through `<Fact>`, including how the app answers and what it never does. A claim that isn't there goes to Prefer to confirm first.
+- **Where slash.markets fits.**
+  - Disclose first: "We build slash.markets".
+  - Say where the other product does better.
+  - Back each difference with `facts.json` or a dated capture.
+- **The end.**
+  - A troubleshooting list of named failure modes, each with its fix.
+  - A checklist where every step ends "Done when" and a check the reader can make.
+- **FAQs** are 60 to 80 words and stand alone, because engines quote them without the page.
+- **State each point fully once.** Elsewhere, refer back to it instead of restating it. Both reviews mark repetition down.
+
 ## Drafts and sign-off (the publishing flow)
 
 1. **Prefer drafts.** Prefer opens a pull request adding the entry with `draft: true`. The commands in `.claude/commands/` (`/new-guide`, `/new-best`, `/new-rules`, `/new-compare`) start one from the current schema, and `/seo-check` reviews it.
 2. **Preview.** Netlify builds a deploy preview with `SHOW_DRAFTS=true`. The draft shows there with a "Draft" banner and `noindex`, and it is listed on its hub with a "Draft" tag. Production never builds drafts, and the sitemap, RSS and llms.txt never list them, even on previews.
-3. **Review.** Prefer reviews against the sign-off checklist (`.claude/rules/quality-gates.md`), then Sahil reviews the preview.
+3. **Review.** Prefer runs its two content reviews and reviews against the sign-off checklist (`.claude/rules/quality-gates.md`), then Sahil reviews the preview.
 4. **Sign-off.** In the same pull request, add `signoff: { by: "Sahil", on: 2026-12-02 }` and set `draft: false`. Prefer or Madhan merge it.
 
 The build refuses `draft: false` without `signoff`. An entry also needs its hub to be live: the URL gate fails an article whose hub page isn't built.

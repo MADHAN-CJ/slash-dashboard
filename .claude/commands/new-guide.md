@@ -5,12 +5,12 @@ argument-hint: <slug> <group> <what the guide answers, plus Prefer's title, desc
 
 Start a new guide for slash.markets from: $ARGUMENTS
 
-Read `CLAUDE.md`, `.claude/rules/content-model.md` and `.claude/rules/compliance.md` first. Prefer supplies the title, description, H1 and FAQ questions. Use the ones in the arguments; if any are missing, ask for them instead of inventing them.
+Read `CLAUDE.md`, `.claude/rules/content-model.md` (above all "The guide template") and `.claude/rules/compliance.md` first. Then read the reference guide, `src/content/guides/zerodha-kite-mcp.mdx`, in full, and follow its pattern. Prefer supplies the title, description, H1 and FAQ questions. Use the ones in the arguments; if any are missing, ask for them instead of inventing them.
 
 ## 1. The file
 
 - `src/content/guides/<slug>.md`. The slug is the file name: 3 to 6 lowercase words joined by hyphens, with no year. It becomes `/guides/<slug>`.
-- Use `.mdx` only if the guide states a product fact, so it can use `<Fact>` (see below). In `.mdx`, escape `{` and `}` in prose as `\{` and `\}`.
+- Use `.mdx` for any guide with figures, screenshots or product facts (`<Fact>`, see below), which is almost every guide. In `.mdx`, escape `{` and `}` in prose as `\{` and `\}`.
 
 ## 2. The frontmatter
 
@@ -22,7 +22,9 @@ title: ""           # the H1, up to 70 characters. Over 60 needs a seoTitle
 seoTitle: ""        # optional: the <title>, up to 60 characters
 description: ""     # the meta description, 70 to 160 characters
 answer: ""          # 80 to 320 characters: two plain lines that answer the page's question. Shown under the H1, and in llms.txt and RSS
-keyTakeaways:       # optional: 2 to 5 points of 20 to 220 characters, shown in a "Key takeaways" box under the byline
+keyTakeaways:       # 5 points of 20 to 220 characters, shown in the short-answer box under the byline
+  - ""
+peopleAlsoAsk:      # 3 to 6 questions people type, each ending in "?". The first heads the short-answer box (the answer above answers it); all form the "People also ask" list near the end. Give each one a heading or FAQ with the same words
   - ""
 publishedAt: 2026-12-02   # the go-live date
 updatedAt: 2026-12-09     # optional: only for real content changes
@@ -30,11 +32,11 @@ author: raunaq      # raunaq or markets-team (src/content/authors.json)
 group: connect-your-ai    # connect-your-ai, options-data, mcx or methods
 useCase: option-chain     # optional: option-chain, alerts, pre-market-brief, python or check-my-study
 checkedOn: 2026-11-28     # optional: when you checked other products' facts. Shows "Facts checked on"
-sources:            # optional: every competitor fact needs a source link
+sources:            # every fact from someone else's page needs one
   - name: ""
     url: ""
-    note: ""        # optional: what the source supports, and when you read it
-faqs:               # up to 8. q ends with "?"; a is 40 to 500 characters
+    note: ""        # what the source supports, and the date you read it ("read 4 Dec 2026")
+faqs:               # up to 8. q ends with "?"; a is 60 to 80 words (under the 500-character cap) and stands alone
   - q: ""
     a: ""
 draft: true         # stays true until Sahil signs off
@@ -43,7 +45,14 @@ draft: true         # stays true until Sahil signs off
 
 ## 3. The body
 
-- No `#` heading: the template renders the H1. Start at `##`; the `##` headings become the contents box. Question-shaped headings work well, each opening with a one-sentence answer.
+- Follow "The guide template" in `content-model.md`, in this order:
+  1. a bold answer as the intro's first sentence;
+  2. question-shaped sections, each opening with a bold one-sentence answer;
+  3. first-hand, dated evidence, and a plain note of what you didn't test;
+  4. "where slash.markets fits", disclosed first and fair;
+  5. troubleshooting;
+  6. a checklist with "Done when" on every step.
+- No `#` heading: the template renders the H1. Start at `##`; the `##` headings become the contents box.
 - Show real prompts and outputs in fenced blocks, with a caption line under the output:
 
   ````md
@@ -63,9 +72,13 @@ draft: true         # stays true until Sahil signs off
   - `<StepPath id="" n={1} title="" steps={[{ label: "", note: "" }]} outcome="" caption="" />` for a setup flow;
   - `<Compare id="" n={2} title="" left={{ title: "", note: "", items: [""] }} right={{ ... }} caption="" />` for two sources, plans or paths;
   - `<Tiles id="" n={3} title="" tiles={[{ title: "", text: "" }]} caption="" />` for a small set, such as who sees what;
-  - `<Callout type="warning" title="">…</Callout>` (or `type="note"`) for the line a reader must not miss.
+  - `<Callout type="warning" title="">…</Callout>` (or `type="note"`) for the line a reader must not miss;
+  - `<PullQuote>…</PullQuote>`, once, for a line worth quoting on its own, away from the sentence it restates;
+  - `<Screenshot src={file} alt="" caption="" />` for a capture, with `import file from "../../assets/guides/<slug>/<name>.png";` at the top. Caption it with the app, plan, date and time, and cover anything personal with a solid box.
   - Put quotes with double quotes inside backtick strings: `` items: [`Support article: "All operations are read-only."`] ``.
-- Product facts: never type the data delay, markets, prices or integration status. In `.mdx`, write `<Fact name="data.delayMinutes" />` (no import needed). Other names: `data.exchanges`, `access.price`, `company.emails.hello` (add `link` for a mailto link). In `.md`, describe the feature without a number that can change.
+  - Figure text is plain text, and browsers may break a line after a hyphen. Write a command flag in a figure with non-breaking hyphens (`‑‑transport`); code blocks keep normal ones.
+  - After adding or changing a figure, run `npm run figures`. Keep only the PNGs whose text changed and restore the rest with `git checkout`. Then run `npm run og` for the share card.
+- Product facts: never type the data delay, markets, prices, integration status or what the app does. In `.mdx`, write `<Fact name="data.delayMinutes" />` (no import needed). Other names: `data.exchanges`, `access.price`, `alerts.how`, `alerts.lasts`, `kite.account`, `kite.access`, `kite.logout`, `analytics.optionChain`, `agent.answerTabs`, `company.emails.hello` (add `link` for a mailto link). In `.md`, describe the feature without a number that can change. A claim that isn't in `facts.json` goes to Prefer to confirm before it's written.
 - Links: link at least one live core page, and related guides that exist. Check `src/data/pages.ts`: link only pages whose status is `live`, or published entries. A link to anything else fails the URL gate in production. The breadcrumb links the hub for you.
 
 ## 4. Compliance
@@ -84,4 +97,4 @@ draft: true         # stays true until Sahil signs off
 2. `npm run build` (production) must pass, without the draft.
 3. Report the file, the build results and anything you couldn't fill. Don't commit, push or open a pull request unless the person you work for asks.
 
-Going live, later: Sahil reviews the preview, then the same pull request adds `signoff: { by: "Sahil", on: <date> }` and sets `draft: false`. The `/guides` hub must be live first.
+Going live, later: Prefer runs its two content reviews (`quality-gates.md`), and both must pass. Then Sahil reviews the preview, then the same pull request adds `signoff: { by: "Sahil", on: <date> }` and sets `draft: false`. The `/guides` hub must be live first.

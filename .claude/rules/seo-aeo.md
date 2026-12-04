@@ -20,7 +20,8 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
   - `noindex` pages get `noindex, nofollow` and no canonical.
 - **Open Graph and Twitter.**
   - `og:url` equals the canonical.
-  - `og:image` is absolute and the file must exist. The default is `/og/default.jpg`, a self-hosted copy of today's card, until Sunny's design arrives. Per-page images come in Phase 4.
+  - `og:image` is absolute and the file must exist. The default is `/og/default.jpg`, a self-hosted copy of today's card, until Sunny's design arrives.
+  - Articles have their own card from 4 Dec 2026. `npm run og` writes it to `public/og/<hub>/<slug>.jpg` (1200 by 630, the title on the v2 look), and `Article.astro` uses it when it exists, as `og:image` and as the Article's `image`. Core pages get theirs in Phase 4.
   - `og:site_name` is "slash.markets", `og:locale` is `en_IN`, and the card is `summary_large_image`.
 - **Verification tags.** Rendered only when `PUBLIC_GSC_VERIFICATION` or `PUBLIC_BING_VERIFICATION` is set (DNS verification also works).
 - **Other.** An RSS `alternate` link to `/rss.xml`, and analytics (below).
@@ -36,7 +37,7 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
   - Home: SoftwareApplication.
   - FAQ and use-case pages: FAQPage.
   - Inner pages: BreadcrumbList.
-  - Articles: Article, with author and publisher. A Person author has the `@id` `https://slash.markets/about#<id>` (the same node as the founder in the Organization), with `jobTitle` and `sameAs`. The team author is a reference to the Organization, never a second Organization node.
+  - Articles: Article, with author and publisher, plus an ImageObject for each figure: its caption, and every word it shows as `description` (`Article.astro` builds them through `imageObject()` in `graph.ts`). A Person author has the `@id` `https://slash.markets/about#<id>` (the same node as the founder in the Organization), with `jobTitle` and `sameAs`. The team author is a reference to the Organization, never a second Organization node.
   - Hubs: CollectionPage.
   - Best lists and comparisons: ItemList.
   - FAQPage questions and answers must appear on the page as written. The `schema` gate checks it.
@@ -64,6 +65,10 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 ## Page furniture that AI engines quote
 
 - **Answer first.** The opening two lines say plainly what the page is or does. For articles this is the `answer` field, rendered under the H1.
+- **The short-answer box** (articles). The first `peopleAlsoAsk` question is its heading, followed by the `answer` and the key takeaways. A guide's intro also opens with the answer in bold.
+- **People also ask** (articles). The list near the end links each question to the heading or FAQ with the same words.
+- **Figures as images.** Each figure is a picture for engines that read images, and keeps every word in its alt text and in a hidden text copy for engines that read text. Its caption stays live text.
+- **One pull quote** per guide: a line worth quoting on its own.
 - **Real prompts and outputs**, dated, using sample or past data.
 - **A FAQ block** with FAQPage schema where the page has questions.
 - **Freshness dates.** "Checked on" for rules pages; "Reviewed on" for best lists and comparisons.

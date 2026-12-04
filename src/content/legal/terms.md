@@ -1,7 +1,7 @@
 ---
 title: "Terms of Use"
 description: "The terms for using the slash.markets website: what it is and is not, how you may use the market data it shows, and that trading decisions are yours."
-lastUpdated: 2026-11-12
+lastUpdated: 2026-12-04
 ---
 
 This website is operated by Certus Innovations Pvt Ltd. By using it, you agree to these terms.
@@ -12,7 +12,7 @@ slash.markets is a charting and analytics application. It is not a financial adv
 
 ## Market data
 
-Market data is delayed by at least 15 minutes. You may not copy, redistribute or resell market data shown on slash.markets. Data, calculations and alerts may contain errors or arrive late.
+Market data is live when you log in with your Zerodha account through Kite, and delayed by at least 15 minutes without that login. You may not copy, redistribute or resell market data shown on slash.markets. Data, calculations and alerts may contain errors or arrive late.
 
 ## This website
 

@@ -77,12 +77,14 @@ export const PAGES: PageEntry[] = [
   {
     path: "/disclaimer",
     title: "Disclaimer · slash.markets",
-    description: "slash.markets is a charting and analytics application, not a SEBI-registered adviser. It gives no investment advice, places no orders, and its data is delayed.",
+    description: "slash.markets is a charting and analytics application, not a SEBI-registered adviser. It gives no investment advice and places no orders.",
     h1: "Disclaimer",
     label: "Disclaimer",
     nav: "footer",
     status: "live",
-    signoff: SAHIL_28_NOV, // Prefer's text, signed off as it stands
+    // Prefer's text, signed off on 28 Nov. The market data sentence and this description changed on 4 Dec
+    // (live with a Kite login) on Prefer's call, without waiting for Sahil; he reviews them on the PR #5 preview.
+    signoff: SAHIL_28_NOV,
   },
   { path: "/privacy", title: "Privacy Policy · slash.markets", description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023.", h1: "Privacy Policy", nav: "footer", status: "live", signoff: RENAMED },
   { path: "/terms", title: "Terms of Use · slash.markets", description: "The terms for using the slash.markets website: what it is and is not, how you may use the market data it shows, and that trading decisions are yours.", h1: "Terms of Use", nav: "footer", status: "live", signoff: RENAMED },

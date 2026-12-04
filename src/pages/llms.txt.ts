@@ -16,6 +16,6 @@ export const GET: APIRoute = async ({ site }) => {
       return `\n## ${navLabel(hubPage(c))}\n\n${entries.map((e) => `- [${e.data.title}](${url(articlePath(c, e.id))}): ${e.data.answer}`).join("\n")}\n`;
     }),
   );
-  const body = `# ${SITE.name}\n\n> ${facts.description}\n\n${SITE.name} is research and analysis software. It is not a financial adviser and places no orders. Market data is delayed by at least ${facts.data.delayMinutes} minutes.\n\n## Pages\n\n${core.join("\n")}\n${hubs.join("")}`;
+  const body = `# ${SITE.name}\n\n> ${facts.description}\n\n${SITE.name} is research and analysis software. It is not a financial adviser and places no orders. Market data is live with a Kite login, and delayed by at least ${facts.data.delayMinutes} minutes without one.\n\n## Pages\n\n${core.join("\n")}\n${hubs.join("")}`;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

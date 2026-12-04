@@ -59,7 +59,7 @@ const g = graph(
   ...(d.faqs.length ? [faqPage(path, d.faqs)] : []),
 );
 ---
-<Base seo={{ title: d.seoTitle ?? d.title, description: d.description, path, graph: g, ogType: "article" }} draft={d.draft} mono theme="v2">
+<Base seo={{ title: d.seoTitle ?? d.title, description: d.description, path, graph: g, ogType: "article" }} draft={d.draft} mono>
   <article class="article">
     <Breadcrumbs trail={trail} />
     <h1>{d.title}</h1>

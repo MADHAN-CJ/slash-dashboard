@@ -1,6 +1,6 @@
 /* The v2 look: the dark style of the app and of the homepage since 1 Dec 2026.
-   Base.astro sets html[data-theme="v2"] for pages that ask for it; today that's articles only
-   (user's decision, 4 Dec 2026). Sunny decides whether the rest of the site follows (design-system.md).
+   Base.astro sets html[data-theme="v2"] on every page it builds: articles, hubs, legal pages and /404
+   (the user's decision, 4 Dec 2026). The homepage has carried the v2 look since 1 Dec (design-system.md).
    Every value comes from public/home/tokens.css and public/home/home.css. The light token names are
    remapped here, so the templates' own CSS works unchanged in both looks. */
 @font-face { font-family: TS; src: url(/home/fonts/TimelessSans-SansRegular.otf); font-weight: 400; font-display: swap; }
@@ -32,8 +32,9 @@ html[data-theme="v2"] body { background: var(--bg); color: var(--ink); -webkit-f
 html[data-theme="v2"] h1 { letter-spacing: -0.02em; }
 html[data-theme="v2"] a { color: var(--sky); text-underline-offset: 3px; }
 html[data-theme="v2"] a:hover { color: var(--head); }
-/* Dark text on the peach surfaces. */
+/* Dark text on the peach surfaces: the draft banner, the hubs' Draft tag and the "We make this" pill. */
 html[data-theme="v2"] .draft-banner,
+html[data-theme="v2"] .tag,
 html[data-theme="v2"] .ours { color: var(--bg); }
 /* Prompts: v2's blue-tinted chip instead of the yellow bubble. Outputs keep the raised surface. */
 html[data-theme="v2"] .body pre[data-language="prompt"] {

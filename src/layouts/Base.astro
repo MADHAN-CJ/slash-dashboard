@@ -10,16 +10,18 @@ interface Props {
   seo: SeoProps;
   draft?: boolean; // a draft entry or registry page: shown with a banner, on deploy previews only
   mono?: boolean; // loads Departure Mono, for pages with code blocks (light look only)
-  theme?: "v2"; // the dark v2 look (src/styles/theme-v2.css); articles use it from 4 Dec 2026
+  // The dark v2 look (src/styles/theme-v2.css) is every page's look from 4 Dec 2026, the user's decision.
+  // "light" keeps the old look for a page that needs it; none does today.
+  theme?: "v2" | "light";
 }
-const { seo, draft = false, mono = false, theme } = Astro.props;
+const { seo, draft = false, mono = false, theme = "v2" } = Astro.props;
 const v2 = theme === "v2";
 // Footer links come from the registry: live pages, plus drafts on deploy previews.
 // /disclaimer, /privacy and /terms appear as soon as they are live.
 const footer = PAGES.filter((p) => isBuilt(p) && (p.nav === "footer" || p.nav === "both"));
 ---
 <!doctype html>
-<html lang="en" data-draft={draft ? "true" : undefined} data-theme={theme}>
+<html lang="en" data-draft={draft ? "true" : undefined} data-theme={v2 ? "v2" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,24 @@
+---
+// A note or a warning set apart from the text. Use one or two per article, for the line a reader
+// must not miss. A full subtle border and a coloured label: never a coloured side border
+// (.claude/rules/design-system.md).
+interface Props {
+  type?: "note" | "warning";
+  title?: string;
+}
+const { type = "note", title } = Astro.props;
+const label = title ?? (type === "warning" ? "Warning" : "Note");
+---
+<aside class:list={["callout", type]} role="note" aria-label={label}>
+  <p class="callout-title">{label}</p>
+  <div class="callout-body"><slot /></div>
+</aside>
+
+<style>
+  .callout { margin: 24px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+  .callout-title { margin: 0 0 4px; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  .warning .callout-title { color: var(--yellow); }
+  .callout-body { font-size: 16px; line-height: 1.6; color: var(--head); }
+  .callout-body :global(p) { margin: 0; }
+  .callout-body :global(p + p) { margin-top: 8px; }
+</style>

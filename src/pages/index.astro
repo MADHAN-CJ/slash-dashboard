@@ -5,12 +5,19 @@
 // and sign-in differ: the sheet lives in the app, so both links hand the visitor over with
 // ?auth=signin|signup; the app opens that sheet on load, or goes straight to the chat when a
 // session already exists. The footer is the previous homepage's "Important information".
+// The rename pull request writes slash.markets in this file's text, and the Important information
+// block matches /disclaimer. Text drawn by hero.js and sections.js is the app's, unchanged.
 import Seo from "../components/seo/Seo.astro";
 import { SITE } from "../config/site";
-import { page } from "../data/pages";
+import { navLabel, page } from "../data/pages";
+import { isBuilt } from "../lib/content";
+import { facts } from "../lib/facts";
 import { graph, webPage, softwareApplication } from "../lib/graph";
 const p = page("/");
 const g = graph(webPage({ path: p.path, name: p.title, description: p.description }), softwareApplication());
+// The footer links /disclaimer whenever that page is built (live, or a draft on a deploy preview).
+const disclaimer = page("/disclaimer");
+const linkDisclaimer = isBuilt(disclaimer);
 ---
 <!doctype html>
 <html lang="en" class="home-v2" data-theme="dark" data-state="open">
@@ -29,7 +36,7 @@ const g = graph(webPage({ path: p.path, name: p.title, description: p.descriptio
 </head>
 <body>
 <div id="home"><nav>
-  <a href="/" aria-label="/markets home"><img class="logo" src="/home/img/wordmark.svg" alt="/markets"></a>
+  <a href="/" aria-label="slash.markets home"><img class="logo" src="/home/img/wordmark.svg" alt="slash.markets"></a>
   <div class="links">
     <a href="#secs">Product <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
     <a href="#">Markets <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -119,10 +126,10 @@ const g = graph(webPage({ path: p.path, name: p.title, description: p.descriptio
 
 <footer class="site-foot"><div class="in">
   <h4>Important information</h4>
-  <p>/markets does not train AI models on market data. AI agents are only an input channel: they send Python scripts, which /markets checks and runs in a sandbox on its own servers. Scripts can read data and draw on charts. They cannot place orders, reach the internet or export data.</p>
-  <p>Market data is delayed by at least 15 minutes. Charts and prices are shown only on /markets; your agent receives a link to the chart, not prices.</p>
-  <p>/markets is a charting and analytics application, not a financial adviser. It does not give investment advice or recommendations, show returns, place trades or offer virtual trading, contests or games. /markets is not registered with SEBI as an investment adviser or research analyst. Trading involves risk, including loss of capital. Data, calculations and alerts may contain errors or arrive late.</p>
-  <p>Conversations, charts, prices and notifications on this page are illustrative and use sample data. © 2026 Certus Innovations Pvt Ltd · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p>
+  <p>slash.markets does not train AI models on market data. The slash.markets agent answers by writing Python code, which runs in a sandbox on slash.markets' own servers. The code can read market data and draw on charts. It cannot place orders or reach the internet.</p>
+  <p>Market data is live when you log in with your Zerodha account through Kite. Without that login, it is delayed by at least {facts.data.delayMinutes} minutes.</p>
+  <p>slash.markets is a charting and analytics application, not a financial adviser. It does not give investment advice, tell you what to buy or sell, show returns, place trades, or offer virtual trading, contests or games. slash.markets is not registered with SEBI as an investment adviser or research analyst. Trading involves risk, including loss of capital. Data, calculations and alerts may contain errors or arrive late.</p>
+  <p>Conversations, charts, prices and notifications on this page are illustrative and use sample data. © 2026 Certus Innovations Pvt Ltd · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a>{linkDisclaimer && <> · <a href={disclaimer.path}>{navLabel(disclaimer)}</a></>}</p>
 </div></footer>
 
 

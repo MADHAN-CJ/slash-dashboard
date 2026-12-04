@@ -1,0 +1,26 @@
+---
+// A numbered figure for articles: "Figure N", a title, the drawing (the slot) and a caption that names
+// the source and its date. StepPath, Compare and Tiles wrap their drawings in it. Server-rendered,
+// no client JavaScript (.claude/rules/design-system.md). Number figures in reading order: 1, 2, 3.
+// `id` is the figure's anchor (kite-setup-steps): give every figure one, first among its props.
+interface Props {
+  n: number;
+  title: string;
+  caption: string;
+  id?: string;
+}
+const { n, title, caption, id } = Astro.props;
+const headId = `${id ?? `figure-${n}`}-title`;
+---
+<figure class="fig" id={id} aria-labelledby={headId}>
+  <p class="fig-head" id={headId}><span class="fig-n">Figure {n}</span> {title}</p>
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .fig { margin: 28px 0; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+  .fig-head { margin: 0 0 14px; font: 500 17px/1.4 var(--font-serif); color: var(--head); text-wrap: balance; }
+  .fig-n { display: block; margin-bottom: 2px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+</style>

@@ -11,7 +11,8 @@ export default defineConfig({
 
   integrations: [mdx()],
   markdown: {
-    shikiConfig: { theme: "github-light", langAlias: { prompt: "text", output: "text" } },
+    // Light colours inline, as before; the dark set rides along as --shiki-dark for v2 pages (src/styles/theme-v2.css).
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, langAlias: { prompt: "text", output: "text" } },
   },
   fonts: [
     {

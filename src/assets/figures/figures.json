@@ -95,6 +95,30 @@
     "alt": "Figure 1: How index lot sizes changed, 2024 to 2027. 5 steps. 1. 1 Oct 2024: SEBI sets a ₹15 lakh minimum contract value. For index contracts introduced after 20 Nov 2024. 2. 20 Nov 2024: new contracts get larger lots. Nifty 25 to 75, Bank Nifty 15 to 30, Sensex 10 to 20. 3. July 2025 expiries: Bank Nifty 30 to 35. Also Midcap Select 120 to 140 and Sensex 50 60 to 75. 4. January 2026 expiries: Nifty 75 to 65. Bank Nifty 35 to 30, Finnifty 65 to 60, Midcap Select 140 to 120. 5. January 2027 expiries: Sensex 20 to 25. Bankex and Sensex 50 unchanged. Result: Nifty 65, Bank Nifty 30 and Finnifty 60, and Sensex 25 from the 7 January 2027 expiry.",
     "page": "/rules/nifty-lot-size"
   },
+  "mcx-2026-holiday-sessions": {
+    "hash": "7ba7ef3af94b",
+    "n": 3,
+    "title": "MCX's 2026 holidays, by the session they closed",
+    "caption": "From MCX's 2026 trading holidays page and BSE's commodity-segment holiday list, read 5 Dec 2026.",
+    "alt": "Figure 3: MCX's 2026 holidays, by the session they closed. 4 tiles. 11 days: morning closed, evening open: Holi, Diwali Balipratipada, Guru Nanak Jayanti and eight more. 4 days: both sessions closed: Republic Day, Good Friday, Gandhi Jayanti and Christmas. 1 day: morning open, evening closed: New Year's Day, Thursday 1 January. Not on MCX's list: Thursday 15 January: Maharashtra's municipal elections; BSE's commodity segment closed its morning session.",
+    "page": "/rules/mcx-trading-hours"
+  },
+  "mcx-evening-close": {
+    "hash": "d757a94f5a5d",
+    "n": 2,
+    "title": "MCX's evening close for non-agri commodities, by US clock season",
+    "caption": "From MCX circular MCX/TRD/550/2026 of 29 Sep 2026 and MCX's trading holidays page, read 5 Dec 2026.",
+    "alt": "Figure 2: MCX's evening close for non-agri commodities, by US clock season. Two columns. While US daylight saving time is on (MCX holidays page): Non-agri commodities close at 11:30 pm. 2 Nov 2026 to 12 Mar 2027 (MCX/TRD/550/2026): Non-agri commodities close at 11:55 pm. Cotton, cotton seed wash oil and kapas at 9:00 pm. Other agri commodities at 5:00 pm.",
+    "page": "/rules/mcx-trading-hours"
+  },
+  "mcx-trading-day": {
+    "hash": "4c21d4eb709a",
+    "n": 1,
+    "title": "An MCX trading day, 2 Nov 2026 to 12 Mar 2027",
+    "caption": "From MCX circular MCX/TRD/550/2026 of 29 Sep 2026 and MCX's trading holidays page, read 5 Dec 2026.",
+    "alt": "Figure 1: An MCX trading day, 2 Nov 2026 to 12 Mar 2027. 4 steps. 1. 9:00 am: trading opens. Every commodity, in the morning session. 2. 5:00 pm: the morning session ends. Most agri commodities close, and the evening session starts. 3. 9:00 pm: cotton, cotton seed wash oil and kapas close. MCX's internationally linked agri commodities. 4. 11:55 pm: non-agri commodities close. 11:30 pm while US daylight saving time is on. Result: Crude oil, gold and other non-agri commodities trade for 14 hours 55 minutes a day.",
+    "page": "/rules/mcx-trading-hours"
+  },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",
     "n": 2,

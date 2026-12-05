@@ -5,7 +5,7 @@ answer: "Sensex options expire every Thursday, and its monthly contracts on the 
 keyTakeaways:
   - "Sensex is the only BSE index with weekly options, and they expire every Thursday. BSE lists seven weekly contracts at a time."
   - "Bankex and Sensex 50 expire only on the last Thursday of the month. Their weekly contracts ended in November 2024."
-  - "Sensex expiry has moved twice: from Friday to Tuesday in January 2025, then to Thursday from 4 September 2025."
+  - "Sensex expiry moved twice in 2025: from Friday to Tuesday in January, then to Thursday from 4 September."
   - "When an expiry Thursday is a trading holiday, contracts expire on the previous trading day, which was the Wednesday all three times it happened in 2026."
   - "From 7 December 2026, an expiring Sensex or Bankex contract stops trading at 3:30 pm on its expiry day, while index derivatives otherwise trade until 3:45 pm."
 peopleAlsoAsk:
@@ -141,7 +141,7 @@ NSE runs on a different day: its index contracts expire on Tuesdays. A trader in
   caption="BSE's 2026 holidays (notices 20251212-8 and 20260112-8), each move confirmed in BSE's F&O results file for that Wednesday. Read 5 Dec 2026."
 />
 
-BSE's own F&O results files confirm all three moves: Sensex options expired on Wednesday 14 January, Sensex, Bankex and Sensex 50 contracts on Wednesday 25 March, and Sensex and Bankex contracts on Wednesday 27 May. To repeat the check, download the file for that Wednesday from the sources below, filter the TckrSymb column for SENSEX or BANKEX, and read the XpryDt column. The files list only contracts that traded or had open interest that day: BSE's file for 4 December 2026 has no Bankex contract for 25 February 2027, though BSE's option chain lists one. So the chain, not the results file, shows what BSE has listed. In a holiday week everything moves with the expiry: the 3:30 pm stop and the 3:00 to 3:30 pm settlement window fall on the Wednesday. A holiday on any other weekday moves no BSE index expiry: Christmas, on Friday 25 December 2026, leaves the Thursday 24 December contract where it is.
+BSE's own F&O results files confirm all three moves: Sensex options expired on Wednesday 14 January, Sensex, Bankex and Sensex 50 contracts on Wednesday 25 March, and Sensex and Bankex contracts on Wednesday 27 May. To repeat the check, download the file for that Wednesday from the sources below, filter the TckrSymb column for SENSEX or BANKEX, and read the XpryDt column. Each day's file follows the same name pattern, BhavCopy_BSE_FO_0_0_0_ with the date as YYYYMMDD, so you can check where any expiry landed once it has passed. A file can leave out contracts BSE has listed: the one for 4 December 2026 has no Bankex contract for 25 February 2027, though BSE's option chain lists one. So the chain, not the results file, shows what BSE has listed. In a holiday week everything moves with the expiry: the 3:30 pm stop and the 3:00 to 3:30 pm settlement window fall on the Wednesday. A holiday on any other weekday moves no BSE index expiry: Christmas, on Friday 25 December 2026, leaves the Thursday 24 December contract where it is.
 
 <PullQuote>One 2026 Sensex expiry moved for a holiday that wasn't on BSE's list: the notice came three days before.</PullQuote>
 
@@ -170,15 +170,15 @@ Of the holidays that fall on the same date every year in BSE's 2026 list, none l
 
 Take January 2027. Republic Day, on Tuesday 26 January, moves NSE's January expiry to Monday 25 January but leaves BSE's alone: Sensex's weekly contracts expire on 7, 14 and 21 January, and the monthly Sensex, Bankex and Sensex 50 contracts on Thursday 28 January. December 2026's contracts are all listed, and no December Thursday is on BSE's 2026 holiday list: Sensex weeklies expire on 10, 17 and 24 December, and the monthlies on Thursday 31 December.
 
-<Callout type="warning" title="2027 dates can still move">
-Until BSE publishes its 2027 holidays, check a 2027 date against BSE's listed contracts (step 3 below) before you rely on it. Even a listed date can move if a holiday is added later.
+<Callout type="warning" title="A 2027 Thursday can still become a holiday">
+BSE's 2027 holiday list wasn't out on 5 December 2026, and in 2026 BSE added a Thursday holiday three days ahead. Check any 2027 expiry against BSE's listed contracts (step 3 below) in the week you hold it.
 </Callout>
 
 ## What time do Sensex options stop trading on expiry day?
 
 **From 7 December 2026, at 3:30 pm: an expiring Sensex or Bankex contract stops 15 minutes before the 3:45 pm close.** BSE's [notice of 25 November 2026](https://www.bseindia.com/downloads/UploadDocs/Notices/20261125-25/20261125-25.pdf) says trading "in expiring index derivatives contracts shall cease at 3:30 p.m.", applying [SEBI's circular of 15 October 2026](https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf). Every other index contract, and all stock derivatives, trade until 3:45 pm, expiry days included. BSE's contract specifications already show Sensex and Bankex futures trading until 3:30 pm on expiry days, though on 5 December 2026 the options rows of the same page still gave "09:15 AM to 03:40 PM". The notice is the rule.
 
-The same SEBI circular sets how an expiring index contract settles: on the index value worked out from its stocks' volume-weighted prices in the last 30 minutes of continuous trading, 3:00 to 3:30 pm. So 3:30 pm is the last moment to trade an expiring contract, and one still open then is settled on that value.
+The same SEBI circular sets how an expiring index contract settles: on the index value worked out from its stocks' volume-weighted prices in the last 30 minutes of continuous trading, 3:00 to 3:30 pm. A Sensex contract held past 3:30 pm on its expiry day is settled in cash on that 30-minute value; there is no later chance to trade it.
 
 Take Sensex's weekly contract expiring on Thursday 10 December 2026, the first BSE expiry under the new times. It trades until 3:30 pm and settles on the Sensex value from 3:00 to 3:30 pm, while the 17 December contract trades on until 3:45 pm. Before 7 December, BSE's derivatives closed at 3:40 pm, from 3 August 2026 under its [notice of 1 August](https://www.bseindia.com/downloads/UploadDocs/Notices/20260801-2/20260801-2.pdf).
 
@@ -193,7 +193,7 @@ Take Sensex's weekly contract expiring on Thursday 10 December 2026, the first B
 
 ## What did AI engines say about Sensex expiry day?
 
-**All five gave Thursday on 1 December 2026, but only one cited a BSE page, and Gemini described the 3:30 pm stop as already in force.** We track these questions in five AI engines: ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity. We ask each question in each engine on a schedule and keep every answer with its citations. In the run of 1 December 2026 at 1:55 pm IST:
+**All five gave Thursday on 1 December 2026, but only one cited a BSE page, and Gemini described the 3:30 pm stop as already in force.** We track these questions in five AI engines: ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity. Each engine gets the same questions on a schedule, and we keep the answers with the links they cite. The run of 1 December 2026, at 1:55 pm IST, included two that touch Sensex:
 
 | Question | Right day | What went wrong |
 |---|---|---|
@@ -208,8 +208,8 @@ Across the five answers to "sensex expiry day" the engines cited 26 links, and o
 
 1. **Read the rule on [BSE's contract specifications](https://www.bseindia.com/static/markets/Derivatives/DeriReports/contractindex.aspx).** Open the Sensex or Bankex tab and find the "Last Trading / Expiration Day" row. Done when you know the scheduled day for your contract.
 2. **Check [BSE's trading holidays page](https://www.bseindia.com/static/markets/marketinfo/listholi.aspx) for that year.** Look for your expiry Thursday in the equity derivatives list. If that year's list isn't out yet, as with 2027 on 5 December 2026, go to step 3 and treat any date BSE hasn't listed as scheduled. Done when you've confirmed it isn't a holiday, or moved your date to the trading day before it.
-3. **Check the expiry list in [BSE's option chain](https://www.bseindia.com/markets/Derivatives/DeriReports/DeriOptionchain.html).** Choose Index Option and the underlying asset, then open the Expiry Date list: it shows the contracts BSE has created, holiday moves included. On 5 December 2026, Sensex's list ran from 10 December 2026 to 26 June 2031, and Bankex's from 31 December 2026 to 25 February 2027. If it shows a different date from your own working, go by the listed contract and look for the holiday or notice that moved it; if you find none, the listed date still stands. BSE lists three monthly contracts at a time, so a month's contract appears about three months ahead; until then, check again each month. Done when your date appears in the list.
-4. **Search [BSE's notices](https://www.bseindia.com/markets/MarketInfo/NoticesCirculars.aspx?id=0) for "expiry" and "trading holiday".** BSE titles them plainly, such as "Revision in Final Settlement Day (Expiry Day) of Index and Stock Derivatives Contracts" and "Trading Holidays for the Calendar Year 2026 for Equity and Equity Derivatives Segments". BSE announced the Thursday move on 17 June 2025, for September, but the January 2026 election holiday came three days ahead. When the 2027 holidays notice appears, run step 2 again against the 2027 table above. Done when you've found nothing newer than this page's checked date.
+3. **Check the expiry list in [BSE's option chain](https://www.bseindia.com/markets/Derivatives/DeriReports/DeriOptionchain.html).** Choose Index Option and the underlying asset, then open the Expiry Date list: it shows the contracts BSE has created, holiday moves included. On 5 December 2026, Sensex's list ran from 10 December 2026 to 26 June 2031, and Bankex's from 31 December 2026 to 25 February 2027. Where the list and your own working disagree, the list wins: find the holiday or notice behind the difference, and if there's none, keep the listed date. BSE lists three monthly contracts at a time, so a month's contract appears about three months ahead; until then, check again each month. Done when your date appears in the list.
+4. **Search [BSE's notices](https://www.bseindia.com/markets/MarketInfo/NoticesCirculars.aspx?id=0) for "expiry" and "trading holiday".** BSE titles them plainly, such as "Revision in Final Settlement Day (Expiry Day) of Index and Stock Derivatives Contracts" and "Trading Holidays for the Calendar Year 2026 for Equity and Equity Derivatives Segments". BSE announced the Thursday move on 17 June 2025, for September, but the January 2026 election holiday came three days ahead. When the 2027 holidays notice appears, run step 2 again against the 2027 table above. Done when you've re-run steps 2 to 4 in the week of the expiry you hold, for example on its Monday, and found nothing new.
 
 ## Ask slash.markets
 

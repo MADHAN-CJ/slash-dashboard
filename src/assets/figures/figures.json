@@ -80,11 +80,11 @@
     "page": "/guides/zerodha-kite-mcp"
   },
   "lot-size-rules": {
-    "hash": "f6682882835e",
+    "hash": "bfa896110072",
     "n": 2,
     "title": "The five rules behind an index lot size",
     "caption": "From SEBI's circulars of 13 Jul 2015 and 1 Oct 2024 and NSE's consolidated F&O circular NSE/FAOP/73928 of 28 Apr 2026, read 5 Dec 2026.",
-    "alt": "Figure 2: The five rules behind an index lot size. 5 tiles. ₹15 lakh or more: A new contract's value when it's introduced. ₹15 to 20 lakh: Its value at each review, on the past month's average close. Every 6 months: Recent reviews came at the end of March and September. 2 weeks' notice: At least, before a new lot size applies. Multiples of 5: For index lots, and never fewer than 10 units.",
+    "alt": "Figure 2: The five rules behind an index lot size. 5 tiles. ₹15 lakh or more: A new contract's value when it's introduced. ₹15 to 20 lakh: Its value at each review, on the past month's average close. Every 6 months: Since 2025, around the turn of March and of September. 2 weeks' notice: At least, before a new lot size applies. Multiples of 5: For index lots, and never fewer than 10 units.",
     "page": "/rules/nifty-lot-size"
   },
   "lot-size-timeline": {

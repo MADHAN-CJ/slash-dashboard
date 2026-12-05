@@ -75,6 +75,9 @@ sources:
   - name: "BSE F&O results file (bhavcopy), 4 December 2026"
     url: "https://www.bseindia.com/download/Bhavcopy/Derivative/BhavCopy_BSE_FO_0_0_0_20261204_F_0000.CSV"
     note: "Sensex at 20 units on the 10, 17, 24 and 31 December contracts and 25 on every 2027 contract; Bankex 30; Sensex 50 75. Read 5 Dec 2026"
+  - name: "BSE: option chain (Derivatives Chain)"
+    url: "https://www.bseindia.com/markets/Derivatives/DeriReports/DeriOptionchain.html"
+    note: "Sensex expiries listed for 7, 14, 21 and 28 January 2027 and later, data as on 4 Dec 2026, 20:24 IST. Read 5 Dec 2026"
   - name: "BSE: contract specifications for Sensex, Bankex and Sensex 50 derivatives"
     url: "https://www.bseindia.com/static/markets/Derivatives/DeriReports/contractindex.aspx"
     note: "Lot size 20 for Sensex and 30 for Bankex on 5 Dec 2026, with the notices behind them. Read 5 Dec 2026"
@@ -84,7 +87,7 @@ faqs:
   - q: "What is the Finnifty lot size?"
     a: "60 units, since NSE's circular of 3 October 2025 cut it from 65. The first 60-unit contract, a monthly, expired on 27 January 2026, and Finnifty has only monthly contracts. On 4 December 2026, with Finnifty at 28,733.40 in NSE's results file, one lot was worth about ₹17.24 lakh, inside the ₹15 lakh to ₹20 lakh band SEBI sets for review days."
   - q: "Why did the Nifty lot size change from 75 to 65?"
-    a: "NSE's circular of 3 October 2025 gives no reason, and the old lot wasn't outside SEBI's band. At Nifty's average close over September 2025, 24,942.67 in NSE's own results files, a 75-unit lot was worth ₹18.71 lakh. By our arithmetic, 65 is the smallest multiple of 5 worth at least ₹15 lakh at that average, ₹16.21 lakh, and NSE's new Bank Nifty, Finnifty and Midcap Select lots follow the same pattern."
+    a: "NSE's circular of 3 October 2025 says it worked from the average close over September 2025, but not why it cut a lot that was inside SEBI's band. At that average, 24,942.67 in NSE's own results files, a 75-unit lot was worth ₹18.71 lakh. By our arithmetic, 65 is the smallest multiple of 5 worth at least ₹15 lakh at that average, ₹16.21 lakh, and NSE's new Bank Nifty, Finnifty and Midcap Select lots follow the same pattern."
   - q: "Is a freeze quantity the same as a lot size?"
     a: "No. The lot size is the number of units in one contract; the freeze quantity is the most units a single order can carry. From 2 November 2026, NSE's limits are 1,800 units for Nifty, 900 for Bank Nifty, 1,800 for Finnifty, 2,800 for Midcap Select and 600 for Nifty Next 50, under circular NSE/FAOP/77189. In Nifty lots of 65, 1,800 units is 27 full lots, since 1,800 isn't a multiple of 65. A larger order has to be split."
   - q: "When can lot sizes change next?"
@@ -134,7 +137,7 @@ In our Google India rank check for "nifty lot size" on 5 December 2026, the sixt
 
 ## How are lot sizes set?
 
-**So that one contract is worth ₹15 lakh to ₹20 lakh on the day the exchange reviews it, at the past month's average close.** SEBI's circular of 1 October 2024 says a contract "shall have a value not less than Rs. 15 lakhs" when it's introduced, and fixes the lot so its value "on the day of review is within Rs. 15 lakhs to Rs. 20 lakhs". NSE's [consolidated F&O circular](https://nsearchives.nseindia.com/content/circulars/FAOP73928.zip) of 28 April 2026 adds the rest: lots are reviewed "once in every 6 months" on the past month's average close, a change comes with at least two weeks' notice, index lots are multiples of 5 and never under 10, and a higher lot applies "for only new month contracts".
+**So that one contract is worth ₹15 lakh to ₹20 lakh on the day the exchange reviews it, at the past month's average close.** SEBI's circular of 1 October 2024 says a contract "shall have a value not less than Rs. 15 lakhs" when it's introduced, and fixes the lot so its value "on the day of review is within Rs. 15 lakhs to Rs. 20 lakhs". NSE's [consolidated F&O circular](https://nsearchives.nseindia.com/content/circulars/FAOP73928.zip) of 28 April 2026 adds the rest: lots are reviewed "once in every 6 months" on the past month's average close, a change comes with at least two weeks' notice, index lots are multiples of 5 and never under 10, and a higher lot, or a lower one that isn't a multiple of the old, applies "for only new month contracts".
 
 <Tiles
   id="lot-size-rules"
@@ -165,7 +168,7 @@ Between reviews, a lot's value drifts with its index. At the index values in the
 
 Bankex and Sensex 50 lots were worth more than ₹20 lakh that day, and Sensex's new 25-unit lot would be ₹20.95 lakh. That doesn't break the rule: the band applies on the review day, at the past month's average.
 
-The band isn't the whole story, though. At their September 2025 average closes in NSE's own results files, all four lots NSE cut in October 2025 were inside it, from ₹17.01 lakh for Finnifty to ₹19.15 lakh for Bank Nifty. By our arithmetic, each new lot is the smallest multiple of 5 worth at least ₹15 lakh at that average: Nifty's 65 came to ₹16.21 lakh. BSE's September 2026 review worked differently. It changed only Sensex, whose lot sat at the floor, and kept Bankex at 30 and Sensex 50 at 75, though 25 and 65 units would have cleared ₹15 lakh.
+The band isn't the whole story, though. NSE's October 2025 circular says it used each index's "average closing price" over September 2025, and at those averages, in NSE's own results files, all four lots it cut were inside the band, from ₹17.01 lakh for Finnifty to ₹19.15 lakh for Bank Nifty. By our arithmetic, each new lot is the smallest multiple of 5 worth at least ₹15 lakh at that average: Nifty's 65 came to ₹16.21 lakh. BSE's September 2026 review worked differently. It changed only Sensex, whose lot sat at the floor, and kept Bankex at 30 and Sensex 50 at 75, though 25 and 65 units would have cleared ₹15 lakh.
 
 ## Why is the Sensex lot size going up in January 2027?
 
@@ -199,15 +202,15 @@ Sensex's change follows the same pattern. [BSE's results file of 4 December 2026
 | Question | Right lot | Citations to NSE, BSE or SEBI |
 |---|---|---|
 | What is the current Nifty lot size? | 5 of 5 said 65 | 1 of 25: ChatGPT's link to NSE/FAOP/70616 |
-| bank nifty lot size | 5 of 5 said 30 | 2 of 20: ChatGPT's link to the same circular, and Perplexity's to NSE's Bank Nifty contract page |
+| bank nifty lot size | 5 of 5 said 30 | 2 of 20: ChatGPT's link to the same circular, and Perplexity's to the Bank Nifty contract page on nse.in, an NSE domain |
 
-The one error was off the question: Gemini's Bank Nifty answer added a table of freeze quantities, with Bank Nifty at 600 and Finnifty at 1,200. NSE's limits from 2 November 2026 are 900 and 1,800, in [circular NSE/FAOP/77189](https://nsearchives.nseindia.com/content/circulars/FAOP77189.pdf). None of the questions we track asked about Sensex, so the run says nothing about its January change. Check any lot an AI gives you against the exchanges' own files, step 1 below.
+ChatGPT and Google AI Mode dated Nifty's 65 from 31 December 2025, the first day every Nifty contract carried it, though 65-unit contracts were already trading, as NSE's results file of 29 December 2025 shows. The clear error was off the question: Gemini's Bank Nifty answer added a table of freeze quantities, with Bank Nifty at 600 and Finnifty at 1,200. NSE's limits from 2 November 2026 are 900 and 1,800, in [circular NSE/FAOP/77189](https://nsearchives.nseindia.com/content/circulars/FAOP77189.pdf). None of the questions we track asked about Sensex, so the run says nothing about its January change. Check any lot an AI gives you against the exchanges' own files, step 1 below.
 
 ## How do you check a lot size yourself?
 
 **Run four checks: the exchanges' files, BSE's specifications, the latest circulars, and both sides of any roll.**
 
-1. **Open the latest F&O results file from NSE or BSE.** The two in the sources below are for 4 December 2026, and each day's file follows the same name with that day's date. Filter the TckrSymb column for your index and read NewBrdLotQty against each XpryDt: in NSE's file for 4 December 2026, the Nifty future with XpryDt 2026-12-29 shows NewBrdLotQty 65. Check that TradDt is the last trading day, or the file is stale. A results file can leave out contracts the exchange has listed: BSE's file for 4 December had no rows for the 14 and 21 January 2027 Sensex contracts, which BSE's option chain lists. BSE's notice 20260930-58 still sets 25 units for them. For NSE, the contract file NSE_FO_contract_ddmmyyyy.csv.gz lists every contract, and NSE's Nifty 50 page points to it "for the latest applicable lot size". Done when you have the lot for the exact expiry you trade.
+1. **Open the latest F&O results file from NSE or BSE.** The two in the sources below are for 4 December 2026, and each day's file follows the same name with that day's date. Filter the TckrSymb column for your index and read NewBrdLotQty against each XpryDt: in NSE's file for 4 December 2026, the Nifty future with XpryDt 2026-12-29 shows NewBrdLotQty 65. Check that TradDt is the last trading day, or the file is stale. A results file can leave out contracts the exchange has listed: BSE's file for 4 December had no rows for the 14 and 21 January 2027 Sensex contracts, which BSE's option chain lists. BSE's notice 20260930-58 still sets 25 units for them. For a quick NSE check, the "Permitted lot size" file, fo_mktlots.csv, on [NSE's contract information page](https://www.nseindia.com/products-services/equity-derivatives-contract-information), gives each underlying's lot. For every contract, the file NSE_FO_contract_ddmmyyyy.csv.gz lists them all, and NSE's Nifty 50 page points to it "for the latest applicable lot size". Done when you have the lot for the exact expiry you trade.
 2. **Check [BSE's contract specifications](https://www.bseindia.com/static/markets/Derivatives/DeriReports/contractindex.aspx) for Sensex, Bankex and Sensex 50.** The lot size row showed 20 for Sensex on 5 December 2026, without the January change, so use step 1 for contracts after a revision. Done when the page and the file agree for your contract.
 3. **Search [NSE's circulars](https://www.nseindia.com/resources/exchange-communication-circulars) and [BSE's notices](https://www.bseindia.com/markets/MarketInfo/NoticesCirculars.aspx?id=0) for "market lot".** NSE titles index changes "Revision in Market Lot of Derivative Contracts on Indices", and BSE "Revision in Market lot of Derivatives contracts on Individual Stocks & Index". Look after each review, around the turn of March and of September, and again in the week before you open a position in a far-month contract. Done when you've found nothing newer than this page's checked date.
 4. **Before you roll a position across a revision, compare the lots of the two contracts.** Rolling Sensex from 31 December 2026 to 7 January 2027 goes from 20 units to 25. Done when you know how many units each side carries.

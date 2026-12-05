@@ -2,7 +2,12 @@
 
 **Goal.** By Friday 18 December 2026, slash.markets runs on Astro with all 19 pages live, compliance sign-off recorded on each. Articles flow in as Markdown pull requests from week 2. Every rule in `CLAUDE.md` is checked by the build.
 
-Last updated 28 Nov 2026. Update the page tracker and the open items as work lands.
+Last updated 5 Dec 2026. Update the page tracker and the open items as work lands.
+
+**Status (5 Dec 2026), Month 1 articles:**
+- **Launch batch of 16:** 6 are drafted and pass both content reviews: guides #1 and #2, and rules pages #27 to #30 (`nifty-expiry-day`, `sensex-expiry-day`, `mcx-trading-hours`, `nifty-lot-size`). All are `draft: true` with `publishedAt` set, waiting for Sahil's sign-off. They are on branch `month-1-articles`, built on `articles-kite-dhan` (PR #5).
+- **Still to write (10):** explainers #21 (the explainer pilot), #23, #22 (or #24 if the app lacks participant-wise OI data) and #26; prompt-led guides #19 (the pilot), #18 and #12; guides #8, #9 and #6 on the guide template.
+- **Before launch:** PRs #2 to #5 merge; NSE's, BSE's and MCX's 2027 holiday lists go into the rules pages; every fact is re-checked on release day and both reviews run again.
 
 **Status (28 Nov 2026):**
 - **Phase 0 and Phase 1:** merged on 25 Nov in PR #1 (`569ec76`). `npm run check`, `npm run test` and `npm run build` pass locally.
@@ -51,6 +56,7 @@ Prefer benchmarked articles #1 and #2 against its own 17 guides and made these d
 | Topic | Decision |
 |---|---|
 | Release plan | Month 1's 30 articles go out in two batches: 16 together (#1, #2 and 14 more), then 2 every other day. The order is in the 90-day plan's article list |
+| Rules template | Rules page #27 (`nifty-expiry-day`) passed both content reviews and was frozen at `2df90be` (template recorded in `abfbf98`): `content-model.md` ("The rules template") and `/new-rules`. #28 to #30 follow it and pass both reviews |
 | Scheduled publishing | `publishedAt` is the release date. Signed-off articles merge early and go live on their date in India time (`src/lib/release.ts`). A GitHub Actions workflow rebuilds production at 06:00 IST every day through a Netlify build hook (secret `NETLIFY_BUILD_HOOK`, set up by the user). `npm run build:calendar` checks every release date before merging, and CI runs it (`content-model.md`, "Release dates") |
 
 ## Timeline

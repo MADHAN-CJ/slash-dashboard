@@ -119,6 +119,38 @@
     "alt": "Figure 1: An MCX trading day, 2 Nov 2026 to 12 Mar 2027. 4 steps. 1. 9:00 am: trading opens. Every commodity, in the morning session. 2. 5:00 pm: the morning session ends. Most agri commodities close, and the evening session starts. 3. 9:00 pm: cotton, cotton seed wash oil and kapas close. MCX's internationally linked agri commodities. 4. 11:55 pm: non-agri commodities close. 11:30 pm while US daylight saving time is on. Result: Crude oil, gold and other non-agri commodities trade for 14 hours 55 minutes a day.",
     "page": "/rules/mcx-trading-hours"
   },
+  "option-chain-ai-routes": {
+    "hash": "4c4c04b949b5",
+    "n": 4,
+    "title": "Four ways to get an option chain to your AI, checked 5 Dec 2026",
+    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
+    "alt": "Figure 4: Four ways to get an option chain to your AI, checked 5 Dec 2026. 4 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-oi-units": {
+    "hash": "27b1fe2266cc",
+    "n": 2,
+    "title": "One strike, two counts: the Nifty 25,700 put at the 4 Dec 2026 close",
+    "caption": "From NSE's option chain page and its F&O results file for 4 Dec 2026, both read 5 Dec 2026. 1,27,409 contracts x 65 units = 82,81,585 units.",
+    "alt": "Figure 2: One strike, two counts: the Nifty 25,700 put at the 4 Dec 2026 close. Two columns. NSE's option chain page (As on 04-Dec-2026 15:40:14 IST): OI: 1,27,409 contracts. Change in OI: +38,700 contracts. Volume: 63,23,686 contracts. NSE's F&O results file (4 Dec 2026, column names as in the file): OpnIntrst: 82,81,585 units. ChngInOpnIntrst: +25,15,500 units. TtlTradgVol: 63,23,686 contracts.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-reading-order": {
+    "hash": "08e857c1ab23",
+    "n": 1,
+    "title": "Reading an option chain in five passes",
+    "caption": "Our reading order, using the columns of NSE's option chain page as read on 5 Dec 2026.",
+    "alt": "Figure 1: Reading an option chain in five passes. 5 steps. 1. Choose the expiry. Each expiry is its own chain. The default is the nearest one. 2. Find the at-the-money strike. The strike nearest the underlying value at the top of the page. 3. Read open interest on both sides. Where positions sit, in contracts, three or more strikes each way. 4. Read today's change in OI. Which strikes added or shed contracts since the last close. 5. Check volume, IV and the spread. How busy a strike is, and what it costs to trade. Result: You know where positions sit and how they moved today, not where Nifty goes next.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-two-closes": {
+    "hash": "b3dc95bd9402",
+    "n": 3,
+    "title": "The 8 Dec 2026 Nifty expiry at two closes",
+    "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 5 Dec 2026: open interest in units divided by 65.",
+    "alt": "Figure 3: The 8 Dec 2026 Nifty expiry at two closes. Two columns. 3 Dec 2026 close (Nifty 25,648.50): Call OI: 25,35,608 contracts. Put OI: 19,14,846 contracts. PCR by OI: 0.76. Max pain: 25,700, with 25,650 next. 4 Dec 2026 close (Nifty 25,698.90): Call OI: 28,50,314 contracts. Put OI: 25,72,747 contracts. PCR by OI: 0.90. Max pain: 25,700, with 25,750 next.",
+    "page": "/guides/option-chain-analysis"
+  },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",
     "n": 2,

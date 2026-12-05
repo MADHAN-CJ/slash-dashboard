@@ -37,6 +37,9 @@ sources:
   - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
     url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
     note: "16 Jul 2020. Derivatives volume is shown in contracts across the website, and scripts that download or scrape its data are not permitted. Read 5 Dec 2026"
+  - name: "NSE circular NSE/FAOP/77356: equity derivatives timings and settlement from 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip"
+    note: "6 Nov 2026. Expiring index contracts stop at 15:30 and settle on the index value from its stocks' prices between 3:00 and 3:30 pm. Read 5 Dec 2026"
   - name: "NSE: F&O market lots"
     url: "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
     note: "Nifty's lot size is 65 on every listed expiry, December 2026 to June 2031. Read 5 Dec 2026"
@@ -71,7 +74,7 @@ faqs:
   - q: "Can AI find support and resistance from the option chain?"
     a: "It can find where open interest is concentrated, which is arithmetic, not where Nifty will turn. Traders often read the strike with the most call OI as resistance and the most put OI as support, and all five AI engines we track said so on 1 December 2026; Gemini and Google AI Mode stated it as a rule. NSE counts one side of each open contract, so the chain can't tell you which side is right."
   - q: "Why is the OI in my broker app different from NSE's option chain?"
-    a: "Usually the unit. NSE's option chain shows open interest in contracts, and its note says so. NSE's F&O results file counts units, so one Nifty contract counts as 65. At the 4 December 2026 close, the 25,700 put's 1,27,409 contracts on NSE's page were 82,81,585 units in the file. Divide units by the lot size before you compare, then check that both figures carry the same time."
+    a: "Often the unit. NSE's option chain shows open interest in contracts, and its note says so, while NSE's F&O results file counts units, 65 to a Nifty contract. Kite's data, as our app read it on 5 December 2026, counted units too: 1,38,71,975 for the 26,000 call, about 2,13,415 contracts. Divide units by the lot size before you compare, then check that both figures carry the same time, because intraday and final figures differ."
   - q: "Is the NSE option chain free to use?"
     a: "Free to view: nseindia.com/option-chain needs no login, and it offers a Download (.csv) link. Its notes limit what you can do with it. NSE says users agree not to aggregate, copy or duplicate its content, and that its implied volatility figures are for reference only. For your own study, read the page or the CSV; for anything you publish or sell, read NSE's terms of use first."
   - q: "What is change in OI in an option chain?"
@@ -100,7 +103,7 @@ draft: true
 | Highlighting | In-the-money options are shaded |
 | Reuse | NSE's note says users agree not to aggregate, copy or duplicate its content |
 
-Brokers and apps lay out the same contracts differently, and some count them differently too, as the open interest section shows. Every figure below comes from NSE.
+Brokers and apps lay out the same contracts differently and may count them differently: Kite's data, as our app read it on 5 December, counted open interest in units. Every figure below comes from NSE.
 
 ## How do I read the Nifty option chain?
 
@@ -121,7 +124,7 @@ Brokers and apps lay out the same contracts differently, and some count them dif
   caption="Our reading order, using the columns of NSE's option chain page as read on 5 Dec 2026."
 />
 
-Each column answers one question:
+What each column counts:
 
 | Column | What it counts | On NSE's page |
 |---|---|---|
@@ -178,7 +181,7 @@ Read the change alongside the price and you get the four patterns that ChatGPT, 
 - **By open interest:** 25,72,747 put contracts ÷ 28,50,314 call contracts = 0.90.
 - **By volume:** 6,55,89,184 ÷ 6,19,95,657 contracts traded = 1.06.
 
-The two versions sat on opposite sides of 1 on the same day. The strikes counted matter too: summed over the 41 strikes from 24,700 to 26,700, the same file gives 0.92. So find out which version a tool shows, over which strikes, for which expiry and at what time, before you compare its PCR with anyone else's.
+The two versions sat on opposite sides of 1 on the same day. The strikes and expiries counted matter too: summed over the 41 strikes from 24,700 to 26,700 the same file gives 0.92, and across all 18 open Nifty expiries, 0.99. So find out which version a tool shows, over which strikes, for which expiry and at what time, before you compare its PCR with anyone else's.
 
 It also moves fast. Figure 3 sets the same expiry side by side at two closes:
 
@@ -197,7 +200,7 @@ That's why readings of a high PCR disagree. On 1 December ChatGPT said a high PC
 
 ## How is max pain calculated for Nifty?
 
-**Max pain is the settlement level at which all open calls and puts for an expiry would be worth the least in total, found by testing each strike as the settlement price.** For each candidate level, add up every call's OI × how far the level is above its strike, and every put's OI × how far the level is below its strike. The candidate with the smallest total is max pain. Settlement is what counts: from 7 December 2026, an expiring Nifty contract settles on the index value from 3:00 to 3:30 pm, as our [Nifty expiry page](/rules/nifty-expiry-day) explains.
+**Max pain is the settlement level at which all open calls and puts for an expiry would be worth the least in total, found by testing each strike as the settlement price.** For each candidate level, add up every call's OI × how far the level is above its strike, and every put's OI × how far the level is below its strike. The candidate with the smallest total is max pain. Settlement is what counts: from 7 December 2026, an expiring Nifty contract settles on the index value from 3:00 to 3:30 pm, under NSE circular [NSE/FAOP/77356](https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip), as our [Nifty expiry page](/rules/nifty-expiry-day) explains.
 
 We ran it on all 134 strikes of the 8 December expiry, with OI in units from NSE's results file for 4 December:
 
@@ -224,7 +227,7 @@ To rebuild the table yourself:
 =SUMPRODUCT((E1>A2:A135)*(E1-A2:A135)*B2:B135)+SUMPRODUCT((A2:A135>E1)*(A2:A135-E1)*C2:C135)
 ```
 
-Done when 25,700 in E1 gives 6,89,67,01,500, the ₹689.7 crore in the table, and no other strike gives less.
+Done when 25,700 in E1 gives 6,89,67,01,500, the ₹689.7 crore in the table, and no other strike gives less. The file counts OI in units, so the total comes out in rupees; with OI in contracts, as on NSE's page, multiply it by 65.
 
 Max pain isn't a forecast, though some guides treat it as one: Zerodha Varsity's chapter presents it as a way to "identify the price at which the market is likely to expire". It's a sum over open positions at one moment, and one day's chain can't test where an index will settle.
 
@@ -240,7 +243,23 @@ SEBI's study of individual traders, published on 20 August 2026, found that 87.7
 
 <PullQuote>The same expiry's PCR was 0.90, 0.92 or 1.06 at the same close, depending on what was counted.</PullQuote>
 
-NSE's IV figures need the most care. Its note says IV is "displayed for reference purpose only", computed "at fixed time intervals" with an "appropriate applicable benchmark rate" it doesn't name. At the 4 December close, the 25,700 call showed an IV of 14.71 and the 25,700 put 11.42, for the same strike and expiry. By our arithmetic, the Black-Scholes formula reproduces both, and the call and put IVs at four more strikes, to within 0.03 points when we price from the index close of 25,698.90 over four calendar days at 6.75%, the rate that fitted best. The options' own prices say something else. At each of those five strikes, the call price minus the put price implies a forward of 25,752 to 25,755, about 54 points above the index. Priced from that forward, each strike's call and put IVs land within 0.14 points of each other, from about 13.3% at 25,500 to 12.4% at 26,000. So the gap between call and put IVs on NSE's page comes from pricing off the index, not from calls costing more than puts. Compare IVs down one side of the chain and from one source, and ask any tool whether it prices from the index or the forward.
+## Why do call and put IVs differ at the same strike?
+
+**Because NSE prices both from the index, while the options' own prices imply a forward about 54 points higher; priced from that forward, each strike's call and put IVs nearly match.** NSE's note says its IV is "displayed for reference purpose only", computed "at fixed time intervals" with an "appropriate applicable benchmark rate" it doesn't name. At the 4 December close, the 25,700 call showed an IV of 14.71 and the 25,700 put 11.42. We ran the Black-Scholes formula on the index close of 25,698.90 over four calendar days at rates from 0% to 10%. At about 6.75% it reproduced both, and the call and put IVs at four more strikes, to within 0.03 points.
+
+The options' prices tell a different story. The forward the market implies at a strike is the strike plus the call's price minus the put's: at 25,700, 25,700 + ₹167.00 − ₹113.75 = 25,753.25. All five strikes give 25,752 to 25,755:
+
+| Strike | Call and put prices | NSE's IVs, call and put | Forward implied | IVs from the forward |
+|---|---|---|---|---|
+| 25,500 | ₹303.00 and ₹50.70 | 16.15 and 12.35 | 25,752.30 | 13.23 and 13.37 |
+| 25,600 | ₹230.00 and ₹77.65 | 15.35 and 11.96 | 25,752.35 | 13.07 and 13.18 |
+| **25,700** | ₹167.00 and ₹113.75 | 14.71 and 11.42 | 25,753.25 | 12.90 and 12.92 |
+| 25,800 | ₹115.00 and ₹160.20 | 14.18 and 10.66 | 25,754.80 | 12.73 and 12.60 |
+| 26,000 | ₹45.65 and ₹291.10 | 13.44 and 7.90 | 25,754.55 | 12.44 and 12.31 |
+
+Last traded prices and IVs from NSE's option chain as on 04-Dec-2026 15:40:14 IST; the prices match the results file's LastPric column. The last column is our arithmetic, with the same formula priced from the five strikes' average forward of 25,753.45.
+
+Priced from the forward, each strike's call and put IVs land within 0.14 points of each other. So the gap between call and put IVs on NSE's page comes from pricing off the index, not from calls costing more than puts. Compare IVs down one side of the chain and from one source, and ask any tool whether it prices from the index or the forward.
 
 ## What did AI engines say about the option chain?
 
@@ -249,7 +268,7 @@ NSE's IV figures need the most care. Its note says IV is "displayed for referenc
 | Question | Where they agreed | What went wrong |
 |---|---|---|
 | How do I read the Nifty option chain? | All five read the highest call OI as resistance and the highest put OI as support | Gemini called it "a strong resistance level" and Google AI Mode said "buyers will step in here", both as rules. None said that NSE's page counts contracts while results files count units |
-| How is max pain calculated for Nifty? | All five gave the method above | Google AI Mode gave the lot size as "25 or 75"; it has been 65 since the January 2026 contracts. Gemini alone said NSE counts OI in contracts |
+| How is max pain calculated for Nifty? | All five gave the method above | Google AI Mode gave the lot size as "25 or 75"; it has been 65 for every contract expiring after 30 December 2025. Gemini alone said NSE counts OI in contracts |
 | What does a high put call ratio mean? | Bearish at first sight, with extremes read the other way | ChatGPT called a PCR above 1.0 "relatively bullish" in one answer and above 1.2 "relatively bearish" in another. Gemini called above 1.3 "potentially overbought" and above 1.0 "oversold" |
 | Can ChatGPT read the Nifty option chain? | Four of five: not live, on its own | ChatGPT answered "Yes" and offered to read a screenshot |
 
@@ -314,7 +333,7 @@ Top put strikes by OI
 
 An excerpt from the answer in slash.markets on 5 December 2026 at about 4:55 pm IST, logged in with Kite, with the market closed; […] marks our cuts, among them a chart of the same levels. It came on the third try, after two network errors, and stopped after its second put row. The second try had begun answering, with 0.94 by OI and 1.00 by volume, before its error.
 
-We checked it against NSE's results file for 4 December. Max pain, 25,700, and the order of the top strikes match. Its PCR of 0.93 covers 41 of the chain's 134 strikes; the file gives 0.92 for those 41 and 0.90 for all 134. It gave no PCR by volume, because its weekend quotes showed zero volume, where the file gives 1.06. Its OI figures count units, and they ran above NSE's final figures for the day, from 0.1% at the 25,000 put to 6.2% at the 25,500 put, which the file puts at 92,49,825 units. And because this answer read 20 strikes each side, the chain's largest call position, at 27,000, and its second-largest put position, at 24,500, were outside its list. That is the checking this guide asks of any tool, ours included.
+We checked it against NSE's results file for 4 December. Max pain, 25,700, and the order of the top strikes match. Its PCR of 0.93 covers 41 of the chain's 134 strikes; the file gives 0.92 for those 41 and 0.90 for all 134. It gave no PCR by volume, because its weekend quotes showed zero volume, where the file gives 1.06. Its OI figures count units, and they ran above NSE's final figures for the day, from 0.1% at the 25,000 put to 6.2% at the 25,500 put, which the file puts at 92,49,825 units. And because this answer read 20 strikes each side, the chain's largest call position, at 27,000, and its second-largest put position, at 24,500, were outside its list.
 
 ## If your numbers don't match
 
@@ -338,4 +357,4 @@ We checked it against NSE's results file for 4 December. Max pain, 25,700, and t
 8. **Check any max pain figure you use.** Work out the totals at its strike and at one strike either side, with the formula above. Done when the tool's strike gives the lowest of the three.
 9. **Put every figure in one unit before comparing sources.** Done when both numbers count contracts, or both count units.
 10. **If an AI does the maths, check two of its figures.** Done when its PCR and its largest OI strike match yours.
-11. **Save the CSV with its date each evening you read the chain.** Done when you can set two closes side by side, as Figure 3 does.
+11. **Save the chain each evening you read it.** Click Download (.csv) on NSE's option chain page and name the file by expiry and date, such as nifty-08dec-at-04dec.csv. Done when you can set two closes side by side, as Figure 3 does.

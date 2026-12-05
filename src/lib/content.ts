@@ -1,7 +1,8 @@
 import { existsSync, readdirSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { SHOW_DRAFTS } from "astro:env/server";
+import { RELEASE_DATE, SHOW_DRAFTS } from "astro:env/server";
 import { isPublic, navLabel, page, type PageEntry } from "../data/pages";
+import { isBuiltEntry, isReleased, isScheduled, releaseDate } from "./release";
 
 export type ArticleCollection = "guides" | "best" | "rules" | "compare";
 export type ArticleEntry = CollectionEntry<ArticleCollection>;
@@ -26,15 +27,25 @@ function hasFiles(name: Published) {
   return existsSync(dir) && readdirSync(dir, { recursive: true }).some((f) => /\.mdx?$/.test(String(f)));
 }
 
-// Drafts render on deploy previews (SHOW_DRAFTS=true) and never in production.
+// The day this build publishes for: today in India, or RELEASE_DATE=YYYY-MM-DD (tests, npm run build:calendar).
+export const RELEASE_ON = releaseDate(RELEASE_DATE);
+
+type Releasable = { data: { draft: boolean; publishedAt?: Date } };
+
+// The release rule, in one place (src/lib/release.ts): production builds an entry once it is signed off
+// (draft: false) and its publishedAt is on or before RELEASE_ON. Deploy previews (SHOW_DRAFTS=true) build every
+// entry, drafts and scheduled ones included, so each can be reviewed before its date.
 export async function getPublished<C extends Published>(name: C): Promise<CollectionEntry<C>[]> {
   if (!hasFiles(name)) return [];
   const entries = await getCollection(name);
-  return entries.filter((e) => SHOW_DRAFTS || !e.data.draft);
+  return entries.filter((e) => isBuiltEntry((e as Releasable).data, RELEASE_ON, SHOW_DRAFTS));
 }
 
-// The sitemap, RSS and llms.txt list only signed-off entries, even on deploy previews.
-export const signedOff = <T extends { data: { draft: boolean } }>(entries: T[]) => entries.filter((e) => !e.data.draft);
+// The sitemap, RSS and llms.txt list released entries only, even on deploy previews.
+export const releasedOnly = <T extends Releasable>(entries: T[]) => entries.filter((e) => isReleased(e.data, RELEASE_ON));
+
+// A signed-off entry whose release date is still ahead: that date. Previews show it with a "Scheduled" notice.
+export const scheduledFor = (data: Releasable["data"]) => (isScheduled(data, RELEASE_ON) ? data.publishedAt : undefined);
 
 // Registry pages build when they are live, or drafts on a deploy preview.
 export const isBuilt = (p: PageEntry) => isPublic(p, SHOW_DRAFTS);
@@ -68,6 +79,23 @@ export async function related(entry: ArticleEntry, limit = 3) {
 }
 
 export const crumb = (p: PageEntry) => ({ name: navLabel(p), path: p.path });
+
+// Article paths for the link guard (src/components/article/ArticleLink.astro): every entry in the four
+// collections, and the ones this build writes. Worked out once per build.
+let linkSets: Promise<{ known: Set<string>; built: Set<string> }> | undefined;
+export function articleLinkSets() {
+  linkSets ??= (async () => {
+    const known = new Set<string>();
+    const built = new Set<string>();
+    for (const c of ARTICLE_COLLECTIONS) {
+      if (!hasFiles(c)) continue;
+      for (const e of await getCollection(c)) known.add(articlePath(c, e.id));
+      for (const e of await getPublished(c)) built.add(articlePath(c, e.id));
+    }
+    return { known, built };
+  })();
+  return linkSets;
+}
 
 // Dates show as "28 Nov 2026". Frontmatter dates are midnight UTC, so format in UTC.
 export const showDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

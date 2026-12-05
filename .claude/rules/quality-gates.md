@@ -36,6 +36,8 @@ Every rule that a machine can check is checked on every build. A rule that lives
 
 The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `src/content.config.ts` and by the checks at the top of `src/data/pages.ts`.
 
+**Release dates** are checked by `npm run build:calendar`, not by a gate. It runs the production build and every gate as of today and as of each scheduled `publishedAt` ahead (`content-model.md`, "Release dates"), so a scheduled morning build can't fail on its day.
+
 **Figures** are checked during the build, not by a gate. `src/lib/figures.ts` fails a production build when a figure's text no longer matches the PNG made from it (fix: `npm run figures`), and `npm run figures` warns about any PNG over 200 KB.
 
 ## Content review before sign-off
@@ -82,7 +84,7 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 1. `npm ci`
 2. `npm run check`, then `prettier --check .` and `eslint .` (with `eslint-plugin-astro`)
 3. `npm run test`: unit tests for `src/lib/` and the gate fixtures
-4. `npm run build`: the production build plus every gate. Then `SHOW_DRAFTS=true npm run build` to check that drafts build too
+4. `npm run build`: the production build plus every gate. Then `npm run build:calendar`, the same as of every release date ahead, and `SHOW_DRAFTS=true npm run build` to check that drafts build too
 5. `npm run test:e2e`: Playwright against `astro preview`, at 1440, 390 and 320 px. It checks:
    - no horizontal overflow and no console errors;
    - no serious or critical axe violations;
@@ -105,6 +107,7 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
   - Netlify already sends HSTS.
 - **Delete `[build.processing] skip_processing`** when moving to Astro.
 - **Deploy previews** must send `X-Robots-Tag: noindex` (Netlify's default). Check it on the first preview.
+- **The morning build.** `.github/workflows/scheduled-publish.yml` posts to a Netlify build hook for `main` every day at 06:00 IST, so articles go live on their `publishedAt` date. It needs the repository secret `NETLIFY_BUILD_HOOK`, and fails with a clear message without it.
 
 ## Warning ratchet
 

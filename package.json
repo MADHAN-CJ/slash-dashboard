@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/gates/run.mjs",
+    "build:calendar": "node scripts/release-calendar.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

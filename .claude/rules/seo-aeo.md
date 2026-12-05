@@ -49,7 +49,7 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 ## Sitemap, robots.txt, llms.txt, RSS
 
 - **`/sitemap.xml`** (`src/pages/sitemap.xml.ts`) is built from the same registry and collections that build the pages.
-  - Drafts and `noindex` pages never appear in it, even on deploy previews. The same goes for llms.txt and RSS.
+  - Only released articles and indexable pages appear in it: no drafts, no article whose release date is ahead, and no `noindex` page, even on deploy previews. The same goes for llms.txt and RSS.
   - `lastmod` comes from `updatedAt`, then `publishedAt`; rules pages use `checkedOn`.
 - **`/robots.txt`** (`src/pages/robots.txt.ts`) allows everything and names the AI crawlers explicitly in their own allow groups.
   - It also points to the sitemap.
@@ -99,3 +99,4 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 
 - Prefer verifies both and submits `/sitemap.xml`.
 - Prefer checks indexing as each page goes live, and requests indexing for new core pages.
+- On each release day, Prefer requests indexing in Search Console (URL inspection) for every article that went live that morning. Google's Indexing API is only for job postings and livestreams, so it isn't used.

@@ -9,6 +9,7 @@ import { getEntry, render } from "astro:content";
 import Base from "./Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Fact from "../components/Fact.astro";
+import ArticleLink from "../components/article/ArticleLink.astro";
 import Callout from "../components/article/Callout.astro";
 import Compare from "../components/article/Compare.astro";
 import PullQuote from "../components/article/PullQuote.astro";
@@ -16,7 +17,7 @@ import Screenshot from "../components/article/Screenshot.astro";
 import StepPath from "../components/article/StepPath.astro";
 import Tiles from "../components/article/Tiles.astro";
 import { SITE } from "../config/site";
-import { articlePath, crumb, hubPage, isoDate, related, showDate, type ArticleEntry } from "../lib/content";
+import { articlePath, crumb, hubPage, isoDate, related, scheduledFor, showDate, type ArticleEntry } from "../lib/content";
 import { figureImages } from "../lib/figures";
 import { articleNode, breadcrumbs, faqPage, graph, imageObject, itemList, webPage, type Author } from "../lib/graph";
 
@@ -87,7 +88,7 @@ const g = graph(
   ...figures.map((f) => imageObject({ path, ...f })),
 );
 ---
-<Base seo={{ title: d.seoTitle ?? d.title, description: d.description, path, graph: g, ogType: "article", ogImage }} draft={d.draft} mono>
+<Base seo={{ title: d.seoTitle ?? d.title, description: d.description, path, graph: g, ogType: "article", ogImage }} draft={d.draft} scheduled={scheduledFor(d)} mono>
   <article class="article">
     <Breadcrumbs trail={trail} />
     <h1>{d.title}</h1>
@@ -139,7 +140,7 @@ const g = graph(
     )}
 
     <div class="body">
-      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PullQuote, Screenshot }} />
+      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PullQuote, Screenshot, a: ArticleLink }} />
     </div>
 
     {paa.length > 0 && (

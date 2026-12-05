@@ -40,7 +40,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `keyTakeaways` | optional: 2 to 5 points of 20 to 220 characters (guides use 5) | the "Key takeaways" in the short-answer box |
 | `peopleAlsoAsk` | optional: 3 to 6 questions of 10 to 120 characters, each ending in "?" | the first heads the short-answer box; all of them form the "People also ask" list near the end, each linked to the heading or FAQ with the same words |
 | `keyTakeaways` | optional: 2 to 5 strings of 20 to 220 characters | the "Key takeaways" box under the byline, one plain point each |
-| `publishedAt` | date | the go-live date |
+| `publishedAt` | date | the release date: production publishes the entry from this day (India time), once it is signed off |
 | `updatedAt` | date, optional | only for real content changes, not typo fixes |
 | `author` | an id from `authors.json` | byline and Article schema |
 | `faqs` | up to 8 `{ q, a }`; `a` is 40 to 500 characters, and in guides 60 to 80 words that stand alone | FAQ block and FAQPage schema |
@@ -119,11 +119,21 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
 ## Drafts and sign-off (the publishing flow)
 
 1. **Prefer drafts.** Prefer opens a pull request adding the entry with `draft: true`. The commands in `.claude/commands/` (`/new-guide`, `/new-best`, `/new-rules`, `/new-compare`) start one from the current schema, and `/seo-check` reviews it.
-2. **Preview.** Netlify builds a deploy preview with `SHOW_DRAFTS=true`. The draft shows there with a "Draft" banner and `noindex`, and it is listed on its hub with a "Draft" tag. Production never builds drafts, and the sitemap, RSS and llms.txt never list them, even on previews.
+2. **Preview.** Netlify builds a deploy preview with `SHOW_DRAFTS=true`. The draft shows there with a "Draft" banner and `noindex`, and it is listed on its hub with a "Draft" tag. A signed-off entry whose release date is still ahead shows there too, with a "Scheduled: goes live on <date>" banner and a "Scheduled for <date>" tag. Production never builds drafts, and the sitemap, RSS and llms.txt never list drafts or scheduled entries, even on previews.
 3. **Review.** Prefer runs its two content reviews and reviews against the sign-off checklist (`.claude/rules/quality-gates.md`), then Sahil reviews the preview.
-4. **Sign-off.** In the same pull request, add `signoff: { by: "Sahil", on: 2026-12-02 }` and set `draft: false`. Prefer or Madhan merge it.
+4. **Sign-off.** In the same pull request, add `signoff: { by: "Sahil", on: 2026-12-02 }`, set `draft: false`, and set `publishedAt` to the release date. Prefer or Madhan merge it, and production publishes it on that date.
 
 The build refuses `draft: false` without `signoff`. An entry also needs its hub to be live: the URL gate fails an article whose hub page isn't built.
+
+## Release dates (scheduled publishing, from 5 Dec 2026)
+
+Articles go live on their `publishedAt` date, not on the day they merge. That lets a batch merge once Sahil has signed it off, and go out a few at a time.
+
+- **The rule.** Production builds an entry once it is signed off (`draft: false`) and its `publishedAt` has arrived in India time. One rule in `src/lib/release.ts` decides it for the article pages, hubs, related links, the sitemap, RSS and llms.txt.
+- **The morning build.** `.github/workflows/scheduled-publish.yml` rebuilds production every day at 06:00 IST, so an article appears on its date with no merge that day. To publish at once, run the workflow by hand from the Actions tab.
+- **Links to articles not out yet** show as plain text, and become links on the day the target goes live (`src/components/article/ArticleLink.astro`). Only `.mdx` entries get this, so link other articles from `.mdx`.
+- **Before merging** articles with future dates, run `npm run build:calendar`. It builds production as of today and as of every release date ahead, and fails if any of those builds would. CI runs it too.
+- **Rules pages** that wait more than a week for their date: re-check the facts against the source before the date, and update `checkedOn`.
 
 ## Rules pages stay current
 

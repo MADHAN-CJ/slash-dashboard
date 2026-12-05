@@ -40,6 +40,8 @@ export default defineConfig({
       PUBLIC_GSC_VERIFICATION: envField.string({ context: "client", access: "public", optional: true }),
       PUBLIC_BING_VERIFICATION: envField.string({ context: "client", access: "public", optional: true }),
       SHOW_DRAFTS: envField.boolean({ context: "server", access: "public", default: false }),
+      // The day a build publishes for (YYYY-MM-DD). Unset: today in India. Set by tests and npm run build:calendar.
+      RELEASE_DATE: envField.string({ context: "server", access: "public", optional: true }),
     },
   },
 });

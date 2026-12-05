@@ -46,6 +46,13 @@ Prefer benchmarked articles #1 and #2 against its own 17 guides and made these d
 | Product facts | New `facts.json` keys, seen in the app on 3 and 4 Dec: `alerts`, `kite`, `analytics` and `agent`. Prefer confirmed them for the team |
 | Look | The whole site moves to the v2 dark look (`design-system.md`) |
 
+## Decided (5 Dec 2026)
+
+| Topic | Decision |
+|---|---|
+| Release plan | Month 1's 30 articles go out in two batches: 16 together (#1, #2 and 14 more), then 2 every other day. The order is in the 90-day plan's article list |
+| Scheduled publishing | `publishedAt` is the release date. Signed-off articles merge early and go live on their date in India time (`src/lib/release.ts`). A GitHub Actions workflow rebuilds production at 06:00 IST every day through a Netlify build hook (secret `NETLIFY_BUILD_HOOK`, set up by the user). `npm run build:calendar` checks every release date before merging, and CI runs it (`content-model.md`, "Release dates") |
+
 ## Timeline
 
 | Week | Dates | By the end of the week |

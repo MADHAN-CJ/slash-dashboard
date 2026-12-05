@@ -32,6 +32,8 @@ jobs:
         run: npm run test
       - name: Production build and gates
         run: npm run build
+      - name: Production build and gates on every release date ahead (scheduled publishing)
+        run: npm run build:calendar
       - name: Deploy-preview build and gates (drafts shown, noindex)
         run: npm run build
         env:

@@ -5,7 +5,7 @@
 import Base from "./Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import type { PageEntry } from "../data/pages";
-import { articlePath, crumb, isoDate, showDate, type ArticleCollection, type ArticleEntry } from "../lib/content";
+import { articlePath, crumb, isoDate, scheduledFor, showDate, type ArticleCollection, type ArticleEntry } from "../lib/content";
 import { breadcrumbs, graph, webPage } from "../lib/graph";
 
 interface Props {
@@ -38,10 +38,12 @@ const shown = sections.filter((s) => s.entries.length > 0);
         <ul class="entries">
           {s.entries.map((e) => {
             const f = freshness(e);
+            const goesLive = scheduledFor(e.data);
             return (
               <li>
                 <a class="title" href={articlePath(collection, e.id)}>{e.data.title}</a>
                 {e.data.draft && <span class="tag">Draft</span>}
+                {goesLive && <span class="tag">Scheduled for {showDate(goesLive)}</span>}
                 <p class="summary">{e.data.answer}</p>
                 <p class="date">{f.label} <time datetime={isoDate(f.date)}>{showDate(f.date)}</time></p>
               </li>

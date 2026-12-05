@@ -43,6 +43,7 @@ The marketing website for slash.markets, served at https://slash.markets. It is 
 | `npm run dev` | Local dev server at http://localhost:4321 |
 | `npm run build` | Build to `dist/`, then run every gate. Fails on any error |
 | `SHOW_DRAFTS=true npm run build` | Build with drafts shown, the way deploy previews do |
+| `npm run build:calendar` | Production build and gates as of today and every scheduled release date ahead. Run it before merging articles with future dates |
 | `npm run check` | Type check (`astro check`) |
 | `npm run test` | Unit tests, including gate tests |
 | `npm run test:e2e` | Browser checks at 1440, 390 and 320 px |

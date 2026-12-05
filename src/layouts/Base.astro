@@ -2,26 +2,29 @@
 import { Font } from "astro:assets";
 import Seo from "../components/seo/Seo.astro";
 import { PAGES, navLabel } from "../data/pages";
-import { isBuilt } from "../lib/content";
+import { isBuilt, showDate } from "../lib/content";
 import "../styles/tokens.css";
 import "../styles/theme-v2.css";
 type SeoProps = import("astro/types").ComponentProps<typeof Seo>;
 interface Props {
   seo: SeoProps;
   draft?: boolean; // a draft entry or registry page: shown with a banner, on deploy previews only
+  scheduled?: Date; // a signed-off article whose release date is ahead: shown with a banner, on deploy previews only
   mono?: boolean; // loads Departure Mono, for pages with code blocks (light look only)
   // The dark v2 look (src/styles/theme-v2.css) is every page's look from 4 Dec 2026, the user's decision.
   // "light" keeps the old look for a page that needs it; none does today.
   theme?: "v2" | "light";
 }
-const { seo, draft = false, mono = false, theme = "v2" } = Astro.props;
+const { seo, draft = false, scheduled, mono = false, theme = "v2" } = Astro.props;
+// data-draft marks every page production doesn't build yet (drafts and scheduled articles); the gates read it.
+const notLive = draft || scheduled !== undefined;
 const v2 = theme === "v2";
 // Footer links come from the registry: live pages, plus drafts on deploy previews.
 // /disclaimer, /privacy and /terms appear as soon as they are live.
 const footer = PAGES.filter((p) => isBuilt(p) && (p.nav === "footer" || p.nav === "both"));
 ---
 <!doctype html>
-<html lang="en" data-draft={draft ? "true" : undefined} data-theme={v2 ? "v2" : undefined}>
+<html lang="en" data-draft={notLive ? "true" : undefined} data-theme={v2 ? "v2" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,6 +46,7 @@ const footer = PAGES.filter((p) => isBuilt(p) && (p.nav === "footer" || p.nav ==
   </head>
   <body>
     {draft && <p class="draft-banner" role="note">Draft. This page shows only on deploy previews and is not live.</p>}
+    {!draft && scheduled && <p class="draft-banner" role="note">Scheduled: goes live on {showDate(scheduled)}. Until then it shows only on deploy previews.</p>}
     <main><slot /></main>
     <footer>
       <nav aria-label="Footer">

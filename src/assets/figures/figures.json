@@ -79,6 +79,22 @@
     "alt": "Figure 4: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
     "page": "/guides/zerodha-kite-mcp"
   },
+  "lot-size-rules": {
+    "hash": "f6682882835e",
+    "n": 2,
+    "title": "The five rules behind an index lot size",
+    "caption": "From SEBI's circulars of 13 Jul 2015 and 1 Oct 2024 and NSE's consolidated F&O circular NSE/FAOP/73928 of 28 Apr 2026, read 5 Dec 2026.",
+    "alt": "Figure 2: The five rules behind an index lot size. 5 tiles. ₹15 lakh or more: A new contract's value when it's introduced. ₹15 to 20 lakh: Its value at each review, on the past month's average close. Every 6 months: Recent reviews came at the end of March and September. 2 weeks' notice: At least, before a new lot size applies. Multiples of 5: For index lots, and never fewer than 10 units.",
+    "page": "/rules/nifty-lot-size"
+  },
+  "lot-size-timeline": {
+    "hash": "ef8d82d73cba",
+    "n": 1,
+    "title": "How index lot sizes changed, 2024 to 2027",
+    "caption": "From SEBI's circular of 1 Oct 2024, NSE circulars 64625, 67372 and 70616, and BSE notices 20241021-13, 20250401-8 and 20260930-58, read 5 Dec 2026.",
+    "alt": "Figure 1: How index lot sizes changed, 2024 to 2027. 5 steps. 1. 1 Oct 2024: SEBI sets a ₹15 lakh minimum contract value. For index contracts introduced after 20 Nov 2024. 2. 20 Nov 2024: new contracts get larger lots. Nifty 25 to 75, Bank Nifty 15 to 30, Sensex 10 to 20. 3. July 2025 expiries: Bank Nifty 30 to 35. Also Midcap Select 120 to 140 and Sensex 50 60 to 75. 4. January 2026 expiries: Nifty 75 to 65. Bank Nifty 35 to 30, Finnifty 65 to 60, Midcap Select 140 to 120. 5. January 2027 expiries: Sensex 20 to 25. Bankex and Sensex 50 unchanged. Result: Nifty 65, Bank Nifty 30 and Finnifty 60, and Sensex 25 from the 7 January 2027 expiry.",
+    "page": "/rules/nifty-lot-size"
+  },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",
     "n": 2,
@@ -102,5 +118,13 @@
     "caption": "From SEBI circulars and BSE notices dated 1 Oct 2024 to 25 Nov 2026, read 5 Dec 2026.",
     "alt": "Figure 1: How BSE's index expiry days changed, 2024 to 2026. 6 steps. 1. 1 Oct 2024: SEBI allows one weekly index per exchange. From 20 Nov 2024. BSE keeps Sensex. 2. 14 and 18 Nov 2024: Sensex 50 and Bankex weeklies end. Sensex 50 on Thu 14 Nov, Bankex on Mon 18 Nov. 3. 7 Jan 2025: Sensex weekly moves from Friday to Tuesday. Monthlies move to the last Tuesday. 4. 26 May 2025: SEBI limits expiry days to Tuesday or Thursday. BSE proposes Thursday, and SEBI agrees by 17 Jun 2025. 5. 4 Sep 2025: Sensex weekly expires on Thursday. Monthlies on the last Thursday from 25 Sep 2025. 6. 7 Dec 2026: expiring index contracts stop at 3:30 pm. Other index derivatives trade until 3:45 pm. Result: Sensex weekly every Thursday, and Sensex, Bankex and Sensex 50 monthly on the last Thursday.",
     "page": "/rules/sensex-expiry-day"
+  },
+  "sensex-lot-sizes": {
+    "hash": "926b02b60f29",
+    "n": 3,
+    "title": "Sensex contracts listed on 4 Dec 2026, by lot size",
+    "caption": "From BSE notice 20260930-58, BSE's option chain and BSE's F&O results file of 4 Dec 2026 (column NewBrdLotQty), read 5 Dec 2026.",
+    "alt": "Figure 3: Sensex contracts listed on 4 Dec 2026, by lot size. Two columns. Expiring in December 2026 (Lot size 20): 10, 17, 24 and 31 Dec 2026. About ₹16.76 lakh per lot at the 4 Dec value. Expiring from January 2027 (Lot size 25): 7, 14, 21 and 28 Jan 2027, then later expiries. About ₹20.95 lakh per lot at the 4 Dec value.",
+    "page": "/rules/nifty-lot-size"
   }
 }

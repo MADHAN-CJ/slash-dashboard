@@ -15,7 +15,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 |---|---|---|---|---|
 | `guides` | `src/content/guides/` | `/guides/<slug>` | Connect-your-AI guides and explainers | `group` (`connect-your-ai`, `options-data`, `mcx`, `methods`); optional `useCase`, `checkedOn` (shown as "Facts checked on") and `sources` (`name`, `url`, optional `note`) |
 | `best` | `src/content/best/` | `/best/<slug>` | Best lists of products (never securities) | `reviewedOn`, `items` (at least 3: `name`, `url`, `summary` up to 200 characters, `ours`). An `ours: true` item needs no `url`: the template links slash.markets itself |
-| `rules` | `src/content/rules/` | `/rules/<slug>` | Market rules and facts | `checkedOn`, `sources` (at least 1 official source on nseindia.com, bseindia.com, mcxindia.com or sebi.gov.in; the schema checks) |
+| `rules` | `src/content/rules/` | `/rules/<slug>` | Market rules and facts | `checkedOn`, `sources` (at least 1 official source on nseindia.com, nseindia.in, bseindia.com, mcxindia.com or sebi.gov.in; the schema checks) |
 | `compare` | `src/content/compare/` | `/compare/<slug>` | Comparisons, reviews, pricing and alternatives pages | `reviewedOn`, `products` (`name`, `url`, `ours`; an `ours: true` product needs no `url`) |
 | `useCases` | `src/content/use-cases/` | `/use-cases/<slug>` | The 5 day-one use cases | `seoTitle`, `order`, `problem` (the trader's words), `prompts` (2 to 3, each with `dataDate`), `faqs` (3 to 5) |
 | `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for live integrations | `integration` (its status in `facts.json` must be `live`) |
@@ -115,6 +115,27 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
   - A checklist where every step ends "Done when" and a check the reader can make.
 - **FAQs** are 60 to 80 words and stand alone, because engines quote them without the page.
 - **State each point fully once.** Elsewhere, refer back to it instead of restating it. Both reviews mark repetition down.
+
+## The rules template (frozen 5 Dec 2026)
+
+Rules page #27, `src/content/rules/nifty-expiry-day.mdx`, is the reference rules page. It passed both content reviews (`quality-gates.md`, "Content review before sign-off") and was frozen at commit `2df90be`. New rules pages follow its pattern, and `/new-rules` starts one from it. It keeps the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once". What differs:
+
+- **Every rule from an official source.**
+  - Every rule, date and time comes from a SEBI, NSE, BSE or MCX circular, notice or page. Link it where the page states it, and quote the rule's own words where they matter, fewer than 15 at a time.
+  - Its `sources` note gives the issue date, what it supports and the date you read it: `"17 Jun 2025. Tuesday for contracts expiring from 1 September 2025. Read 5 Dec 2026"`.
+  - Keep a copy of each document you read, outside the repo, for the stricter review.
+- **Proof from the exchange's own records.** When a holiday or a circular moved a date, show it in the exchange's data, such as that day's F&O results file (bhavcopy) or the contracts it lists, not in news. Tell the reader how to repeat the check.
+- **Sections, in this order.** Each `##` heading is a question traders ask, and each section opens with a bold one-sentence answer.
+  1. The rule now, with a table by index or contract.
+  2. How it changed: a dated `StepPath` timeline (Figure 1), and why older pages still say otherwise.
+  3. Exceptions, such as holidays, with every case from the last full year (Figure 2).
+  4. The dates ahead, with a column saying whether the exchange lists each one yet. Until the exchange publishes that year's holidays, say so in a warning `Callout`.
+  5. The timing rule, with a worked example on a named date (Figure 3: before and after a change).
+  6. What AI engines said, from Prefer's latest tracking run for the page's questions: the run's date and time, which engines got each question right, how many citations were official, and what the reader should check instead.
+  7. "How do you check … yourself?": numbered steps on the exchange's own pages, each ending "Done when", including what to do before the official list is out.
+  8. "Ask slash.markets": disclose first, use `<Fact>` for what the app covers, and show one prompt with the output captured in the app. The caption gives the date, the time and whether you were logged in with Kite, and says where the output differs from the official source.
+- **No forecasts.** State the rule and its dates. Never say what to trade or where a price is going.
+- **Freshness.** Re-check every fact on the release day and update `checkedOn`. Once a worked example's date has passed, put it in the past tense and check it against that day's records. After release, "Rules pages stay current" below applies.
 
 ## Drafts and sign-off (the publishing flow)
 

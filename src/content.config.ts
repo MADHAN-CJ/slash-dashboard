@@ -13,7 +13,8 @@ const product = z.object({ name: z.string().min(2), url: z.url().optional(), our
 
 const USE_CASES = ["option-chain", "alerts", "pre-market-brief", "python", "check-my-study"] as const;
 // Rules pages cite at least one of these (content-model.md).
-const OFFICIAL_HOSTS = ["nseindia.com", "bseindia.com", "mcxindia.com", "sebi.gov.in"];
+// nseindia.com now redirects to nseindia.in (seen 5 Dec 2026), so both count.
+const OFFICIAL_HOSTS = ["nseindia.com", "nseindia.in", "bseindia.com", "mcxindia.com", "sebi.gov.in"];
 const isOfficial = (url: string) => {
   const host = new URL(url).hostname;
   return OFFICIAL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));

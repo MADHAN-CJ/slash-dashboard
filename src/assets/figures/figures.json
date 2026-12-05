@@ -23,6 +23,30 @@
     "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. Plugins, in Claude's December 2026 apps. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
     "page": "/guides/dhan-mcp-explained"
   },
+  "expiry-2026-holiday-shifts": {
+    "hash": "c6082e6f35e6",
+    "n": 2,
+    "title": "2026's six Tuesday holidays, and where each expiry moved",
+    "caption": "NSE's 2026 trading holidays (circular NSE/FAOP/71777, 12 Dec 2025) with NSE's previous-trading-day rule applied. Read 5 Dec 2026.",
+    "alt": "Figure 2: 2026's six Tuesday holidays, and where each expiry moved. 6 tiles. Tue 3 Mar, Holi: Weekly expiry on Mon 2 Mar. Tue 31 Mar, Shri Mahavir Jayanti: Monthly expiry on Mon 30 Mar. Tue 14 Apr, Ambedkar Jayanti: Weekly expiry on Mon 13 Apr. Tue 20 Oct, Dussehra: Weekly expiry on Mon 19 Oct. Tue 10 Nov, Diwali Balipratipada: Weekly expiry on Mon 9 Nov. Tue 24 Nov, Prakash Gurpurb: Monthly expiry on Mon 23 Nov.",
+    "page": "/rules/nifty-expiry-day"
+  },
+  "expiry-day-timings": {
+    "hash": "1b96c6cb4583",
+    "n": 3,
+    "title": "Index derivatives on a normal day and on expiry day, from 7 Dec 2026",
+    "caption": "From SEBI's circular of 15 Oct 2026 and NSE circular NSE/FAOP/77356 of 6 Nov 2026, read 5 Dec 2026.",
+    "alt": "Figure 3: Index derivatives on a normal day and on expiry day, from 7 Dec 2026. Two columns. A normal trading day (NSE circular NSE/FAOP/77356): Index and stock derivatives trade from 9:15 am to 3:45 pm. Expiry day (SEBI circular, 15 Oct 2026): Expiring index contracts stop at 3:30 pm. Every other index and stock contract trades until 3:45 pm.",
+    "page": "/rules/nifty-expiry-day"
+  },
+  "expiry-rules-timeline": {
+    "hash": "64fe441f774c",
+    "n": 1,
+    "title": "How NSE's index expiry rules changed, 2024 to 2026",
+    "caption": "From SEBI and NSE circulars dated 1 Oct 2024 to 6 Nov 2026, read 5 Dec 2026.",
+    "alt": "Figure 1: How NSE's index expiry rules changed, 2024 to 2026. 5 steps. 1. 1 Oct 2024: SEBI allows one weekly index per exchange. From 20 Nov 2024. NSE keeps Nifty 50. 2. 13 to 19 Nov 2024: the other weekly contracts end. Bank Nifty 13 Nov, Midcap Select 18 Nov, Finnifty 19 Nov. 3. 26 May 2025: SEBI limits expiry days to Tuesday or Thursday. NSE picks Tuesday on 17 Jun 2025. 4. 1 Sep 2025: NSE contracts expire on Tuesdays. Weekly every Tuesday, monthly the last Tuesday. 5. 7 Dec 2026: expiring index contracts stop at 3:30 pm. Other index derivatives trade until 3:45 pm. Result: Nifty 50 weekly every Tuesday, and every NSE index monthly on the last Tuesday.",
+    "page": "/rules/nifty-expiry-day"
+  },
   "kite-one-url-six-apps": {
     "hash": "f1c791a1e8e6",
     "n": 2,

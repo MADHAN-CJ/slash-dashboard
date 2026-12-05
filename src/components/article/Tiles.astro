@@ -1,6 +1,7 @@
 ---
 // A small grid of tiles, each a short title and one or two lines of text: who sees what, which
-// tools do what. As many columns as fit, at least 180 px each, so one column at 320 px.
+// tools do what. As many columns as fit, at least 180 px each, so one column at 320 px. Four tiles sit
+// two by two rather than three and one.
 import Figure from "./Figure.astro";
 interface Tile {
   title: string;
@@ -31,6 +32,8 @@ const alt = [`Figure ${n}: ${end(title)}`, `${tiles.length} tiles.`, ...tiles.ma
 
 <style>
   .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  /* Exactly four tiles: each column takes at least half the row, so at most two fit. */
+  .tiles:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(180px, calc(50% - 5px)), 1fr)); }
   .tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); }
   .tile-title { font-weight: 600; line-height: 1.4; color: var(--head); }
   .tile-text { font-size: 15px; line-height: 1.5; color: var(--ink); }

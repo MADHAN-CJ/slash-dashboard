@@ -137,6 +137,38 @@ Rules page #27, `src/content/rules/nifty-expiry-day.mdx`, is the reference rules
 - **No forecasts.** State the rule and its dates. Never say what to trade or where a price is going.
 - **Freshness.** Re-check every fact on the release day and update `checkedOn`. Once a worked example's date has passed, put it in the past tense and check it against that day's records. After release, "Rules pages stay current" below applies.
 
+## The explainer template (frozen 5 Dec 2026)
+
+Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference explainer. It passed both content reviews (`quality-gates.md`, "Content review before sign-off") in four rounds and was frozen at commit `55acdc1`. An explainer teaches a market concept on real exchange data, then shows how to get an AI to do the work. Explainers live in `guides` (group `options-data`, `mcx` or `methods`), and `/new-guide` starts one from #21. They keep the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once". What differs:
+
+- **Questions from tracking.** `peopleAlsoAsk` and the `##` headings use Prefer's tracked prompts for the topic, in their words. Each gets a heading or an FAQ.
+- **At a glance.** Under the first `##`, a two-column table of what the official source shows: where it is, what it lists, units, time stamp, limits and reuse terms. Its header row gives the date you read it.
+- **One worked example on a named past date.**
+  - Take it from the exchange's own record, such as that day's F&O results file. Quote a short excerpt, about seven rows, state its units and any conversion, and match it against the exchange's page.
+  - Label every derived figure as our arithmetic, and keep the script behind it in the evidence folder.
+  - Add a "rebuild it yourself" block: the file, the filters, a spreadsheet formula and a "Done when" with the exact result.
+- **Readings, not rules** (`compliance.md`, "Forecasts"). When traders read a number as a level or a direction, quote who reads it which way, with a date, and give the opposite reading. Never say where the market goes, and never test how often an indicator was right.
+- **Sections after the explainer's own questions, in this order:**
+  1. "What can't … tell you?": the limits, with the regulator's latest figures where they apply, in a warning `Callout`.
+  2. One technical question the worked example raises, answered with its working shown in a table (in #21, why call and put IVs differ at the same strike).
+  3. What AI engines said: as in the rules template, from Prefer's latest tracking run.
+  4. Can AI do it?
+     - A dated `Tiles` figure of the routes, with what each costs and returns.
+     - A numbered practice run on a file readers can still download, with a prompt and the figures to check its answer against.
+     - One captured run in a named chat AI, with the app, model, plan, date and time, and where it matched or missed.
+  5. "Ask slash.markets": disclose first, use `<Fact>`, and show one capture on the same data date as the worked example.
+     - Check it against the official file.
+     - State every miss: missing figures, cut-offs and retries.
+     - Mark cuts with […].
+  6. "If your numbers don't match": named failure modes, each with its fix.
+  7. A checklist with "Done when" on every step, ending with a routine to repeat.
+- **Figures.** Four:
+  - a `StepPath` for the method;
+  - a `Compare` for a confusion between two sources or units;
+  - a `Compare` for a change between two dates;
+  - a `Tiles` for the routes.
+- **Evidence.** Keep the exchange files, page reads, scripts, AI answers and app captures outside the repo, for the stricter review. #21's are in Prefer's private handoffs folder.
+
 ## Drafts and sign-off (the publishing flow)
 
 1. **Prefer drafts.** Prefer opens a pull request adding the entry with `draft: true`. The commands in `.claude/commands/` (`/new-guide`, `/new-best`, `/new-rules`, `/new-compare`) start one from the current schema, and `/seo-check` reviews it.

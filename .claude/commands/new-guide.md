@@ -7,6 +7,8 @@ Start a new guide for slash.markets from: $ARGUMENTS
 
 Read `CLAUDE.md`, `.claude/rules/content-model.md` (above all "The guide template") and `.claude/rules/compliance.md` first. Then read the reference guide, `src/content/guides/zerodha-kite-mcp.mdx`, in full, and follow its pattern. Prefer supplies the title, description, H1 and FAQ questions. Use the ones in the arguments; if any are missing, ask for them instead of inventing them.
 
+**Explainers.** An explainer teaches a market concept on real exchange data, then shows how to get an AI to do the work. For one, also read "The explainer template" in `content-model.md` and the reference explainer, `src/content/guides/option-chain-analysis.mdx`, in full. Follow its section order in step 3 instead of the connect-your-AI order, and its "Readings, not rules" line in `compliance.md`. Start an evidence folder outside the repo before you write: the exchange files, page reads, scripts, AI answers and app captures go there.
+
 ## 1. The file
 
 - `src/content/guides/<slug>.md`. The slug is the file name: 3 to 6 lowercase words joined by hyphens, with no year. It becomes `/guides/<slug>`.
@@ -52,6 +54,17 @@ draft: true         # stays true until Sahil signs off
   4. "where slash.markets fits", disclosed first and fair;
   5. troubleshooting;
   6. a checklist with "Done when" on every step.
+- For an explainer, follow "The explainer template" instead, in this order:
+  1. the same top;
+  2. the "at a glance" table under the first heading;
+  3. the explainer's own questions, from Prefer's tracked prompts, around one worked example on a named past date, with a "rebuild it yourself" block;
+  4. "What can't … tell you?";
+  5. one technical question the worked example raises, with its working shown;
+  6. what AI engines said;
+  7. can AI do it, with a practice run on a file readers can still download;
+  8. "Ask slash.markets";
+  9. "If your numbers don't match";
+  10. a checklist with "Done when" on every step.
 - No `#` heading: the template renders the H1. Start at `##`; the `##` headings become the contents box.
 - Show real prompts and outputs in fenced blocks, with a caption line under the output:
 

@@ -31,6 +31,11 @@ slash.markets is a charting and analytics application. It is not registered with
 
 - No predictions about prices, levels or market direction.
 - A topic that asks for a prediction ("where will Nifty close") is out of scope.
+- **Readings, not rules.** Some numbers are read as a level or a direction: support and resistance from open interest, PCR, max pain. When a page explains one, present each reading as a reading.
+  - Say who reads it which way, with a date.
+  - Give the opposite reading.
+  - Never say where the market goes.
+  - Never test or claim how often an indicator was right.
 
 ## Examples, screenshots and people
 

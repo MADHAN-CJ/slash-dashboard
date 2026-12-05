@@ -8,7 +8,7 @@ keyTakeaways:
   - "NSE's page counts open interest and volume in contracts, while its results file counts open interest in units: 1,27,409 contracts of the 25,700 put were 82,81,585 units."
   - "PCR and max pain are arithmetic on open interest. At the 4 December close, the 8 December expiry's PCR was 0.90 by open interest and 1.06 by volume, and max pain was 25,700."
   - "Open interest shows where positions sit, not who opened them or why, so no chain number says where Nifty goes next. On 1 December, AI engines gave opposite readings of a high PCR."
-  - "A chat AI can't fetch NSE's chain by itself. On 5 December, none of the 43 tools on NSE's own MCP servers returned option contracts, and Kite MCP lists contracts but quotes them separately."
+  - "A chat AI can't fetch NSE's chain by itself, and none of the 43 tools on NSE's own MCP servers returns option contracts. Given NSE's results file on 5 December, Claude matched every figure here."
 peopleAlsoAsk:
   - "How do I read the Nifty option chain?"
   - "How do I interpret open interest in an option chain?"
@@ -89,7 +89,7 @@ faqs:
 draft: true
 ---
 
-**An option chain lists every call and put for one expiry, strike by strike, and reading it means comparing open interest, its change, volume, implied volatility and price on both sides of the strike nearest the index.** This explainer is for Nifty option traders who want to read the chain themselves before they hand it to an AI. On 5 December 2026 we read NSE's option chain for the 8 December expiry, data as at the close on 4 December, and checked its open interest, volume and prices against NSE's own results files; bids, asks and implied volatility come from NSE's page alone. We also looked at what five AI engines told traders about option chains on 1 December, asked NSE's new MCP servers what they can fetch, and put the same expiry to our own app. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end says what it found, and where it differed from NSE. It's one of our [guides for traders who use AI](/guides).
+**An option chain lists every call and put for one expiry, strike by strike, and reading it means comparing open interest, its change, volume, implied volatility and price on both sides of the strike nearest the index.** This explainer is for Nifty option traders who want to read the chain themselves before they hand it to an AI. On 5 December 2026 we read NSE's option chain for the 8 December expiry, data as at the close on 4 December, and checked its open interest, volume and prices against NSE's own results files; bids, asks and implied volatility come from NSE's page alone. We also looked at what five AI engines told traders about option chains on 1 December, asked NSE's new MCP servers what they can fetch, gave NSE's file to Claude, and put the same expiry to our own app. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end says what it found, and where it differed from NSE. It's one of our [guides for traders who use AI](/guides).
 
 ## What is an option chain?
 
@@ -303,7 +303,26 @@ These rows are from NSE's F&O results file for 4 Dec 2026, filtered to Nifty opt
 
 3. **Check its answer against this guide's figures.** Done when it gives 0.90 by OI, 1.06 by volume, max pain 25,700 and the largest call OI at 27,000. If it misses one, ask it to list the rows behind that figure.
 
-We didn't run this prompt in a chat AI for this guide. On a trading day, the same steps work with the Download (.csv) file from NSE's option chain page: tell the AI that OI and volume there count contracts, then check the Total row's PCR and the largest OI strike against the page itself. A screenshot is riskier than a file, because the AI has to read the digits off an image.
+We ran it in Claude on the web:
+
+```output
+Call OI is 28.50 lakh contracts and put OI is 25.73 lakh. PCR is 0.90 by OI and 1.06 by volume. Max pain is 25,700, against an underlying of 25,698.90.
+
+The file has no problems: 268 rows, all NIFTY expiring 8 Dec with a lot size of 65. That's 134 strikes from 22,050 to 28,700, each with one CE row and one PE row.
+[…]
+Largest OI (rows sorted by OpnIntrst, units with contracts in brackets)
+#  Call    Units (contracts)      Put     Units (contracts)
+1  27,000  15,978,690 (245,826)   25,000  12,096,825 (186,105)
+2  26,000  13,625,560 (209,624)   24,500   9,663,550 (148,670)
+3  26,500  11,599,185 (178,449)   25,500   9,249,825 (142,305)
+[…]
+```
+
+An excerpt from Claude on the web, Opus 5.5 at its Max setting on a Team plan, with the 268 rows attached, asked on 5 December 2026 at 6:13 pm IST; […] marks our cuts. It wrote and ran code, answered in about four minutes, and attached a workings file with every strike.
+
+Every figure in its answer matched ours: the totals, both PCRs, the max pain table and the three largest changes in OI on each side. With the whole file, it also found the 27,000 call and the 24,500 put, which a window of the 41 strikes nearest the money misses, as our own app's answer below shows. That's one run of one model, so check two figures every time, as step 3 says.
+
+On a trading day, the same steps work with the Download (.csv) file from NSE's option chain page: tell the AI that OI and volume there count contracts, then check the Total row's PCR and the largest OI strike against the page itself. A screenshot is riskier than a file, because the AI has to read the digits off an image.
 
 **Connecting a tool** fetches the chain for you, and each route leaves its own gap. Kite MCP's tools reference says chain formation "makes no live quote calls", so the AI needs a second request for prices and OI, and the reference lists no PCR or max pain calculation, so the AI does that maths itself; our [Kite MCP guide](/guides/zerodha-kite-mcp) covers its setup. Dhan MCP returns option chains with its paid Data API, as our [Dhan MCP guide](/guides/dhan-mcp-explained) explains. And NSE's MCP, launched for Claude and ChatGPT with no API key, serves end-of-day and near-live cash-market data: we asked both of its servers for their tool lists on 5 December 2026, and none of the 43 tools returns option contracts, open interest or the option chain.
 

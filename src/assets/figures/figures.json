@@ -123,7 +123,7 @@
     "hash": "4c4c04b949b5",
     "n": 4,
     "title": "Four ways to get an option chain to your AI, checked 5 Dec 2026",
-    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
+    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
     "alt": "Figure 4: Four ways to get an option chain to your AI, checked 5 Dec 2026. 4 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest.",
     "page": "/guides/option-chain-analysis"
   },

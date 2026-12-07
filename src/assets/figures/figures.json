@@ -1,4 +1,36 @@
 {
+  "change-in-oi-ai-routes": {
+    "hash": "18cac598f9f6",
+    "n": 4,
+    "title": "Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
+    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026.",
+    "alt": "Figure 4: Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 4 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-method": {
+    "hash": "40b89a18b7a6",
+    "n": 1,
+    "title": "Labelling one contract's day in five steps",
+    "caption": "Our method, using the columns of NSE's F&O results file and its Change in Open Interest page as read on 7 Dec 2026.",
+    "alt": "Figure 1: Labelling one contract's day in five steps. 5 steps. 1. Fix the contract and the day. One future, one expiry, such as the Nifty December future on 4 December. 2. Take the price change. Today's price minus the previous close, and note which price you used. 3. Take the change in OI. In one unit, contracts or units, from the same time as the price. 4. Read the grid. Price and OI up, down or flat give the label. 5. Weigh the size. A change of a few contracts, or a few paise, can flip a label. Result: You know what happened to price and positions since the last close, not who traded or what comes next.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-two-closes": {
+    "hash": "4807847a18a3",
+    "n": 2,
+    "title": "The Bank Nifty December future at two closes",
+    "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 7 Dec 2026: open interest in units divided by the lot size of 30.",
+    "alt": "Figure 2: The Bank Nifty December future at two closes. Two columns. 3 Dec 2026 close (Price ₹63,563.20): OI: 49,431 contracts. Lot size: 30. 4 Dec 2026 close (Price ₹64,606.60): OI: 59,915 contracts. Change in OI: +10,484 contracts, +21.21%. Price change: +₹1,043.40, +1.64%. Label: long build-up.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-two-prices": {
+    "hash": "3a81849502a0",
+    "n": 3,
+    "title": "One future, two prices: CDSL's December future on 4 Dec 2026",
+    "caption": "From NSE's F&O results file for 4 Dec 2026, read 7 Dec 2026; the closing price rule from NSE's settlement price page, read 7 Dec 2026.",
+    "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
+    "page": "/guides/change-in-open-interest"
+  },
   "dhan-free-vs-data-api": {
     "hash": "5fc360268445",
     "n": 1,

@@ -203,7 +203,7 @@
     "hash": "2722b9f1edb6",
     "n": 3,
     "title": "Four ways to get Nifty OI through the day, checked 7 Dec 2026",
-    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and DhanHQ's docs, all read 7 Dec 2026; Kite MCP's cost from its FAQ, read 4 Dec 2026.",
+    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, and DhanHQ's docs, all read 7 Dec 2026.",
     "alt": "Figure 3: Four ways to get Nifty OI through the day, checked 7 Dec 2026. 4 tiles. NSE's option chain: Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps. Kite: OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account. Dhan's Data APIs: Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month. NSE's own MCP: Free, but cash market only: no option contracts and no open interest.",
     "page": "/guides/nifty-open-interest-chart"
   },

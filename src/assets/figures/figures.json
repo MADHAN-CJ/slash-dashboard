@@ -32,11 +32,11 @@
     "page": "/guides/change-in-open-interest"
   },
   "day-job-alert-vs-gtt": {
-    "hash": "ba639dded188",
+    "hash": "44b63a45caf8",
     "n": 4,
     "title": "A Kite alert and a GTT, set at the same level",
-    "caption": "From Zerodha's support pages on Kite alerts, GTTs and GTTs for F&O contracts, read 7 Dec 2026.",
-    "alt": "Figure 4: A Kite alert and a GTT, set at the same level. Two columns. Kite alert (Tells you): Checks the last price, OI or volume you chose. Sends a notification in Kite and an email. Is disabled once it fires. May not trigger if the tick isn't captured. GTT (Acts for you): Checks the last traded price against your trigger. Places a limit order, or a market order with protection. Deactivates once the order is placed, filled or not. Expires with the F&O contract.",
+    "caption": "From Zerodha's support pages on Kite alerts, GTTs, GTTs that don't trigger and GTT validity, read 7 Dec 2026.",
+    "alt": "Figure 4: A Kite alert and a GTT, set at the same level. Two columns. Kite alert (Tells you): Checks the last price, OI or volume you chose. Sends a notification in Kite and an email. Is disabled once it fires. Can miss a tick Zerodha's system doesn't capture. GTT (Acts for you): Checks the last traded price against your trigger. Places a limit order, or a market order with protection. Can miss a tick too, then waits for the price to return. Is spent once its order is placed, filled or not.",
     "page": "/guides/options-trading-day-job"
   },
   "day-job-put-two-closes": {
@@ -48,11 +48,11 @@
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-routes": {
-    "hash": "b5a4f59fdfbd",
+    "hash": "aa9b087b5b2c",
     "n": 3,
     "title": "Four ways to have a position watched, checked 7 Dec 2026",
     "caption": "From Zerodha's alerts, GTT and stop-loss pages, TradingView's pricing, alerts and data coverage pages, OpenAI's scheduled tasks page and Anthropic's Claude Cowork page, all read 7 Dec 2026.",
-    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. Can miss a tick. GTT or stop-loss order: Free to set. Places an order on the exchange when the last price reaches the trigger. The order may not fill. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Paid plans: hourly at most; ChatGPT's free plan: daily. Push, email or results to review. No exchange feed of its own.",
+    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. Can miss a tick. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger; a GTT can miss a tick. The order may not fill. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-steps": {

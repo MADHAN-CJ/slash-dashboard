@@ -1,0 +1,29 @@
+# Scheduled publishing (.claude/rules/content-model.md): an article goes live on its publishedAt date.
+# Every morning at 06:00 IST this asks Netlify for a fresh production build of main, so articles whose date has
+# come appear without a merge that day. The build itself decides what is released (src/lib/release.ts).
+# Needs the repository secret NETLIFY_BUILD_HOOK: a Netlify build hook for the main branch.
+name: Scheduled publish
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 00:30 UTC = 06:00 IST, every day
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    name: Rebuild production on Netlify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::The NETLIFY_BUILD_HOOK secret is not set. Create a build hook for main in Netlify and add it under Settings, Secrets and variables, Actions."
+            exit 1
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
+          echo "Netlify build requested for $(TZ=Asia/Kolkata date +%F)."

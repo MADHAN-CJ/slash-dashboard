@@ -7,7 +7,7 @@ paths:
   - "public/**"
 ---
 
-# Design system: how /markets looks and how pages are built
+# Design system: how slash.markets looks and how pages are built
 
 ## Sources of truth, in order
 
@@ -16,9 +16,18 @@ paths:
 3. **`BRAND_GUIDELINES.md`** for typography, colour, components, imagery, motion and voice.
    - **Caveat:** its "Where to edit" table and several components (watch alerts, setup tabs, FAQ footer, floating nav, dithered videos) describe the previous homepage. Those files now sit in `design/legacy-v1/` and are not deployed.
    - Where the guide and the live homepage disagree, the homepage wins.
+   - **Naming beats both.** CLAUDE.md hard rule 1 overrides the guide's "Identity and inline /markets" section and the homepage's inline badge: text always says slash.markets.
    - Sunny updates the guide in Phase 4.
 
-Preserve the style. Do not introduce a dashboard look, a dark terminal theme, a blue or purple SaaS gradient, stock photos of trading desks, or a grid of identical feature cards.
+Preserve the style. Do not introduce a dashboard look, a dark terminal theme, a blue or purple SaaS gradient, stock photos of trading desks, or a grid of identical feature cards. The one exception is the v2 look below.
+
+## The v2 look: the whole site, from 4 Dec 2026
+
+- **Decision.** The user decided on 4 Dec 2026 that the whole site moves to the v2 dark look of the app and the homepage (since 1 Dec): articles first, then hubs, legal pages and `/404` the same day. Sunny reviews it on the preview (questionnaire q10). The light tokens below stay as the opt-out.
+- **How.** `Base.astro` uses `theme="v2"` by default; `theme="light"` keeps the old look for a page that needs it (none does today). `src/styles/theme-v2.css` sets `html[data-theme="v2"]` and remaps the light token names (`--ink`, `--head`, `--muted`, `--line`, `--soft`, `--warm`, `--yellow` and the three font variables) to v2's values, so the templates' CSS works in both looks.
+- **Values.** Every colour and font comes from `public/home/tokens.css` and `public/home/home.css`: Timeless Sans for text, Source Serif 4 for headings, the system monospace for code. Never invent new ones there either.
+- **Code blocks.** Shiki writes both colour sets: `github-light` inline and `github-dark` as `--shiki-dark` (`astro.config.mjs`), so code suits either look.
+- **Review.** Sunny reviews the v2 article template, and the figures built in it, on the deploy preview.
 
 ## Tokens (from the homepage `:root`)
 
@@ -35,7 +44,7 @@ Preserve the style. Do not introduce a dashboard look, a dark terminal theme, a 
 | `--yellow-ink` | `#c9a514` | lines drawn on charts |
 | `--up` / `--down` | `#3f8f6b` / `#cf5a4b` | chart candles only |
 
-New pages read these from `src/styles/tokens.css`, which you create in Phase 3 by lifting them out of the homepage. Never invent new colours. Pastels belong to imagery and existing feature surfaces, never body text.
+New pages read these from `src/styles/tokens.css`, lifted unchanged from the homepage in Phase 2 (`Base.astro` imports it). Never invent new colours. Pastels belong to imagery and existing feature surfaces, never body text.
 
 ## Type
 
@@ -61,7 +70,7 @@ New pages read these from `src/styles/tokens.css`, which you create in Phase 3 b
 ## Components to reuse
 
 - **Primary button.** `.button`: a pill (`border-radius: 999px`), dark fill, Onest 16px/400, with the Tabler arrow-up-right icon. One main action per section.
-- **Inline /markets badge.** Use it in descriptive prose only: `<span class="markets-wordmark markets-label"><span class="markets-slash">/</span>markets</span>`. On pages ported from the homepage, the slash uses the `.sl` mask.
+- **The word mark is visual only.** "/markets" appears only as the logo and in images (`public/assets/icons/`). Never set it as text in prose, headings, buttons or alt text. Write slash.markets as plain text instead (CLAUDE.md, hard rule 1). The rename removed the homepage's inline badge from all copy. The CSS slash (`.sl`) now appears only in the nav logo, whose accessible name is "slash.markets". Don't use it anywhere else.
 - **Glass surfaces:** 74% fill, `backdrop-filter: blur(8px) saturate(1.1)`, a subtle full border. Never a coloured side border.
 - **Corners:**
   - buttons and pills fully rounded;
@@ -69,9 +78,10 @@ New pages read these from `src/styles/tokens.css`, which you create in Phase 3 b
   - chat and chart cards about 14px;
   - terminals square.
 - **Icons:** Tabler for interface icons. Brand marks come from `public/assets/icons/`. No emoji, no hand-drawn substitutes.
-- **Prompt and output blocks:**
-  - `pre[data-language="prompt"]` is styled like the yellow user bubble;
+- **Prompt and output blocks** (built in `src/layouts/Article.astro`):
+  - `pre[data-language="prompt"]` is styled like the yellow user bubble, with the asymmetric corner;
   - `pre[data-language="output"]` sits on the warm surface;
+  - both wrap, while code and setup blocks scroll sideways inside themselves;
   - the date caption sits below.
   - Set Shiki to a light theme (`markdown.shikiConfig.theme: "github-light"`) so code blocks match the light brand.
 
@@ -100,6 +110,18 @@ New pages read these from `src/styles/tokens.css`, which you create in Phase 3 b
   - lazy-loaded below the fold;
   - descriptive file names and alt text.
 - **Legacy images.** Homepage images stay in `public/assets/` at their current paths until the new Home lands.
+- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as Prefer's own guides do (decided 4 Dec 2026).
+  - `npm run figures` (`scripts/images/figures.mjs`) captures each one at 2x in a 1280 px window and at 390 px for phones. The page shows WebP through `<picture>`, with the phone image below 560 px.
+  - Every word stays on the page as alt text and a visually hidden copy, and the caption stays live text.
+  - Keep each PNG under 200 KB.
+  - Figure text is plain, and browsers break lines after hyphens, so a command flag in a figure uses non-breaking hyphens (U+2011). Code blocks keep normal ones.
+- **Screenshots** of other products (`<Screenshot>`):
+  - PNG in `src/assets/guides/<slug>/`, shown as WebP at up to 672 px.
+  - Crop to what matters, and cover personal data with a solid box, never a blur. No account data at all.
+  - Put the app, the plan, the date and the time in the caption.
+- **Share cards.** `npm run og` (`scripts/images/og.mjs`) draws each article's 1200 by 630 card in the v2 look.
+  - It writes "slash.markets" as text: the logo mark is drawn for light backgrounds.
+  - It shows no date, because shared cards are cached.
 - **Art direction:** soft pastel surfaces, organic curves, gentle light, quiet text areas. Reuse approved WebP assets rather than generating new art.
 
 ## Every visual change is checked

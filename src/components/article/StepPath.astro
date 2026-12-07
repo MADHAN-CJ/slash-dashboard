@@ -1,0 +1,46 @@
+---
+// Steps as a numbered path: each step is a card with a short label and an optional note, joined
+// down the left by a line, with an optional outcome at the end. Vertical at every width, so it
+// reads the same at 320 px. Use it to summarise a setup flow next to the full written steps.
+import Figure from "./Figure.astro";
+interface Step {
+  label: string;
+  note?: string;
+}
+interface Props {
+  n: number;
+  title: string;
+  caption: string;
+  id?: string;
+  steps: Step[];
+  outcome?: string;
+}
+const { n, title, caption, id, steps, outcome } = Astro.props;
+// Every word the drawing shows, as sentences: the image's alt text and its hidden text copy.
+const end = (s: string) => (/[.?!:]$/.test(s) ? s : `${s}.`);
+const alt = [`Figure ${n}: ${end(title)}`, `${steps.length} steps.`, ...steps.map((s, i) => `${i + 1}. ${end(s.label)}${s.note ? ` ${end(s.note)}` : ""}`), ...(outcome ? [`Result: ${end(outcome)}`] : [])].join(" ");
+---
+<Figure n={n} title={title} caption={caption} id={id} alt={alt}>
+  <ol class="path">
+    {steps.map((s, i) => (
+      <li class="step">
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <span class="txt"><span class="label">{s.label}</span>{s.note && <span class="note">{s.note}</span>}</span>
+      </li>
+    ))}
+  </ol>
+  {outcome && <p class="outcome"><span class="outcome-tag">Result</span> {outcome}</p>}
+</Figure>
+
+<style>
+  .path { list-style: none; margin: 0; padding: 0; }
+  .step { position: relative; display: flex; gap: 12px; padding-bottom: 14px; }
+  .step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 1px; background: var(--line); }
+  .num { flex: none; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 50%; background: var(--warm); font: 500 13px/1 var(--font-sans); color: var(--head); }
+  .txt { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; min-width: 0; }
+  .label { font-weight: 500; color: var(--head); line-height: 1.45; }
+  .note { font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  .outcome { margin: 2px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); font-size: 15px; line-height: 1.5; color: var(--head); }
+  /* Not ".tag": theme-v2.css darkens every .tag for the hubs' peach Draft tag, which hid this label. */
+  .outcome-tag { margin-right: 6px; font: 500 12px/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+</style>

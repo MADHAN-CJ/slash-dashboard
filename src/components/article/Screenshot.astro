@@ -1,0 +1,30 @@
+---
+// A real screen, cropped to what matters, with nothing that identifies a person or an account in it
+// (compliance.md, "Examples, screenshots and people"). The alt text says what the screen shows; the
+// caption says where and when it was taken. astro:assets serves it as WebP with its width and height.
+// Usage in .mdx (import the image in the entry):
+//   import k5 from "../../assets/guides/zerodha-kite-mcp/k5-which-tools.png";
+//   <Screenshot src={k5} alt="..." caption="Claude, 4 Dec 2026." />
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  id?: string;
+}
+const { src, alt, caption, id } = Astro.props;
+// Captures are taken at about 1.2x, so they display a little smaller than their pixel size and stay sharp.
+const width = Math.min(672, Math.round(src.width / 1.2));
+---
+<figure class="shot" id={id}>
+  <Image src={src} alt={alt} width={width} widths={[Math.min(src.width, 400), src.width]} sizes={`(max-width: 720px) 100vw, ${width}px`} format="webp" quality={88} loading="lazy" decoding="async" />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .shot { margin: 28px 0; }
+  .shot :global(img) { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+</style>

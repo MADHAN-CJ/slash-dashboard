@@ -2,7 +2,17 @@
 
 **Goal.** By Friday 18 December 2026, slash.markets runs on Astro with all 19 pages live, compliance sign-off recorded on each. Articles flow in as Markdown pull requests from week 2. Every rule in `CLAUDE.md` is checked by the build.
 
-Last updated 25 Nov 2026. Update the page tracker and the open items as work lands.
+Last updated 5 Dec 2026. Update the page tracker and the open items as work lands.
+
+**Status (5 Dec 2026), Month 1 articles:**
+- **Launch batch of 16:** 7 are drafted and pass both content reviews: guides #1 and #2, rules pages #27 to #30 (`nifty-expiry-day`, `sensex-expiry-day`, `mcx-trading-hours`, `nifty-lot-size`), and explainer #21 (`option-chain-analysis`). All are `draft: true` with `publishedAt` set, waiting for Sahil's sign-off. They are on branch `month-1-articles`, built on `articles-kite-dhan` (PR #5).
+- **Still to write (9):** explainers #23, #22 (or #24 if the app lacks participant-wise OI data) and #26 on the explainer template; prompt-led guides #19 (the pilot), #18 and #12; guides #8, #9 and #6 on the guide template.
+- **Before launch:** PRs #2 to #5 merge; NSE's, BSE's and MCX's 2027 holiday lists go into the rules pages; every fact is re-checked on release day and both reviews run again.
+
+**Status (28 Nov 2026):**
+- **Phase 0 and Phase 1:** merged on 25 Nov in PR #1 (`569ec76`). `npm run check`, `npm run test` and `npm run build` pass locally.
+- **Production:** still serves the old static site. Checked 28 Nov: `/README.md` and `/BRAND_GUIDELINES.md` return 200, while `/sitemap.xml`, `/llms.txt` and `/og/default.jpg` return 404. Madhan to check the Netlify production deploy of `main`.
+- **Phase 2:** built on 28 Nov on branch `article-system`, in one pull request that depends on PR #2. It holds all eight collections (routes for the four article collections; `useCases`, `worksWith` and `faqs` get theirs in Phase 3), the Article and Hub templates, RSS, `<Fact>`, the commands and the second set of gates. The four hubs and Prefer's temporary `/disclaimer` are `draft`, with their SEO fields and intros from Prefer (28 Nov). Sahil's sign-off on `/guides` and `/disclaimer` was relayed by Prefer on 28 Nov; both go live with the rename PR. Before articles #1 and #2 can go live: the rename PR merges with Sahil's sign-off on the renamed copy, and production deploys `main`.
 
 ## Decided (25 Nov 2026)
 
@@ -17,6 +27,38 @@ Last updated 25 Nov 2026. Update the page tracker and the open items as work lan
 | Analytics | Google Analytics 4 from day 1, production only |
 | Governance | `CLAUDE.md` governs; `AGENTS.md` is a symlink to it |
 | Merging | Prefer or Madhan merge pull requests after review and sign-off. Netlify deploys `main` |
+
+## Decided (28 Nov 2026)
+
+| Topic | Decision |
+|---|---|
+| Phase 2 | Prefer builds all of Phase 2 on a branch and opens one pull request |
+| Byline | Raunaq Vaisoha (Co-founder and CEO) is the named author, starting with articles #1 and #2. His `authors.json` entry carries his LinkedIn profile in `sameAs` |
+| Disclaimer | Prefer drafts a temporary `/disclaimer` from what slash.markets does today: the homepage's "Important information" block and `.claude/rules/compliance.md`. Sahil edits it and signs off before it goes live. His final text replaces it |
+| Competitors in articles | Kite MCP and Dhan MCP may be named. Sahil's sign-off on each page records it. Other competitors still need approval |
+
+## Decided (4 Dec 2026)
+
+Prefer benchmarked articles #1 and #2 against its own 17 guides and made these decisions.
+
+| Topic | Decision |
+|---|---|
+| Guide template | Article #1 (Zerodha Kite MCP) is the reference guide. It was frozen at `d8dc412` after both content reviews passed. `content-model.md` ("The guide template") and `/new-guide` describe it. #2 (Dhan MCP) was brought up to it and passes both reviews (`fbc5232`, last fixes `87628cd`). It is written from Dhan's pages, since nobody connected Dhan MCP. Both stay drafts until Sahil signs off |
+| Answer box | Prefer's set: a short-answer box headed by the first `peopleAlsoAsk` question, a "People also ask" list near the end, and one pull quote |
+| Figures | Drawn in HTML and served as images: desktop and phone PNGs, WebP on the page, full alt text, a hidden text copy and an ImageObject each. Setup guides get no data charts |
+| Share cards | Each article gets its own 1200 by 630 card from `npm run og`, ahead of Phase 4. Core pages keep the default |
+| Content review | Two reviews against Prefer's rubric before sign-off; both must pass (`quality-gates.md`) |
+| Product facts | New `facts.json` keys, seen in the app on 3 and 4 Dec: `alerts`, `kite`, `analytics` and `agent`. Prefer confirmed them for the team |
+| Look | The whole site moves to the v2 dark look (`design-system.md`) |
+
+## Decided (5 Dec 2026)
+
+| Topic | Decision |
+|---|---|
+| Release plan | Month 1's 30 articles go out in two batches: 16 together (#1, #2 and 14 more), then 2 every other day. The order is in the 90-day plan's article list |
+| Rules template | Rules page #27 (`nifty-expiry-day`) passed both content reviews and was frozen at `2df90be` (template recorded in `abfbf98`): `content-model.md` ("The rules template") and `/new-rules`. #28 to #30 follow it and pass both reviews |
+| Explainer template | Explainer #21 (`option-chain-analysis`) passed both content reviews in four rounds and was frozen at `55acdc1`: `content-model.md` ("The explainer template"), `/new-guide` (its explainer branch) and a "Readings, not rules" line in `compliance.md` for Sahil. Four tiles now sit two by two in `Tiles` figures |
+| Scheduled publishing | `publishedAt` is the release date. Signed-off articles merge early and go live on their date in India time (`src/lib/release.ts`). A GitHub Actions workflow rebuilds production at 06:00 IST every day through a Netlify build hook (secret `NETLIFY_BUILD_HOOK`, set up by the user). `npm run build:calendar` checks every release date before merging, and CI runs it (`content-model.md`, "Release dates") |
 
 ## Timeline
 
@@ -158,14 +200,14 @@ Branch: `astro-foundation`. One pull request.
 
 - **CI.** Playwright, axe and Lighthouse CI, if not already in. Add the warning baseline ratchet.
 - **Images and icons.**
-  - Per-page social images generated at build time with satori and @resvg/resvg-js. This needs TTF or WOFF copies of Libre Baskerville and Onest (OFL; keep the licences).
+  - Per-page social images. Articles have had their own since 4 Dec (`npm run og` draws them in Chrome; the files are committed). Core pages still need theirs. Either extend that script, or generate them at build time with satori and @resvg/resvg-js, which needs TTF or WOFF copies of the fonts (OFL; keep the licences).
   - PNG favicons, an apple-touch icon, and a 512 px PNG logo for the Organization schema.
 - **Content Security Policy.** Start in report-only mode and allow Google Analytics.
 - **Legacy files.**
   - When the new Home lands, move the homepage onto the shared tokens and components, and remove unused `public/assets` files.
   - Delete `design/legacy-v1/` once Sunny confirms.
   - Sunny updates `BRAND_GUIDELINES.md` (its "Where to edit" table) for the Astro layout.
-- **Later.** Calculators under `/tools`, if the /markets team builds them.
+- **Later.** Calculators under `/tools`, if the slash.markets team builds them.
 
 ## Page tracker
 
@@ -183,14 +225,14 @@ Branch: `astro-foundation`. One pull request.
 | `/security` | | | | | | |
 | `/about` | | | | | | |
 | `/faq` | | | | | | |
-| `/disclaimer` | | | | | | |
-| `/guides` | | | | | | |
-| `/best` | | | | | | |
-| `/rules` | | | | | | |
-| `/compare` | | | | | | |
+| `/disclaimer` | 28 Nov | | Prefer's text (28 Nov) | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
+| `/guides` | 28 Nov | | intro 28 Nov | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
+| `/best` | 28 Nov | | intro and method note 28 Nov | draft (Phase 2) | | |
+| `/rules` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
+| `/compare` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
 | `/use-cases` | | | | | | |
 | `/works-with` | | | | | | |
-| `/privacy`, `/terms` | carried over | carried over | | | | |
+| `/privacy`, `/terms` | carried over | carried over | renamed to slash.markets (rename PR) | | waits for the rename PR | |
 
 ## Open items
 
@@ -206,10 +248,11 @@ Branch: `astro-foundation`. One pull request.
 | Shared template design and content width (1280 or 1360 px) | Sunny | Week 2 |
 | Default social image, 1200 by 630 (the current card is used until then) | Sunny | Week 2 |
 | Claude setup steps for `/works-with/claude` | Anil | Week 2 |
-| Byline policy: founders or "/markets team" | Prefer with Anil and Raunaq | Before the first article goes live |
-| Founders' photos, bios, LinkedIn and X links | Anil, Raunaq | Week 3 |
-| Disclaimer text | Sahil | Week 3 |
-| Approval to name competitors on /compare and /best | Anil, Raunaq, Sahil | Before the first comparison |
+| Rename the name in live copy to slash.markets (homepage, `site.ts`, `facts.json`, `pages.ts` titles, legal pages, `llms.txt`, `og:site_name`) and drop the inline word-mark badge (CLAUDE.md, hard rule 1). Built in the rename PR, stacked on Phase 2 | Sahil signs off the rename PR; Sunny updates `BRAND_GUIDELINES.md` | Before the first new page goes live |
+| Founders' photos, bios, LinkedIn and X links (Raunaq's LinkedIn received 28 Nov) | Anil, Raunaq | Week 3 |
+| Disclaimer: Sahil signed off Prefer's text as it stands (relayed by Prefer, 28 Nov). It goes live with the rename PR. Any later change needs his sign-off again | Sahil | Done |
+| The words "recommendation(s)" in the live homepage and terms copy: rephrased in the rename PR, for Sahil to approve with it | Sahil | With the rename PR |
+| Approval to name competitors other than Kite MCP and Dhan MCP on /compare and /best | Anil, Raunaq, Sahil | Before the first comparison |
 
 ## Starting a session
 

@@ -1,0 +1,471 @@
+---
+title: "Zerodha Kite MCP explained: what it does, how to set it up, its limits"
+seoTitle: "Zerodha Kite MCP: what it does, setup and limits"
+description: "Kite MCP connects Claude, Cursor and other AI apps to your Zerodha account. What it can read, how to set it up, whether it places orders, and its limits."
+answer: "Kite MCP is Zerodha's free, official MCP server. Add https://mcp.kite.trade/mcp to Claude or another AI app and sign in with Kite. Your AI can then read your holdings, positions, margins and live quotes, and, as of 4 Dec 2026, place orders that you approve one at a time."
+keyTakeaways:
+  - "Kite MCP is Zerodha's free, official MCP server at https://mcp.kite.trade/mcp. It works in Claude, Cursor, VS Code and Windsurf, and in ChatGPT where your account has it enabled. It needs no Kite Connect plan."
+  - "When we connected it in Claude on 4 Dec 2026, the hosted server offered nine tools, including orders, GTT and alerts, though Zerodha's support article still said read-only."
+  - "Each regular order waits for your approval in a form or on Kite's page. GTT and alert changes skip that check, so block those tools if you only want to read."
+  - "You sign in on Kite's own page, so your password and TOTP never reach the AI app. Everything the tools return does go to your AI provider."
+  - "It computes no PCR, max pain or Greeks, and between your messages only the Kite alerts and GTTs it sets keep watching. Its login ends at 6 AM each day."
+peopleAlsoAsk:
+  - "What is Zerodha Kite MCP?"
+  - "Can Kite MCP place orders?"
+  - "What is the URL for the Zerodha Kite MCP server?"
+  - "Is Kite MCP free?"
+  - "Is it safe to connect your Zerodha account to an AI?"
+publishedAt: 2026-12-07
+author: raunaq
+group: connect-your-ai
+checkedOn: 2026-12-04
+sources:
+  - name: "Zerodha: Kite MCP product page"
+    url: "https://zerodha.com/products/mcp/"
+    note: "read-only access and the apps it names; read 28 Nov and 4 Dec 2026"
+  - name: "Zerodha Support: Connect Zerodha to an AI assistant"
+    url: "https://support.zerodha.com/category/trading-and-markets/general-kite/others-kite/articles/connect-zerodha-ai-assistant"
+    note: "read-only except GTT, and the mobile setup; modified 4 Nov 2026, read 28 Nov and 4 Dec 2026"
+  - name: "Kite MCP docs: FAQ"
+    url: "https://mcp.kite.trade/reference/faq/"
+    note: "free, maintained by Zerodha, session length, what the approval step covers; read 28 Nov 2026"
+  - name: "Kite MCP docs: Order approvals"
+    url: "https://mcp.kite.trade/reference/order-approvals/"
+    note: "how approved orders work, and that GTT and alerts sit outside the approval step; read 28 Nov and 4 Dec 2026"
+  - name: "Kite MCP docs: Tools"
+    url: "https://mcp.kite.trade/reference/tools/"
+    note: "the nine tools, their modes and the option chain; read 28 Nov 2026"
+  - name: "Kite MCP docs: Examples"
+    url: "https://mcp.kite.trade/reference/examples/"
+    note: "no Greeks, quotes are snapshots, servers may exclude transaction tools; read 28 Nov 2026"
+  - name: "Kite MCP docs: Clients"
+    url: "https://mcp.kite.trade/clients/claude-web/"
+    note: "setup pages for 12 clients, among them Claude, ChatGPT, Cursor, VS Code and Windsurf, each with the same test prompt; read 28 Nov 2026"
+  - name: "Kite MCP docs: Claude Code"
+    url: "https://mcp.kite.trade/clients/claude-code/"
+    note: "the claude mcp add command, --scope user and the /mcp sign-in; read 28 Nov 2026"
+  - name: "Kite MCP docs: ChatGPT"
+    url: "https://mcp.kite.trade/clients/chatgpt/"
+    note: "the ChatGPT steps, and custom connections enabled for your account or workspace; read 28 Nov 2026"
+  - name: "GitHub: zerodha/kite-mcp-server"
+    url: "https://github.com/zerodha/kite-mcp-server"
+    note: "MIT licence, releases, self-hosting, Kite view, and the README lines on tool availability and EXCLUDED_TOOLS; read 28 Nov and 4 Dec 2026"
+  - name: "Kite Connect docs: User and session"
+    url: "https://kite.trade/docs/connect/v3/user/"
+    note: "access tokens expire at 6 AM the next day; read 28 Nov 2026"
+  - name: "Zerodha: Kite Connect pricing"
+    url: "https://zerodha.com/products/api/"
+    note: "the free Personal plan, the ₹500 Connect plan with historical candles and live streaming, and the developer console at developers.kite.trade; read 28 Nov and 4 Dec 2026"
+  - name: "Kite Connect forum: fee revised from ₹2,000 to ₹500"
+    url: "https://kite.trade/forum/discussion/15015/revising-kite-connect-fees-from-2000-to-500-per-month"
+    note: "the May 2025 price cut; read 28 Nov 2026"
+  - name: "Zerodha Support: Static IP for API orders"
+    url: "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/static-ip"
+    note: "static IP rule for API orders from 1 Apr 2026, and how to whitelist an IP; read 28 Nov and 4 Dec 2026"
+  - name: "Z-Connect: Kite MCP launch post"
+    url: "https://zerodha.com/z-connect/featured/connect-your-zerodha-account-to-ai-assistants-with-kite-mcp"
+    note: "launched 20 May 2025; read 28 Nov 2026"
+  - name: "Anthropic: custom connectors using remote MCP"
+    url: "https://support.claude.com/en/articles/11175166"
+    note: "which Claude plans can add custom connectors, and the Allow always advice; updated 24 Nov 2026, read 28 Nov 2026"
+  - name: "Anthropic: use connectors to extend Claude's capabilities"
+    url: "https://support.claude.com/en/articles/11176164"
+    note: "adding connectors on mobile is in beta, and connectors sync to the phone apps; updated 24 Nov 2026, read 28 Nov 2026"
+  - name: "Claude Code docs: Configure permissions"
+    url: "https://code.claude.com/docs/en/permissions"
+    note: "rules for MCP tools, such as mcp__puppeteer__* for every tool of one server; read 4 Dec 2026"
+  - name: "VS Code docs: tools in chat"
+    url: "https://code.visualstudio.com/docs/agents/run/tools"
+    note: "turning off single MCP tools under Chat: Open Customizations, then Tools; page dated 2 Dec 2026, read 4 Dec 2026"
+  - name: "Analytics Vidhya: Zerodha MCP guide (June 2025)"
+    url: "https://www.analyticsvidhya.com/blog/2025/06/zerodha-mcp/"
+    note: "still gave the dead /sse address on 28 Nov and 4 Dec 2026"
+  - name: "OneTradeJournal: Zerodha Kite MCP guide"
+    url: "https://onetradejournal.com/ai-trading/zerodha-kite-mcp"
+    note: "gave /sse on 28 Nov 2026; on 4 Dec 2026 it led with /mcp and noted that the README also lists /sse"
+faqs:
+  - q: "How do I add my Zerodha MCP to Claude?"
+    a: "Add a custom connector with the URL https://mcp.kite.trade/mcp, then sign in with Kite. In Claude's apps from December 2026, connectors sit under Plugins, and on Team and Enterprise plans an Owner or Primary Owner adds the connector in Admin settings for the whole organization. Kite then shows a consent page listing what Claude can reach, followed by Zerodha's own login, where you type your password and TOTP."
+  - q: "What is the URL for the Zerodha Kite MCP server?"
+    a: "It's https://mcp.kite.trade/mcp, the same in every AI app. Older guides give https://mcp.kite.trade/sse, which returned 404 when we checked on 28 November and again on 4 December 2026, while /mcp answered 401 until we signed in, as it should. Analytics Vidhya's June 2025 guide still gave /sse on 4 December, so check the address in any guide you follow."
+  - q: "How do I connect my Zerodha account to AI?"
+    a: "Add Zerodha's official Kite MCP server to an AI app that supports MCP, such as Claude, ChatGPT, Cursor or VS Code, then sign in with Kite when the app asks. The hosted server needs no Kite Connect subscription, API key or API secret, only a Zerodha account with Kite. Before the login, a consent page on mcp.kite.trade lists what the app will be able to reach."
+  - q: "Is Kite MCP free?"
+    a: "Yes. The hosted Kite MCP server is free and needs only a Zerodha account with Kite. Kite Connect, Zerodha's developer API, is a separate product: its Personal plan is free, and its Connect plan costs ₹500 a month per app, down from ₹2,000 before May 2025. You need a Kite Connect API key only if you run the open-source server yourself."
+  - q: "Can Kite MCP place orders on my account?"
+    a: "Yes, after you approve each one. When we connected it on 4 December 2026, the hosted server offered an orders tool, and its consent page said order requests need your approval in a form or a browser, unless you allow orders without asking. GTT and alert changes skip that check. Zerodha's support article still said read-only except GTT that day, so trust your own tool list."
+  - q: "How long does a Kite MCP login last?"
+    a: "Until 6 AM the next day. Zerodha's Kite MCP FAQ says a session lasts up to seven days, but Kite access tokens expire every morning for regulatory reasons. When we connected on 4 December 2026, Claude read Kite MCP's session status and said the login lasted until the next morning. If it stops answering one morning, ask your AI to connect Kite MCP again."
+  - q: "Does Kite MCP work with ChatGPT?"
+    a: "Zerodha's docs have a ChatGPT setup page, which says ChatGPT can connect when the feature is enabled for your account and that custom connections must be switched on for your account or workspace. Zerodha's product page still named only Claude, Cursor, VS Code and Windsurf on 4 December 2026. The address is the same, https://mcp.kite.trade/mcp, and the sign-in runs through Kite's page. We haven't tested it in ChatGPT ourselves."
+  - q: "Can Kite MCP show the Nifty option chain with OI?"
+    a: "Partly, going by the tool's own description; we didn't run an option chain query ourselves. Its market tool lists the contracts for an expiry by strike and tells the AI to fetch quotes separately, so prices and open interest need a second call. It computes no PCR, max pain or Greeks, so your AI has to work those out. Its Kite view tool can also open an option chain screen, in apps that show interactive views."
+draft: false
+signoff: { by: "Prefer", on: 2026-12-07 }
+---
+
+import addConnector from "../../assets/guides/zerodha-kite-mcp/kite-mcp-add-connector.png";
+import consentPage from "../../assets/guides/zerodha-kite-mcp/kite-mcp-consent-page.png";
+import toolsAnswer from "../../assets/guides/zerodha-kite-mcp/kite-mcp-tools-answer.png";
+import toolPermissions from "../../assets/guides/zerodha-kite-mcp/kite-mcp-tool-permissions.png";
+
+**Kite MCP is Zerodha's free, official MCP server: add `https://mcp.kite.trade/mcp` to your AI app, sign in on Kite's page, and your AI can read your account and Kite's market data, and place orders that you approve.** This guide is for Zerodha traders, and it covers what the server can read, how to add it in each app, how its orders work, and where it stops. We read Zerodha's pages on 28 November 2026, read the key ones again on 4 December, and that day connected the server in Claude ourselves. We build slash.markets, a web app where an AI agent answers market questions using your Kite login for live data; the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
+
+## What is Zerodha Kite MCP?
+
+**Kite MCP is Zerodha's official server for MCP, the Model Context Protocol.** MCP is the standard Claude, ChatGPT, Cursor and VS Code use to call outside tools mid-conversation. With it connected, a question like "How much margin do I have free?" makes your AI call Kite and answer from your account, not from its training data.
+
+Zerodha builds it and runs it. The Kite MCP FAQ says it is "developed and maintained by Zerodha", which announced it on its Z-Connect blog on 20 May 2025. The server lives at `https://mcp.kite.trade/mcp`, so there's nothing to install for Claude on the web; on 4 December 2026 the address answered `401` until we signed in. It's free, and it needs only a Zerodha account with Kite, not Kite Connect, Zerodha's developer API.
+
+The code is public on GitHub as `zerodha/kite-mcp-server`, under the MIT licence. The stable release is v0.3.2, from 10 July 2026, and the v0.4 line is in pre-release: v0.4.0-dev37 came out on 19 November 2026. The hosted server already offered the v0.4 tools when we connected it.
+
+## What can Kite MCP do?
+
+**On 4 December 2026, Zerodha's hosted server offered nine tools, which we group into eight.** Zerodha's README warns that "Tool availability depends on the deployment", so we connected it to check rather than rely on the docs. Zerodha's tools reference says seven of them take a `mode` that picks the action.
+
+| Group | Tools and modes | Ask it | Notes |
+|---|---|---|---|
+| Your account | `portfolio` (profile, margins, holdings, positions) and `mutual_funds` (Coin holdings) | "List my holdings with today's change, and tell me how much margin is free." | The profile includes your name, email and Zerodha user ID, so check a chat before you share it |
+| Market data | `market` (quote, ltp, ohlc, search) | "What are the last traded prices of RELIANCE and INFY?" | A quote covers OHLC, volume, depth and OI for up to 500 instruments |
+| Historical candles | `market` (historical) | "Give me 15-minute candles for the NIFTY current-month future for last week, with OI." | Intervals run from `minute` to `day`; OI is off unless you ask for it |
+| Option chain | `market` (option_chain) | "List the NIFTY option contracts for the next weekly expiry, then quote the five strikes nearest the money." | The tool's description says to "fetch quotes separately", so prices and OI need a second call |
+| Orders | `orders` (list, history, trades, place, modify, cancel) | "Show my open orders." | Placing, changing or cancelling an order waits for your approval. See the orders section |
+| GTTs and alerts | `gtt` (single-leg or two-leg OCO GTTs) and `alerts` (Kite price alerts, including ATO alerts that place an order when they trigger) | "List my active GTTs and price alerts." | Kite watches these between your messages |
+| Kite view | `open_kite_view` | "Show my holdings as a treemap in Kite view." | View-only screens: a holdings treemap, positions P&L, the order book, the option chain and charts. Zerodha's README says they depend on your app's support for interactive views; we didn't test them |
+| Session and help | `session` (status, logout) and `help` | "Am I still logged in to Kite MCP?" | There's no login tool: you sign in on Kite's own page |
+
+<Screenshot
+  src={toolsAnswer}
+  alt="Claude's answer to 'Which Kite MCP tools can you use?': portfolio (profile, funds and margins, holdings, positions), market (quotes, LTP, OHLC, depth, candles with OI, instrument search, option chains), orders (place, modify or cancel after approval through a form or a browser link), gtt (single or OCO), alerts (price alerts, including ATO alerts that place an order when they trigger), mutual_funds (Coin holdings), open_kite_view (view-only screens such as a holdings treemap, positions P&L, order book, option chain and charts) and session, plus a help tool. It warns that GTT and ATO alert changes don't need approval."
+  caption="Claude on the web, connected to Kite MCP in a Team workspace, 4 Dec 2026 at about 19:33 IST. We cropped one closing line that came from Claude's memory of earlier chats."
+/>
+
+Two separate checks apply. Claude decides whether to ask before it uses a tool, from the tool's setting and the chat's permission mode; Kite then asks you to approve each order. Our chat ran in Claude's Auto permission mode. The session tool, which Claude lists under "Other tools" rather than read-only, asked first. The read-only market tool, still on its default Needs approval setting, answered this without a prompt:
+
+```prompt
+What is the last traded price of NIFTY 50?
+```
+
+```output
+NIFTY 50's last traded price is 25,698.90.
+
+The market closed at 3:30 PM, so this should be today's closing level. Kite didn't send a timestamp with the price.
+```
+
+Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the market closed.
+
+## How do I add Kite MCP to Claude?
+
+**Add it as a custom connector with the URL `https://mcp.kite.trade/mcp`, then sign in on Kite's page.** Claude's December 2026 apps file connectors under Plugins: "Connectors and skills are now plugins", the app said when we connected on 4 December.
+
+<StepPath
+  id="kite-setup-steps"
+  n={1}
+  title="Connecting Kite MCP to Claude"
+  steps={[
+    { label: "Add a custom connector", note: "In Claude's settings, under Connectors or, from December 2026, Plugins." },
+    { label: "Enter the server URL", note: "https://mcp.kite.trade/mcp. Claude names it and detects the sign-in." },
+    { label: "Allow access on Kite's consent page", note: "It lists what the app can reach, on mcp.kite.trade." },
+    { label: "Sign in on Zerodha's page", note: "Or just authorize, if your browser is already logged in to Kite." },
+    { label: "Check the tools", note: "Ask: Which Kite MCP tools can you use?" },
+  ]}
+  outcome="Your AI reads your Zerodha account and Kite's market data when you ask."
+  caption="From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans."
+/>
+
+### Claude on the web and desktop
+
+What we clicked on 4 December 2026, in a Claude Team workspace on the web:
+
+1. **Open Admin settings, then Connectors, then Add custom connector.** On Team plans only Owners and Primary Owners can do this; Enterprise plans can also allow a custom role. The connector then appears for everyone in the organization.
+2. **Enter the server URL** `https://mcp.kite.trade/mcp` and click Continue. Claude filled in the name Kite MCP and detected OAuth as the sign-in method.
+3. **Add the connector,** then open its Tool permissions tab and click Connect. Each member connects their own Kite account this way.
+4. **Allow access on Kite MCP's consent page,** then approve on Zerodha's page.
+
+On Free, Pro and Max plans you add the connector yourself, in Claude's settings under Connectors or, in the December 2026 apps, Plugins. We tested only the Team workspace. Zerodha's own Claude page keeps its steps generic and warns that "Product labels may vary between Claude surfaces and rollout stages".
+
+<Screenshot
+  src={addConnector}
+  alt="Claude's Add custom connector dialog with the server URL https://mcp.kite.trade/mcp, the name Kite MCP filled in automatically, the sign-in method set to OAuth (Detected) and the OAuth client set to Automatic registration (DCR)."
+  caption="Adding Kite MCP in a Claude Team workspace's Admin settings, 4 Dec 2026. Claude filled in the name and detected the sign-in method from the server."
+/>
+
+### Claude on your phone
+
+Zerodha's support article covers the Claude phone app: from the menu, open Settings, then Connectors, tap the plus icon and choose Add Custom Connector. Enter the name `Kite MCP` and the server URL, choose Sign in now, then Use Claude's Published Identity, and tap Add. We didn't test this on a phone. Anthropic's connectors article calls adding connectors on mobile a beta, and says a connector you add on the web or desktop is available in the phone app the next time you log in.
+
+### Signing in to Kite
+
+When we connected on 4 December 2026, the sign-in took three screens. First came Kite MCP's own consent page on mcp.kite.trade, which names the app and lists what it asks for: "your profile, funds, holdings, positions, market data, and enabled trading tools". Then came Zerodha's Authorize Kite page on kite.zerodha.com, and then Claude again. Our browser was already logged in to Kite, so Zerodha asked only for approval; in a fresh browser it asks for your password and TOTP first, on its own page.
+
+Check that the address bar shows kite.zerodha.com before you type either.
+
+When we connected a second time that evening, Zerodha didn't show its Authorize page: the sign-in went straight back to Claude. Our Kite account had approved Kite MCP a few hours earlier.
+
+<Screenshot
+  src={consentPage}
+  alt="Kite MCP's Connect app to Kite page: the app is Claude, the return address is https://claude.ai/api/mcp/auth_callback, and the requested access covers profile, funds, holdings, positions, market data and enabled trading tools. It says order requests need separate approval unless you allow orders without asking, and that the approval doesn't cover GTT or Alerts/ATO changes."
+  caption="Kite MCP's consent page, shown before Zerodha's sign-in, 4 Dec 2026."
+/>
+
+Zerodha's support article also describes signing in from a chat: ask Claude to connect Kite MCP, then tap Log in to Kite.
+
+### Claude Desktop through mcp-remote
+
+If your Claude Desktop can't add a remote connector, Zerodha documents a local bridge. It needs Node.js. Open Settings, then Developer, then Edit Config, and add:
+
+```json
+{
+  "mcpServers": {
+    "kite": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.kite.trade/mcp"]
+    }
+  }
+}
+```
+
+Save the file, restart Claude Desktop, and finish the Kite sign-in in your browser when the bridge starts.
+
+### Claude Code
+
+Run:
+
+```bash
+claude mcp add --transport http kite https://mcp.kite.trade/mcp
+```
+
+Then start Claude Code, run `/mcp`, and choose Authenticate for kite to sign in to Kite in your browser. To make it available in every project, add `--scope user` before the name: `claude mcp add --transport http --scope user kite https://mcp.kite.trade/mcp`. Zerodha's Claude Code page puts `--transport` after the name; we follow `claude mcp add --help`, which lists the options first (checked 4 December 2026). We didn't add Kite MCP to Claude Code ourselves.
+
+### Which Claude plans allow it
+
+Anthropic's help article (updated 24 November 2026) says custom connectors work on the Free, Pro, Max, Ultra, Team and Enterprise plans. A Free account can add one custom connector. On Team plans, only Owners and Primary Owners can add them; on Enterprise plans, so can people with a custom role that includes Manage access to Libraries.
+
+## How do I connect Kite MCP to ChatGPT, Cursor, VS Code or Windsurf?
+
+**Every app takes the same address, `https://mcp.kite.trade/mcp`.** Only the place you paste it, and the name of the field, change.
+
+<Tiles
+  id="kite-one-url-six-apps"
+  n={2}
+  title="One address, six apps: where https://mcp.kite.trade/mcp goes"
+  tiles={[
+    { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Admin settings." },
+    { title: "Claude Code", text: "claude mcp add ‑‑transport http kite, then the address." },
+    { title: "ChatGPT", text: "A custom connector, where your account or workspace allows custom connections." },
+    { title: "Cursor", text: "The url field in .cursor/mcp.json, or Cursor's MCP settings." },
+    { title: "VS Code", text: "The url field in .vscode/mcp.json, with type set to http." },
+    { title: "Windsurf", text: "The serverUrl field in mcp_config.json, not url." },
+  ]}
+  caption="From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026."
+/>
+
+**ChatGPT on the web.** We haven't connected Kite MCP in ChatGPT; these steps are from Zerodha's ChatGPT page, read 28 November 2026. It says ChatGPT connects "when the feature is enabled for your account", and that custom connections must be enabled for your account or workspace. It names no single menu: open ChatGPT's settings and go to "connectors, integrations, or developer tools depending on the current UI". Create a custom connector or MCP server with the URL, choose OAuth, then complete the Zerodha login in your browser.
+
+**Cursor.** Add the server in Cursor's MCP settings, or create `.cursor/mcp.json` in your project:
+
+```json
+{
+  "mcpServers": {
+    "kite": {
+      "url": "https://mcp.kite.trade/mcp"
+    }
+  }
+}
+```
+
+**VS Code.** With GitHub Copilot installed, open the Command Palette, run MCP: Add Server, choose HTTP and enter the URL. Name the server `kite`, accept the trust and sign-in prompts, then open Copilot Chat in Agent mode. The file version, in `.vscode/mcp.json`, is:
+
+```json
+{
+  "servers": {
+    "kite": {
+      "url": "https://mcp.kite.trade/mcp",
+      "type": "http"
+    }
+  },
+  "inputs": []
+}
+```
+
+**Windsurf.** In Settings, go to Advanced, then Cascade, then MCP Servers, click Add custom server, and set the transport to streamable-http with the URL. In `~/.codeium/windsurf/mcp_config.json`, the field is `serverUrl`:
+
+```json
+{
+  "mcpServers": {
+    "kite": {
+      "serverUrl": "https://mcp.kite.trade/mcp"
+    }
+  }
+}
+```
+
+All 12 client setup pages in Zerodha's Kite MCP docs suggest the same first test: "Use Kite MCP to show my account profile. Do not place any orders." The profile it returns includes your name, email and user ID.
+
+## Can Kite MCP place orders?
+
+**Yes, after you approve each one: on 4 December 2026, Zerodha's hosted server offered an orders tool, though Zerodha's support article and product page still said read-only.** The docs were right and the support pages hadn't caught up.
+
+<Compare
+  id="kite-order-answers"
+  n={3}
+  title="Can Kite MCP place orders? Zerodha's pages against the server itself"
+  left={{
+    title: "Zerodha's product page and support article",
+    note: "Both read again on 4 Dec 2026",
+    items: [
+      `Product page: "Read-only access."`,
+      `Support article: "All operations are read-only. Order placement is not available except for GTT orders."`,
+    ],
+  }}
+  right={{
+    title: "The hosted server, connected in Claude",
+    note: "4 Dec 2026",
+    items: [
+      "Its tools include orders, gtt and alerts.",
+      `Its consent page: "You must approve order requests separately in your app or browser, unless you allow orders without asking."`,
+      `"This order approval does not cover GTT or Alerts/ATO changes."`,
+    ],
+  }}
+  caption="Zerodha's pages and the hosted server, both on 4 Dec 2026. Your own connection's tool list is the one to trust."
+/>
+
+Check what your own connection allows: ask your AI "Which Kite MCP tools can you use?" If the answer lists `orders`, your connection can place, modify and cancel orders once you approve them.
+
+How the approvals work, from Zerodha's order approvals page and the orders tool's own description on 4 December. We placed no order, so we haven't seen the approval form ourselves.
+
+1. **You approve each order outside the chat.** The tool's description says apps that support forms "show a form" and other apps "receive a browser approval link automatically". Typing "yes" to the AI doesn't count: the docs say it "does not replace the approval form or browser review."
+2. **Nothing goes out while it waits.** "No order is submitted while the request is waiting for approval." Approval links "expire after five minutes".
+3. **Approval isn't a fill.** Each approval lets one order go to the exchange, and the exchange may still not fill it.
+4. **"Allow future orders" turns the check off.** The box reads "Let this client place, modify, and cancel orders without asking", and it's unchecked by default. Leave it unchecked: Zerodha warns that "Instructions the client follows unintentionally can also lead to orders while this is enabled."
+5. **GTT and alerts skip the check.** The docs say "GTT and Alerts/ATO changes are outside this flow and can create future trades."
+
+<PullQuote>Typing "yes" to your AI doesn't approve an order. You confirm each one in a form or on a Kite page, and nothing is sent while it waits.</PullQuote>
+
+<Callout title="The static IP rule">
+Since 1 April 2026, Zerodha has required a static IP for orders placed through its APIs; reading data, such as the order book and positions, works from any IP. If you run the server yourself and want it to place orders, add your static IP under IP Whitelist in your Kite Connect developer profile. Exchange rules allow one change per calendar week. Zerodha doesn't say how the rule applies to the hosted server, and we placed no order to find out.
+</Callout>
+
+If you want no order tools at all, run the open-source server yourself and remove them. It needs Go 1.21 or later and your own Kite Connect app: create one at developers.kite.trade, set its redirect URL to the server's callback, `http://localhost:8080/callback` on the default port, and copy its API key and secret. Zerodha's README sets it up with a `.env` file. `git clone` gives you the stable v0.3.2, and the last line below removes its six tools that can change your account:
+
+```env
+KITE_API_KEY=your_api_key
+KITE_API_SECRET=your_api_secret
+APP_MODE=http
+APP_PORT=8080
+EXCLUDED_TOOLS=place_order,modify_order,cancel_order,place_gtt_order,modify_gtt_order,delete_gtt_order
+```
+
+Start it with `go run main.go` and add `http://localhost:8080/mcp` to your app. The README calls `EXCLUDED_TOOLS` "useful for creating read-only instances"; on the v0.4 develop branch the same line is `EXCLUDED_TOOLS=orders,gtt,alerts`. Check your Kite Connect plan as well: Zerodha's pricing page puts historical candle data in the ₹500-a-month Connect plan, and lists orders, GTTs, alerts, margins and portfolio for the free Personal plan.
+
+## How does the Kite login work, and how long does it last?
+
+**The login lasts until 6 AM the next day.** Kite Connect's documentation says access tokens "expire at 6 AM on the next day (regulatory requirement)", and when we connected on 4 December 2026, Claude read Kite MCP's session status and reported: "The Kite login lasts until 6 AM tomorrow and can be refreshed." The Kite MCP FAQ says "Up to seven days from login", so expect to sign in again each morning rather than once a week.
+
+To end access sooner, ask your AI to "Log out of Kite MCP". We did: Claude asked our approval to use the session tool, then replied "You're logged out of Kite MCP." You can also remove the connector in your app's settings. Zerodha's product page says you can revoke access at any time, without spelling out the steps.
+
+## Is it safe to connect your Zerodha account to an AI?
+
+**Your login stays with Zerodha, but everything the tools return goes to your AI provider.**
+
+<Tiles
+  id="kite-who-sees-what"
+  n={4}
+  title="Who sees what when you connect Kite MCP"
+  tiles={[
+    { title: "Kite's sign-in page", text: "Sees your password and TOTP. You type them there, never in the chat." },
+    { title: "Zerodha's server", text: "Holds your Kite session until 6 AM or until you log out." },
+    { title: "Your AI provider", text: "Sees everything the tools return: holdings, positions, margins and your profile." },
+  ]}
+  caption="From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026, and our connection on 4 Dec 2026."
+/>
+
+1. **Check what your AI app keeps.** Holdings, positions, margins and your profile pass through Claude, ChatGPT or whichever app you use, under that company's data policy. In Claude, each call shows in the chat as "Used Kite MCP" and stays in your chat history, so delete a chat you don't want kept.
+2. **Compare figures with Kite before you act.** Kite's consent page warns that "AI can make mistakes and give different results for the same instruction." Open the Holdings or Positions screen in Kite and check the number there.
+3. **Block the tools you don't want.** In Claude, open Kite MCP's page under Plugins, then Permissions, and set orders, gtt and alerts to Blocked; each tool also offers Needs approval and Always allow. Blocking orders also stops your AI reading today's orders. Anthropic's advice is to "only click 'Allow always' when using a server and tool that you trust to run unsupervised". Never choose it for order tools. In Claude Code, add `mcp__kite__orders`, `mcp__kite__gtt` and `mcp__kite__alerts` to the deny list in its permission settings. In VS Code, run Chat: Open Customizations, choose Tools, expand the kite group and clear the three tools; VS Code keeps that choice across windows. In other apps, look for a switch for each tool; where there isn't one, only a self-hosted server with `EXCLUDED_TOOLS` removes them.
+4. **Avoid unofficial servers.** The official pieces are the hosted server at `mcp.kite.trade` and the `zerodha/kite-mcp-server` repository. Treat anything else called Kite MCP, on PyPI, Docker Hub or an MCP directory, as someone else's code until you've checked who publishes it, especially if it asks for your API secret.
+
+<Screenshot
+  src={toolPermissions}
+  alt="Kite MCP's Permissions page in Claude: Kite view, Help, Market, Portfolio, Mutual funds and Session set to Needs approval, and Alerts, Gtt and Orders set to Blocked."
+  caption="Kite MCP's tool permissions in Claude with the three order tools blocked, 4 Dec 2026."
+/>
+
+<Callout type="warning" title="Never paste secrets">
+Never paste an API key, API secret or TOTP code into a chat, whichever server you use. The hosted server never needs them in a message.
+</Callout>
+
+## What Kite MCP doesn't do
+
+**Kite MCP fetches Kite's data for your AI and leaves the analysis to it.**
+
+- **No options analytics.** It computes no put-call ratio, max pain or OI build-up across strikes, so your AI has to work them out from raw quotes, if it can.
+- **No Greeks.** Zerodha's examples page says: "The server does not calculate option Greeks, strategy breakevens, or estimated margin for a proposed order."
+- **Snapshots, not a stream.** Each quote is taken when your AI asks; the examples page says "Quotes are snapshots, not a streaming feed."
+- **No analysis between messages.** It can set a Kite price alert or a GTT, which Kite then watches. Anything your AI works out, such as PCR or OI change, is worked out only when you ask.
+- **One broker.** It reads your Zerodha account and nothing else. If you trade with Dhan, see our guide to [Dhan MCP](/guides/dhan-mcp-explained).
+
+Check any number your AI works out from raw quotes: ask it to show the quotes and the formula it used.
+
+## Where slash.markets fits for Zerodha traders
+
+We build slash.markets, so this section is about our own product.
+
+Zerodha's server does better at what it's for. It's official and free, it works inside the AI app you already use, it places orders once you approve them, and it sets GTTs and price alerts. slash.markets places no orders, so it can't replace any of that.
+
+[slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from Kite MCP:
+
+- **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, as in the answer below, rather than leaving the maths to a chat.
+- **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out, in the answer's Chart tab; the answer below drew its OI levels there.
+- **Watching a condition you describe.** Kite MCP can set Kite price alerts and GTTs. In slash.markets, the AI writes the check in Python from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
+
+What to know before you sign up:
+
+- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
+- **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
+- **Price.** <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
+- **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app.
+
+```prompt
+For NIFTY's weekly expiry, show the top 3 call and put strikes by OI, change in OI since the open, PCR and max pain.
+```
+
+```output
+NIFTY weekly expiry 8 Dec 2026
+
+Spot is 25,730.8. […] PCR is 0.97 and max pain is 25,700. OI change is measured from the 09:15 candle of the last session to the last candle. […]
+
+Top 3 calls by OI (OI, change since open)
+26,000 CE  1,69,63,115  +13,87,945
+25,800 CE  1,27,42,730  +40,80,765
+26,500 CE  1,11,24,945  +22,26,510
+
+Top 3 puts by OI (OI, change since open)
+25,700 PE  1,49,93,420  +66,87,915
+25,500 PE  1,44,98,055  +52,41,210
+25,000 PE  1,29,63,860  +11,46,145
+
+[…]
+```
+
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. One cut sentence said the market was closed, which was wrong on a Friday afternoon. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, not the previous close, so it won't match NSE's change in OI. The answer's Chart tab drew the same levels.
+
+## If Kite MCP isn't working
+
+- **Claude never calls Kite MCP.** Zerodha's Claude Desktop steps end with "enable the connection in your chat". Check that the connector is switched on for this conversation.
+- **It worked yesterday and fails today.** The login ends at 6 AM. Ask Claude to connect Kite MCP again and sign in on Kite's page.
+- **The server won't connect at all.** Check the address ends in `/mcp`, not `/sse`. The README on the repository's default `master` branch still lists `/sse`, which returned 404 on 28 November and 4 December 2026.
+- **Claude asks before every Kite tool.** Check two settings: the tool's own setting on the connector's Permissions page, and the permission mode under the chat box. In our chat, the market tool was on Needs approval and the mode was Auto, and it ran without asking; the session tool asked. Keep orders, gtt and alerts on Needs approval or Blocked.
+- **Windsurf can't find the server.** Its config file needs `serverUrl`, not `url`.
+- **The option chain comes back without prices.** The option chain mode lists the contracts, not their prices. Ask your AI to quote the strikes you want as a second step.
+
+## Kite MCP setup checklist
+
+1. **Check your Zerodha account.** Done when you can log in to Kite.
+2. **Add `https://mcp.kite.trade/mcp` to your AI app.** Done when the app lists Kite MCP and offers to connect it.
+3. **Allow access on Kite's consent page, then sign in on Zerodha's page.** Done when the app shows Kite MCP as connected.
+4. **Check which tools you got.** Ask "Which Kite MCP tools can you use?" Done when you know whether `orders`, `gtt` and `alerts` are in the list.
+5. **Block the tools you don't want, starting with `orders`, `gtt` and `alerts`.** Done when Claude's Permissions page shows them as Blocked, or your app no longer lists them.
+6. **Test with a read-only request,** such as "What is the last traded price of NIFTY 50?" Done when it answers with a price and asks to place nothing.
+7. **Log out when you finish.** Done when your AI replies that you're logged out of Kite MCP.

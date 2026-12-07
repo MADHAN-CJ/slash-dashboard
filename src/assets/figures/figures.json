@@ -1,0 +1,282 @@
+{
+  "change-in-oi-ai-routes": {
+    "hash": "18cac598f9f6",
+    "n": 4,
+    "title": "Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
+    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026.",
+    "alt": "Figure 4: Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 4 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-method": {
+    "hash": "40b89a18b7a6",
+    "n": 1,
+    "title": "Labelling one contract's day in five steps",
+    "caption": "Our method, using the columns of NSE's F&O results file and its Change in Open Interest page as read on 7 Dec 2026.",
+    "alt": "Figure 1: Labelling one contract's day in five steps. 5 steps. 1. Fix the contract and the day. One future, one expiry, such as the Nifty December future on 4 December. 2. Take the price change. Today's price minus the previous close, and note which price you used. 3. Take the change in OI. In one unit, contracts or units, from the same time as the price. 4. Read the grid. Price and OI up, down or flat give the label. 5. Weigh the size. A change of a few contracts, or a few paise, can flip a label. Result: You know what happened to price and positions since the last close, not who traded or what comes next.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-two-closes": {
+    "hash": "4807847a18a3",
+    "n": 2,
+    "title": "The Bank Nifty December future at two closes",
+    "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 7 Dec 2026: open interest in units divided by the lot size of 30.",
+    "alt": "Figure 2: The Bank Nifty December future at two closes. Two columns. 3 Dec 2026 close (Price ₹63,563.20): OI: 49,431 contracts. Lot size: 30. 4 Dec 2026 close (Price ₹64,606.60): OI: 59,915 contracts. Change in OI: +10,484 contracts, +21.21%. Price change: +₹1,043.40, +1.64%. Label: long build-up.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "change-in-oi-two-prices": {
+    "hash": "3a81849502a0",
+    "n": 3,
+    "title": "One future, two prices: CDSL's December future on 4 Dec 2026",
+    "caption": "From NSE's F&O results file for 4 Dec 2026, read 7 Dec 2026; the closing price rule from NSE's settlement price page, read 7 Dec 2026.",
+    "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
+    "page": "/guides/change-in-open-interest"
+  },
+  "day-job-alert-vs-gtt": {
+    "hash": "44b63a45caf8",
+    "n": 4,
+    "title": "A Kite alert and a GTT, set at the same level",
+    "caption": "From Zerodha's support pages on Kite alerts, GTTs, GTTs that don't trigger and GTT validity, read 7 Dec 2026.",
+    "alt": "Figure 4: A Kite alert and a GTT, set at the same level. Two columns. Kite alert (Tells you): Checks the last price, OI or volume you chose. Sends a notification in Kite and an email. Is disabled once it fires. Can miss a tick Zerodha's system doesn't capture. GTT (Acts for you): Checks the last traded price against your trigger. Places a limit order, or a market order with protection. Can miss a tick too, then waits for the price to return. Is spent once its order is placed, filled or not.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-put-two-closes": {
+    "hash": "7c2a093c4521",
+    "n": 2,
+    "title": "The Nifty 25,700 put for 8 Dec 2026, at two closes",
+    "caption": "From NSE's F&O results files and index files for 3 and 4 Dec 2026, read 7 Dec 2026. Implied volatility is our Black-Scholes arithmetic; NSE's option chain showed 11.42 for the put at the 4 Dec close.",
+    "alt": "Figure 2: The Nifty 25,700 put for 8 Dec 2026, at two closes. Two columns. Thu 3 Dec 2026 (5 calendar days to expiry): Last trade: ₹176.65. Nifty: 25,648.50. Implied volatility: 13.55%. Open interest: 88,709 contracts. Fri 4 Dec 2026 (4 calendar days to expiry): Last trade: ₹113.75. Nifty: 25,698.90. Implied volatility: 11.42%. Open interest: 1,27,409 contracts.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-watching-routes": {
+    "hash": "a315d2ae16c2",
+    "n": 3,
+    "title": "Four ways to have a position watched, checked 7 Dec 2026",
+    "caption": "From Zerodha's alerts, GTT and stop-loss pages, TradingView's pricing, alerts and data coverage pages, OpenAI's scheduled tasks page and Anthropic's Claude Cowork page, all read 7 Dec 2026.",
+    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger. A GTT lasts till expiry, a stop-loss the day. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-watching-steps": {
+    "hash": "543e2f83e7b6",
+    "n": 1,
+    "title": "Watching a position without a screen, in five steps",
+    "caption": "Our method, using NSE's session times from NSE/FAOP/77356 and Zerodha's pages on alerts, GTTs and stop-loss orders, all read 7 Dec 2026.",
+    "alt": "Figure 1: Watching a position without a screen, in five steps. 5 steps. 1. Write down what would make you act. A price on the contract or the index, a time, or a loss you'd accept, before 9:15 am. 2. Give each condition to something that checks. An order at the exchange to act, an alert to tell you, a scheduled task for a summary. 3. Learn how each one looks and tells you. Every tick, every minute or every hour; a notification, an email or an order. 4. Fix your own times to look. On expiry day, before 3:30 pm, when the expiring contract stops. 5. Review the day from NSE's file. The range per lot, the change between last trades, and the change in open interest. Result: You know what will tell you, and when, without watching a screen. It doesn't tell you where Nifty goes.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "dhan-free-vs-data-api": {
+    "hash": "5fc360268445",
+    "n": 1,
+    "title": "What's free in Dhan MCP, and what needs the Data API",
+    "caption": "From Dhan's feature matrix, MCP pages and support pages, read 28 Nov 2026. Data APIs Pro costs ₹999 plus GST a month.",
+    "alt": "Figure 1: What's free in Dhan MCP, and what needs the Data API. Two columns. Free: the Trading APIs tier (No subscription needed): The Dhan MCP server itself. Portfolio, order book, tradebook, margins, alerts and search. Placing orders. Data API: ₹499 plus GST a month (Renews every 30 days): Live prices and full quotes with depth. Option chains with Greeks, IV and OI. Historical candles: Dhan's docs disagree.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "dhan-order-paths": {
+    "hash": "cb630ceacec2",
+    "n": 3,
+    "title": "Two ways an order leaves Dhan MCP",
+    "caption": "From Dhan's orders and alerts pages, read 28 Nov 2026.",
+    "alt": "Figure 3: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "dhan-setup-steps": {
+    "hash": "f2631642c268",
+    "n": 2,
+    "title": "Setting up Dhan MCP in Claude",
+    "caption": "From Dhan's installation page, read 28 Nov 2026.",
+    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. Plugins, in Claude's December 2026 apps. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
+    "page": "/guides/dhan-mcp-explained"
+  },
+  "expiry-2026-holiday-shifts": {
+    "hash": "c6082e6f35e6",
+    "n": 2,
+    "title": "2026's six Tuesday holidays, and where each expiry moved",
+    "caption": "NSE's 2026 trading holidays (circular NSE/FAOP/71777, 12 Dec 2025) with NSE's previous-trading-day rule applied. Read 5 Dec 2026.",
+    "alt": "Figure 2: 2026's six Tuesday holidays, and where each expiry moved. 6 tiles. Tue 3 Mar, Holi: Weekly expiry on Mon 2 Mar. Tue 31 Mar, Shri Mahavir Jayanti: Monthly expiry on Mon 30 Mar. Tue 14 Apr, Ambedkar Jayanti: Weekly expiry on Mon 13 Apr. Tue 20 Oct, Dussehra: Weekly expiry on Mon 19 Oct. Tue 10 Nov, Diwali Balipratipada: Weekly expiry on Mon 9 Nov. Tue 24 Nov, Prakash Gurpurb: Monthly expiry on Mon 23 Nov.",
+    "page": "/rules/nifty-expiry-day"
+  },
+  "expiry-day-timings": {
+    "hash": "6239b0d36fb6",
+    "n": 3,
+    "title": "Expiry day for an index contract, before and from 7 Dec 2026",
+    "caption": "From NSE circulars NSE/FAOP/74467 (29 May 2026) and NSE/FAOP/77356 (6 Nov 2026) and SEBI's circular of 15 Oct 2026, read 5 Dec 2026.",
+    "alt": "Figure 3: Expiry day for an index contract, before and from 7 Dec 2026. Two columns. 3 Aug to 6 Dec 2026 (NSE/FAOP/74467 and SEBI, 15 Oct 2026): Index and stock derivatives traded until 3:40 pm. Expiring contracts settled on the index's closing price from the cash market's closing auction. From 7 Dec 2026 (SEBI, 15 Oct 2026 and NSE/FAOP/77356): Expiring index contracts stop at 3:30 pm. They settle on the index value from its stocks' VWAP, 3:00 to 3:30 pm. Every other index and stock contract trades until 3:45 pm.",
+    "page": "/rules/nifty-expiry-day"
+  },
+  "expiry-rules-timeline": {
+    "hash": "ed6094aec97e",
+    "n": 1,
+    "title": "How NSE's index expiry rules changed, 2024 to 2026",
+    "caption": "From SEBI and NSE circulars dated 1 Oct 2024 to 6 Nov 2026, read 5 Dec 2026.",
+    "alt": "Figure 1: How NSE's index expiry rules changed, 2024 to 2026. 6 steps. 1. 1 Oct 2024: SEBI allows one weekly index per exchange. From 20 Nov 2024. NSE keeps Nifty 50. 2. 13 to 19 Nov 2024: the other weekly contracts end. Bank Nifty 13 Nov, Midcap Select 18 Nov, Finnifty 19 Nov. 3. 1 Jan 2025: Bank Nifty, Finnifty and Midcap Select move to Thursday. Their monthly contracts, from Wednesday, Tuesday and Monday. 4. 26 May 2025: SEBI limits expiry days to Tuesday or Thursday. NSE picks Tuesday on 17 Jun 2025. 5. 1 Sep 2025: NSE contracts expire on Tuesdays. Weekly every Tuesday, monthly the last Tuesday. 6. 7 Dec 2026: expiring index contracts stop at 3:30 pm. Other index derivatives trade until 3:45 pm. Result: Nifty 50 weekly every Tuesday, and every NSE index monthly on the last Tuesday.",
+    "page": "/rules/nifty-expiry-day"
+  },
+  "kite-one-url-six-apps": {
+    "hash": "f1c791a1e8e6",
+    "n": 2,
+    "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
+    "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
+    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-order-answers": {
+    "hash": "6f9b547497c8",
+    "n": 3,
+    "title": "Can Kite MCP place orders? Zerodha's pages against the server itself",
+    "caption": "Zerodha's pages and the hosted server, both on 4 Dec 2026. Your own connection's tool list is the one to trust.",
+    "alt": "Figure 3: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-setup-steps": {
+    "hash": "f088f66771fb",
+    "n": 1,
+    "title": "Connecting Kite MCP to Claude",
+    "caption": "From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans.",
+    "alt": "Figure 1: Connecting Kite MCP to Claude. 5 steps. 1. Add a custom connector. In Claude's settings, under Connectors or, from December 2026, Plugins. 2. Enter the server URL. https://mcp.kite.trade/mcp. Claude names it and detects the sign-in. 3. Allow access on Kite's consent page. It lists what the app can reach, on mcp.kite.trade. 4. Sign in on Zerodha's page. Or just authorize, if your browser is already logged in to Kite. 5. Check the tools. Ask: Which Kite MCP tools can you use? Result: Your AI reads your Zerodha account and Kite's market data when you ask.",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "kite-who-sees-what": {
+    "hash": "e9f549cc6157",
+    "n": 4,
+    "title": "Who sees what when you connect Kite MCP",
+    "caption": "From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026, and our connection on 4 Dec 2026.",
+    "alt": "Figure 4: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
+    "page": "/guides/zerodha-kite-mcp"
+  },
+  "lot-size-rules": {
+    "hash": "bfa896110072",
+    "n": 2,
+    "title": "The five rules behind an index lot size",
+    "caption": "From SEBI's circulars of 13 Jul 2015 and 1 Oct 2024 and NSE's consolidated F&O circular NSE/FAOP/73928 of 28 Apr 2026, read 5 Dec 2026.",
+    "alt": "Figure 2: The five rules behind an index lot size. 5 tiles. ₹15 lakh or more: A new contract's value when it's introduced. ₹15 to 20 lakh: Its value at each review, on the past month's average close. Every 6 months: Since 2025, around the turn of March and of September. 2 weeks' notice: At least, before a new lot size applies. Multiples of 5: For index lots, and never fewer than 10 units.",
+    "page": "/rules/nifty-lot-size"
+  },
+  "lot-size-timeline": {
+    "hash": "ef8d82d73cba",
+    "n": 1,
+    "title": "How index lot sizes changed, 2024 to 2027",
+    "caption": "From SEBI's circular of 1 Oct 2024, NSE circulars 64625, 67372 and 70616, and BSE notices 20241021-13, 20250401-8 and 20260930-58, read 5 Dec 2026.",
+    "alt": "Figure 1: How index lot sizes changed, 2024 to 2027. 5 steps. 1. 1 Oct 2024: SEBI sets a ₹15 lakh minimum contract value. For index contracts introduced after 20 Nov 2024. 2. 20 Nov 2024: new contracts get larger lots. Nifty 25 to 75, Bank Nifty 15 to 30, Sensex 10 to 20. 3. July 2025 expiries: Bank Nifty 30 to 35. Also Midcap Select 120 to 140 and Sensex 50 60 to 75. 4. January 2026 expiries: Nifty 75 to 65. Bank Nifty 35 to 30, Finnifty 65 to 60, Midcap Select 140 to 120. 5. January 2027 expiries: Sensex 20 to 25. Bankex and Sensex 50 unchanged. Result: Nifty 65, Bank Nifty 30 and Finnifty 60, and Sensex 25 from the 7 January 2027 expiry.",
+    "page": "/rules/nifty-lot-size"
+  },
+  "mcx-2026-holiday-sessions": {
+    "hash": "2d413be95b79",
+    "n": 3,
+    "title": "MCX's 2026 holidays, by the session they closed",
+    "caption": "From MCX's 2026 trading holidays page, NSE circular NSE/COM/72263 and BSE's commodity-segment holiday list, read 5 Dec 2026.",
+    "alt": "Figure 3: MCX's 2026 holidays, by the session they closed. 4 tiles. 11 days: morning closed, evening open: Holi, Diwali Balipratipada, Guru Nanak Jayanti and eight more. 4 days: both sessions closed: Republic Day, Good Friday, Gandhi Jayanti and Christmas. 1 day: morning open, evening closed: New Year's Day, Thursday 1 January. Not on MCX's list: Thursday 15 January: Maharashtra's municipal elections; NSE and BSE closed their commodity morning sessions.",
+    "page": "/rules/mcx-trading-hours"
+  },
+  "mcx-evening-close": {
+    "hash": "4336ac01dd0c",
+    "n": 2,
+    "title": "MCX's closing times in its summer and winter hours",
+    "caption": "From MCX circulars MCX/TRD/068/2026 of 9 Feb 2026 and MCX/TRD/550/2026 of 29 Sep 2026, read 5 Dec 2026.",
+    "alt": "Figure 2: MCX's closing times in its summer and winter hours. Two columns. From 9 Mar 2026, US daylight saving (MCX/TRD/068/2026): Non-agri commodities close at 11:30 pm. Cotton, cotton oil and kapas at 9:00 pm. Other agri commodities at 5:00 pm. 2 Nov 2026 to 12 Mar 2027 (MCX/TRD/550/2026): Non-agri commodities close at 11:55 pm. Cotton, cotton seed wash oil and kapas at 9:00 pm. Other agri commodities at 5:00 pm.",
+    "page": "/rules/mcx-trading-hours"
+  },
+  "mcx-trading-day": {
+    "hash": "4c21d4eb709a",
+    "n": 1,
+    "title": "An MCX trading day, 2 Nov 2026 to 12 Mar 2027",
+    "caption": "From MCX circular MCX/TRD/550/2026 of 29 Sep 2026 and MCX's trading holidays page, read 5 Dec 2026.",
+    "alt": "Figure 1: An MCX trading day, 2 Nov 2026 to 12 Mar 2027. 4 steps. 1. 9:00 am: trading opens. Every commodity, in the morning session. 2. 5:00 pm: the morning session ends. Most agri commodities close, and the evening session starts. 3. 9:00 pm: cotton, cotton seed wash oil and kapas close. MCX's internationally linked agri commodities. 4. 11:55 pm: non-agri commodities close. 11:30 pm while US daylight saving time is on. Result: Crude oil, gold and other non-agri commodities trade for 14 hours 55 minutes a day.",
+    "page": "/rules/mcx-trading-hours"
+  },
+  "option-chain-ai-routes": {
+    "hash": "4c4c04b949b5",
+    "n": 4,
+    "title": "Four ways to get an option chain to your AI, checked 5 Dec 2026",
+    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
+    "alt": "Figure 4: Four ways to get an option chain to your AI, checked 5 Dec 2026. 4 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-oi-units": {
+    "hash": "27b1fe2266cc",
+    "n": 2,
+    "title": "One strike, two counts: the Nifty 25,700 put at the 4 Dec 2026 close",
+    "caption": "From NSE's option chain page and its F&O results file for 4 Dec 2026, both read 5 Dec 2026. 1,27,409 contracts x 65 units = 82,81,585 units.",
+    "alt": "Figure 2: One strike, two counts: the Nifty 25,700 put at the 4 Dec 2026 close. Two columns. NSE's option chain page (As on 04-Dec-2026 15:40:14 IST): OI: 1,27,409 contracts. Change in OI: +38,700 contracts. Volume: 63,23,686 contracts. NSE's F&O results file (4 Dec 2026, column names as in the file): OpnIntrst: 82,81,585 units. ChngInOpnIntrst: +25,15,500 units. TtlTradgVol: 63,23,686 contracts.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-reading-order": {
+    "hash": "08e857c1ab23",
+    "n": 1,
+    "title": "Reading an option chain in five passes",
+    "caption": "Our reading order, using the columns of NSE's option chain page as read on 5 Dec 2026.",
+    "alt": "Figure 1: Reading an option chain in five passes. 5 steps. 1. Choose the expiry. Each expiry is its own chain. The default is the nearest one. 2. Find the at-the-money strike. The strike nearest the underlying value at the top of the page. 3. Read open interest on both sides. Where positions sit, in contracts, three or more strikes each way. 4. Read today's change in OI. Which strikes added or shed contracts since the last close. 5. Check volume, IV and the spread. How busy a strike is, and what it costs to trade. Result: You know where positions sit and how they moved today, not where Nifty goes next.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "option-chain-two-closes": {
+    "hash": "b3dc95bd9402",
+    "n": 3,
+    "title": "The 8 Dec 2026 Nifty expiry at two closes",
+    "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 5 Dec 2026: open interest in units divided by 65.",
+    "alt": "Figure 3: The 8 Dec 2026 Nifty expiry at two closes. Two columns. 3 Dec 2026 close (Nifty 25,648.50): Call OI: 25,35,608 contracts. Put OI: 19,14,846 contracts. PCR by OI: 0.76. Max pain: 25,700, with 25,650 next. 4 Dec 2026 close (Nifty 25,698.90): Call OI: 28,50,314 contracts. Put OI: 25,72,747 contracts. PCR by OI: 0.90. Max pain: 25,700, with 25,750 next.",
+    "page": "/guides/option-chain-analysis"
+  },
+  "sensex-2026-holiday-shifts": {
+    "hash": "f8f9c2ff73b9",
+    "n": 2,
+    "title": "2026's three Thursday holidays on BSE, and where each expiry moved",
+    "caption": "BSE's 2026 holidays (notices 20251212-8 and 20260112-8), each move confirmed in BSE's F&O results file for that Wednesday. Read 5 Dec 2026.",
+    "alt": "Figure 2: 2026's three Thursday holidays on BSE, and where each expiry moved. 3 tiles. Thu 15 Jan, municipal elections: Weekly expiry on Wed 14 Jan. BSE announced the holiday on 12 Jan. Thu 26 Mar, Shri Ram Navami: Weekly and March monthly expiry on Wed 25 Mar. Thu 28 May, Bakri Id: Weekly and May monthly expiry on Wed 27 May.",
+    "page": "/rules/sensex-expiry-day"
+  },
+  "sensex-expiry-day-timings": {
+    "hash": "f87f74f5f5a3",
+    "n": 3,
+    "title": "Expiry day for a BSE index contract, before and from 7 Dec 2026",
+    "caption": "From BSE notices 20260801-2 (1 Aug 2026) and 20261125-25 (25 Nov 2026) and SEBI's circular of 15 Oct 2026, read 5 Dec 2026.",
+    "alt": "Figure 3: Expiry day for a BSE index contract, before and from 7 Dec 2026. Two columns. 3 Aug to 6 Dec 2026 (BSE notice 20260801-2 and SEBI, 15 Oct 2026): Index and stock derivatives traded until 3:40 pm. Expiring contracts settled on the index's closing price. From 7 Dec 2026 (BSE notice 20261125-25 and SEBI, 15 Oct 2026): Expiring index contracts stop at 3:30 pm. They settle on the index value from its stocks' VWAP, 3:00 to 3:30 pm. Every other index and stock contract trades until 3:45 pm.",
+    "page": "/rules/sensex-expiry-day"
+  },
+  "sensex-expiry-timeline": {
+    "hash": "dee3fdf5d5f1",
+    "n": 1,
+    "title": "How BSE's index expiry days changed, 2024 to 2026",
+    "caption": "From SEBI circulars and BSE notices dated 1 Oct 2024 to 25 Nov 2026, read 5 Dec 2026.",
+    "alt": "Figure 1: How BSE's index expiry days changed, 2024 to 2026. 6 steps. 1. 1 Oct 2024: SEBI allows one weekly index per exchange. From 20 Nov 2024. BSE keeps Sensex. 2. 14 and 18 Nov 2024: Sensex 50 and Bankex weeklies end. Sensex 50 on Thu 14 Nov, Bankex on Mon 18 Nov. 3. 7 Jan 2025: Sensex weekly moves from Friday to Tuesday. Monthlies move to the last Tuesday. 4. 26 May 2025: SEBI limits expiry days to Tuesday or Thursday. BSE proposes Thursday, and SEBI agrees by 17 Jun 2025. 5. 4 Sep 2025: Sensex weekly expires on Thursday. Monthlies on the last Thursday from 25 Sep 2025. 6. 7 Dec 2026: expiring index contracts stop at 3:30 pm. Other index derivatives trade until 3:45 pm. Result: Sensex weekly every Thursday, and Sensex, Bankex and Sensex 50 monthly on the last Thursday.",
+    "page": "/rules/sensex-expiry-day"
+  },
+  "sensex-lot-sizes": {
+    "hash": "926b02b60f29",
+    "n": 3,
+    "title": "Sensex contracts listed on 4 Dec 2026, by lot size",
+    "caption": "From BSE notice 20260930-58, BSE's option chain and BSE's F&O results file of 4 Dec 2026 (column NewBrdLotQty), read 5 Dec 2026.",
+    "alt": "Figure 3: Sensex contracts listed on 4 Dec 2026, by lot size. Two columns. Expiring in December 2026 (Lot size 20): 10, 17, 24 and 31 Dec 2026. About ₹16.76 lakh per lot at the 4 Dec value. Expiring from January 2027 (Lot size 25): 7, 14, 21 and 28 Jan 2027, then later expiries. About ₹20.95 lakh per lot at the 4 Dec value.",
+    "page": "/rules/nifty-lot-size"
+  },
+  "us-data-ai-routes": {
+    "hash": "cc9663de6218",
+    "n": 4,
+    "title": "Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026",
+    "caption": "From BLS's, EIA's and the Fed's schedule pages, EIA's calendar file and MCX's Bhav Copy page, all read 7 Dec 2026.",
+    "alt": "Figure 4: Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026. 4 tiles. The agencies' own pages: Free. bls.gov, eia.gov and federalreserve.gov give each date in Eastern time. You do the conversion. A chat AI with the file: Upload EIA's calendar file or paste BLS's schedule, and say which US clock applies. The AI converts and checks. A chat AI on its own: It searches the web or answers from memory, so check which season's gap to IST it used. An app with MCX intraday data: Needed for what prices did around a release: MCX's Bhav Copy has daily figures only.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-fed-vs-close": {
+    "hash": "851af30143d4",
+    "n": 3,
+    "title": "The Fed's statement against MCX's evening close",
+    "caption": "From the Fed's 28 Oct 2026 statement and its FOMC calendar, read 7 Dec 2026; MCX's closes from its circulars MCX/TRD/068/2026 and MCX/TRD/550/2026, read 5 Dec 2026. IST by our arithmetic.",
+    "alt": "Figure 3: The Fed's statement against MCX's evening close. Two columns. Wed 28 Oct 2026 (Statement \"for release at 2:00 p.m. EDT\"): 11:30 pm IST. MCX's close: 11:30 pm. Lands at the close. Wed 9 Dec 2026 (Statement at 2:00 pm EST): 12:30 am IST, Thu 10 Dec. MCX's close: 11:55 pm. Lands 35 minutes after; MCX opens at 9:00 am.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-to-ist": {
+    "hash": "7100a78110f2",
+    "n": 1,
+    "title": "From a US release to MCX's evening session in five steps",
+    "caption": "Our method, from BLS's, EIA's and the Fed's schedules and MCX's circulars and holiday page, read 5 and 7 Dec 2026.",
+    "alt": "Figure 1: From a US release to MCX's evening session in five steps. 5 steps. 1. Find the release on its agency's calendar. BLS for CPI and jobs, EIA for crude inventories, the Fed for its decisions. 2. Note its Eastern time. 8:30 am for CPI and jobs, 10:30 am for EIA, 2:00 pm for the Fed. 3. Check the US clock that day. Standard time from early November to mid-March, daylight time the rest of the year. 4. Add the gap to IST. 10 hours 30 minutes in US standard time, 9 hours 30 minutes in daylight time. 5. Check MCX's session. Monday to Friday, evening session from 5:00 pm to 11:55 pm this winter, 11:30 pm in the US summer. Result: You know when the figure lands in IST and whether MCX is open, not what the figure will be.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-two-gaps": {
+    "hash": "5751bcec37ce",
+    "n": 2,
+    "title": "One jobs report time, two IST times",
+    "caption": "Dates from BLS's Employment Situation schedule, read 7 Dec 2026; IST by our arithmetic; MCX closes from its circular MCX/TRD/550/2026 and its FAQ, read 5 and 7 Dec 2026.",
+    "alt": "Figure 2: One jobs report time, two IST times. Two columns. Fri 4 Dec 2026 (US on standard time, EST): 8:30 am EST. 7:00 pm IST. MCX open until 11:55 pm. Fri 2 Apr 2027 (US on daylight time, EDT): 8:30 am EDT. 6:00 pm IST. MCX expected open until 11:30 pm.",
+    "page": "/guides/us-data-releases-mcx"
+  }
+}

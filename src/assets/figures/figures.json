@@ -31,6 +31,38 @@
     "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
     "page": "/guides/change-in-open-interest"
   },
+  "day-job-alert-vs-gtt": {
+    "hash": "ba639dded188",
+    "n": 4,
+    "title": "A Kite alert and a GTT, set at the same level",
+    "caption": "From Zerodha's support pages on Kite alerts, GTTs and GTTs for F&O contracts, read 7 Dec 2026.",
+    "alt": "Figure 4: A Kite alert and a GTT, set at the same level. Two columns. Kite alert (Tells you): Checks the last price, OI or volume you chose. Sends a notification in Kite and an email. Is disabled once it fires. May not trigger if the tick isn't captured. GTT (Acts for you): Checks the last traded price against your trigger. Places a limit order, or a market order with protection. Deactivates once the order is placed, filled or not. Expires with the F&O contract.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-put-two-closes": {
+    "hash": "7c2a093c4521",
+    "n": 2,
+    "title": "The Nifty 25,700 put for 8 Dec 2026, at two closes",
+    "caption": "From NSE's F&O results files and index files for 3 and 4 Dec 2026, read 7 Dec 2026. Implied volatility is our Black-Scholes arithmetic; NSE's option chain showed 11.42 for the put at the 4 Dec close.",
+    "alt": "Figure 2: The Nifty 25,700 put for 8 Dec 2026, at two closes. Two columns. Thu 3 Dec 2026 (5 calendar days to expiry): Last trade: ₹176.65. Nifty: 25,648.50. Implied volatility: 13.55%. Open interest: 88,709 contracts. Fri 4 Dec 2026 (4 calendar days to expiry): Last trade: ₹113.75. Nifty: 25,698.90. Implied volatility: 11.42%. Open interest: 1,27,409 contracts.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-watching-routes": {
+    "hash": "b5a4f59fdfbd",
+    "n": 3,
+    "title": "Four ways to have a position watched, checked 7 Dec 2026",
+    "caption": "From Zerodha's alerts, GTT and stop-loss pages, TradingView's pricing, alerts and data coverage pages, OpenAI's scheduled tasks page and Anthropic's Claude Cowork page, all read 7 Dec 2026.",
+    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. Can miss a tick. GTT or stop-loss order: Free to set. Places an order on the exchange when the last price reaches the trigger. The order may not fill. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Paid plans: hourly at most; ChatGPT's free plan: daily. Push, email or results to review. No exchange feed of its own.",
+    "page": "/guides/options-trading-day-job"
+  },
+  "day-job-watching-steps": {
+    "hash": "b1aafc47dfbd",
+    "n": 1,
+    "title": "Watching a position without a screen, in five steps",
+    "caption": "Our method, using NSE's session times from NSE/FAOP/77356 and Zerodha's pages on alerts, GTTs and stop-loss orders, all read 7 Dec 2026.",
+    "alt": "Figure 1: Watching a position without a screen, in five steps. 5 steps. 1. Write down what would make you act. A price on the contract or the index, a time, or a loss you'd accept, before 9:15 am. 2. Give each condition to something that checks. An order at the exchange to act, an alert to tell you, a scheduled task for a summary. 3. Learn how each one looks and tells you. Every tick, every minute or every hour; a notification, an email or an order. 4. Fix your own times to look. On expiry day, before 3:30 pm, when the expiring contract stops. 5. Review the day from NSE's file. Each contract's open, high, low, last and closing prices, and its open interest. Result: You know what will tell you, and when, without watching a screen. It doesn't tell you where Nifty goes.",
+    "page": "/guides/options-trading-day-job"
+  },
   "dhan-free-vs-data-api": {
     "hash": "5fc360268445",
     "n": 1,

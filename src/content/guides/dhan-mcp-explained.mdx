@@ -15,7 +15,7 @@ peopleAlsoAsk:
   - "What is the Dhan MCP server URL?"
   - "Can Dhan MCP place orders?"
   - "How do I connect Dhan to Claude?"
-publishedAt: 2026-12-04
+publishedAt: 2026-12-07
 author: raunaq
 group: connect-your-ai
 checkedOn: 2026-11-28
@@ -148,7 +148,8 @@ faqs:
     a: "No. Dhan's alerts page says its alerts support equities and indices only, and that F&O, commodity and currency alerts aren't supported. So there's no Dhan MCP alert on an option, a future or an MCX contract, though an equity or index alert can still carry a linked order. For those contracts you need another tool; check which instruments its alerts cover before you rely on them."
   - q: "Should I use a community Dhan MCP server?"
     a: "Use the official one. Dhan's server signs you in with OAuth and keeps the session on its side; its docs say 'No tokens in config files.' A server that runs on your computer needs a Dhan API access token, which Dhan's support pages say stays valid for up to 24 hours. Until it expires, anything that can read that token can call Dhan's APIs as you, orders included."
-draft: true
+draft: false
+signoff: { by: "Prefer", on: 2026-12-07 }
 ---
 
 **Dhan MCP is Dhan's free, official MCP server: add `https://mcp.dhan.co/mcp` to your AI app, sign in on Dhan's page, and your AI can read your portfolio and place real orders, while live market data needs Dhan's paid Data API.** This guide is for Dhan traders using Claude, ChatGPT, Cursor or Codex. It covers the nine tools Dhan documents, what they cost, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026 and its Dhan Skills and Dhan Cloud pages on 1 December. We didn't connect Dhan MCP for this guide, so every Dhan detail comes from Dhan's own pages, each named. We build slash.markets, a web app where an AI agent answers market questions, and the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).

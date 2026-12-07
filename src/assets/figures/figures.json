@@ -214,5 +214,37 @@
     "caption": "From BSE notice 20260930-58, BSE's option chain and BSE's F&O results file of 4 Dec 2026 (column NewBrdLotQty), read 5 Dec 2026.",
     "alt": "Figure 3: Sensex contracts listed on 4 Dec 2026, by lot size. Two columns. Expiring in December 2026 (Lot size 20): 10, 17, 24 and 31 Dec 2026. About ₹16.76 lakh per lot at the 4 Dec value. Expiring from January 2027 (Lot size 25): 7, 14, 21 and 28 Jan 2027, then later expiries. About ₹20.95 lakh per lot at the 4 Dec value.",
     "page": "/rules/nifty-lot-size"
+  },
+  "us-data-ai-routes": {
+    "hash": "d48567d0cc3e",
+    "n": 4,
+    "title": "Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026",
+    "caption": "From BLS's, EIA's and the Fed's schedule pages, EIA's calendar file and MCX's Bhav Copy page, all read 7 Dec 2026.",
+    "alt": "Figure 4: Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026. 4 tiles. The agencies' own pages: Free. bls.gov, eia.gov and federalreserve.gov give each date in Eastern time. You do the conversion. A chat AI with the file: Upload EIA's calendar file or paste BLS's schedule, and say which US clock applies. The AI converts and checks. A chat AI on its own: It searches the web or answers from memory, so check which season's gap to IST it used. An app with MCX intraday data: Needed for what prices did around a release: MCX publishes daily figures, not intraday ones.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-fed-vs-close": {
+    "hash": "851af30143d4",
+    "n": 3,
+    "title": "The Fed's statement against MCX's evening close",
+    "caption": "From the Fed's 28 Oct 2026 statement and its FOMC calendar, read 7 Dec 2026; MCX's closes from its circulars MCX/TRD/068/2026 and MCX/TRD/550/2026, read 5 Dec 2026. IST by our arithmetic.",
+    "alt": "Figure 3: The Fed's statement against MCX's evening close. Two columns. Wed 28 Oct 2026 (Statement \"for release at 2:00 p.m. EDT\"): 11:30 pm IST. MCX's close: 11:30 pm. Lands at the close. Wed 9 Dec 2026 (Statement at 2:00 pm EST): 12:30 am IST, Thu 10 Dec. MCX's close: 11:55 pm. Lands 35 minutes after; MCX opens at 9:00 am.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-to-ist": {
+    "hash": "7100a78110f2",
+    "n": 1,
+    "title": "From a US release to MCX's evening session in five steps",
+    "caption": "Our method, from BLS's, EIA's and the Fed's schedules and MCX's circulars and holiday page, read 5 and 7 Dec 2026.",
+    "alt": "Figure 1: From a US release to MCX's evening session in five steps. 5 steps. 1. Find the release on its agency's calendar. BLS for CPI and jobs, EIA for crude inventories, the Fed for its decisions. 2. Note its Eastern time. 8:30 am for CPI and jobs, 10:30 am for EIA, 2:00 pm for the Fed. 3. Check the US clock that day. Standard time from early November to mid-March, daylight time the rest of the year. 4. Add the gap to IST. 10 hours 30 minutes in US standard time, 9 hours 30 minutes in daylight time. 5. Check MCX's session. Monday to Friday, evening session from 5:00 pm to 11:55 pm this winter, 11:30 pm in the US summer. Result: You know when the figure lands in IST and whether MCX is open, not what the figure will be.",
+    "page": "/guides/us-data-releases-mcx"
+  },
+  "us-data-two-gaps": {
+    "hash": "5751bcec37ce",
+    "n": 2,
+    "title": "One jobs report time, two IST times",
+    "caption": "Dates from BLS's Employment Situation schedule, read 7 Dec 2026; IST by our arithmetic; MCX closes from its circular MCX/TRD/550/2026 and its FAQ, read 5 and 7 Dec 2026.",
+    "alt": "Figure 2: One jobs report time, two IST times. Two columns. Fri 4 Dec 2026 (US on standard time, EST): 8:30 am EST. 7:00 pm IST. MCX open until 11:55 pm. Fri 2 Apr 2027 (US on daylight time, EDT): 8:30 am EDT. 6:00 pm IST. MCX expected open until 11:30 pm.",
+    "page": "/guides/us-data-releases-mcx"
   }
 }

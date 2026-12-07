@@ -7,7 +7,7 @@ keyTakeaways:
   - "From 7 December 2026, NSE's equity derivatives trade from 9:15 am to 3:45 pm, and expiring index contracts stop at 3:30 pm on expiry day, so a 9-to-6 job covers the whole session."
   - "On 4 December 2026 the Nifty 25,700 put for 8 December traded from ₹295.75 near 10:05 am to ₹90.00 near 3:05 pm, a ₹13,373.75 swing on one 65-unit lot, while Nifty closed 50.40 points up."
   - "By our arithmetic, the put's ₹62.90 fall between the two days' last trades came about ₹25 from Nifty's rise, ₹15 from one day less to expiry and ₹23 from lower implied volatility."
-  - "The put went above ₹250 in the 10:00 am candle and was back at ₹166.00 by 10:15, so an hourly check at quarter past never saw it. ChatGPT's recurring tasks and Claude's scheduled tasks run hourly at most."
+  - "The put went above ₹250 in the 10:00 am candle and was back at ₹166.00 by 10:15, so an hourly check at quarter past never saw it. Recurring tasks in the ChatGPT and Claude apps run hourly at most."
   - "No AI engine we track said a chat AI can watch a position continuously by itself. Claude matched every figure here from NSE's file, and our app's watch on the same contract fired a minute after we set it."
 peopleAlsoAsk:
   - "How do part-time traders keep an eye on options positions while at work?"
@@ -21,7 +21,7 @@ checkedOn: 2026-12-07
 sources:
   - name: "NSE circular NSE/FAOP/77356: equity derivatives timings and settlement from 7 December 2026"
     url: "https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip"
-    note: "6 Nov 2026. Index and stock derivatives trade from 9:15 am to 3:45 pm; expiring index contracts stop at 3:30 pm on expiry day; the closing price is the 3:15 to 3:45 pm average. Read 7 Dec 2026"
+    note: "6 Nov 2026. Index and stock derivatives trade from 9:15 am to 3:45 pm; expiring index contracts stop at 3:30 pm on expiry day; pre-open 9:00 to 9:10 am for futures only; trade modification until 4:15 pm; the closing price is the 3:15 to 3:45 pm average. Read 7 Dec 2026"
   - name: "SEBI circular of 15 October 2026: closing auction session, market timings and derivatives settlement"
     url: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"
     note: "Clauses 4.2.4 and 4.2.5: index and stock derivatives trade until 3:45 pm, expiring index contracts stop at 3:30 pm, from 7 December 2026. Read 7 Dec 2026"
@@ -30,7 +30,7 @@ sources:
     note: "29 May 2026. From 3 August 2026, equity derivatives closed at 3:40 pm, and the closing price averaged trades from 3:10 to 3:40 pm. Read 7 Dec 2026"
   - name: "NSE circular NSE/FAOP/73928: F&O consolidated circular"
     url: "https://nsearchives.nseindia.com/content/circulars/FAOP73928.zip"
-    note: "28 Apr 2026. Section 1.5: a contract's close price is its last half hour's volume-weighted average price, or its last traded price if it didn't trade then. Read 7 Dec 2026"
+    note: "28 Apr 2026. Section 1.5: a contract's close price is its last half hour's volume-weighted average price, or its last traded price if it didn't trade then. Section 1.16: SL-M orders aren't allowed for index and stock options, and an option's stop-loss limit order is rejected if its limit is more than 20% of the trigger away, or ₹10 at a trigger of ₹50 or less. Read 7 Dec 2026"
   - name: "MCX circular MCX/TRD/550/2026: trading hours"
     url: "https://www.mcxindia.com/docs/default-source/circulars/english/2026/september/circular-550--2026.pdf?sfvrsn=a1e7e1c5_1"
     note: "29 Sep 2026. Non-agri commodities trade 9:00 am to 11:55 pm from 2 Nov 2026 to 12 Mar 2027. Read 5 Dec 2026"
@@ -40,6 +40,9 @@ sources:
   - name: "NSE: F&O results file (bhavcopy), 3 December 2026"
     url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261203_F_0000.csv.zip"
     note: "The same two contracts the day before, for Figure 3 and the split of the put's change. Read 7 Dec 2026"
+  - name: "NSE: F&O market lots"
+    url: "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
+    note: "Nifty's lot size is 65 on every listed expiry, December 2026 to June 2031; the results file's NewBrdLotQty column agrees. Read 5 Dec 2026"
   - name: "NSE: daily index closing values, 4 December 2026"
     url: "https://nsearchives.nseindia.com/content/indices/ind_close_all_04122026.csv"
     note: "Nifty 50: open 25,677.65, high 25,802.65, low 25,457.15, close 25,698.90. India VIX: close 15.06. Read 7 Dec 2026"
@@ -79,6 +82,9 @@ sources:
   - name: "Zerodha Support: How to use an SL-L order like an SL-M order"
     url: "https://support.zerodha.com/category/trading-and-markets/charts-and-orders/order/articles/how-to-use-sl-l-order-like-a-sl-m-order"
     note: "NSE stopped supporting SL-M orders for options from 27 September 2021; stop-loss orders trigger within the exchange system. Modified 3 Jul 2026. Read 7 Dec 2026"
+  - name: "Zerodha Support: What does Day, Immediate and Minutes validity mean?"
+    url: "https://support.zerodha.com/category/trading-and-markets/product-and-order-types/order/articles/what-does-ioc-in-the-order-window-mean"
+    note: "Day orders stay open until they execute or the market closes; Immediate and Minutes orders cancel sooner. Modified 3 Jul 2026. Read 7 Dec 2026"
   - name: "Zerodha Support: Why is my GTT not triggered even though the conditions are met?"
     url: "https://support.zerodha.com/category/trading-and-markets/charts-and-orders/gtt/articles/gtt-not-triggered"
     note: "If the system doesn't capture the tick, a GTT may not trigger and stays pending until the price returns. Modified 30 Sep 2025. Read 7 Dec 2026"
@@ -142,13 +148,13 @@ faqs:
   - q: "Do Kite alerts work on option contracts?"
     a: "Zerodha's pages point that way without a direct line saying so. Its option chain help page says each strike's More menu offers an alert, a GTT or an ATO, and its alerts page says an alert on a derivative is disabled when the contract expires. Alerts can watch the last price, open interest or volume. On expiry day, alerts on expiring index contracts can trigger only until 3:30 pm."
   - q: "I'm long a Nifty call. How do I get an alert if put OI at my strike drops or VIX jumps?"
-    a: "With two alerts, often in two places. Zerodha's alerts page lists open interest among the values an alert can watch, and its option chain offers an alert on each strike, so the put at your strike can carry one; it fires once. Zerodha's pages don't mention India VIX alerts, while TradingView lists NSE:INDIAVIX among its symbols, with 3 price alerts on its free plan."
+    a: "With two alerts, often in two places. Zerodha's alerts page lists open interest among the values an alert can watch, and its option chain offers an alert on each strike, so the put at your strike can carry one, though we haven't set one; it fires once. Zerodha's pages don't mention India VIX alerts, while TradingView lists NSE:INDIAVIX among its symbols, with 3 price alerts on its free plan."
 draft: true
 ---
 
 import watchFired from "../../assets/guides/options-trading-day-job/slash-markets-watch-fired.png";
 
-**Most of the watching is done before 9:15 am: decide what would make you act, hand each condition to an order, an alert or a scheduled check, and know how often each one looks and how it reaches you.** This explainer is for Nifty option traders with a 9-to-6 job, who can't keep a screen open through NSE's session. On 7 December 2026 we read NSE's and SEBI's circulars on trading hours, NSE's results files for 3 and 4 December, and Zerodha's, OpenAI's, Anthropic's and TradingView's own pages on alerts, orders and scheduled tasks. We also looked at what five AI engines told traders on 6 December, gave NSE's file to Claude, and put the same contract to our own app. We build slash.markets, an app whose AI agent can watch a condition for you; the section near the end shows what it found, and one of its watches firing. It's one of our [guides for traders who use AI](/guides).
+**Most of the watching is done before 9:15 am: decide what would make you act, hand each condition to an order, an alert or a scheduled check, and know how often each one looks and how it reaches you.** This explainer is for Nifty option traders with a 9-to-6 job, who can't keep a screen open through NSE's session. On 7 December 2026 we read NSE's and SEBI's circulars on trading hours, NSE's results files for 3 and 4 December, and Zerodha's, OpenAI's, Anthropic's and TradingView's own pages on alerts, orders and scheduled tasks. We also looked at what five AI engines told traders on 6 December, gave NSE's file to Claude, and put the same contract to our own app. We build slash.markets, an app whose AI agent can watch a condition for you; the section near the end shows what it found, and one of its watches firing. The setup steps are for Zerodha's Kite, the broker our app logs in with; other brokers document their own. To start with the routine, the [checklist at the end](#day-job-watching-checklist) has it in ten steps. It's one of our [guides for traders who use AI](/guides).
 
 ## How do part-time traders keep an eye on options positions while at work?
 
@@ -176,7 +182,7 @@ A 9-to-6 job overlaps that session from its first minute to its last, and on an 
     { label: "Give each condition to something that checks", note: "An order at the exchange to act, an alert to tell you, a scheduled task for a summary." },
     { label: "Learn how each one looks and tells you", note: "Every tick, every minute or every hour; a notification, an email or an order." },
     { label: "Fix your own times to look", note: "On expiry day, before 3:30 pm, when the expiring contract stops." },
-    { label: "Review the day from NSE's file", note: "Each contract's open, high, low, last and closing prices, and its open interest." },
+    { label: "Review the day from NSE's file", note: "The range per lot, the change between last trades, and the change in open interest." },
   ]}
   outcome="You know what will tell you, and when, without watching a screen. It doesn't tell you where Nifty goes."
   caption="Our method, using NSE's session times from NSE/FAOP/77356 and Zerodha's pages on alerts, GTTs and stop-loss orders, all read 7 Dec 2026."
@@ -220,7 +226,7 @@ Done when the first gives 13373.75, the day's range on one lot in rupees, and th
 
 - **Why.** On 4 December three things moved the put at once, as the next section shows. An alert on its price sees only the sum.
 - **Whether you'd get your price.** An alert places no order. A GTT or a stop-loss does, but its order can miss its limit in a fast move: Zerodha's own example shows a stop-loss order left open in a sharp fall. NSE stopped supporting stop-loss market orders for options from 27 September 2021, by Zerodha's account, so a stop on an option is a limit order.
-- **That it reached you.** Zerodha says a Kite alert "may not be triggered if the tick is not captured". ChatGPT's recurring tasks and Claude's scheduled tasks run at most once an hour, as the AI sections below show. Open interest is updated by the exchange every 1 to 3 minutes, depending on the scrip, Dhan's support page says, so an alert on it can't be faster than that. Every alert, ours included, can be delayed.
+- **That it reached you.** Zerodha says a Kite alert "may not be triggered if the tick is not captured". Recurring tasks in the ChatGPT and Claude apps run at most once an hour, as the AI sections below show. Open interest is updated by the exchange every 1 to 3 minutes, depending on the scrip, Dhan's support page says, so an alert on it can't be faster than that. Every alert, ours included, can be delayed.
 
 <Callout type="warning" title="What SEBI found in FY26">
 SEBI's study of individual traders, published on 20 August 2026, found that 87.7% lost money in FY26. About 59% of index options turnover was in contracts expiring the same day, and 97% in contracts within a week of expiry.
@@ -251,7 +257,7 @@ To split the ₹62.90 fall, we priced the put with the Black-Scholes formula on 
 | Implied volatility falls | to 11.42% | ₹113.75 | −₹22.88 |
 | Total | | | −₹62.90 |
 
-Our arithmetic; per lot, multiply by 65: the total is −₹4,088.50. The 3 December IV is the one that prices the put at its last trade, found by trial; the same method gives NSE's own 11.42 for 4 December.
+Our arithmetic; per lot, multiply by 65: the total is −₹4,088.50. The 3 December IV is the one that prices the put at its last trade, found by trial; the same method gives NSE's own 11.42 for 4 December. In the spreadsheet below, Goal Seek does the trial: set B7 to the last price by changing B3.
 
 To rebuild the steps in a spreadsheet, put the index in B1 (25648.5), the days left in B2 (5), the IV in B3 (0.1355), the rate in B4 (0.0675) and the strike in B5 (25700), then:
 
@@ -268,7 +274,7 @@ The call at the same strike shows the other side. Its last trade went from ₹16
 
 <PullQuote>On a day Nifty rose 50 points, its 25,700 put lost ₹62.90 a unit, and more than half of that was time and volatility.</PullQuote>
 
-Of the three steps, only time could be known before the open: the ₹14.85 came due whether or not the index moved, while the ₹25.17 and the ₹22.88 came with the day's trading. A price alert sees all three only as one sum, after they've happened. The step this implies: before 9:15 am, read the days left and the last close's implied volatility on NSE's option chain, so the time part of the day's change is no surprise.
+Of the three steps, only time could be known before the open: about ₹15 came due whether or not the index moved, while the ₹25.17 and the ₹22.88 came with the day's trading. A price alert sees all three only as one sum, after they've happened. The step this implies: before 9:15 am, read the days left and the last close's implied volatility on NSE's option chain, so the time part of the day's change is no surprise.
 
 ## What did AI engines say about watching positions?
 
@@ -281,7 +287,7 @@ Of the three steps, only time could be known before the open: the ₹14.85 came 
 | Can ChatGPT alert me when Nifty hits a level? | All five: use TradingView or a broker app for a level | ChatGPT offered checks "Every 30 minutes", though OpenAI's help page says recurring tasks run hourly at most. Google AI Mode and AI Overviews called broker alerts instant |
 | I'm long a Nifty call. How do I get an alert if put OI at my strike drops or VIX jumps? | All five: a VIX alert is easy to set | Gemini called OI alerts at a strike "generally unavailable" in broker apps, though Zerodha's alerts page lists open interest |
 
-Three answers to the last question gave numbers for "when it matters": a 5% fall in put OI over 15 minutes from ChatGPT, which called its figures illustrative; 10 to 20% in 5 to 15 minutes from Perplexity; and more than 15% in 5 minutes from Gemini. No two matched, and none is a rule: the threshold is yours to set. Only Google AI Overviews said that open interest updates every 1 to 3 minutes. Across the 19 answers the engines cited 117 links, and 2 were NSE pages. No answer mentioned MCX or GTT, and none said a broker or TradingView alert can be late or missed. The step this implies: before you rely on an alert an AI suggests, check its plan limits, hours and data delay on the vendor's own page.
+Three answers to the last question gave numbers for "when it matters": a 5% fall in put OI over 15 minutes from ChatGPT, which called its figures illustrative; 10 to 20% in 5 to 15 minutes from Perplexity; and more than 15% in 5 minutes from Gemini. No two matched, and none is a rule: the threshold is yours to set. Only Google AI Overviews said that open interest updates every 1 to 3 minutes. Across the 19 answers the engines cited 117 links, and 2 were NSE pages. No answer mentioned MCX or GTT, and none said a broker or TradingView alert can be late or missed. So before you rely on an alert an AI suggests, check its plan limits, hours and data delay on the vendor's own page.
 
 ## Can ChatGPT alert me when Nifty hits a level?
 
@@ -296,15 +302,15 @@ An hourly check suits a summary, not a level. NSE's session now runs 390 minutes
 
 Levels picked to illustrate, on past data, not levels we suggest. The quarter-past prices are the opens of the 9:15 to 3:15 pm candles: ₹167.05, ₹166.00, ₹107.25, ₹137.10, ₹112.00, ₹103.55 and ₹97.85.
 
-So an hourly task would have missed the spike entirely and reported the dip about three hours and 45 minutes late. A check each minute would very likely have caught the first, since the 10:00 candle closed at ₹260.25, but could have missed the second: that candle opened at ₹111.20 and closed at ₹106.55, so the price spent at most part of those five minutes at ₹100 or less. Google AI Mode warned on 6 December that the index can cross your level and come back between two checks; on 4 December the put did both inside an hour. Kite alerts and GTTs are checked against the last traded price as it changes instead, though Zerodha says either can miss a tick its system doesn't capture. Figure 3 sets the four routes side by side:
+So an hourly task would have missed the spike entirely and reported the dip about three hours and 45 minutes late. A check each minute would very likely have caught the first, since the 10:00 candle closed at ₹260.25, but could have missed the second: that candle opened at ₹111.20 and closed at ₹106.55, so the price spent at most part of those five minutes at ₹100 or less. Google AI Mode warned on 6 December that the index can cross your level and come back between two checks; on 4 December the put did both inside an hour. Kite alerts and GTTs are checked against the last traded price as it changes instead, with the caveat in Figure 4 below. Figure 3 sets the four routes side by side:
 
 <Tiles
   id="day-job-watching-routes"
   n={3}
   title="Four ways to have a position watched, checked 7 Dec 2026"
   tiles={[
-    { title: "Kite alert", text: "Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. Can miss a tick." },
-    { title: "GTT or stop-loss order", text: "Free to set. Places an order when the last price reaches the trigger; a GTT can miss a tick. The order may not fill." },
+    { title: "Kite alert", text: "Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email." },
+    { title: "GTT or stop-loss order", text: "Free to set. Places an order when the last price reaches the trigger. A GTT lasts till expiry, a stop-loss the day." },
     { title: "TradingView alert", text: "3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live." },
     { title: "ChatGPT or Claude task", text: "Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review." },
   ]}
@@ -333,11 +339,17 @@ To set either on the option itself in Kite, by Zerodha's help pages:
 3. **For a GTT, enter the trigger price, the quantity and the limit price.** For a sell GTT, Zerodha's page on GTTs that don't execute suggests a limit below the trigger. Done when it's listed under Orders, then GTT.
 4. **When you close the position yourself, delete its GTT.** Zerodha's page on GTT stop-losses for options tells you to cancel it. Done when no GTT is left on a contract you no longer hold.
 
-For a weekly Nifty option held into its expiry day, this is how we'd split the work: the exit we'd act on goes into a GTT or a stop-loss order on the contract, the levels we only want to know about go into Kite alerts, and a scheduled AI task gets nothing but the evening review. The reason is in the timings above: an order acts at its trigger, while a task looks once an hour at best.
+A stop-loss limit order is the exit the exchange holds, and it's placed like any order, with two prices:
+
+1. **Choose the SL (stop-loss limit) order type, then enter a trigger price and a limit price.** For a sell, the limit goes below the trigger: Zerodha's page on using it like a market order suggests setting the limit "significantly" below. Done when the order shows in your order book.
+2. **Keep the gap within NSE's limit.** NSE rejects a stop-loss limit order on an option whose limit is more than 20% of the trigger price away from it, or more than ₹10 when the trigger is ₹50 or less, with error 16448, under its consolidated circular NSE/FAOP/73928. Done when the order is accepted.
+3. **Place it again each trading day.** Zerodha's validity page says Day orders "remain open for order matching until they execute or until the market closes". Done when the next morning's order book shows it again.
+
+For a weekly Nifty option held into its expiry day, this is how we'd split the work. The exit we'd act on goes into a stop-loss limit order on the days we can place it at the open, since the exchange holds it, and into a GTT on the days we can't, since it lasts until expiry but relies on Kite catching the tick. The levels we only want to know about go into Kite alerts, and a scheduled AI task gets nothing but the evening review. The reason is in the timings above: an order acts at its trigger, while a task looks once an hour at best.
 
 ## Can Claude watch my position and tell me only when it matters?
 
-**Not between your messages by itself: Claude's scheduled tasks run hourly at most on paid plans, and through Zerodha's Kite MCP it can set a Kite alert or a GTT, which Zerodha then watches.** Anthropic's help page says scheduled tasks are "available on all paid plans", run "hourly, daily, weekly, on weekdays, or manually", and run remotely even when your computer is asleep; you review the results when they're ready. Nothing on that page is about markets, and a task has no market data unless you connect some. Claude Code, Anthropic's coding tool, can schedule a task every minute from its desktop app, but its docs say such tasks run only while the app is open and the computer awake: a desk setup, not a phone alert. Connected to Kite MCP, Claude can set Kite alerts and GTTs, and Kite MCP's docs say those changes sit outside its order approval step; our [Kite MCP guide](/guides/zerodha-kite-mcp) covers the setup, and why to keep those tools on approval. We haven't run a scheduled task on Kite MCP, whose login, that guide found, ends at 6 AM each day.
+**Not between your messages by itself: Claude's scheduled tasks run hourly at most on paid plans, and through Zerodha's Kite MCP it can set a Kite alert or a GTT, which Zerodha then watches.** Anthropic's help page says scheduled tasks are "available on all paid plans", run "hourly, daily, weekly, on weekdays, or manually", and run remotely even when your computer is asleep; you review the results when they're ready. Nothing on that page is about markets: unless you connect a data source, a task's prices are whatever its web research finds, which may be delayed or missing. Claude Code, Anthropic's coding tool, can schedule a task every minute from its desktop app, but its docs say such tasks run only while the app is open and the computer awake: a desk setup, not a phone alert. Connected to Kite MCP, Claude can set Kite alerts and GTTs, and Kite MCP's docs say those changes sit outside its order approval step; our [Kite MCP guide](/guides/zerodha-kite-mcp) covers the setup, and why to keep those tools on approval. We haven't run a scheduled task on Kite MCP, whose login, that guide found, ends at 6 AM each day.
 
 "Only when it matters" is the part you supply. As the engines' disagreeing thresholds showed, nothing in the data says which move matters to your position; your plan does. Write each condition as a contract, a level and a tool, as in step 1 of the checklist at the end, and the tools above can watch it.
 
@@ -378,7 +390,7 @@ Every figure matched ours, the call's included, and it raised the parity caveat 
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed, and a watch places no orders, so it can't stand in for a GTT or a stop-loss. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />; in the test below, the app's own answer narrowed that to one email per crossing, at most every 15 minutes. Alerts can be delayed, and a watch places no orders, so it can't stand in for a GTT or a stop-loss. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
 We asked it about the worked example first, for the times NSE's daily file can't give:
 
@@ -397,7 +409,7 @@ Times are the start of each 5-minute candle, in IST. The last candle in the data
 […]
 ```
 
-An excerpt from the answer in slash.markets on 7 December 2026 at about 2:35 pm IST, logged in with Kite; […] marks our cut. It came on the fourth try. The first two, at 2:10 and 2:12 pm with a longer question that also asked for the price at each hour, and the third, with this one, fetched the candles and then ended in network errors.
+An excerpt from the answer in slash.markets on 7 December 2026 at about 2:35 pm IST, logged in with Kite; […] marks our cut. It came on the fourth try. The first, at 2:10 pm with a longer question that also asked for the price at each hour, and the third, with this one, fetched the candles and then ended in network errors; the second, at 2:12 pm, failed before it made a plan.
 
 Then for the walk-through in the ChatGPT section:
 
@@ -455,7 +467,7 @@ An excerpt from the answer in slash.markets on 7 December 2026 at about 2:53 pm 
   caption="slash.markets, Watchers, 7 December 2026 at 2:54 pm IST, logged in with Kite: the watch above, one minute after it was set. Our email address is covered."
 />
 
-It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2:54 pm, the put was at ₹47.90, above the upper trigger; the email was logged as sent at 2:54 pm. Its script, which the page shows, reads one last traded price per check and compares it with the band, so a check each minute can still miss a move that comes and goes between two checks, as the 11:30 dip on 4 December might have. Two more things to know. The watch card gave its hours as "NFO hours, 09:15 to 15:30", 15 minutes short of NSE's session from 7 December for any contract not expiring that day. And the app says a watch pauses when your Zerodha session ends, which is at <Fact name="kite.logout" /> each day, so it needs that morning's login. We paused this watch at 2:56 pm.
+It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2:54 pm, the put was at ₹47.90, above the upper trigger; the email was logged as sent at 2:54 pm. Its script, which the page shows, reads one last traded price per check and compares it with the band, so a check each minute can still miss a move that comes and goes between two checks, as the 11:30 dip on 4 December might have. The watch card gave its hours as "NFO hours, 09:15 to 15:30", 15 minutes short of NSE's session from 7 December for any contract not expiring that day. And the app says a watch pauses when your Zerodha session ends, which is at <Fact name="kite.logout" /> each day, so it needs that morning's login. We paused this watch at 2:56 pm.
 
 ## If your alert didn't fire
 
@@ -465,8 +477,8 @@ It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2
 - **The order didn't fill.** A GTT's limit order, or a stop-loss limit order, waits at its limit price when the market moves through it, and the GTT doesn't come back. Check the order book after any trigger, and place a fresh GTT if you still need one.
 - **It came after the move.** An hourly task can be up to an hour late by design, and open interest itself updates every 1 to 3 minutes. Use a broker alert or a GTT for a level, and a scheduled task for a summary.
 - **Nothing triggered after 3:30 pm on expiry day.** From 7 December, alerts and GTTs on expiring index contracts trigger only until 3:30 pm, when those contracts stop trading.
-- **Your scheduled task stopped running.** OpenAI's page says a task may pause if it's inactive or its chat is archived or deleted; Claude's tasks need a paid plan. Check the task's last run before you rely on it.
-- **Your slash.markets watch went quiet.** The app says a watch pauses when your Zerodha session ends, at <Fact name="kite.logout" /> each day. Log in with Kite each morning, and check that the Watchers page shows it as watching, not paused.
+- **Your scheduled task stopped running.** OpenAI's page says a task may pause if it's inactive or its chat is archived or deleted; Claude's tasks need a paid plan. Check its last run time each evening.
+- **Your slash.markets watch went quiet.** The app says a watch pauses when your Zerodha session ends, at <Fact name="kite.logout" /> each day. Log in with Kite before 9:15 am each day; the Watchers page marks each watch Watching, True now or Paused.
 - **Your change doesn't match the app's.** One figure uses the last trade and the other NSE's closing price, or one counts units and the other contracts. Put both in the same price and unit, as in the worked example.
 
 ## Day-job watching checklist
@@ -474,7 +486,7 @@ It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2
 1. **Before 9:15 am, write down each condition that would make you act.** Done when each line names the contract, the level or time, and the tool, like this illustration on past data: "25,700 put, 8 Dec expiry: tell me at ₹250 or more. Kite alert on the last price."
 2. **Put each condition you'd act on into an order.** Done when your order book or GTT list shows it, with its trigger and limit price.
 3. **Put each condition you only need to know about into an alert.** Done when your alert list shows it, on the contract itself or the index.
-4. **Check how each one reaches you.** Done when you know which arrive as app notifications, which by email, and that your phone shows both.
+4. **Check how each one reaches you.** In ChatGPT, Settings > Notifications sets push, email or both; Zerodha sends a Kite alert as a notification in Kite and an email. Done when a test alert, set just past the last price, has reached you both ways.
 5. **On expiry day, fix a time before 3:30 pm to look.** Done when that time is in your calendar.
 6. **If you use a scheduled AI task, read its interval and its last run.** Done when you know how long it could be late.
 7. **After the close, read the day from NSE's results file.** Done when you have the contract's high, low, last and closing prices, and its change in open interest in contracts.

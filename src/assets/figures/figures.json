@@ -48,19 +48,19 @@
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-routes": {
-    "hash": "aa9b087b5b2c",
+    "hash": "a315d2ae16c2",
     "n": 3,
     "title": "Four ways to have a position watched, checked 7 Dec 2026",
     "caption": "From Zerodha's alerts, GTT and stop-loss pages, TradingView's pricing, alerts and data coverage pages, OpenAI's scheduled tasks page and Anthropic's Claude Cowork page, all read 7 Dec 2026.",
-    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. Can miss a tick. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger; a GTT can miss a tick. The order may not fill. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
+    "alt": "Figure 3: Four ways to have a position watched, checked 7 Dec 2026. 4 tiles. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger. A GTT lasts till expiry, a stop-loss the day. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-steps": {
-    "hash": "b1aafc47dfbd",
+    "hash": "543e2f83e7b6",
     "n": 1,
     "title": "Watching a position without a screen, in five steps",
     "caption": "Our method, using NSE's session times from NSE/FAOP/77356 and Zerodha's pages on alerts, GTTs and stop-loss orders, all read 7 Dec 2026.",
-    "alt": "Figure 1: Watching a position without a screen, in five steps. 5 steps. 1. Write down what would make you act. A price on the contract or the index, a time, or a loss you'd accept, before 9:15 am. 2. Give each condition to something that checks. An order at the exchange to act, an alert to tell you, a scheduled task for a summary. 3. Learn how each one looks and tells you. Every tick, every minute or every hour; a notification, an email or an order. 4. Fix your own times to look. On expiry day, before 3:30 pm, when the expiring contract stops. 5. Review the day from NSE's file. Each contract's open, high, low, last and closing prices, and its open interest. Result: You know what will tell you, and when, without watching a screen. It doesn't tell you where Nifty goes.",
+    "alt": "Figure 1: Watching a position without a screen, in five steps. 5 steps. 1. Write down what would make you act. A price on the contract or the index, a time, or a loss you'd accept, before 9:15 am. 2. Give each condition to something that checks. An order at the exchange to act, an alert to tell you, a scheduled task for a summary. 3. Learn how each one looks and tells you. Every tick, every minute or every hour; a notification, an email or an order. 4. Fix your own times to look. On expiry day, before 3:30 pm, when the expiring contract stops. 5. Review the day from NSE's file. The range per lot, the change between last trades, and the change in open interest. Result: You know what will tell you, and when, without watching a screen. It doesn't tell you where Nifty goes.",
     "page": "/guides/options-trading-day-job"
   },
   "dhan-free-vs-data-api": {

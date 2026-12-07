@@ -1,0 +1,49 @@
+---
+// A numbered prompt for a prompt-led guide (content-model.md, "The prompt-led guide template"): the prompt as we
+// ran it, then how to check its answer. Number cards in reading order with `n`, and give each a verb-first title.
+// The prompt renders as the site's prompt bubble (Article.astro styles pre[data-language="prompt"]); the four
+// lines under it are plain text, so put links in the paragraph around the card. Server-rendered, no client
+// JavaScript. The anchor is `prompt-<n>` unless `id` is given, so other text can link to "#prompt-2".
+interface Props {
+  n: number;
+  title: string;
+  prompt: string;
+  check: string;
+  done: string;
+  wrong: string;
+  takes: string;
+  id?: string;
+}
+const { n, title, prompt, check, done, wrong, takes, id } = Astro.props;
+const anchor = id ?? `prompt-${n}`;
+const rows: [string, string][] = [
+  ["Check it against", check],
+  ["Done when", done],
+  ["If it goes wrong", wrong],
+  ["Takes", takes],
+];
+---
+<section class="pcard" id={anchor} aria-labelledby={`${anchor}-title`}>
+  <h3 class="pcard-title" id={`${anchor}-title`}><span class="pcard-n">Prompt {n}</span> {title}</h3>
+  <pre data-language="prompt"><code>{prompt}</code></pre>
+  <dl class="pcard-rows">
+    {rows.map(([label, text]) => (
+      <div class="pcard-row">
+        <dt>{label}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  /* The same frame as Callout: a full subtle border, never a coloured side border (design-system.md). */
+  .pcard { margin: 28px 0; padding: 16px 18px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); scroll-margin-top: 90px; }
+  .pcard .pcard-title { margin: 0; font: 600 17px/1.4 var(--font-sans); color: var(--head); text-wrap: balance; }
+  .pcard-n { display: block; margin-bottom: 2px; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  .pcard :global(pre[data-language="prompt"]) { margin-top: 14px; }
+  .pcard-rows { margin: 14px 0 8px; }
+  .pcard-row { margin: 0 0 10px; }
+  .pcard-row dt { font-weight: 600; color: var(--head); }
+  .pcard-row dd { margin: 2px 0 0; color: var(--ink); }
+</style>

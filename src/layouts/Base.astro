@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import Seo from "../components/seo/Seo.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { PAGES, navLabel } from "../data/pages";
 import { isBuilt, showDate } from "../lib/content";
 import "../styles/tokens.css";
@@ -47,6 +48,7 @@ const footer = PAGES.filter((p) => isBuilt(p) && (p.nav === "footer" || p.nav ==
   <body>
     {draft && <p class="draft-banner" role="note">Draft. This page shows only on deploy previews and is not live.</p>}
     {!draft && scheduled && <p class="draft-banner" role="note">Scheduled: goes live on {showDate(scheduled)}. Until then it shows only on deploy previews.</p>}
+    {v2 && <SiteNav />}
     <main><slot /></main>
     <footer>
       <nav aria-label="Footer">

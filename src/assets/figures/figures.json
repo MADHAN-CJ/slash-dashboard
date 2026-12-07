@@ -216,11 +216,11 @@
     "page": "/rules/nifty-lot-size"
   },
   "us-data-ai-routes": {
-    "hash": "d48567d0cc3e",
+    "hash": "cc9663de6218",
     "n": 4,
     "title": "Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026",
     "caption": "From BLS's, EIA's and the Fed's schedule pages, EIA's calendar file and MCX's Bhav Copy page, all read 7 Dec 2026.",
-    "alt": "Figure 4: Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026. 4 tiles. The agencies' own pages: Free. bls.gov, eia.gov and federalreserve.gov give each date in Eastern time. You do the conversion. A chat AI with the file: Upload EIA's calendar file or paste BLS's schedule, and say which US clock applies. The AI converts and checks. A chat AI on its own: It searches the web or answers from memory, so check which season's gap to IST it used. An app with MCX intraday data: Needed for what prices did around a release: MCX publishes daily figures, not intraday ones.",
+    "alt": "Figure 4: Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026. 4 tiles. The agencies' own pages: Free. bls.gov, eia.gov and federalreserve.gov give each date in Eastern time. You do the conversion. A chat AI with the file: Upload EIA's calendar file or paste BLS's schedule, and say which US clock applies. The AI converts and checks. A chat AI on its own: It searches the web or answers from memory, so check which season's gap to IST it used. An app with MCX intraday data: Needed for what prices did around a release: MCX's Bhav Copy has daily figures only.",
     "page": "/guides/us-data-releases-mcx"
   },
   "us-data-fed-vs-close": {

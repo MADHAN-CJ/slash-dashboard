@@ -8,6 +8,7 @@
 // The rename pull request writes slash.markets in this file's text, and the Important information
 // block matches /disclaimer. Text drawn by hero.js and sections.js is the app's, unchanged.
 import Seo from "../components/seo/Seo.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { SITE } from "../config/site";
 import { navLabel, page } from "../data/pages";
 import { isBuilt } from "../lib/content";
@@ -35,18 +36,7 @@ const linkDisclaimer = isBuilt(disclaimer);
 <link rel="stylesheet" href="/home/footer.css">
 </head>
 <body>
-<div id="home"><nav>
-  <a href="/" aria-label="slash.markets home"><img class="logo" src="/home/img/wordmark.svg" alt="slash.markets"></a>
-  <div class="links">
-    <a href="#secs">Product <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
-    <a href="#">Markets <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
-    <a href="#">Gallery</a>
-    <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=%2Fmarkets&amp;connectorUrl=https%3A%2F%2Fmcp.slash.markets%2F" target="_blank" rel="noopener noreferrer">Connect your AI</a>
-    <a href="#">Docs</a>
-    <a href="#">Pricing</a>
-  </div>
-  <div class="r" id="navr"><a class="ghost" href={`${SITE.appUrl}/?auth=signin`}>Sign in</a><a class="btn" href={`${SITE.appUrl}/?auth=signup`}>Sign up</a></div>
-</nav>
+<div id="home"><SiteNav home />
 
 <section class="hero">
   <div class="depth" aria-hidden="true">

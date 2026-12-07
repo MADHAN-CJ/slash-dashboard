@@ -1,0 +1,395 @@
+---
+// The site's one nav bar: on the homepage and on every page built from Base.astro (the user's decision,
+// 7 Dec 2026: a Resources menu like Prefer's, on every page). The homepage's own stylesheet
+// (public/home/home.css) styles the bar there as before; on Base pages the rules under
+// html[data-theme="v2"] below repeat its values. The Resources menu reads the page registry and the
+// guides collection, so a hub or guide shows only once it's built: live pages in production, drafts
+// too on deploy previews.
+import { SITE } from "../config/site";
+import { navLabel, page } from "../data/pages";
+import { articlePath, getPublished, isBuilt, newestFirst } from "../lib/content";
+
+interface Props {
+  home?: boolean; // the homepage links its own sections as #secs; other pages link /#secs
+}
+const { home = false } = Astro.props;
+
+type Item = { t: string; d?: string; href: string };
+const hub = (path: string, d: string): Item | undefined => {
+  const p = page(path);
+  return isBuilt(p) ? { t: navLabel(p), d, href: p.path } : undefined;
+};
+// A guide's title up to its colon: "Zerodha Kite MCP explained", not the whole H1.
+const short = (title: string) => title.split(":")[0].trim();
+const guides = newestFirst(await getPublished("guides"));
+const featured = guides[0];
+const latest: Item[] = guides.slice(1, 4).map((g) => ({ t: short(g.data.title), href: articlePath("guides", g.id) }));
+const groups = [
+  { label: "Learn", items: [hub("/guides", "Use AI with Indian market data"), ...latest] },
+  { label: "Market facts", items: [hub("/rules", "Expiry days, lot sizes and hours, checked against the exchanges")] },
+  { label: "Compare", items: [hub("/best", "Tools ranked for one job each"), hub("/compare", "Trading tools side by side")] },
+]
+  .map((g) => ({ label: g.label, items: g.items.filter((i): i is Item => i !== undefined) }))
+  .filter((g) => g.items.length > 0);
+const feature = featured && { t: short(featured.data.title), href: articlePath("guides", featured.id) };
+const hasResources = groups.length > 0;
+const CONNECT =
+  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=%2Fmarkets&connectorUrl=https%3A%2F%2Fmcp.slash.markets%2F";
+---
+<nav class="site-nav" aria-label="Main">
+  <a href="/" aria-label="slash.markets home"><img class="logo" src="/home/img/wordmark.svg" alt="slash.markets" /></a>
+  <div class="links">
+    <a href={home ? "#secs" : "/#secs"}>Product <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></a>
+    <a class="ph" href="#">Markets <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></a>
+    <a class="ph" href="#">Gallery</a>
+    {hasResources && (
+      <details class="sn-res" data-menu>
+        <summary>Resources <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
+        <div class="sn-panel" style={`--cols:${groups.length}`}>
+          {groups.map((g) => (
+            <div class="sn-col">
+              <p class="sn-lab">{g.label}</p>
+              {g.items.map((it) => (
+                <a class="sn-it" href={it.href}>
+                  <span class="sn-t">{it.t}</span>
+                  {it.d && <span class="sn-d">{it.d}</span>}
+                </a>
+              ))}
+            </div>
+          ))}
+          {feature && (
+            <a class="sn-feat" href={feature.href}>
+              <span class="sn-fk">New guide</span>
+              <span class="sn-ft">{feature.t}</span>
+              <span class="sn-fr">Read <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg></span>
+            </a>
+          )}
+        </div>
+      </details>
+    )}
+    <a href={CONNECT} target="_blank" rel="noopener noreferrer">Connect your AI</a>
+    <a class="ph" href="#">Docs</a>
+    <a class="ph" href="#">Pricing</a>
+  </div>
+  <div class="r" id="navr">
+    {hasResources && (
+      <details class="sn-menu" data-menu>
+        <summary aria-label="Resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+        <div class="sn-sheet">
+          {groups.map((g) => (
+            <div class="sn-col">
+              <p class="sn-lab">{g.label}</p>
+              {g.items.map((it) => (
+                <a class="sn-it" href={it.href}>
+                  <span class="sn-t">{it.t}</span>
+                  {it.d && <span class="sn-d">{it.d}</span>}
+                </a>
+              ))}
+            </div>
+          ))}
+          {feature && (
+            <div class="sn-col">
+              <p class="sn-lab">New guide</p>
+              <a class="sn-it" href={feature.href}><span class="sn-t">{feature.t}</span></a>
+            </div>
+          )}
+        </div>
+      </details>
+    )}
+    <a class="ghost" href={`${SITE.appUrl}/?auth=signin`}>Sign in</a><a class="btn" href={`${SITE.appUrl}/?auth=signup`}>Sign up</a>
+  </div>
+</nav>
+
+<script>
+  // Close an open menu on a click outside it, or on Escape (focus goes back to its button), and keep
+  // only one menu open at a time. Without this script the menus still open and close from their buttons.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>("details[data-menu]")];
+  for (const m of menus)
+    m.addEventListener("toggle", () => {
+      if (m.open) for (const o of menus) if (o !== m) o.open = false;
+    });
+  document.addEventListener("click", (e) => {
+    for (const m of menus) if (m.open && !m.contains(e.target as Node)) m.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const m of menus)
+      if (m.open) {
+        m.open = false;
+        m.querySelector("summary")?.focus();
+      }
+  });
+</script>
+
+<style>
+  /* Base pages: the homepage bar's values, from public/home/home.css (the homepage loads that file itself). */
+  :global(html[data-theme="v2"]) .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 24px;
+    position: relative;
+    z-index: 3;
+    font-family: TS, -apple-system, system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  :global(html[data-theme="v2"]) .site-nav a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :global(html[data-theme="v2"]) .site-nav .logo {
+    display: block;
+    height: 20px;
+    width: auto;
+    filter: invert(1);
+  }
+  :global(html[data-theme="v2"]) .site-nav .links {
+    display: flex;
+    gap: 8px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-weight: 500;
+    color: #a9b1bd;
+  }
+  :global(html[data-theme="v2"]) .site-nav .links > a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    white-space: nowrap;
+  }
+  :global(html[data-theme="v2"]) .site-nav .links > a:hover {
+    color: #f5f7fa;
+  }
+  :global(html[data-theme="v2"]) .site-nav svg.i {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  :global(html[data-theme="v2"]) .site-nav .r {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  :global(html[data-theme="v2"]) .site-nav .btn,
+  :global(html[data-theme="v2"]) .site-nav .ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  :global(html[data-theme="v2"]) .site-nav .btn {
+    background: #fff;
+    color: #0b0d10;
+  }
+  :global(html[data-theme="v2"]) .site-nav .btn:hover {
+    background: #e3e8ef;
+  }
+  :global(html[data-theme="v2"]) .site-nav .ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5f7fa;
+  }
+  :global(html[data-theme="v2"]) .site-nav .ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* The Resources menu and the phone menu, on every page. */
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    list-style: none;
+    color: inherit;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .sn-res > summary:hover,
+  .sn-res[open] > summary {
+    color: #f5f7fa;
+  }
+  .sn-res[open] > summary svg {
+    transform: rotate(180deg);
+  }
+  summary:focus-visible,
+  .sn-it:focus-visible,
+  .sn-feat:focus-visible {
+    outline: 2px solid #8cb8ff;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .sn-panel {
+    position: absolute;
+    top: calc(100% - 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(180px, 232px)) 240px;
+    gap: 8px 16px;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(23, 25, 28, 0.92);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+    backdrop-filter: blur(8px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    font-size: 15px;
+    font-weight: 400;
+    text-align: left;
+  }
+  .sn-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .sn-lab {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7d8591;
+  }
+  /* align-items: home.css's "nav .links a" rule centres links on the homepage; these stay left. */
+  .sn-it {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .sn-it:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .sn-t {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #f5f7fa;
+  }
+  .sn-d {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #a9b1bd;
+    text-wrap: pretty;
+  }
+  .sn-feat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 150px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(61, 107, 255, 0.1);
+    border: 1px solid rgba(61, 107, 255, 0.22);
+    text-decoration: none;
+  }
+  .sn-feat:hover {
+    background: rgba(61, 107, 255, 0.16);
+  }
+  .sn-fk {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8cb8ff;
+  }
+  .sn-ft {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #f5f7fa;
+  }
+  .sn-fr {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: #8cb8ff;
+  }
+  .sn-menu {
+    display: none;
+  }
+  .sn-menu > summary {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5f7fa;
+  }
+  .sn-menu > summary svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sn-sheet {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100vh - 96px);
+    overflow: auto;
+    padding: 16px 12px;
+    border-radius: 16px;
+    background: rgba(23, 25, 28, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    font-size: 15px;
+    text-align: left;
+  }
+  /* Phones and narrow windows: the links fold into the menu button. The homepage's script sets lt980
+     and lt820 on <html> (public/home/hero.js); other pages use the same widths as media queries. */
+  :global(html.lt980) .sn-menu {
+    display: block;
+  }
+  /* The full bar needs about 1,140 px. Below 1,240 px the homepage scales itself down (hero.js); other
+     pages drop the links that lead nowhere yet (class ph) instead. */
+  @media (max-width: 1239px) {
+    :global(html[data-theme="v2"]) .site-nav .links > a.ph {
+      display: none;
+    }
+  }
+  @media (max-width: 979px) {
+    :global(html[data-theme="v2"]) .site-nav .links {
+      display: none;
+    }
+    :global(html[data-theme="v2"]) .site-nav .r {
+      margin-left: auto;
+    }
+    :global(html[data-theme="v2"]) .sn-menu {
+      display: block;
+    }
+  }
+  @media (max-width: 819px) {
+    :global(html[data-theme="v2"]) .site-nav .ghost {
+      display: none;
+    }
+  }
+</style>

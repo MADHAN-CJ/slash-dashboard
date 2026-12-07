@@ -433,7 +433,7 @@ For NIFTY's weekly expiry, show the top 3 call and put strikes by OI, change in 
 ```output
 NIFTY weekly expiry 8 Dec 2026
 
-Spot is 25,730.8. PCR is 0.97 and max pain is 25,700.
+Spot is 25,730.8. […] PCR is 0.97 and max pain is 25,700. OI change is measured from the 09:15 candle of the last session to the last candle. […]
 
 Top 3 calls by OI (OI, change since open)
 26,000 CE  1,69,63,115  +13,87,945
@@ -444,9 +444,11 @@ Top 3 puts by OI (OI, change since open)
 25,700 PE  1,49,93,420  +66,87,915
 25,500 PE  1,44,98,055  +52,41,210
 25,000 PE  1,29,63,860  +11,46,145
+
+[…]
 ```
 
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST. The answer's Chart tab drew the same levels.
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. One cut sentence said the market was closed, which was wrong on a Friday afternoon. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, not the previous close, so it won't match NSE's change in OI. The answer's Chart tab drew the same levels.
 
 ## If Kite MCP isn't working
 

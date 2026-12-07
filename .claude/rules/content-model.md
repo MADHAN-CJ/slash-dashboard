@@ -71,6 +71,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   - `<StepPath>` (a setup flow: `steps` of `{ label, note? }`, optional `outcome`), `<Compare>` (two sides: `left` and `right`, each `{ title, note?, items }`) and `<Tiles>` (`tiles` of `{ title, text }`). Each takes `id` (written first: a kebab-case anchor prefixed by the guide, such as `kite-setup-steps`), `n` (number figures in reading order), `title` and `caption`.
   - Every caption names its source and the date it was read.
   - `<Callout>` (`type` is `note` or `warning`, optional `title`) sets apart the one line a reader must not miss. Reuse a sentence from the text rather than repeating it.
+  - `<PromptCard>` (prompt-led guides only): `n`, a verb-first `title`, the `prompt` as we ran it, then `check`, `done`, `wrong` and `takes`, shown as Check it against, Done when, If it goes wrong and Takes. It is text, not a numbered figure. Its anchor is `prompt-<n>`, so the routine can link each step to its prompt.
   - All of it is server-rendered text, with no client JavaScript and no images.
 - **Images.**
   - Put them next to the entry or in `src/assets/`, so Astro optimises them.
@@ -168,6 +169,34 @@ Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference 
   - a `Compare` for a change between two dates;
   - a `Tiles` for the routes.
 - **Evidence.** Keep the exchange files, page reads, scripts, AI answers and app captures outside the repo, for the stricter review. #21's are in Prefer's private handoffs folder.
+
+## The prompt-led guide template (approved 7 Dec 2026; frozen when #19 passes its second review)
+
+Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the reference. A prompt-led guide teaches one job a trader does with AI on live data, as 3 to 5 numbered prompts, each checked against an exchange record. Its benchmark is Prefer's playbook chapters: their numbered plays, the reader's artifact and "Where this failed for us". Prompt-led guides live in `guides` (group `options-data`, `mcx` or `methods`), and `/new-guide` starts one from #19. They keep the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once", and the explainer template's questions from tracking and "Readings, not rules". What differs:
+
+- **The top ends with an outcome line:** what the reader will have by the end, such as "four prompts to run through a trading day, with the figure on NSE's page that each one should match".
+- **One named day, at two times.** Work the "today" question on a named trading day from the exchange's own records at two times: a timed read of its page, with the "As on" stamp, and that evening's results file. Show the same contract at both times in a `Compare` figure.
+- **Prompt cards.** 3 to 5 `<PromptCard>`s in reading order, each the prompt as we ran it, with:
+  - **Check it against:** the exchange page or file field its answer must match;
+  - **Done when:** a check the reader can make;
+  - **If it goes wrong:** the failure we saw, named, and its fix;
+  - **Takes:** the time it took when we ran it, or an estimate labelled as one.
+  - A `StepPath` before the cards shows the routine in order. Say which prompts we ran and when, and never present a prompt as run before it was.
+- **At least one prompt run live** in market hours and checked against the exchange's page at the same minute. The others may run on a past day's file.
+- **Sections, in this order:**
+  1. "Where can I see …?": a dated table of places (the exchange, brokers, analytics sites, a chat AI) with what each shows, its cost and its unit. Other products' facts come from their own pages, dated (`compliance.md`).
+  2. "How do I read …?": the method, on the named day's official table.
+  3. The "today" question on the named day, at two times (above).
+  4. "N prompts that …": the `StepPath` and the cards.
+  5. "What can't … tell you?": the limits, the readings (who reads them which way, and the opposite reading), the SEBI warning `Callout` and the `PullQuote`.
+  6. What AI engines said, from Prefer's latest tracking run, counted from the verbatim answers.
+  7. "Is there an AI tool for …?": a dated `Tiles` figure of the routes, with what each costs and how it gets the baseline, a practice run on a file readers can still download, and one captured run in a named chat AI with a screenshot of what it drew.
+  8. "Ask slash.markets": disclose first, `<Fact>` for what the app covers, its answers to the prompts checked against the exchange's file, a `Compare` of its answer and the official figures, and every miss.
+  9. "Where this failed for us": one first-person account of a mistake we made, scoped to what the evidence shows, with the lesson in bold.
+  10. "If your numbers don't match": named failure modes, each with its fix.
+  11. "Your … routine": a timed checklist with "Done when" on every step, each step linked to its prompt card, plus a free path for a reader with no data tool. It is the reader's artifact.
+- **Figures.** Four: a `Compare` of one contract at two times, the routine's `StepPath`, the routes' `Tiles`, and a `Compare` of our app's answer and the official file. A screenshot of what a chat AI drew is evidence, not a numbered figure.
+- **Evidence.** As for explainers, plus the timed page reads, the measured run times and every app and chat-AI capture with its tries, outside the repo. #19's are in Prefer's private handoffs folder.
 
 ## Drafts and sign-off (the publishing flow)
 

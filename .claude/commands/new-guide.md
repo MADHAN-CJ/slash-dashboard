@@ -9,6 +9,8 @@ Read `CLAUDE.md`, `.claude/rules/content-model.md` (above all "The guide templat
 
 **Explainers.** An explainer teaches a market concept on real exchange data, then shows how to get an AI to do the work. For one, also read "The explainer template" in `content-model.md` and the reference explainer, `src/content/guides/option-chain-analysis.mdx`, in full. Follow its section order in step 3 instead of the connect-your-AI order, and its "Readings, not rules" line in `compliance.md`. Start an evidence folder outside the repo before you write: the exchange files, page reads, scripts, AI answers and app captures go there.
 
+**Prompt-led guides.** A prompt-led guide teaches one job a trader does with AI on live data, as 3 to 5 numbered prompts, each checked against an exchange record. For one, also read "The prompt-led guide template" in `content-model.md` and the reference, `src/content/guides/nifty-open-interest-chart.mdx`, in full, including its `PromptCard`s. Follow its section order in step 3. Run at least one prompt live in market hours, with the exchange's page read at the same minute, and tell the person you work for before any app capture. Time every run: the cards say how long each took.
+
 ## 1. The file
 
 - `src/content/guides/<slug>.md`. The slug is the file name: 3 to 6 lowercase words joined by hyphens, with no year. It becomes `/guides/<slug>`.
@@ -65,6 +67,19 @@ draft: true         # stays true until Sahil signs off
   8. "Ask slash.markets";
   9. "If your numbers don't match";
   10. a checklist with "Done when" on every step.
+- For a prompt-led guide, follow "The prompt-led guide template" instead, in this order:
+  1. the same top, ending with an outcome line;
+  2. "Where can I see …?", a dated table of places with cost and unit;
+  3. "How do I read …?" on the named day's official table;
+  4. the "today" question on the named day, at two times, with a `Compare`;
+  5. "N prompts that …": a `StepPath`, then 3 to 5 `<PromptCard>`s;
+  6. "What can't … tell you?", with the readings, the SEBI `Callout` and the `PullQuote`;
+  7. what AI engines said;
+  8. "Is there an AI tool for …?": routes `Tiles`, a practice run on a downloadable file, one captured chat-AI run;
+  9. "Ask slash.markets";
+  10. "Where this failed for us";
+  11. "If your numbers don't match";
+  12. "Your … routine", a timed checklist with "Done when", linking each step to its prompt.
 - No `#` heading: the template renders the H1. Start at `##`; the `##` headings become the contents box.
 - Show real prompts and outputs in fenced blocks, with a caption line under the output:
 
@@ -87,6 +102,7 @@ draft: true         # stays true until Sahil signs off
   - `<Tiles id="" n={3} title="" tiles={[{ title: "", text: "" }]} caption="" />` for a small set, such as who sees what;
   - `<Callout type="warning" title="">…</Callout>` (or `type="note"`) for the line a reader must not miss;
   - `<PullQuote>…</PullQuote>`, once, for a line worth quoting on its own, away from the sentence it restates;
+  - `` <PromptCard n={1} title={`…`} prompt={`…`} check={`…`} done={`…`} wrong={`…`} takes={`…`} /> `` for each prompt in a prompt-led guide. Its fields are plain text, so put links in the paragraph around it; link a step to a card with `#prompt-1`;
   - `<Screenshot src={file} alt="" caption="" />` for a capture, with `import file from "../../assets/guides/<slug>/<name>.png";` at the top. Caption it with the app, plan, date and time, and cover anything personal with a solid box.
   - Put quotes with double quotes inside backtick strings: `` items: [`Support article: "All operations are read-only."`] ``.
   - Figure text is plain text, and browsers may break a line after a hyphen. Write a command flag in a figure with non-breaking hyphens (`‑‑transport`); code blocks keep normal ones.

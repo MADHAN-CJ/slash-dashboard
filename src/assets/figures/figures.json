@@ -183,6 +183,38 @@
     "alt": "Figure 1: An MCX trading day, 2 Nov 2026 to 12 Mar 2027. 4 steps. 1. 9:00 am: trading opens. Every commodity, in the morning session. 2. 5:00 pm: the morning session ends. Most agri commodities close, and the evening session starts. 3. 9:00 pm: cotton, cotton seed wash oil and kapas close. MCX's internationally linked agri commodities. 4. 11:55 pm: non-agri commodities close. 11:30 pm while US daylight saving time is on. Result: Crude oil, gold and other non-agri commodities trade for 14 hours 55 minutes a day.",
     "page": "/rules/mcx-trading-hours"
   },
+  "oi-chart-app-vs-nse": {
+    "hash": "ae6ff2f60b45",
+    "n": 4,
+    "title": "Prompt 1 at the 7 Dec 2026 close: our app's answer and NSE's file",
+    "caption": "Our app's answer of 7 Dec 2026 and our arithmetic on NSE's F&O results files for 4 and 7 Dec 2026, read 7 Dec 2026.",
+    "alt": "Figure 4: Prompt 1 at the 7 Dec 2026 close: our app's answer and NSE's file. Two columns. slash.markets (Asked 7 Dec 2026, 7:37 pm IST): OI in units, though we asked for contracts. 21 strikes, 25,400 to 26,400. PCR 0.98. 26,000 call: +17,810 units since 4 Dec. NSE's F&O results file (7 Dec 2026): OI in units; contracts are units ÷ 65. 134 strikes, 22,050 to 28,700. PCR 1.29 (0.98 over the same 21 strikes). 26,000 call: -2,70,465 units since 4 Dec.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-four-prompts": {
+    "hash": "a5066494258a",
+    "n": 2,
+    "title": "Four prompts for a Nifty OI chart, in the order we run them",
+    "caption": "Our routine, built on NSE's option chain page and its F&O results files as read on 7 Dec 2026.",
+    "alt": "Figure 2: Four prompts for a Nifty OI chart, in the order we run them. 4 steps. 1. Draw the chart. One expiry, every strike, in contracts, with the time of the data. 2. Rank today's additions. Five strikes a side, measured from the previous close. 3. Follow two strikes. OI every 30 minutes since 9:15, with Nifty beside it. 4. Check the day in the evening. NSE's F&O results file, against what you saw at noon. Result: You know where positions sit, which strikes added them since the last close, and whether they were still open at the close.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-intraday-routes": {
+    "hash": "2722b9f1edb6",
+    "n": 3,
+    "title": "Four ways to get Nifty OI through the day, checked 7 Dec 2026",
+    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and DhanHQ's docs, all read 7 Dec 2026; Kite MCP's cost from its FAQ, read 4 Dec 2026.",
+    "alt": "Figure 3: Four ways to get Nifty OI through the day, checked 7 Dec 2026. 4 tiles. NSE's option chain: Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps. Kite: OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account. Dhan's Data APIs: Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month. NSE's own MCP: Free, but cash market only: no option contracts and no open interest.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-noon-close": {
+    "hash": "e140e0ad27cf",
+    "n": 1,
+    "title": "The Nifty 25,800 call (8 Dec 2026 expiry) on 7 Dec 2026, at 12:06 pm and at the close",
+    "caption": "From NSE's Change in Open Interest page as on 07-Dec-2026 12:06:25 IST and its F&O results file for 7 Dec 2026, both read 7 Dec 2026. Contracts; the file's units divided by 65.",
+    "alt": "Figure 1: The Nifty 25,800 call (8 Dec 2026 expiry) on 7 Dec 2026, at 12:06 pm and at the close. Two columns. 12:06 pm, NSE's Change in OI page (Nifty at 25,726.75): Open interest: 3,87,860 contracts. Change from the 4 Dec close: +2,66,224. Last price: ₹73.35. Close, NSE's F&O results file (Nifty at 25,921.20): Open interest: 1,33,260 contracts. Change from the 4 Dec close: +11,624. Last price: ₹138.90.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
   "option-chain-ai-routes": {
     "hash": "4c4c04b949b5",
     "n": 4,

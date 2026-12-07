@@ -1,0 +1,365 @@
+---
+title: "Nifty open interest chart: find where positions are building today"
+seoTitle: "Nifty open interest chart: where positions build today"
+description: "Read a Nifty open interest chart and find today's build-ups with four prompts, worked on 7 Dec 2026, when a noon build-up was gone by the close."
+answer: "NSE's option chain lists every strike's open interest as a table, and broker apps, analytics sites and AI can draw it as bars. To find where positions are building today, rank the change in OI since the previous close, then look again later: a build-up at noon can be gone by the close."
+keyTakeaways:
+  - "NSE's option chain gives open interest by strike as a table, in contracts, and draws no OI chart. Kite's option chain shows it as bars, counted in units, 65 to a Nifty contract."
+  - "Where positions are building means the change in OI since the previous close. On 7 Dec 2026, Nifty's 8 Dec expiry added 7,27,572 put contracts and shed 2,95,238 call contracts."
+  - "A build-up can unwind the same day. At 12:06, NSE showed 3,87,860 contracts open in the 25,800 call; at the close, 1,33,260, after Nifty rose to 25,921.20."
+  - "Four prompts do the job: draw the chart, rank the day's additions from the previous close, follow two strikes through the day, and check the evening's NSE file."
+  - "Name the unit, the baseline and the strikes in every prompt. Our app answered in units twice, and its PCR covered 21 of 134 strikes: 0.98, where all 134 gave 1.29."
+peopleAlsoAsk:
+  - "Where can I see a Nifty open interest chart by strike?"
+  - "Which Nifty strikes saw the biggest put OI build-up today?"
+  - "How do I read a Nifty open interest chart?"
+  - "Is there an AI tool for OI analysis on Nifty?"
+publishedAt: 2026-12-15
+author: raunaq
+group: options-data
+useCase: option-chain
+checkedOn: 2026-12-07
+sources:
+  - name: "NSE: F&O results file (bhavcopy), 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261207_F_0000.csv.zip"
+    note: "Every Nifty option expiring 8 Dec 2026 at the 7 Dec close: open interest and its change from the 4 Dec close, in units, and prices. The worked example comes from this file. Read 7 Dec 2026"
+  - name: "NSE: F&O results file (bhavcopy), 4 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261204_F_0000.csv.zip"
+    note: "The 4 Dec closing open interest the change is measured from. Read 7 Dec 2026"
+  - name: "NSE: index closing values, 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/indices/ind_close_all_07122026.csv"
+    note: "Nifty 50 opened at 25,726.90, fell to 25,677.00 and closed at its high, 25,921.20, up 222.30. Read 7 Dec 2026"
+  - name: "NSE: option chain (equity derivatives)"
+    url: "https://www.nseindia.com/option-chain"
+    note: "Nifty, expiry 08-Dec-2026, as on 07-Dec-2026 15:45:00 IST: a table of OI and change in OI in contracts, a Download (.csv) link and a line chart for each strike, but no OI chart across strikes. Read 7 Dec 2026"
+  - name: "NSE: Change in Open Interest (OI spurts)"
+    url: "https://www.nseindia.com/market-data/oi-spurts"
+    note: "As on 07-Dec-2026 12:06:25 IST: the Nifty 8 Dec 25,800 call at 3,87,860 contracts and the 25,700 put at 3,62,881, with Nifty at 25,726.75. Read 7 Dec 2026"
+  - name: "NSE: F&O segment trading regulations (2026)"
+    url: "https://nsearchives.nseindia.com/web/mediaattachment/2026-04/NSEFORegulations2026_20260410112049.pdf"
+    note: "Clause 1.3.37 defines open interest and counts only one side of each contract. Read 5 Dec 2026"
+  - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
+    url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
+    note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 5 Dec 2026"
+  - name: "NSE circular NSE/FAOP/77356: equity derivatives timings from 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip"
+    note: "6 Nov 2026. Index and stock derivatives trade until 3:45 pm; expiring index contracts stop at 3:30 pm. Read 5 Dec 2026"
+  - name: "Zerodha Support: Kite option chain"
+    url: "https://support.zerodha.com/category/trading-and-markets/kite-web-and-mobile/others/articles/kite-option-chain"
+    note: "Red and green bars show call and put open interest, and Kite shows OI as quantity, where exchanges show lots. Read 7 Dec 2026"
+  - name: "Kite Connect docs: historical candle data"
+    url: "https://kite.trade/docs/connect/v3/historical/"
+    note: "An oi parameter adds open interest to each candle, at intervals from one minute to a day. Read 7 Dec 2026"
+  - name: "Kite MCP docs: Tools"
+    url: "https://mcp.kite.trade/reference/tools/"
+    note: "The market tool's quote mode returns OI and its historical mode has an option to include it; option_chain makes no live quote calls. Read 7 Dec 2026"
+  - name: "DhanHQ docs: option chain, intraday historical data and feature matrix"
+    url: "https://docs.dhanhq.co/api/v2/option-chain"
+    note: "The option chain returns each strike's OI and previous OI; intraday candles can carry OI; both are in the Data APIs at ₹499 a month. Read 7 Dec 2026"
+  - name: "NSE: NSE MCP, market data for AI assistants"
+    url: "https://www.nseindia.in/nse-mcp"
+    note: "Free, cash-market data only, with no option contracts or open interest. Read 7 Dec 2026"
+  - name: "NiftyTrader: Nifty open interest and change in OI"
+    url: "https://www.niftytrader.in/live-nifty-open-interest"
+    note: "OI and change-in-OI charts by strike for a chosen expiry; its FAQ says the data refreshes every minute. Pages stamped 7 Dec 2026, 5:14 pm. Read 7 Dec 2026"
+  - name: "Sensibull blog: enhanced open interest page"
+    url: "https://blog.sensibull.com/2024/03/08/enhanced-open-interest-page/"
+    note: "8 Mar 2024. OI, OI change, multi-strike OI and OI-versus-time views. Its plan table on sensibull.com lists OI charts outside the free plan. Read 7 Dec 2026"
+  - name: "Quantsapp: pricing"
+    url: "https://www.quantsapp.com/pricing"
+    note: "OI analytics in the Pro plan, ₹1,667 a month billed yearly or ₹4,000 monthly; the multi-strike OI chart under Pro+. Read 7 Dec 2026"
+  - name: "Zerodha Varsity: Open Interest (Futures Trading, chapter 12)"
+    url: "https://zerodha.com/varsity/chapter/open-interest/"
+    note: "In a reply of 8 Feb 2026 its author prefers end-of-day OI to intraday OI. Read 7 Dec 2026"
+  - name: "SEBI press release 50/2026: studies of individual traders in equity derivatives"
+    url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf"
+    note: "20 Aug 2026. 87.7% of individual traders lost money in FY26, and about 92% of their losses came from options. Read 5 Dec 2026"
+faqs:
+  - q: "Does NSE show an open interest chart?"
+    a: "Not across strikes. NSE's option chain lists each strike's OI and change in OI as a table, in contracts, with an \"As on\" time and a Download (.csv) link. The chart icon on each row opens a line for that one strike's call and put through the day. To see OI as bars across strikes, use your broker's option chain or an analytics site, or ask an AI to draw it from NSE's CSV."
+  - q: "Which Nifty strikes added the most OI on 7 December 2026?"
+    a: "For the 8 December 2026 expiry, the 25,750, 25,800 and 25,700 puts added the most from the 4 December close: 1,18,231, 1,14,250 and 1,12,574 contracts, by NSE's results file. On the call side, 26,200 added 41,771 and 25,900 added 26,282, while 27,000 shed 98,239. Puts added 7,27,572 contracts in all and calls shed 2,95,238, as Nifty rose 222 points to 25,921.20."
+  - q: "What does a big put OI build-up mean?"
+    a: "That more put contracts were opened than closed at that strike since the previous close. It doesn't say who opened them: NSE counts one side of each contract, so every new put has a buyer and a writer. Traders often read heavy put writing as support, and on 7 December 2026 our own app called 25,700 \"the main support\". Read it as where positions sit, and check whether they're still there at the close."
+  - q: "Can I get intraday OI history for a Nifty option?"
+    a: "Not from NSE's website, which shows the latest figures with an \"As on\" time. Kite Connect's historical data adds OI to each candle when asked, at intervals from one minute to a day, and Kite MCP's historical mode has the same option. Dhan's Data APIs, at ₹499 a month, return intraday candles with OI. On 7 December 2026 our app read the day's 30-minute OI for two strikes through Kite."
+  - q: "Why does change in OI differ between apps?"
+    a: "Because they measure from different points. NSE's option chain and results file count from the previous day's close. Some tools count from the day's first candle, or from their own last reading. On 7 December 2026, our app gave the Nifty 26,000 call a change of +17,810 units, measured from its last hourly reading on 4 December; NSE's file gave -2,70,465 units from the 4 December close. Ask any tool for its baseline."
+draft: true
+---
+
+import keyLevels from "../../assets/guides/nifty-open-interest-chart/slash-markets-oi-key-levels.png";
+import claudeChart from "../../assets/guides/nifty-open-interest-chart/claude-oi-chart-07dec.png";
+
+**A Nifty open interest chart plots the open contracts at each strike of one expiry, calls against puts, and where positions are building today is the change in that open interest since the previous close, which can turn around before the day ends.** This guide is for Nifty option traders who check the chain during the session and want an AI to do the counting. It's built on Monday 7 December 2026, the day before a weekly expiry: we took NSE's results files for that day and 4 December, its index closing values, its option chain page and a read of its Change in Open Interest page at 12:06 pm, and checked every figure below against them. That evening we put the prompts to our own app and to Claude, and we read what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end shows what it got right and wrong. By the end you'll have four prompts to run through a trading day, with the figure on NSE's page that each one should match. It's one of our [guides for traders who use AI](/guides).
+
+## Where can I see a Nifty open interest chart by strike?
+
+**NSE gives the numbers as a table; your broker's option chain, analytics sites and an AI can draw them as bars.** Here is where each one stood when we checked:
+
+| Where to see OI by strike, checked 7 Dec 2026 | What it shows | Cost and units |
+|---|---|---|
+| NSE's option chain | A table of OI and change in OI at every strike, with an "As on" time and a CSV download. Each row's chart icon opens a line for that strike only | Free; contracts |
+| NSE's Change in Open Interest page | The 25 contracts in each mix of rising or falling OI and price, across all F&O | Free; contracts |
+| Kite's option chain | OI as red bars for calls and green for puts | With a Zerodha account; units, 65 to a Nifty contract |
+| NiftyTrader | OI and change-in-OI charts by strike for one expiry, refreshed every minute by its FAQ | Its OI-over-time and trending-OI views need its Prime plan, ₹5,390 a year |
+| Sensibull | OI, OI change, multi-strike and OI-over-time charts | Its plan table lists OI charts outside the free plan |
+| Quantsapp | OI analytics, and a multi-strike OI chart | Pro, ₹1,667 a month billed yearly; the multi-strike chart is in Pro+ |
+| A chat AI | A chart drawn from a file you give it, or from data a connected tool fetches | Depends on the route; see the AI section below |
+
+Facts for NiftyTrader, Sensibull and Quantsapp come from their own pages, read on 7 December; we didn't sign up for any of them.
+
+Two things travel with every chart. The first is the unit: NSE counts contracts, and Kite counts units, so the same strike can show 1,33,260 on NSE and 86,61,900 in Kite. The second is the time: every figure is "as on" a moment, and NSE's page carries that stamp next to the index value. Our [option chain guide](/guides/option-chain-analysis) covers the rest of the chain's columns.
+
+## How do I read a Nifty open interest chart?
+
+**Read three things in turn: where open interest sits, how far each tall bar is from the index, and which bars grew or shrank since the previous close.** A tall call bar above the index and a tall put bar below it show where the most contracts are open. The change bars show today's movement. Here is the 8 December expiry at the close on 7 December, every 100 points around the index:
+
+| Calls: OI | Calls: change | Strike | Puts: change | Puts: OI |
+|---|---|---|---|---|
+| 16,512 | -12,142 | 25,500 | +50,125 | 1,92,430 |
+| 25,010 | -14,733 | 25,600 | +39,190 | 1,48,808 |
+| 73,647 | -29,783 | 25,700 | +1,12,574 | 2,39,983 |
+| 1,33,260 | +11,624 | 25,800 | +1,14,250 | 1,82,363 |
+| 1,16,437 | +26,282 | 25,900 | +30,278 | 56,859 |
+| 2,05,463 | -4,161 | **26,000** | +1,219 | 39,578 |
+| 93,467 | +4,830 | 26,100 | +1,760 | 7,723 |
+| 1,74,604 | +41,771 | 26,200 | +5,723 | 15,073 |
+| 1,35,251 | +25,194 | 26,300 | -1,716 | 1,808 |
+
+Contracts, from NSE's F&O results file for 7 December 2026 divided by Nifty's lot size of 65; change from the 4 December close. They match NSE's option chain as on 07-Dec-2026 15:45:00 IST. Nifty closed at 25,921.20, so 26,000 is the nearest strike.
+
+The chart's shape that evening: the tallest put bars sat 100 to 200 points below the index, at 25,700 and 25,800, and the tallest call bar at 26,000, just above it. Across all 134 strikes, puts held 33,00,319 contracts and calls 25,55,076, a put-call ratio of 1.29. The far strikes matter too. The 25,000 put held 2,12,009 contracts, the chain's second-largest put position, and the 27,000 call held 1,47,587. A chart cut to the strikes near the money leaves both out.
+
+## Which Nifty strikes saw the biggest put OI build-up today?
+
+**On 7 December 2026, the 25,750, 25,800 and 25,700 puts of the 8 December expiry added the most, 1,12,574 to 1,18,231 contracts each, but "today" depends on when you look.** Those figures are the close's. Between 4 December and that close, puts added 7,27,572 contracts across the chain and calls shed 2,95,238, while Nifty rose 222.30 points. The other side shows where positions were closed: 27,000 shed 98,239 calls and 24,000 shed 28,077 puts.
+
+A reading at noon looked different. NSE's Change in Open Interest page, read at 12:06 pm, showed the 25,800 call with 2,66,224 more contracts than the 4 December close, the busiest kind of build-up on that page. By the close, almost all of it was gone:
+
+<Compare
+  id="oi-chart-noon-close"
+  n={1}
+  title="The Nifty 25,800 call (8 Dec 2026 expiry) on 7 Dec 2026, at 12:06 pm and at the close"
+  left={{ title: "12:06 pm, NSE's Change in OI page", note: "Nifty at 25,726.75", items: ["Open interest: 3,87,860 contracts", "Change from the 4 Dec close: +2,66,224", "Last price: ₹73.35"] }}
+  right={{ title: "Close, NSE's F&O results file", note: "Nifty at 25,921.20", items: ["Open interest: 1,33,260 contracts", "Change from the 4 Dec close: +11,624", "Last price: ₹138.90"] }}
+  caption="From NSE's Change in Open Interest page as on 07-Dec-2026 12:06:25 IST and its F&O results file for 7 Dec 2026, both read 7 Dec 2026. Contracts; the file's units divided by 65."
+/>
+
+Between 12:06 pm and the close, 2,54,600 contracts of that call were closed, while Nifty rose 194.45 points to finish at its high for the day. The 25,700 put shed 1,22,898 contracts over the same stretch and still ended with the second-largest put addition. So a chart read at noon and one read at 4 pm tell two different stories, and both are true at their time. That's why the prompts below ask for the time of the data every time, and why the last one checks the day against NSE's evening file.
+
+## Four prompts that find where positions are building
+
+**Draw the chart, rank the day's additions from the previous close, follow the busiest strikes through the day, then check the day against NSE's file.** Each prompt below is the one we ran, with the figure on NSE's page that its answer should match. Change the expiry and strikes to yours. They work in any AI that can reach option data; the next sections say which can.
+
+<StepPath
+  id="oi-chart-four-prompts"
+  n={2}
+  title="Four prompts for a Nifty OI chart, in the order we run them"
+  steps={[
+    { label: "Draw the chart", note: "One expiry, every strike, in contracts, with the time of the data." },
+    { label: "Rank today's additions", note: "Five strikes a side, measured from the previous close." },
+    { label: "Follow two strikes", note: "OI every 30 minutes since 9:15, with Nifty beside it." },
+    { label: "Check the day in the evening", note: "NSE's F&O results file, against what you saw at noon." },
+  ]}
+  outcome="You know where positions sit, which strikes added them since the last close, and whether they were still open at the close."
+  caption="Our routine, built on NSE's option chain page and its F&O results files as read on 7 Dec 2026."
+/>
+
+### Prompt 1: Draw the chart for one expiry
+
+```prompt
+Draw the Nifty open interest chart by strike for the 8 Dec 2026 expiry at today's close: call and put OI in contracts, and the change since the 4 Dec close. Which strikes added the most?
+```
+
+- **Check it against:** NSE's option chain for the same expiry, and its "As on" time.
+- **Done when:** its largest call and put strikes match NSE's page, and it names the unit, the time and the strikes it read.
+- **If it goes wrong:** it reads only the strikes near the index and misses the far ones. Ask for every strike, or name the range.
+- **Takes:** a few minutes, by our estimate. In the market, swap "at today's close" for "now, with the time of your data".
+
+### Prompt 2: Rank today's additions from the previous close
+
+```prompt
+For the 15 Dec 2026 Nifty expiry, right now: which five call and five put strikes have added the most open interest since yesterday's close? Give each change in contracts and the time of your data.
+```
+
+- **Check it against:** NSE's CHNG IN OI column for the same expiry, which counts from the previous close.
+- **Done when:** it says its baseline was the previous close, and its top three on each side match NSE's.
+- **If it goes wrong:** it measured from the day's first candle or its own last reading. Our app has done both; name the baseline.
+- **Takes:** a few minutes. Run it twice, late morning and after 2:45 pm.
+
+### Prompt 3: Follow two strikes through the day
+
+```prompt
+Today, 7 Dec 2026: OI every 30 minutes from 9:15 to the close for NIFTY 8 Dec 2026 25800 CE and 25700 PE, in contracts, with Nifty at each time.
+```
+
+- **Check it against:** NSE's page now for the last row, and the previous close for where the series starts.
+- **Done when:** the last row sits within a few per cent of NSE's figure, in the same unit.
+- **If it goes wrong:** the bars stop at 3:30 pm. Since 7 December 2026, contracts other than the expiring one trade until 3:45 pm, under NSE circular [NSE/FAOP/77356](https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip), so ask for the last bar too.
+- **Takes:** a few minutes, and it needs a tool with OI history (see the AI section).
+
+### Prompt 4: Check the day against NSE's file
+
+In the evening, download NSE's F&O results file for the day from its archives, filter it to your expiry, and give the rows to your AI:
+
+```prompt
+These rows are from NSE's F&O results file for 7 Dec 2026, filtered to Nifty options expiring 8 Dec 2026. OpnIntrst is in units, 65 to a contract, and ChngInOpnIntrst is the change since the 4 Dec close, also in units. Draw an open interest chart by strike from 25,000 to 26,800: call and put OI in contracts as bars, with the change since the previous close. Then list the five call strikes and five put strikes that added the most OI, and the three on each side that shed the most, in contracts. Show the rows behind each figure.
+```
+
+- **Check it against:** the same file, sorted by ChngInOpnIntrst in a spreadsheet.
+- **Done when:** its lists match the file's, and you know which of the build-ups you saw at noon were still open at the close.
+- **If it goes wrong:** it treats units as contracts. Tell it the lot size, as the prompt does.
+- **Takes:** ten minutes with the download, by our estimate.
+
+## What can't an OI chart tell you?
+
+**It can't tell you who opened the positions, whether they'll still be open in an hour, or where Nifty goes next.**
+
+- **Who.** NSE's F&O trading regulations count "only one side" of each contract, so a new put has a buyer and a writer, and the chart can't say which of them was keener.
+- **How long.** Every bar is as on one moment. The 25,800 call's noon build-up above shows how fast that can change.
+- **Where next.** Traders read tall bars as levels, and the readings conflict. On 6 December, Gemini told traders the "tallest Call OI bars generally act as immediate resistance", and on 7 December our own app called 26,000 "the main resistance" and 25,700 "the main support". The opposite reading sees the same bar as positions that will be closed when the index runs through them, as the 25,800 calls were that afternoon. And Zerodha Varsity's author wrote in February 2026 that he'd rather use end-of-day OI than intraday OI. Treat a tall bar as a count of open contracts, not a level the index respects.
+
+<Callout type="warning" title="What SEBI found in FY26">
+SEBI's study of individual traders, published on 20 August 2026, found that 87.7% of individual equity derivatives traders lost money in FY26, and that about 92% of their losses came from options.
+</Callout>
+
+<PullQuote>At 12:06 pm the 25,800 call showed 2,66,224 new contracts; at the close, 11,624.</PullQuote>
+
+## What did AI engines say about OI charts?
+
+**They listed tools, read tall bars as support and resistance, and none said that today's change counts from the previous close, or that it can reverse within the day.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer. In the run of Sunday 6 December 2026 at 11:11 am IST, four questions were about OI charts:
+
+| Question | What they said | What went wrong |
+|---|---|---|
+| Where can I see a Nifty open interest chart by strike? | Quantsapp in all five answers, Sensibull and NiftyTrader in four, NSE in three | No answer named an AI that reads live option data. Gemini wrote that the tallest call bars "generally act as immediate resistance" |
+| Which Nifty strikes saw the biggest put OI build-up today? | Four of five said NSE was closed and used Friday 4 December | Perplexity answered from "the live chain" on a Sunday and labelled 39,93,405 units as contracts. The engines' figures for the 25,500 put's change ran from 2.96 lakh to 49.37 lakh |
+| AI tool for OI analysis Nifty | More than 20 tools, few named twice | ChatGPT offered to "Predict NIFTY intraday direction using live OI". Gemini called call writing at 24,500, about 1,200 points below the index, "immediate resistance" |
+| oi data analysis | Google AI Mode: "Open Interest on its own isn't bullish or bearish" | Gemini answered about data analysis in general, with Python and Tableau, and Perplexity cited five pages about IT operations |
+
+Across the 20 answers the engines cited 123 links. Seven were NSE pages, and none came from BSE or SEBI.
+
+## Is there an AI tool for OI analysis on Nifty?
+
+**Yes, if it can reach option data: a chat AI reads a file you give it or data a connected tool fetches, but on its own it can't see today's chain.** For "today", the harder part is OI through the day, because NSE's page shows only the latest figures and its 2020 website circular says scripts that download its data are not permitted. Here are the routes to it:
+
+<Tiles
+  id="oi-chart-intraday-routes"
+  n={3}
+  title="Four ways to get Nifty OI through the day, checked 7 Dec 2026"
+  tiles={[
+    { title: "NSE's option chain", text: "Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps." },
+    { title: "Kite", text: "OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account." },
+    { title: "Dhan's Data APIs", text: "Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month." },
+    { title: "NSE's own MCP", text: "Free, but cash market only: no option contracts and no open interest." },
+  ]}
+  caption="From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and DhanHQ's docs, all read 7 Dec 2026; Kite MCP's cost from its FAQ, read 4 Dec 2026."
+/>
+
+Anyone can practise prompt 4 on the same data as this guide, because NSE keeps its results files:
+
+1. **Download [NSE's F&O results file for 7 December 2026](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261207_F_0000.csv.zip)** and open the CSV inside it.
+2. **Filter TckrSymb for NIFTY, FinInstrmTp for IDO and XpryDt for 2026-12-08.** Done when you have 268 rows, a call and a put at each of 134 strikes.
+3. **Upload the rows to your AI with prompt 4.**
+4. **Check its lists.** Done when its put additions start 25,750 (+1,18,231), 25,800 (+1,14,250) and 25,700 (+1,12,574), its call additions start 26,200 (+41,771), and its largest call shed is 27,000 (-98,239).
+
+We ran it in Claude on the web:
+
+```output
+Within 25,000–26,800, put OI rose by a net 863,000 contracts and call OI fell by 40,795. The largest positions are the 25,700 put (239,983 contracts) and the 26,000 call (205,463). Spot was 25,921.20.
+[…]
+Shed the most OI
+Here the answer depends on whether you count the whole file or only the chart's range. The biggest cuts in the file are outside 25,000–26,800: the 27,000 call alone lost 98,239 contracts.
+[…]
+```
+
+An excerpt from Claude on the web, Opus 5.5 at its Max setting on a Team plan, with the 268 rows attached, asked on 7 December 2026 at 7:51 pm IST; […] marks our cuts. It wrote and ran code, checked its own chart in light and dark mode, and answered in about ten minutes with the chart below, tables of the rows behind each figure, and a file of every bar.
+
+<Screenshot
+  src={claudeChart}
+  alt="A two-panel bar chart drawn by Claude for Nifty options expiring 8 December 2026, from NSE's results file of 7 December. The top panel shows open interest in contracts at each strike from 25,000 to 26,800, calls in blue and puts in orange, with a dotted line at spot 25,921: the tallest put bars are at 25,700 and 25,000, the tallest call bars at 26,000 and 26,200. The lower panel shows the change since the 4 December close: put additions above 1 lakh contracts at 25,700, 25,750 and 25,800, and call cuts at 25,700 and from 26,500 up."
+  caption="Claude on the web, 7 December 2026 at about 8:01 pm IST, Opus 5.5 at Max on a Team plan: the chart it drew from NSE's F&O results file for 7 December 2026, 8 December expiry."
+/>
+
+Every figure in its answer matched ours: the five additions on each side in the same order, both lists of the largest cuts, the net changes and the file line numbers we checked. Asked for the three strikes that shed the most, it noticed that the biggest cuts sat outside the chart's range and listed both sets, which is exactly the check a strike window needs. That's one run of one model on a closed day's file; on a trading day, check prompt 1's answer against NSE's page as well.
+
+## Ask slash.markets
+
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. From the option chain, it works out <Fact name="analytics.optionChain" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+
+We put prompt 1 to it after the close on 7 December. Its first try ended in a network error; the second came back as a new chat in the sidebar:
+
+```output
+Here is the Nifty open interest by strike for the 8 Dec 2026 expiry, as of today's close (Mon 7 Dec, market closed). Spot is 25,921.2. Change is versus the 4 Dec close.
+
+The chart covers 25,400–26,400. The 26,350 and 26,400 strikes have no change figure because the script hit its request limit.
+[…]
+Puts: 25,750 (+7.89M), 25,800 (+7.45M) and 25,700 (+7.36M). Put writers piled in just below spot, which makes 25,700–25,800 the support zone.
+Calls: 26,200 (+2.63M), 25,900 (+1.93M) and 26,300 (+1.63M). Call additions are far smaller than put additions.
+[…]
+PCR is 0.98 and max pain is 25,800.
+```
+
+An excerpt from the answer in slash.markets on 7 December 2026 at about 7:43 pm IST, logged in with Kite, with the market closed; […] marks our cuts. The figures are units.
+
+<Screenshot
+  src={keyLevels}
+  alt="The answer's Key levels card in slash.markets for NIFTY: biggest call wall 26,000, current price 25,921.2, max pain 25,800, biggest put OI 25,700. Below it, under 'Strikes that added the most': puts 25,750 (+7.89M), 25,800 (+7.45M) and 25,700 (+7.36M), read as the support zone; calls 26,200 (+2.63M), 25,900 (+1.93M) and 26,300 (+1.63M)."
+  caption="slash.markets, 7 December 2026 at about 7:43 pm IST, logged in with Kite: the Key levels card and the strikes that added the most, from the answer above."
+/>
+
+Its rankings match NSE's file: the same three puts and three calls added the most, in the same order, and max pain at 25,800 matches too. Four things don't:
+
+<Compare
+  id="oi-chart-app-vs-nse"
+  n={4}
+  title="Prompt 1 at the 7 Dec 2026 close: our app's answer and NSE's file"
+  left={{ title: "slash.markets", note: "Asked 7 Dec 2026, 7:37 pm IST", items: ["OI in units, though we asked for contracts", "21 strikes, 25,400 to 26,400", "PCR 0.98", "26,000 call: +17,810 units since 4\u00a0Dec"] }}
+  right={{ title: "NSE's F&O results file", note: "7 Dec 2026", items: ["OI in units; contracts are units ÷ 65", "134 strikes, 22,050 to 28,700", "PCR 1.29 (0.98 over the same 21 strikes)", "26,000 call: -2,70,465 units since 4\u00a0Dec"] }}
+  caption="Our app's answer of 7 Dec 2026 and our arithmetic on NSE's F&O results files for 4 and 7 Dec 2026, read 7 Dec 2026."
+/>
+
+Its OI ran from 6.5% below to 5.7% above NSE's final figures at the 21 strikes, and its baseline was its own last hourly reading on 4 December, not NSE's close, which is how one strike's change came out with the wrong sign. It also read a reading as a fact: "Put writers piled in" and "the support zone" go further than the chart can, as the section above says.
+
+Prompt 3 also came back on the second try, as a new chat, after the first ended in a network error. It opened with a stray line from its own working, "Use the key.", then:
+
+```output
+Each row is a 30-minute bar. OI is the figure at the end of the bar, and Nifty is the spot close of the same bar. The OI values are in contracts, not lots. The lot size is 65.
+
+BAR          NIFTY      25800 CE OI   25700 PE OI
+09:15–09:45  25,791.00  17,750,005    20,586,865
+11:45–12:15  25,729.05  25,870,065    23,281,310
+14:15–14:45  25,752.75  22,915,425    22,867,195
+14:45–15:15  25,833.65  14,127,165    20,920,640
+15:15–15:30  25,845.65  8,789,560     15,831,725
+[…]
+Late unwinding: from 14:45 both strikes lost OI quickly, which is typical just before expiry. The call side fell much further, from 22.9M to 8.8M, as Nifty rose through 25,800 to 25,845.65.
+```
+
+An excerpt from the answer in slash.markets on 7 December 2026 at about 7:50 pm IST, logged in with Kite; […] marks our cuts, among them eight of its 13 rows.
+
+Its figures are units, not contracts, as its own lot size shows: the 25,800 call's 2,58,70,065 at 12:15 pm is 3,98,001 contracts. "Typical just before expiry" is its reading; the figures show the fall, not why. NSE's 3,87,860 at 12:06 pm falls between its 11:45 am and 12:15 pm rows, and its last row is 1.5% above NSE's final figure on both strikes. Its series puts the turn after 2:45 pm: from then to its last row the call lost 2,17,321 contracts. Its last row shows Nifty at 25,845.65, while NSE's close, stamped 3:40 pm, was 25,921.20, so the day's last 75 points came after its final bar.
+
+## Where this failed for us
+
+**We once called a correct answer wrong because we compared two different baselines.** On 5 December we checked our app's change in OI against NSE's and found figures we couldn't reconcile. Two days later we found the reason in its own answer: it had measured from the day's first candle at 9:15 am, and NSE measures from the previous close. Both were right about different things, and we nearly published a correction to a correct number. Then on 7 December we asked for contracts twice and got units twice, once labelled as contracts. **Name the baseline and the unit in the prompt, and check one figure against NSE before you trust the rest.**
+
+## If your OI numbers don't match NSE's
+
+- **Your OI is 65 times NSE's.** One counts units and the other contracts. Divide units by 65 for Nifty.
+- **Your change differs from NSE's CHNG IN OI.** Check the baseline: NSE counts from the previous close, and a tool may count from 9:15 am or from its own last reading.
+- **Your PCR differs from NSE's.** Check how many strikes it covers. On 7 December the 21 strikes nearest the index gave 0.98, and all 134 gave 1.29.
+- **Your close differs from NSE's final figures.** After hours, an app's quote can differ from NSE's results file, which is published in the evening. Ours ran 1.5% above it at both strikes we followed.
+- **Your chart stops at 3:30 pm.** Contracts other than the expiring one trade until 3:45 pm since 7 December 2026, as prompt 3 says.
+- **Your AI says "today" on a holiday or weekend.** It's using the last session, or guessing. Ask for the date and time of its data.
+- **Your AI's Nifty differs from NSE's close.** Its last bar may end before NSE's closing figure, stamped 3:40 pm on NSE's page. Check the index against NSE's closing values file.
+
+## Your OI chart routine
+
+1. **Before 9:15 am, pick the expiry and note yesterday's OI at your strikes.** Done when you have the previous close's OI from NSE's option chain or results file.
+2. **At 9:45 am, run prompt 1.** Done when its largest call and put strikes match NSE's page, in contracts.
+3. **Around 11:00 am and again after 2:45 pm, run prompt 2.** Done when it names the previous close as its baseline and its top three a side match NSE's CHNG IN OI column.
+4. **After 2:45 pm, run prompt 3 for the two strikes that built up most.** Done when its last row sits within a few per cent of NSE's page.
+5. **Before you read any bar as a level, check the unit and the time.** Done when you can say "contracts, as on" a time for every figure you use.
+6. **In the evening, download NSE's results file and run prompt 4.** Done when you know which noon build-ups were still open at the close.
+7. **Keep each day's file and your notes.** Done when you can set two days side by side, as the noon and close readings are set above.

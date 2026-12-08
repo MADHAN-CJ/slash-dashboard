@@ -61,21 +61,38 @@ sources:
   - name: "SEBI press release 50/2026: studies of individual traders in equity derivatives"
     url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf"
     note: "20 Aug 2026. 87.7% of individual traders lost money in FY26, and about 92% of their losses came from options. Read 5 Dec 2026"
+  - name: "Zerodha: introducing Alert Triggers Order (ATO) on Kite"
+    url: "https://zerodha.com/z-connect/business-updates/introducing-alert-triggers-order-ato-feature-on-kite"
+    note: "16 Sep 2024. Its example sets an alert on Nifty 50 at 25,000; Kite Connect's alerts API lists INDICES among its exchanges. Neither names India VIX. Read 7 Dec 2026"
+  - name: "Sensibull Help: what are the charges of Sensibull?"
+    url: "https://sensibull.freshdesk.com/support/solutions/articles/43000586718-what-are-the-charges-of-sensibull-"
+    note: "Modified 23 Jul 2026. Free for Zerodha users; Pro lists open interest analysis and multi-strike OI charts, and no alerts. Read 8 Dec 2026"
+  - name: "OpenAI Help Center: scheduled tasks in ChatGPT"
+    url: "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+    note: "Free plans once a day at most; eligible paid plans up to once an hour. OpenAI's automations page also mentions minute-based intervals for follow-up loops inside a chat. Read 7 Dec 2026"
+  - name: "Claude Help Center: schedule recurring tasks in Claude Cowork"
+    url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
+    note: "Paid plans; hourly, daily, weekly, on weekdays or by hand. Read 7 Dec 2026"
+  - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
+    url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
+    note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 5 Dec 2026"
 faqs:
   - q: "Can Kite alert me when OI at my strike drops?"
     a: "Only partly. Zerodha's alerts page lists open interest among the attributes, as the day's OI high and low, and an option's More menu in the option chain offers an alert. It doesn't describe an alert at an OI level you choose, or on a fall from a base. Kite alerts are free, up to 500, and each fires once and is then disabled, so set a new one after it fires."
   - q: "Can I set an alert on India VIX?"
-    a: "On some tools. India VIX is an NSE index computed from Nifty option prices, and TradingView lists it as a chart symbol, though its pages didn't say whether a free alert on it gets live data. Zerodha's alert pages don't mention VIX. On 8 December 2026 our app set a watch on India VIX from one message, 5% above a base of 14.11, checking every five minutes."
+    a: "On some tools. India VIX is an NSE index computed from Nifty option prices. TradingView lists it as a chart symbol, though its pages didn't say whether a free alert on it gets live data. Zerodha's alert pages don't name VIX, though its own post shows an alert on Nifty 50; we didn't try VIX in Kite. On 8 December 2026 our app set an India VIX watch from one message, 5% above 14.11, checking every five minutes."
   - q: "How fast does an OI alert fire?"
-    a: "No faster than open interest reaches the tool. Dhan's help page says the exchange updates OI every 1 to 3 minutes, depending on the contract, and a watcher then checks on its own schedule: every five minutes, in our app's OI and VIX watches on 8 December 2026. Add the time an email takes to arrive. Treat an OI alert as a prompt to look, not a trigger to act on blind."
+    a: "No faster than open interest reaches the tool. Dhan's help page says the exchange updates OI every 1 to 3 minutes, depending on the contract, and a watcher then checks on its own schedule: every five minutes, in our app's OI and VIX watches on 8 December 2026, where the VIX watch's first check came 11 minutes after we set it. Add the time an email takes to arrive."
   - q: "Should an alert replace a stop-loss order?"
     a: "No. An alert tells you; it places no order. A stop-loss limit order is held by the exchange, and a GTT is placed by your broker when the price reaches its trigger. Both can still miss or fill badly in a fast move. Use the order for the exit you'd act on, and alerts for the conditions you only want to know about, such as OI at your strike or India VIX."
+  - q: "TradingView alerts or AI alerts for Nifty options: which should I use?"
+    a: "It depends on what you watch. TradingView's alerts run on its servers, three on the free Basic plan, and suit a price level; its pages didn't confirm alerts on one strike's OI or live India VIX data for free users. We build slash.markets, whose AI agent set an OI watch and a VIX watch from one sentence each on 8 December 2026; they checked every five minutes until 3:30 pm. Neither tool places an order."
 draft: true
 ---
 
 import watchersPaused from "../../assets/guides/option-position-alerts/watchers-paused-08dec.png";
 
-**To be told when your open Nifty option needs a look, set three watches before you leave it: one on the option's price, one on the put open interest at your strike, and one on India VIX, each from a base you name.** This guide is for Nifty option traders who hold a position through a working day and want an alert, not a screen. On 8 December 2026, in market hours, we set an OI watch and a VIX watch in our own app and checked them against NSE's option chain, read and downloaded at the same minutes, and against that evening's results files; on 7 December we had tested a price watch the same way. We read Zerodha's, TradingView's, Quantsapp's and NiftyTrader's alert pages and NSE's India VIX page, and what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent sets these watches from a sentence; we say so wherever it appears. By the end you'll have three alert prompts, what each one checks and how often, and a routine to set and clear them. What to watch and when, and how to place the stop order itself, are in our [guide to trading options with a day job](/guides/options-trading-day-job). It's one of our [guides for traders who use AI](/guides).
+**To be told when your open Nifty option needs a look, set three watches before you leave it: one on the option's price, one on the put open interest at your strike, and one on India VIX, each from a base you name.** This guide is for Nifty option traders who hold a position through a working day and want an alert, not a screen. On 8 December 2026, in market hours, we set an OI watch and a VIX watch in our own app and compared them with NSE's option chain, downloaded at the times we give, and its indices page after the close; on 7 December we had tested a price watch in the same app. We read Zerodha's, TradingView's, Quantsapp's and NiftyTrader's alert pages and NSE's India VIX page, and what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent sets these watches from a sentence; we say so wherever it appears. By the end you'll have three alert prompts, what each one checks and how often, and a routine to set and clear them. What to watch and when, and how to place the stop order itself, are in our [guide to trading options with a day job](/guides/options-trading-day-job). It's one of our [guides for traders who use AI](/guides).
 
 ## Where can I set an alert on OI at my strike or India VIX?
 
@@ -83,40 +100,42 @@ import watchersPaused from "../../assets/guides/option-position-alerts/watchers-
 
 | Alerts on a Nifty option, checked 7 and 8 Dec 2026 | Price | OI at one strike | India VIX | Cost |
 |---|---|---|---|---|
-| Kite (Zerodha) | Yes, from the option chain's More menu | Only the day's OI high and low | Not mentioned on its alert pages | Free, up to 500 |
-| TradingView | Yes | Not stated for NSE options | NSE:INDIAVIX is a chart symbol; free data not confirmed | 3 alerts on Basic, more on paid plans |
-| Quantsapp | Yes | Its pricing page lists real-time alerts on OI | Not stated | A paid-plan row; Pro from ₹1,667 a month billed yearly |
-| NiftyTrader | Yes | Its alerts page describes OI alerts | Not stated | Free by email and push; WhatsApp with Prime |
+| Kite (Zerodha) | Yes, from the option chain's More menu | Only the day's OI high and low | Not named on its alert pages; its own post shows an alert on Nifty 50 | Free, up to 500 |
+| TradingView | Yes on chart symbols; not checked on NSE option symbols | Not stated for NSE options | NSE:INDIAVIX is a chart symbol; free data not confirmed | 3 alerts on Basic, more on paid plans |
+| Quantsapp | Yes | Its pricing page lists real-time alerts on OI; not tried | Not stated | A paid-plan row; Pro from ₹1,667 a month billed yearly |
+| NiftyTrader | Yes | Its alerts page describes OI alerts; not tried | Not stated | Free by email and push; WhatsApp with Prime |
 | NSE | No alert product | | | |
-| A chat AI | Only by a scheduled task, at most hourly | | | See our day-job guide |
+| A chat AI | Only by a scheduled task: up to hourly on paid plans, or in follow-up loops inside a ChatGPT chat | | | See our day-job guide |
 
-From each product's own pages, read on 7 and 8 December 2026; we didn't sign up for Quantsapp or NiftyTrader. Sensibull's help pages list OI charts but no alerts.
+From each product's own pages, read on 7 and 8 December 2026; we didn't sign up for Quantsapp or NiftyTrader. Sensibull's help pages list OI charts but no alerts. Where a cell says not stated or not checked, we found no page either way: try one small alert before you rely on it.
 
 ## How do I read "put OI at my strike drops" and "VIX jumps"?
 
 **Both need a number and a base: open interest is a count of contracts that changes in steps, and India VIX is an index NSE computes from Nifty option prices.**
 
-- **Put OI at your strike** is the number of put contracts open at the strike you hold calls at. NSE's option chain counts it in contracts, while Kite and many apps count units, 65 to a Nifty contract. It reaches every tool in steps: Dhan's help page says the exchange updates it "every 1 to 3 minutes", depending on the contract.
+- **Put OI at your strike** is the number of put contracts open at the strike you hold calls at: hold the 15 December 25,900 call, and it's the 15 December 25,900 put, the contract our OI watch read. NSE's option chain counts it in contracts, while Kite and many apps count units, 65 to a Nifty contract, as our [lot size page](/rules/nifty-lot-size) sets out. It reaches every tool in steps: Dhan's help page says the exchange updates it "every 1 to 3 minutes", depending on the contract.
 - **India VIX** is, in NSE's words, "a measure of market's expectation of volatility over the near term", worked out from the best bids and asks of Nifty options, for the next 30 calendar days.
 - **The base** decides what "drops" means. "From now" takes the value when the watch starts; "from yesterday's close" takes NSE's closing figure. Say which one, in the units you mean.
 
-Traders read a fall in put OI at a call holder's strike, or a jump in VIX, in different ways, and an alert can't tell you which reading is right; our [option chain guide](/guides/option-chain-analysis) sets out the readings. What it can do is tell you the number moved while you weren't looking.
+Traders read a fall in put OI two ways. On 6 December, ChatGPT told traders that "Put unwinding" is a "Potential bearish signal": the reading that writers are buying back puts they sold, so the floor they were betting on looks weaker. The opposite reading is that holders are selling puts they bought as a hedge or a bet, which says nothing about a floor. The number is the same either way; our [option chain guide](/guides/option-chain-analysis) sets out more of these readings.
 
 ## Did either alert fire on 8 December?
 
-**No: the 25,900 put's open interest kept rising after we set its watch, and India VIX stayed below its trigger, so neither sent an email before we paused both at 3:19 pm.** We set them at about 10:14 am on Tuesday 8 December 2026, in our own app, for the 15 December expiry, and read NSE's option chain around the same minutes:
+**No: the 25,900 put's open interest was above its watch's base at every reading we took, and India VIX stayed below its trigger at every check, so neither sent an email before we paused both at 3:19 pm.** We set them at about 10:14 am on Tuesday 8 December 2026, in our own app, for the 15 December expiry, and downloaded NSE's option chain at the times in the table:
 
 | 8 Dec 2026 | 25,900 put OI, contracts | India VIX |
 |---|---|---|
 | Previous close, 7 Dec | 20,111 | 14.96 |
 | 10:00 am, NSE's option chain | 36,084 | |
 | About 10:14 am, the watches' bases | 38,653 | 14.11 |
+| 2:34 pm, NSE's option chain | 41,299 | |
+| 2:35 pm, the watches | 40,803 | 14.34 |
 | 2:45 pm, NSE's option chain | 40,730 | |
 | 3:16 and 3:18 pm, the watches' last checks | 42,106 | 14.42 |
 | 3:45 pm close, NSE's option chain and indices page | 41,320 | 14.43 |
 | The watches' triggers | 34,787 or below | 14.82 or above |
 
-From NSE's option chain downloads as on 09:59:59, 14:45:35 and 15:45:00 IST, its F&O results file and index closing values for 7 December 2026, its live indices page as on 15:40 IST on 8 December, and our app's watches; the watches count units, divided here by 65.
+From NSE's option chain downloads as on 09:59:59, 14:34:29, 14:45:35 and 15:45:00 IST, its F&O results file and index closing values for 7 December 2026, its live indices page as on 15:40 IST on 8 December, and our app's watches; the watches count units, divided here by 65.
 
 <Compare
   id="alerts-put-oi-two-times"
@@ -127,16 +146,16 @@ From NSE's option chain downloads as on 09:59:59, 14:45:35 and 15:45:00 IST, its
   caption="From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts."
 />
 
-The OI watch had nothing to catch: from the moment we set it, the strike's open interest rose. Its base still shaped what it was waiting for. "From now" at 10:14 am took 38,653 contracts, after the strike had already added 18,542 since the previous close, so even a 10% fall would have left 34,787, about 1.7 times that close. A base at the previous close, or a level you'd act on, asks a different question, which is why each prompt below names its base. India VIX had opened at 14.96, above where the trigger would sit, and was down to 14.11 by the time we set the watch; from there it rose 2.2% to 14.42 at the last check, against a trigger 5% up, and closed at 14.43. The day before, it had swung 12% from its low to its high within the session.
+The OI watch had nothing to catch: every reading after we set it, ours and NSE's, was above its base. Its base still shaped what it was waiting for. "From now" at 10:14 am took 38,653 contracts, after the strike had already added 18,542 since the previous close, so even a 10% fall would have left 34,787, about 1.7 times that close. A base at the previous close, or a level you'd act on, asks a different question, which is why each prompt below names its base. India VIX had opened at 14.96, above where the trigger would sit, and was down to 14.11 by the time we set the watch; from there it rose 2.2% to 14.42 at the last check, against a trigger 5% up, and closed at 14.43. The day before, it had swung 12% from its low to its high within the session. To size a trigger, look at how far the number moves in an ordinary stretch: the put's open interest moved between 40,674 and 41,299 contracts from 2:34 to 2:44 pm. Set the level outside that range, at a point you'd act on.
 
 ## Three alert prompts to set in the morning
 
-**Set a price watch, an OI watch and a VIX watch, each from a stated base, after the 9:15 am open; each checks on its own schedule until it fires, ends or your session expires.** We ran all three in our own app, slash.markets: the price watch on 7 December and the other two on 8 December. In Kite or TradingView you'd set the same conditions by hand, where the table above says they're offered.
+**Set a price watch, an OI watch and a VIX watch, each from a stated base, after the 9:15 am open; each checks on its own schedule until it fires, ends or your session expires.** We ran all three in our own app, slash.markets: the price watch on 7 December and the other two on 8 December. In Kite, the price band takes two alerts from the option chain's More menu, one per level; we found no tested way to set the OI and VIX watches by hand in Kite or TradingView.
 
 <StepPath
   id="alerts-three-watches"
   n={2}
-  title="Three alerts on an open option, in the order we set them"
+  title="Three alerts on an open option, in the order to set them"
   steps={[
     { label: "After 9:15 am", note: "A price watch on the option itself, as a band around its price." },
     { label: "Same minute", note: "An OI watch on the put at your strike, with its base and units." },
@@ -171,11 +190,13 @@ The OI watch had nothing to catch: from the moment we set it, the strike's open 
   n={3}
   title={`Watch India VIX`}
   prompt={`Email me if India VIX rises 5% from now`}
-  check={`India VIX on NSE at the same minute, and the evening's closing values file for the day's high.`}
+  check={`India VIX on NSE's live indices page at the minute you set it. The day's high can come before your watch starts: on 8 December it was the opening value, 14.96.`}
   done={`It names its base and trigger, 5% apart, and the base matches NSE's VIX at that time.`}
   wrong={`It quotes two "now" values. Ours based it on 14.11 while its last check read 14.08; ask which one it used.`}
   takes={`About a minute to set on 8 December. Its first check, which only sets a baseline and never emails, came 11 minutes later, at 10:26 am; after that it checked every 5 minutes, as the OI watch does.`}
 />
+
+Cards 2 and 3 say "from now", as we did, and the 8 December section shows what that base can hide. A level you'd act on, in a named unit, asks a clearer question, for example "Email me if the NIFTY 15 Dec 25,900 put's open interest falls below 30,000 contracts". We haven't run that wording.
 
 ## What can't an alert do?
 
@@ -183,13 +204,13 @@ The OI watch had nothing to catch: from the moment we set it, the strike's open 
 
 - **Act.** An alert sends a message; it places no order. The exit you'd act on belongs in a stop-loss limit or GTT order, as our day-job guide sets out.
 - **Be early.** Open interest arrives in steps of 1 to 3 minutes, a watcher checks on its own schedule, and email takes its own time. Zerodha says a Kite alert "may not be triggered" if a tick isn't captured; FYERS warns that prices can change before you open the notification.
-- **Explain.** A fall in put OI can be writers buying back or holders selling, and a jump in VIX can come from either side of the market. The alert tells you to look, not what you'll find.
+- **Explain.** A fall in put OI can be writers buying back or holders selling, as the reading section says, and India VIX rises when Nifty options get dearer, calls or puts. The alert tells you to look, not what you'll find.
 
 <Callout type="warning" title="What SEBI found in FY26">
 SEBI's study of individual traders, published on 20 August 2026, found that 87.7% of individual equity derivatives traders lost money in FY26, and that about 92% of their losses came from options.
 </Callout>
 
-<PullQuote>An alert tells you to look. It can't tell you what you'll find, or act on it.</PullQuote>
+<PullQuote>By 10:14 am, "from now" already meant almost twice the previous close's open interest.</PullQuote>
 
 ## What did AI engines say about Nifty option alerts?
 
@@ -206,7 +227,7 @@ Across the 20 answers the engines cited 130 links; five were NSE or SEBI pages, 
 
 ## Can ChatGPT or Claude watch OI or VIX for me?
 
-**Not between runs: a chat AI looks only when you ask or when a scheduled task runs it, at most hourly, and it still needs the data from a connected tool or a file.** Our [day-job guide](/guides/options-trading-day-job) covers ChatGPT's and Claude's scheduled tasks and what an hourly look would have missed on a real day. NSE's 2020 website circular rules out the other shortcut, a script that reads NSE's pages for you. So each kind of alert lives where something keeps checking:
+**Not between runs: a chat AI looks only when you ask or when a scheduled task runs it, and it still needs the data from a connected tool or a file.** We didn't set one up for this guide. Our [day-job guide](/guides/options-trading-day-job) covers ChatGPT's and Claude's scheduled tasks and what an hourly look would have missed on a real day. NSE's 2020 website circular rules out the other shortcut, a script that reads NSE's pages for you. So each kind of alert lives where something keeps checking:
 
 <Tiles
   id="alerts-where-each-lives"
@@ -223,9 +244,9 @@ Across the 20 answers the engines cited 130 links; five were NSE or SEBI pages, 
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />, and it can be delayed. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, lasts up to <Fact name="alerts.lasts" /> and can be delayed. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
-What we saw in our tests differs from that line in two ways. The price watch on 7 December checked every minute, but the OI and VIX watches on 8 December checked every five minutes. And the VIX watch's answer, like the price watch's on 7 December, said it sends one email each time the condition goes from false to true, at most one every 15 minutes, not one per check. Both said the first check only sets a baseline, and that a watch pauses when your Zerodha session ends, at <Fact name="kite.logout" />, until you log in again. Its cards gave its hours as 9:15 am to 3:30 pm, 15 minutes short of NSE's session for contracts that aren't expiring that day.
+In our tests, the price watch on 7 December checked every minute, and the OI and VIX watches on 8 December every five minutes. The VIX watch's answer, like the price watch's on 7 December, said it sends one email each time the condition goes from false to true, at most one every 15 minutes, not one per check. Both said the first check only sets a baseline, and that a watch pauses when your Zerodha session ends, at <Fact name="kite.logout" />, until you log in again. Its cards gave its hours as 9:15 am to 3:30 pm, 15 minutes short of NSE's session for contracts that aren't expiring that day.
 
 We checked the OI watch against NSE through the day:
 
@@ -234,11 +255,11 @@ We checked the OI watch against NSE through the day:
   n={4}
   title="The OI watch on 8 Dec 2026: our app's figures and NSE's"
   left={{ title: "slash.markets watch", note: "Set at about 10:14 am IST", items: ["Base: 25,12,445 units, 38,653 contracts", "Trigger: 22,61,200 units, 34,787 contracts", "Checks every 5 minutes, 9:15 am to 3:30 pm", "Last check, 3:16 pm: 27,36,890 units; nothing sent"] }}
-  right={{ title: "NSE", note: "Option chain and F&O results file", items: ["36,084 contracts as on 09:59:59, 14 minutes before the base", "41,299 as on 14:34:29, when the watch showed 40,803", "Contracts not expiring that day trade until 3:45 pm", "Close: 41,320 contracts, as on 15:45:00"] }}
+  right={{ title: "NSE", note: "Option chain downloads", items: ["36,084 contracts as on 09:59:59, 14 minutes before the base", "41,299 as on 14:34:29, when the watch showed 40,803", "Contracts not expiring that day trade until 3:45 pm", "Close: 41,320 contracts, as on 15:45:00"] }}
   caption="Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59, 14:34:29 and 15:45:00 IST, read 8 Dec 2026."
 />
 
-Its base was right, in units: 38,653 contracts sits between NSE's 36,084 at 9:59:59 am and the 41,822 the watch showed at about 10:24 am, while the strike kept building. Its later figures lag NSE's page by up to one check: at 2:35 pm it showed 40,803 contracts, the figure from its last five-minute check, while NSE's page as on 2:34:29 pm showed 41,299. The VIX watch's first check, which only sets a baseline, came at 10:26 am, 11 minutes after we set it; until then nothing was watching. Pausing took one click each, and the page then said the watch "won't check or email until you resume".
+Its base fits NSE's figures, in units: 38,653 contracts at about 10:14 am sits between NSE's 36,084 at 9:59:59 am and the watch's own 41,822 at about 10:24 am, as the strike kept building; we have no NSE read at 10:14 itself. The one pair of readings a minute apart differed by 1.2%: at 2:35 pm the watch showed 40,803 contracts, and NSE's page as on 2:34:29 pm showed 41,299. And the VIX watch's first check, which only sets a baseline, came at 10:26 am, 11 minutes after we set it. So an email from it can trail NSE's page, and nothing watches in the first minutes after you set it: open NSE's page before you act on one. The page said a paused watch "won't check or email until you resume".
 
 <Screenshot
   src={watchersPaused}
@@ -248,7 +269,7 @@ Its base was right, in units: 38,653 contracts sits between NSE's 36,084 at 9:59
 
 ## Where this failed for us
 
-**Our first price watch fired a minute after we set it, because we drew the band tighter than the option moved in a minute.** On 7 December we asked for an email if a ₹46 put moved 3% either way: a band of about ₹1.38 on each side, the day before the contract expired. Its first check set the base, and at the next check, a minute later, the put was at ₹47.90, above the upper level. The alert worked as built and told us nothing we needed. **Before you set a band, look at how far the option moves in a few minutes, and set it wider than that.**
+**Our first price watch fired a minute after we set it, because we drew the band tighter than the option moved in a minute, and the app had moved its base.** On 7 December we asked for an email if a ₹46 put moved 3% either way: a band of about ₹1.38 on each side, the day before the contract expired. The app read ₹47.15 first, then based the band on ₹46.10, the newer price, so its upper level, ₹47.48, sat only 33 paise above the first price it saw. Its first check set the baseline, and at the next check, a minute later, the put was at ₹47.90, above the upper level. The alert worked as built and told us nothing we needed. **Before you set a band, note the option's price on NSE's option chain now and again 15 minutes later, set the band wider than that move, and make the app name its base.**
 
 ## If your alert fires too often, or never
 
@@ -261,9 +282,11 @@ Its base was right, in units: 38,653 contracts sits between NSE's 36,084 at 9:59
 
 ## Your alert routine
 
-1. **After 9:15 am, log in with your broker and set the three watches.** Done when each one states its base and its trigger, in units you've checked.
+1. **After 9:15 am, log in with your broker and set the three watches with prompts [1](#prompt-1), [2](#prompt-2) and [3](#prompt-3).** Done when each one states its base and its trigger, in units you've checked.
 2. **Check each base against NSE's option chain.** Done when the strike's OI on NSE, times 65, is within a few per cent of the watch's base, at the same minute.
-3. **Put the exit in an order, not an alert.** Done when your stop-loss limit order or GTT is listed, as our day-job guide shows.
+3. **Put the exit in an order, not an alert.** Done when your stop-loss limit order or GTT is listed, with its trigger at the price you'd exit at, as our day-job guide shows.
 4. **When an alert arrives, look before you act.** Done when you've read the strike's OI and India VIX on NSE with their "As on" time.
 5. **By the close, pause or cancel what you no longer need.** Done when your watch list shows only positions you still hold.
 6. **Next morning, log in again.** Done when your watches show as active, not paused.
+
+**No watcher?** Set the price band as two Kite alerts from the option chain's More menu, one per level. Then read the strike's OI on NSE's option chain and India VIX on NSE's live indices page at fixed times, such as 11 am and 2:45 pm. Done when you've noted both, with each page's "As on" time, against the levels you chose.

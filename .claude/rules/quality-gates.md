@@ -48,7 +48,7 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 - **Where the rubric lives.** Prefer keeps it and runs the reviews; it isn't in this repo. Its harness also reports specificity, AI tells and instruction density as a cross-check.
 - **The bar.** A guide goes to Sahil, or is frozen as a template, only with a PASS from both reviews.
 - **After a fix,** run the review again on the new version.
-- **Reference.** Article #1 (`zerodha-kite-mcp`) passed both on 4 Dec 2026 (`content-model.md`, "The guide template"). Rules page #27 (`nifty-expiry-day`) passed both on 5 Dec 2026 (`content-model.md`, "The rules template"). Explainer #21 (`option-chain-analysis`) passed both in four rounds on 5 Dec 2026 (`content-model.md`, "The explainer template").
+- **Reference.** Article #1 (`zerodha-kite-mcp`) passed both on 4 Dec 2026 (`content-model.md`, "The guide template"). Rules page #27 (`nifty-expiry-day`) passed both on 5 Dec 2026 (`content-model.md`, "The rules template"). Explainer #21 (`option-chain-analysis`) passed both in four rounds on 5 Dec 2026 (`content-model.md`, "The explainer template"). Prompt-led guide #19 (`nifty-open-interest-chart`) passed both in two rounds on 8 Dec 2026 (`content-model.md`, "The prompt-led guide template").
 
 ## Budgets (per page, first-party code only)
 

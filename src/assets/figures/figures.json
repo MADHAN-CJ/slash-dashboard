@@ -1,4 +1,36 @@
 {
+  "alerts-app-vs-nse": {
+    "hash": "1299d6f074ea",
+    "n": 4,
+    "title": "The OI watch on 8 Dec 2026: our app's figures and NSE's",
+    "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59, 14:34:29 and 15:45:00 IST, read 8 Dec 2026.",
+    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes, 9:15 am to 3:30 pm. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain and F&O results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Contracts not expiring that day trade until 3:45 pm. Close: 41,320 contracts, as on 15:45:00.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-put-oi-two-times": {
+    "hash": "862c59578ba5",
+    "n": 1,
+    "title": "The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close",
+    "caption": "From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts.",
+    "alt": "Figure 1: The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): Open interest: 36,084 contracts. Change from the 7 Dec close: +15,973. Last price: ₹137.90. 3:45 pm close, NSE's option chain (As on 15:45:00 IST; Nifty at 25,935.35): Open interest: 41,320 contracts. Change from the 7 Dec close: +21,209. Last price: ₹139.85.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-three-watches": {
+    "hash": "cd05e44db889",
+    "n": 2,
+    "title": "Three alerts on an open option, in the order we set them",
+    "caption": "Our routine, from our watch tests on 7 and 8 Dec 2026 and NSE's timings circular NSE/FAOP/77356.",
+    "alt": "Figure 2: Three alerts on an open option, in the order we set them. 4 steps. 1. After 9:15 am. A price watch on the option itself, as a band around its price. 2. Same minute. An OI watch on the put at your strike, with its base and units. 3. Same minute. A VIX watch, from the level you see now. 4. By the close. Pause or cancel what you no longer need. Result: You'll hear when your option, the positions at your strike or market volatility move past a level you chose.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-where-each-lives": {
+    "hash": "9b5dcdae9875",
+    "n": 3,
+    "title": "Where each alert on an open option can live, checked 7 and 8 Dec 2026",
+    "caption": "From Zerodha's alert and GTT pages, TradingView's pricing and symbol pages, Quantsapp's and NiftyTrader's plan pages and NSE circular NSE/WEB/45032, read 7 and 8 Dec 2026, and our watch tests on those days.",
+    "alt": "Figure 3: Where each alert on an open option can live, checked 7 and 8 Dec 2026. 4 tiles. The option's price: A Kite alert, free and fired once; a TradingView alert, 3 on its free plan; or a watcher that reads the price. OI at your strike: Kite offers only the day's OI high and low. Quantsapp and NiftyTrader describe OI alerts; a watcher can read one strike's OI. India VIX: Not on Zerodha's alert pages. TradingView charts NSE:INDIAVIX; free data not confirmed. A watcher can read it. Acting on any of them: An alert places no order. The exit belongs in a stop-loss limit order or a GTT.",
+    "page": "/guides/option-position-alerts"
+  },
   "change-in-oi-ai-routes": {
     "hash": "18cac598f9f6",
     "n": 4,
@@ -246,6 +278,38 @@
     "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 5 Dec 2026: open interest in units divided by 65.",
     "alt": "Figure 3: The 8 Dec 2026 Nifty expiry at two closes. Two columns. 3 Dec 2026 close (Nifty 25,648.50): Call OI: 25,35,608 contracts. Put OI: 19,14,846 contracts. PCR by OI: 0.76. Max pain: 25,700, with 25,650 next. 4 Dec 2026 close (Nifty 25,698.90): Call OI: 28,50,314 contracts. Put OI: 25,72,747 contracts. PCR by OI: 0.90. Max pain: 25,700, with 25,750 next.",
     "page": "/guides/option-chain-analysis"
+  },
+  "pcr-app-vs-nse": {
+    "hash": "a3527af5be00",
+    "n": 4,
+    "title": "Prompt 2 at 2:42 pm on 8 Dec 2026: our app's answer and NSE's option chain",
+    "caption": "Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain downloads for the 15 Dec 2026 expiry as on 09:59:59 and 14:44:09 IST, read 8 Dec 2026.",
+    "alt": "Figure 4: Prompt 2 at 2:42 pm on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Data as of 2:42 pm IST): 41 strikes, 24,950 to 26,950; at 10 am it read 25,000 to 27,000. PCR by OI 1.01, by volume 1.02. Max pain 26,000. \"Since 10:00 IST: the OI PCR has moved from 0.87 to 1.01\" NSE's option chain (As on 2:44:09 pm IST): 118 strikes, 22,850 to 28,700. PCR by OI 0.97, by volume 1.09; 1.01 and 1.02 over the same 41 strikes. Max pain 26,000. Since 10 am, PCR by OI fell from 1.02 to 0.97 over every strike.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-automation-routes": {
+    "hash": "58c93a7d44cc",
+    "n": 3,
+    "title": "Ways to automate a weekly PCR and max pain check, checked 7 Dec 2026",
+    "caption": "From OpenAI's and Anthropic's help pages on scheduled tasks, Kite MCP's tools reference and FAQ, DhanHQ's docs and NSE circular NSE/WEB/45032, all read 7 Dec 2026 except the circular, read 5 Dec 2026.",
+    "alt": "Figure 3: Ways to automate a weekly PCR and max pain check, checked 7 Dec 2026. 4 tiles. Claude scheduled tasks: Paid plans; hourly, daily, weekly or on weekdays, even with your computer asleep. The data still has to come from a connector or a file. ChatGPT scheduled tasks: Once a day on the free plan, up to hourly on paid plans. Its help page lists apps such as Gmail, Slack and GitHub, not market data. Kite MCP or Dhan's API: The data side: Kite MCP is free with a Zerodha account and returns OI; Dhan's option chain costs ₹499 a month. Neither works out PCR or max pain for you. A script on NSE's site: Not permitted: NSE's 2020 circular bars scripts that download or scrape its website.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-today-two-times": {
+    "hash": "78e8ac774cf5",
+    "n": 1,
+    "title": "The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close",
+    "caption": "From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts, across all 118 strikes.",
+    "alt": "Figure 1: The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): PCR by OI 1.02; by volume 1.23. Max pain 25,900; 25,850 would pay 1.6% more. Open contracts: 9,04,488 puts, 8,90,392 calls. 3:45 pm close, NSE's option chain (As on 15:45:00 IST; Nifty at 25,935.35): PCR by OI 0.90; by volume 1.08. Max pain 26,000; 25,950 would pay 2.0% more. Open contracts: 12,44,286 puts, 13,75,333 calls.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-weekly-steps": {
+    "hash": "f6b18f48b6fa",
+    "n": 2,
+    "title": "A weekly PCR and max pain check, in the order we run it",
+    "caption": "Our routine, built on NSE's F&O results files and its timings circular NSE/FAOP/77356, read 5 and 7 Dec 2026.",
+    "alt": "Figure 2: A weekly PCR and max pain check, in the order we run it. 4 steps. 1. Each evening of the week. Prompt 1 on NSE's results file: PCR both ways, max pain and its neighbours. 2. Before 9:15 am. Nothing to run: options haven't traded, so the evening's figures stand. 3. Late morning. Prompt 2: the live figures, with the time of the data. 4. After 2:45 pm. Prompt 3: the same, and what moved since the morning. Result: You know how the expiry's open positions changed through the week, counted the same way each time.",
+    "page": "/guides/nifty-pcr-max-pain"
   },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",

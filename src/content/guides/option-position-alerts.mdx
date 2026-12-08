@@ -37,6 +37,9 @@ sources:
   - name: "NSE: option chain (equity derivatives)"
     url: "https://www.nseindia.com/option-chain"
     note: "Nifty 15 Dec 2026 expiry, as on 08-Dec-2026 09:59:59, 14:34:29, 14:45:35 and 15:45:00 IST among other reads; CSVs downloaded each time. Read 8 Dec 2026"
+  - name: "NSE: F&O results file, 8 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261208_F_0000.csv.zip"
+    note: "The NIFTY 15 Dec 2026 25,900 put at the 8 Dec close: 26,80,535 units or 41,239 contracts, last price ₹139.85. Read 8 Dec 2026"
   - name: "NSE: index closing values, 8 December 2026"
     url: "https://nsearchives.nseindia.com/content/indices/ind_close_all_08122026.csv"
     note: "India VIX: open and high 14.96, low 14.0075, close 14.43. Nifty 50 closed at 25,935.35. Read 8 Dec 2026"
@@ -98,7 +101,7 @@ draft: true
 
 import watchersPaused from "../../assets/guides/option-position-alerts/watchers-paused-08dec.png";
 
-**To be told when your open Nifty option needs a look, set three watches before you leave it: one on the option's price, one on the put open interest at your strike, and one on India VIX, each from a base you name.** This guide is for Nifty option traders who hold a position through a working day and want an alert, not a screen. On 8 December 2026, in market hours, we set an OI watch and a VIX watch in our own app and compared them with NSE's option chain, downloaded at the times we give, and its indices page after the close; on 7 December we had tested a price watch in the same app. We read Zerodha's, TradingView's, Quantsapp's and NiftyTrader's alert pages and NSE's India VIX page, and what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent sets these watches from a sentence; we say so wherever it appears. By the end you'll have three alert prompts, what each one checks and how often, and a routine to set and clear them. What to watch and when, and how to place the stop order itself, are in our [guide to trading options with a day job](/guides/options-trading-day-job). It's one of our [guides for traders who use AI](/guides).
+**To be told when your open Nifty option needs a look, set three watches before you leave it: one on the option's price, one on the put open interest at your strike, and one on India VIX, each from a base you name.** This guide is for Nifty option traders who hold a position through a working day and want an alert, not a screen. On 8 December 2026, in market hours, we set an OI watch and a VIX watch in our own app and compared them with NSE's option chain, downloaded at the times we give, and its results file and index closing values that evening; on 7 December we had tested a price watch in the same app. We read Zerodha's, TradingView's, Quantsapp's and NiftyTrader's alert pages and NSE's India VIX page, and what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent sets these watches from a sentence; we say so wherever it appears. By the end you'll have three alert prompts, what each one checks and how often, and a routine to set and clear them. What to watch and when, and how to place the stop order itself, are in our [guide to trading options with a day job](/guides/options-trading-day-job). It's one of our [guides for traders who use AI](/guides).
 
 ## Where can I set an alert on OI at my strike or India VIX?
 
@@ -140,18 +143,18 @@ Traders read a fall in put OI two ways. On 6 December, ChatGPT told traders that
 | 2:35 pm, the watches | 40,803 | 14.34 |
 | 2:45 pm, NSE's option chain | 40,730 | |
 | 3:16 and 3:18 pm, the watches' last checks | 42,106 | 14.42 |
-| Close: NSE's option chain at 3:45 pm, and index closing values | 41,320 | 14.43 |
+| Close: NSE's F&O results file and index closing values | 41,239 | 14.43 |
 | The watches' triggers | 34,787 or below | 14.82 or above |
 
-From NSE's option chain downloads as on 09:59:59, 14:34:29, 14:45:35 and 15:45:00 IST, its F&O results file for 7 December 2026, its index closing values for 7 and 8 December 2026, and our app's watches; the watches count units, divided here by 65.
+From NSE's option chain downloads as on 09:59:59, 14:34:29 and 14:45:35 IST, its F&O results files and index closing values for 7 and 8 December 2026, and our app's watches; the watches count units, divided here by 65.
 
 <Compare
   id="alerts-put-oi-two-times"
   n={1}
   title="The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close"
   left={{ title: "10:00 am, NSE's option chain", note: "As on 09:59:59 IST; Nifty at 25,987.85", items: ["Open interest: 36,084 contracts", "Change from the 7 Dec close: +15,973", "Last price: ₹137.90"] }}
-  right={{ title: "3:45 pm close, NSE's option chain", note: "As on 15:45:00 IST; Nifty at 25,935.35", items: ["Open interest: 41,320 contracts", "Change from the 7 Dec close: +21,209", "Last price: ₹139.85"] }}
-  caption="From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts."
+  right={{ title: "Close, NSE's F&O results file", note: "8 Dec 2026; Nifty at 25,935.35", items: ["Open interest: 41,239 contracts", "Change from the 7 Dec close: +21,128", "Last price: ₹139.85"] }}
+  caption="From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts; the file's units divided by 65."
 />
 
 The OI watch had nothing to catch: every reading after we set it, ours and NSE's, was above its base. Why that base was our mistake is the subject of "Where this failed for us" near the end. NSE's figures give India VIX's open, and its high for the day, as 14.96, the same as the previous close; it was down to 14.11 by the time we set the watch, rose 2.2% to 14.42 at the last check, against a trigger 5% up, and closed at 14.43. The day before, it had swung 12% from its low to its high within the session. To size a trigger, look at how far the number moves in an ordinary stretch: the put's open interest moved between 40,674 and 41,299 contracts from 2:34 to 2:44 pm. Set the level outside that range, at a point you'd act on.
@@ -263,8 +266,8 @@ We checked the OI watch against NSE through the day:
   n={4}
   title="The OI watch on 8 Dec 2026: our app's figures and NSE's"
   left={{ title: "slash.markets watch", note: "Set at about 10:14 am IST", items: ["Base: 25,12,445 units, 38,653 contracts", "Trigger: 22,61,200 units, 34,787 contracts", "Checks every 5 minutes, 9:15 am to 3:30 pm", "Last check, 3:16 pm: 27,36,890 units; nothing sent"] }}
-  right={{ title: "NSE", note: "Option chain downloads", items: ["36,084 contracts as on 09:59:59, 14 minutes before the base", "41,299 as on 14:34:29, when the watch showed 40,803", "Contracts not expiring that day trade until 3:45 pm", "Close: 41,320 contracts, as on 15:45:00"] }}
-  caption="Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59, 14:34:29 and 15:45:00 IST, read 8 Dec 2026."
+  right={{ title: "NSE", note: "Option chain downloads and results file", items: ["36,084 contracts as on 09:59:59, 14 minutes before the base", "41,299 as on 14:34:29, when the watch showed 40,803", "Contracts not expiring that day trade until 3:45 pm", "Close: 41,239 contracts, by the evening results file"] }}
+  caption="Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59 and 14:34:29 IST and its F&O results file, read 8 Dec 2026."
 />
 
 Its base fits NSE's figures, in units: 38,653 contracts at about 10:14 am sits between NSE's 36,084 at 9:59:59 am and the watch's own 41,822 at about 10:24 am, as the strike kept building; we have no NSE read at 10:14 itself. The closest pair of readings differed by 1.2%: at 2:35 pm the watch showed 40,803 contracts, the figure from its last five-minute check, and NSE's page as on 2:34:29 pm showed 41,299. We didn't read India VIX on NSE when we set that watch, so its base of 14.11 is the app's alone. And the VIX watch's first check, which only sets a baseline, came at 10:26 am, 11 minutes after we set it. So an email from it can trail NSE's page, and nothing watches in the first minutes after you set it: open NSE's page before you act on one. The page said a paused watch "won't check or email until you resume".

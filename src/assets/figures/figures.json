@@ -1,18 +1,18 @@
 {
   "alerts-app-vs-nse": {
-    "hash": "eaf3b1645016",
+    "hash": "c6e0b02100ad",
     "n": 4,
     "title": "The OI watch on 8 Dec 2026: our app's figures and NSE's",
-    "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59, 14:34:29 and 15:45:00 IST, read 8 Dec 2026.",
-    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes, 9:15 am to 3:30 pm. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Contracts not expiring that day trade until 3:45 pm. Close: 41,320 contracts, as on 15:45:00.",
+    "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59 and 14:34:29 IST and its F&O results file, read 8 Dec 2026.",
+    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes, 9:15 am to 3:30 pm. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Contracts not expiring that day trade until 3:45 pm. Close: 41,239 contracts, by the evening results file.",
     "page": "/guides/option-position-alerts"
   },
   "alerts-put-oi-two-times": {
-    "hash": "862c59578ba5",
+    "hash": "ff509486affe",
     "n": 1,
     "title": "The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close",
-    "caption": "From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts.",
-    "alt": "Figure 1: The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): Open interest: 36,084 contracts. Change from the 7 Dec close: +15,973. Last price: ₹137.90. 3:45 pm close, NSE's option chain (As on 15:45:00 IST; Nifty at 25,935.35): Open interest: 41,320 contracts. Change from the 7 Dec close: +21,209. Last price: ₹139.85.",
+    "caption": "From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts; the file's units divided by 65.",
+    "alt": "Figure 1: The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): Open interest: 36,084 contracts. Change from the 7 Dec close: +15,973. Last price: ₹137.90. Close, NSE's F&O results file (8 Dec 2026; Nifty at 25,935.35): Open interest: 41,239 contracts. Change from the 7 Dec close: +21,128. Last price: ₹139.85.",
     "page": "/guides/option-position-alerts"
   },
   "alerts-three-watches": {
@@ -296,11 +296,11 @@
     "page": "/guides/nifty-pcr-max-pain"
   },
   "pcr-today-two-times": {
-    "hash": "78e8ac774cf5",
+    "hash": "4068d2e7f470",
     "n": 1,
     "title": "The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close",
-    "caption": "From NSE's option chain downloads for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 and 15:45:00 IST, both read 8 Dec 2026. Contracts, across all 118 strikes.",
-    "alt": "Figure 1: The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): PCR by OI 1.02; by volume 1.23. Max pain 25,900; 25,850 would pay 1.6% more. Open contracts: 9,04,488 puts, 8,90,392 calls. 3:45 pm close, NSE's option chain (As on 15:45:00 IST; Nifty at 25,935.35): PCR by OI 0.90; by volume 1.08. Max pain 26,000; 25,950 would pay 2.0% more. Open contracts: 12,44,286 puts, 13,75,333 calls.",
+    "caption": "From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts, across all 118 strikes; the file's units divided by 65.",
+    "alt": "Figure 1: The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): PCR by OI 1.02; by volume 1.23. Max pain 25,900; 25,850 would pay 1.6% more. Open contracts: 9,04,488 puts, 8,90,392 calls. Close, NSE's F&O results file (8 Dec 2026; Nifty at 25,935.35): PCR by OI 0.90; by volume 1.08. Max pain 26,000; 25,950 would pay 2.0% more. Open contracts: 12,31,893 puts, 13,72,548 calls.",
     "page": "/guides/nifty-pcr-max-pain"
   },
   "pcr-weekly-steps": {

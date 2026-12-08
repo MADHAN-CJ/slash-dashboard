@@ -8,7 +8,7 @@ keyTakeaways:
   - "Where positions are building means the change in OI since the previous close. On 7 Dec 2026, Nifty's 8 Dec expiry added 7,27,572 put contracts and shed 2,95,238 call contracts."
   - "A build-up can unwind the same day. At 12:06, NSE showed 3,87,860 contracts open in the 25,800 call; at the close, 1,33,260, after Nifty rose to 25,921.20."
   - "Four prompts do the job: draw the chart, rank the day's additions from the previous close, follow two strikes through the day, and check the evening's NSE file."
-  - "Name the unit, the baseline and the strikes in every prompt. Our app answered in units twice, and its PCR covered 21 of 134 strikes: 0.98, where all 134 gave 1.29."
+  - "Name the unit, the baseline and the strikes in every prompt. Our app answered in units in all four runs, and its PCR covered 21 of 134 strikes: 0.98, where all 134 gave 1.29."
 peopleAlsoAsk:
   - "Where can I see a Nifty open interest chart by strike?"
   - "Which Nifty strikes saw the biggest put OI build-up today?"
@@ -106,7 +106,7 @@ draft: true
 import keyLevels from "../../assets/guides/nifty-open-interest-chart/slash-markets-oi-key-levels.png";
 import claudeChart from "../../assets/guides/nifty-open-interest-chart/claude-oi-chart-07dec.png";
 
-**A Nifty open interest chart plots the open contracts at each strike of one expiry, calls against puts, and where positions are building today is the change in that open interest since the previous close, which can turn around before the day ends.** This guide is for Nifty option traders who check the chain during the session and want an AI to do the counting. It's built on Monday 7 December 2026, the day before a weekly expiry: we took NSE's results files for that day and 4 December, its index closing values, its option chain page and a read of its Change in Open Interest page at 12:06 pm, and checked every market figure below against them. That evening we ran three of the four prompts in our own app and in Claude, ran the fourth live the next morning, and read what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end shows what it got right and wrong. By the end you'll have four prompts to run through a trading day, with the figure on NSE's page that each one should match. It's one of our [guides for traders who use AI](/guides).
+**A Nifty open interest chart plots the open contracts at each strike of one expiry, calls against puts, and where positions are building today is the change in that open interest since the previous close, which can turn around before the day ends.** This guide is for Nifty option traders who check the chain during the session and want an AI to do the counting. It's built on Monday 7 December 2026, the day before a weekly expiry: we took NSE's results files for that day and 4 December, its index closing values, its option chain page and a read of its Change in Open Interest page at 12:06 pm, and checked every market figure below against them. That evening we ran three of the four prompts in our own app and in Claude, ran the fourth live twice the next day, and read what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end shows what it got right and wrong. By the end you'll have four prompts to run through a trading day, with the figure on NSE's page that each one should match. It's one of our [guides for traders who use AI](/guides).
 
 ## Where can I see a Nifty open interest chart by strike?
 
@@ -198,7 +198,7 @@ Between 12:06 pm and the close, open interest in that call fell by 2,54,600 cont
   check={`NSE's CHNG IN OI column for the same expiry, which counts from the previous close.`}
   done={`It says its baseline was the previous close, and its top three on each side match NSE's.`}
   wrong={`It measured from the day's first candle or its own last reading, or it ranked only the strikes with the most OI. Our app has done all three; name the baseline and ask for every strike.`}
-  takes={`About three and a half minutes in our app on 8 December, a network error and a retry included. Run it twice, mid-morning and after 2:45 pm.`}
+  takes={`About three and a half minutes in our app at 9:54 am and again at 2:36 pm on 8 December, each with a network error and a retry. Run it twice, mid-morning and after 2:45 pm.`}
 />
 
 <PromptCard
@@ -371,6 +371,8 @@ Coverage: I only checked the nine highest-OI strikes on each side, within 20 str
 An excerpt from the answer in slash.markets on 8 December 2026 at about 9:57 am IST, logged in with Kite; […] marks our cuts, among them its five puts.
 
 We downloaded NSE's option chain for the same expiry, as on 09:56:49 IST. Divided by 65, every change it gave matched NSE's figure exactly: its 12,23,040 at the 26,000 call is NSE's 18,816 contracts. So its unit label was wrong again, but this time its baseline was the previous close, as asked. Its ranking was the weak point. Because it checked only the nine strikes with the most open interest, it missed the second- and third-largest call additions, at 27,500 (13,320 contracts) and 27,000 (9,953), and the fourth-largest put addition, at 24,400 (14,554). That's why prompt 1's card says to ask for every strike.
+
+We asked the same prompt again that afternoon, at 2:36 pm. Both tries ended in a network error on screen, and the second one's answer arrived as a new chat, with data as of 2:38 pm. Against NSE's option chain as on 14:38:49 IST, its open interest was within 107 contracts of NSE's at every strike it named, in units again. This time, though, it took "yesterday's close" to be its last hourly bar of 7 December rather than NSE's close, so its changes were off by up to 216 contracts, and it scanned only the seven strikes either side of the index, 25,625 to 26,325. It said both. It missed the 27,500, 27,000 and 27,200 calls, by then NSE's third- to fifth-largest call additions, and the 25,500 and 24,000 puts. Same prompt, same app, same day, two baselines: read the baseline it states every time, not only the first.
 
 ## Where this failed for us
 

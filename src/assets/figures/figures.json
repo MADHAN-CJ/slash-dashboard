@@ -1,4 +1,28 @@
 {
+  "ai-trading-five-jobs": {
+    "hash": "ba8b4c7c1505",
+    "n": 1,
+    "title": "Five trading jobs, and how AI does at each",
+    "caption": "From our tests on 8 and 9 Dec 2026, checked against NSE's pages and files.",
+    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: Works, given NSE's file or a broker's server. Check the units and which strikes it read. Check a live figure: Works through a connector. By web search it was 51 minutes to a day old in our test. Test a method on past data: Works on files: NSE's results files go back years. Check its arithmetic on one day. Watch for a condition: Needs a watcher: a broker alert, an app, or a task on a timetable. A chat looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
+    "page": "/guides/ai-for-trading-india"
+  },
+  "ai-trading-free-routes": {
+    "hash": "8f6f1f131f62",
+    "n": 3,
+    "title": "What the free plans can connect, by the vendors' own pages",
+    "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
+    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu only. Claude Free: Web search and one custom connector, by Anthropic's page. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
+    "page": "/guides/ai-for-trading-india"
+  },
+  "ai-trading-search-vs-connector": {
+    "hash": "7dc61063470d",
+    "n": 2,
+    "title": "One morning, two routes: web search against a market data connector",
+    "caption": "ChatGPT's and Claude's answers, NSE's Market Watch and option chain pages, and NSE's F&O results file for 8 Dec 2026, all read on 9 Dec 2026. Conversions from units to contracts (65 to a Nifty lot) are our arithmetic.",
+    "alt": "Figure 2: One morning, two routes: web search against a market data connector. Two columns. ChatGPT, free plan, web search (9 Dec 2026, 11:09 to 11:10 am): Nifty 50: 25,984.45, from a quote stamped 10:17 am. NSE at 11:08: 25,900.05. 26,000 call open interest: the 8 Dec closing figure, in units. It said plainly the figures weren't live. Claude with NSE's server and Kite MCP (9 Dec 2026, 11:18 to 11:21 am): Nifty 50: 25,925.25 at 11:18:34. NSE at 11:18: 25,924.05. 26,000 call: 1,92,761 contracts at 11:21:30. NSE at 11:20:28: 1,92,325. It printed units under a contracts heading.",
+    "page": "/guides/ai-for-trading-india"
+  },
   "alerts-app-vs-nse": {
     "hash": "c6e0b02100ad",
     "n": 4,
@@ -62,6 +86,70 @@
     "caption": "From NSE's F&O results file for 4 Dec 2026, read 7 Dec 2026; the closing price rule from NSE's settlement price page, read 7 Dec 2026.",
     "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
     "page": "/guides/change-in-open-interest"
+  },
+  "chatgpt-connector-steps": {
+    "hash": "86a977460fb7",
+    "n": 4,
+    "title": "Adding a market data connector to ChatGPT",
+    "caption": "From NSE's ChatGPT steps (read 9 Dec 2026) and Zerodha's Kite MCP ChatGPT page (read 28 Nov 2026). We didn't run them: our ChatGPT account was on the free plan.",
+    "alt": "Figure 4: Adding a market data connector to ChatGPT. 5 steps. 1. Turn on Developer Mode. In Settings; NSE's page gives the path for the browser and the desktop app. 2. Open Plugins, then Add. New Plugin in the browser, Add MCP Server in the desktop app. 3. Enter a name and the server URL. NSE's two servers take No Auth. Kite MCP signs you in on Kite's page. 4. Switch the plugin on in a new chat. NSE's page says to check both of its plugins are on. 5. Ask for a figure with its time. Then compare it with NSE's page. Result: ChatGPT fetches figures from the server when you ask, instead of searching the web.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "chatgpt-data-routes": {
+    "hash": "0424a594ecc7",
+    "n": 3,
+    "title": "Four ways to give ChatGPT Indian market data",
+    "caption": "From OpenAI's help pages and NSE's MCP page, read 9 Dec 2026, and our test that day.",
+    "alt": "Figure 3: Four ways to give ChatGPT Indian market data. 4 tiles. Web search: Every plan, free included. Whatever page it finds: 51 minutes to a day old in our test. Upload a file: NSE's option chain or results file as a CSV. Free plan: 3 uploads a day. Exact, but one moment's figures. Custom MCP connector: Kite MCP, NSE's free server and others. OpenAI lists Business, Enterprise and Edu; NSE says paid plans. OpenAI's API: Your own code calls a broker's API and the model. For developers; you pay for both.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "chatgpt-nifty-vs-nse": {
+    "hash": "64492da37c63",
+    "n": 1,
+    "title": "Nifty 50 on 9 Dec 2026: ChatGPT at 11:09 am against NSE's page",
+    "caption": "ChatGPT's answer and NSE's Market Watch (indices) page, both read on 9 Dec 2026. The 84.40-point gap is our arithmetic.",
+    "alt": "Figure 1: Nifty 50 on 9 Dec 2026: ChatGPT at 11:09 am against NSE's page. Two columns. ChatGPT, free plan, web search (Asked at 11:09 am): 25,984.45, up 0.19%. Data time: 10:17 AM IST, from Reuters. Its own note: \"not a confirmed live quote\" NSE's Market Watch page (As on 11:08 am): 25,900.05, down 0.14%. Day's range 25,887.05 to 26,041.85. Previous close 25,935.35, the same in both.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "chatgpt-oi-vs-nse": {
+    "hash": "f36fffe1ac07",
+    "n": 2,
+    "title": "26,000 strike, 15 Dec 2026 expiry: ChatGPT's open interest against NSE's",
+    "caption": "ChatGPT's answer, NSE's option chain page and NSE's F&O results file for 8 Dec 2026, read on 9 Dec 2026. The conversions and percentages are our arithmetic.",
+    "alt": "Figure 2: 26,000 strike, 15 Dec 2026 expiry: ChatGPT's open interest against NSE's. Two columns. ChatGPT, free plan (Stamped 9:14 am, from strota.in): Call: 59,06,810 (units). Put: 50,03,570 (units). Both equal NSE's 8 Dec closing figures. NSE's option chain (As on 11:09:32 am): Call: 1,92,315 contracts, up 1,01,441 today. Put: 1,46,572 contracts, up 69,594 today. 1 contract = 65 units for Nifty.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "connect-claude-kite-oi-check": {
+    "hash": "97719d2d9064",
+    "n": 3,
+    "title": "26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain",
+    "caption": "Claude's answer and NSE's option chain page, read on 9 Dec 2026 about a minute apart. Contracts are units divided by Nifty's lot of 65, our arithmetic.",
+    "alt": "Figure 3: 26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain. Two columns. Claude with Kite MCP (Stamped 11:21:30 am): Call: 1,92,761 contracts (1,25,29,465 units). Put: 1,45,571 contracts (94,62,115 units). Last prices ₹179.75 and ₹201.00. NSE's option chain (As on 11:20:28 am): Call: 1,92,325 contracts. Put: 1,44,947 contracts. Last prices ₹179.50 and ₹201.25.",
+    "page": "/guides/connect-claude-market-data"
+  },
+  "connect-claude-nifty-check": {
+    "hash": "b0dce4849275",
+    "n": 2,
+    "title": "Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page",
+    "caption": "Claude's answer and NSE's Market Watch (indices) page, read within a minute of each other on 9 Dec 2026, and NSE's MCP page, read the same day. The 1.20-point gap is our arithmetic.",
+    "alt": "Figure 2: Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page. Two columns. Claude with cm-market (Stamped 11:18:34 am): 25,925.25, down 0.04%. Open, high and low the same as NSE's page. Its words: \"That's live, since the market is open.\" NSE's Market Watch page (As on 11:18 am): 25,924.05, down 0.04%. Week, month and year figures the same as Claude's. NSE's MCP page: intraday data \"delayed by 1-3 minutes\"",
+    "page": "/guides/connect-claude-market-data"
+  },
+  "connect-claude-nse-steps": {
+    "hash": "f7c8327e418b",
+    "n": 1,
+    "title": "Connecting NSE's free servers to Claude",
+    "caption": "From NSE's Claude steps and our own setup in a Claude Team workspace, 9 Dec 2026, 11:15 to 11:21 am IST.",
+    "alt": "Figure 1: Connecting NSE's free servers to Claude. 5 steps. 1. Open Connectors. Admin settings on Team and Enterprise; your own Plugins page on Free, Pro, Max and Ultra. 2. Add a custom connector. Server URL https://mcp.nseindia.in/cmmkt/mcp. Claude detects that it needs no sign-in. 3. Rename it cm-market. Claude names both NSE servers Nseindia MCP, so give each NSE's own name. 4. Add the second server. https://mcp.nseindia.in/bhavcopy/cm/mcp, named nse-bhavcopy. 5. Check both are on in a new chat. Under + then Plugins, then Connectors. Result: Claude answers cash-market questions from NSE's own data, delayed by 1 to 3 minutes.",
+    "page": "/guides/connect-claude-market-data"
+  },
+  "connect-claude-what-to-block": {
+    "hash": "040f6d3a104f",
+    "n": 4,
+    "title": "What to block on each server before your first question",
+    "caption": "From Claude's tool lists for NSE's servers (9 Dec 2026) and Kite MCP (4 Dec 2026), and the brokers' own pages, read 9 Dec 2026.",
+    "alt": "Figure 4: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: The trading tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
+    "page": "/guides/connect-claude-market-data"
   },
   "day-job-alert-vs-gtt": {
     "hash": "44b63a45caf8",

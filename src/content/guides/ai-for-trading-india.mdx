@@ -6,7 +6,7 @@ keyTakeaways:
   - "A chat AI on its own works from web pages and memory. On 9 Dec 2026 ChatGPT's free plan gave Nifty 50 from a quote 51 minutes old, and option open interest from the previous close."
   - "Connected to market data, AI got the figures right: Claude with NSE's free server and with Zerodha's Kite MCP matched NSE's own pages within about a minute."
   - "The arithmetic still needs checking. In our tests, answers mixed up units and contracts, ranked only part of the chain, and called data delayed by 1 to 3 minutes live."
-  - "AI can't forecast the market. SEBI found that 87.7% of individuals trading equity F&O lost money in FY26; use AI to check numbers and methods, not to pick a direction."
+  - "AI can't forecast the market: ChatGPT drew support and resistance from the previous day's open interest. Use it to check numbers and methods; SEBI found 87.7% of F&O traders lost money in FY26."
   - "The free route: NSE's two MCP servers need no account, and Anthropic says a free Claude account can add one custom connector; we tested on a Team plan. Options need a broker's server."
 peopleAlsoAsk:
   - "How can I use AI for trading in India?"
@@ -67,6 +67,12 @@ sources:
   - name: "Anthropic: custom connectors using remote MCP"
     url: "https://support.claude.com/en/articles/11175166"
     note: "Custom connectors on every Claude plan; Free accounts can add one. Read 9 Dec 2026"
+  - name: "Anthropic: enable and use web search"
+    url: "https://support.claude.com/en/articles/10684626"
+    note: "Web search in Claude, with usage limits for free accounts that searches count towards. Read 9 Dec 2026"
+  - name: "Zerodha: Kite MCP product page"
+    url: "https://zerodha.com/products/mcp/"
+    note: "Still says read-only access. Read 9 Dec 2026"
   - name: "Google: connect custom apps to Gemini Apps"
     url: "https://support.google.com/gemini/answer/17209137"
     note: "Custom MCP servers in the Gemini web app, for users 18 or over in the US, in English. Read 9 Dec 2026"
@@ -83,11 +89,11 @@ faqs:
   - q: "What are the best AI tools for the Indian stock market?"
     a: "It depends on the job. For live figures, a chat AI connected to NSE's free MCP server or your broker's server; for the option chain at a glance, an options analytics site or NSE's own free option chain; for testing a strategy on past data, a backtesting tool such as Tradetron, whose MCP server connects to Claude and ChatGPT for free. Whatever you use, check one figure against NSE's page before you rely on it."
   - q: "Can ChatGPT trade for me in India?"
-    a: "Not by itself. ChatGPT has no link to your broker unless you add one, and OpenAI lists custom MCP servers for its Business, Enterprise and Edu plans. Some broker servers can place orders: Zerodha's Kite MCP after you approve each one, though GTT and alert changes skip that step, and Dhan MCP after showing you the details. Upstox's and FYERS's servers place none. In our test, ChatGPT's free plan couldn't even watch a price level; it sent us to a broker app."
+    a: "Not by itself. ChatGPT has no link to your broker unless you add one, and OpenAI lists custom MCP servers for Business, Enterprise and Edu plans. Some broker servers can place orders: Zerodha's Kite MCP after you approve each one, though GTT and alert changes skip that step, and Dhan MCP after showing you the details. Upstox's and FYERS's servers place none. In our test, ChatGPT's free plan couldn't watch a price level and sent us to a broker app."
   - q: "What is the cheapest way to give AI live Indian market data?"
     a: "NSE's own MCP servers, which are free and need no account. Anthropic says a free Claude account can add one custom connector, so NSE's live server costs nothing to try, though NSE's page lists Claude's paid plans. It covers the cash market only, delayed by 1 to 3 minutes. For options, Zerodha's Kite MCP is free with a Zerodha account, and Dhan MCP needs Dhan's paid Data API for live quotes."
   - q: "Why do AI answers about Nifty disagree with each other?"
-    a: "Because each works from different data at a different time. In our tests on 9 December 2026, ChatGPT quoted Nifty 50 from a news page 51 minutes old, while Claude with NSE's server was about a minute behind NSE. Answers also differ in units, since brokers count open interest in units and NSE in contracts, and in how much of the option chain they read. Ask each one for its source and time."
+    a: "Because each works from different data at a different time. In our tests on 9 December 2026, ChatGPT quoted Nifty 50 from a news page 51 minutes old, while Claude with NSE's server was about a minute behind NSE. Answers also differ in units, since Kite and NSE's own results file count open interest in units while NSE's option chain page counts contracts, and in how much of the chain they read. Ask each one for its source and time."
   - q: "Can AI analyse Indian stocks?"
     a: "Yes, if it has the data. NSE's free history server gives an AI five years of end-of-day prices for about 3,500 listed stocks, with tools for moving averages, 52-week ranges, volatility and corporate actions. NSE warns that its old prices aren't adjusted for splits or bonus issues, so ask the AI to check corporate actions before it compares long periods. We didn't run a stock question for this guide."
 draft: true
@@ -97,7 +103,7 @@ draft: true
 
 ## How can I use AI for trading in India?
 
-**Use it for the work around a trade, on data you give it: reading the option chain, checking a live figure, testing a method on past data and setting up a check that watches for a condition.** What it can't do is tell you where the market goes next.
+**Use it on jobs whose answers you can check against NSE: in our tests, AI read NSE's files and live connectors correctly, and went wrong on units, on which strikes it read, and on readings it stated as fact.**
 
 <Tiles
   id="ai-trading-five-jobs"
@@ -150,7 +156,7 @@ A connection here means an MCP server: a link, under the Model Context Protocol,
 
 ## Which free AI is best for trading analysis?
 
-**For live data, the free route is a chat AI that can take NSE's free server: Anthropic's page says Claude's free plan can add one custom connector, though NSE's page lists Claude's paid plans and our own test ran on a Team plan.** ChatGPT's and Claude's free plans can both search the web, which in our test gave stale figures. The free plans differ in what you can connect:
+**For live data, the free route is a chat AI that can take NSE's free server: Anthropic's page says Claude's free plan can add one custom connector, though NSE's page lists Claude's paid plans and our own test ran on a Team plan.** ChatGPT's free plan searches the web, which in our test gave stale figures, and Anthropic's help pages describe web search on free Claude accounts too. The free plans differ in what you can connect:
 
 <Tiles
   id="ai-trading-free-routes"
@@ -158,7 +164,7 @@ A connection here means an MCP server: a link, under the Model Context Protocol,
   title="What the free plans can connect, by the vendors' own pages"
   tiles={[
     { title: "ChatGPT Free", text: "Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans." },
-    { title: "Claude Free", text: "Web search and one custom connector, by Anthropic's page. NSE's page lists Claude's paid plans." },
+    { title: "Claude Free", text: "Web search and one custom connector, by Anthropic's help pages. NSE's page lists Claude's paid plans." },
     { title: "Gemini", text: "Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page." },
     { title: "Perplexity", text: "Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above." },
     { title: "NSE's MCP servers", text: "Free, no account. Cash market only, delayed 1 to 3 minutes, no options." },
@@ -170,11 +176,11 @@ On Gemini, Google's page says custom apps need you to "Be 18 or over and in the 
 
 To try the connector route on a free Claude account:
 
-1. **Add NSE's live server,** `https://mcp.nseindia.in/cmmkt/mcp`, as a custom connector on Claude's Plugins page. Done when Claude lists it as active.
-2. **Ask:** "Where is Nifty 50 right now? Give the time of your data." Done when the answer names a time.
+1. **Add NSE's live server,** `https://mcp.nseindia.in/cmmkt/mcp`, as a custom connector on Claude's Plugins page. Done when Claude lists it as active. We haven't tried this step on a free account.
+2. **Ask the question we ran:** "Using the NSE connectors, where is Nifty 50 right now? Give the time of your data." Done when Claude shows it used NSE's index quote tool and gives a time to the second.
 3. **Compare it with NSE's Market Watch page.** Done when the gap is a few minutes at most: NSE says its server's intraday data is delayed by 1 to 3 minutes.
 
-If Claude won't take the connector, use the route that needs none: download NSE's option chain or results file from NSE's site, and give Claude the file.
+If Claude won't take the connector, use the route that needs none: download NSE's option chain or a day's F&O results file, and give Claude the file.
 
 ## What is the best AI for option trading in India?
 
@@ -199,13 +205,11 @@ SEBI's August 2026 study found that 87.7% of individuals trading equity derivati
 
 SEBI warned in February 2026 against unregistered entities that claim to help investors make "risk free profits"; an AI label on such a service changes nothing. SEBI has also consulted on rules for how regulated firms use AI and machine learning, in June 2025; we found no final guidelines on its site by 9 December 2026.
 
-<PullQuote>Open interest can't tell a writer from a buyer, so a level an AI draws from it is a reading, not a fact.</PullQuote>
-
 ## Can AI place trades for me?
 
-**Some broker servers can: Kite MCP places orders after you approve each one, and Dhan MCP after showing you the details, while Upstox's and FYERS's servers place none.** The approvals have gaps. Kite MCP's consent page says its approval step doesn't cover GTT or alert changes, and lets you switch approvals off; a Dhan alert can carry a linked order that fires when it triggers. Our [Kite MCP guide](/guides/zerodha-kite-mcp) shows Zerodha's approval form, and our [Dhan MCP guide](/guides/dhan-mcp-explained) covers Dhan's orders and alerts.
+**Some broker servers can: Kite MCP places orders after you approve each one, and Dhan MCP after showing you the details, while Upstox's and FYERS's servers place none.** Don't go by Zerodha's product page, which still said "Read-only access" on 9 December: Kite MCP offered an orders tool when we connected it. The approvals have gaps. Kite MCP's consent page says its approval step doesn't cover GTT or alert changes, and lets you switch approvals off; a Dhan alert can carry a linked order that fires when it triggers. Our [Kite MCP guide](/guides/zerodha-kite-mcp) shows Zerodha's approval form, and our [Dhan MCP guide](/guides/dhan-mcp-explained) covers Dhan's orders and alerts.
 
-A chat AI acts only when you ask, or when a task you've scheduled runs, and only through the tools you've connected. So block what you don't want it to use: Kite MCP's `orders`, `gtt` and `alerts` tools, and Dhan MCP's `trading_agent_tool`, set to Blocked in the connector's permissions. Our [Claude guide](/guides/connect-claude-market-data) lists every server's tools. Orders sent automatically through a broker's API also fall under SEBI's retail algo framework, which applies to every broker from 1 April 2026.
+A chat AI acts only when you ask, or when a task you've scheduled runs, and only through the tools you've connected. So block what you don't want it to use: Kite MCP's `orders`, `gtt` and `alerts` tools, and Dhan MCP's `trading_agent_tool`, set to Blocked on Claude's Plugins page, under the connector's Permissions. Our [Claude guide](/guides/connect-claude-market-data) lists every server's tools. Orders sent automatically through a broker's API also fall under SEBI's retail algo framework, which applies to every broker from 1 April 2026.
 
 ## What did AI engines say about AI for trading in India?
 
@@ -216,7 +220,7 @@ A chat AI acts only when you ask, or when a task you've scheduled runs, and only
 | How can I use AI for trading in India? | Research, backtesting and broker APIs; ChatGPT said an AI tool lacks "reliable live market data" by itself | ChatGPT offered to suggest entry, stop-loss and target levels |
 | Can AI predict the stock market? | Gemini and AI Overviews: no; ChatGPT and Perplexity: to a limited extent | Google AI Mode quoted an accuracy figure from backtests, which says nothing about the next trade |
 | Which free AI is best for trading analysis? | ChatGPT picked itself; Gemini and AI Mode said free AIs don't stream live data | AI Mode: free tiers "do not pull live, real-time tick data reliably" |
-| best ai for option trading in india | Sensibull, AlgoTest, Tradetron, Quantsapp and others | Gemini said Streak shut down in December 2026, which other answers contradicted |
+| best ai for option trading in india | Sensibull, AlgoTest, Tradetron, Quantsapp and others | Gemini said Streak shut down in December 2026, while other answers listed it as running; we couldn't confirm either on Streak's own pages |
 
 Three of the five engines read "ai stock analysis" as a question about the US company C3.ai's share price. Across the 35 answers the engines cited 229 links, and 6 were NSE or SEBI pages. Only five answers said an AI can't see live market data by itself, the point our tests turned on. So treat an engine's list of AI tools as names to check, not as an answer: ask each tool for one figure with its time, as in the checklist below.
 
@@ -252,8 +256,10 @@ An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 09:
 
 ## If an AI's trading answer looks wrong
 
+<PullQuote>A support level an AI draws from yesterday's open interest is yesterday's level.</PullQuote>
+
 - **The figure is old.** The AI used web search or a stale file. Ask for the time of its data and compare it with the As on time on NSE's page.
-- **The number is 65 times NSE's.** It's in units. Divide by Nifty's lot of 65 to get contracts.
+- **The number is 65 times the one on NSE's option chain page.** It's in units, as in Kite and NSE's results file. Divide by Nifty's lot of 65 to get the page's contracts.
 - **The ranking misses a strike you can see on NSE.** The AI read only part of the chain. Ask which strikes it checked, or give it the whole file.
 - **A strike is called support or resistance.** That's one reading of open interest. Put the strike's price change beside its open interest change, as our [change in open interest guide](/guides/change-in-open-interest) does, and see which of the four kinds of build-up it is.
 - **The answer offers a prediction or levels to trade.** Ignore that part, and use the data behind it.
@@ -262,10 +268,10 @@ An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 09:
 ## Checklist: starting with AI for trading
 
 1. **Pick one job from Figure 1.** Done when you can say it in one sentence, such as "which strikes added open interest today".
-2. **Pick the data route.** For past days, download the file from NSE's option chain page (Download (.csv)) or its daily F&O results file. For cash-market prices, add NSE's server, `https://mcp.nseindia.in/cmmkt/mcp`. For options and your own account, add your broker's server, such as `https://mcp.kite.trade/mcp`. Done when the AI can name its data source.
+2. **Pick the data route.** For past days, download NSE's F&O results file for each day, whose OpnIntrst and ChngInOpnIntrst columns are in units; our [change in open interest guide](/guides/change-in-open-interest) gives its address. For this moment's chain, use Download (.csv) on NSE's option chain page. For cash-market prices, add NSE's server, `https://mcp.nseindia.in/cmmkt/mcp`. For options and your own account, add your broker's server, such as `https://mcp.kite.trade/mcp`. Done when the AI can name its data source.
 3. **Block the tools you don't need,** if you added a broker's server: Kite MCP's `orders`, `gtt` and `alerts`, or Dhan MCP's `trading_agent_tool`. Done when the connector's permissions show them as Blocked.
 4. **Ask for one figure with its time:** "Where is Nifty 50 right now? Give the time of your data." Done when the answer states a time and a source.
 5. **Check that figure on NSE's page.** Done when the gap is a few minutes at most, in the same units.
 6. **Then ask for the job.** Done when the answer shows its working, or the code behind it.
-7. **Check one result by hand.** Done when you've redone one number from the answer with NSE's file, and it matches.
+7. **Check one result by hand.** Done when you've redone one number from the answer with NSE's results file (in units) or its option chain page (in contracts), and it matches.
 8. **Strip out any direction call.** Done when the answer you keep has figures and their times, and no level, target or prediction.

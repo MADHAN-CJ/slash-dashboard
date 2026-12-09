@@ -8,11 +8,11 @@
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-free-routes": {
-    "hash": "4fcb3a1494c0",
+    "hash": "e9a0a21573b5",
     "n": 3,
     "title": "What the free plans can connect, by the vendors' own pages",
     "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
-    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's page. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
+    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's help pages. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-search-vs-connector": {

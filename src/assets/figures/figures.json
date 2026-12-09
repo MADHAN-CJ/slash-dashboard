@@ -1,18 +1,18 @@
 {
   "ai-trading-five-jobs": {
-    "hash": "ba8b4c7c1505",
+    "hash": "27d5174a6e2e",
     "n": 1,
     "title": "Five trading jobs, and how AI does at each",
-    "caption": "From our tests on 8 and 9 Dec 2026, checked against NSE's pages and files.",
-    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: Works, given NSE's file or a broker's server. Check the units and which strikes it read. Check a live figure: Works through a connector. By web search it was 51 minutes to a day old in our test. Test a method on past data: Works on files: NSE's results files go back years. Check its arithmetic on one day. Watch for a condition: Needs a watcher: a broker alert, an app, or a task on a timetable. A chat looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
+    "caption": "From our tests from 5 to 9 Dec 2026, checked against NSE's pages and files.",
+    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: Works, given NSE's file or a broker's server. Check the units and which strikes it read. Check a live figure: Works through a connector. Web search returns whatever page it finds, with that page's time. Test a method on past data: Works on NSE's daily results files. Check its arithmetic on one day by hand. Watch for a condition: Needs a watcher: a broker alert, an app, or a task on a timetable. A chat looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-free-routes": {
-    "hash": "8f6f1f131f62",
+    "hash": "4fcb3a1494c0",
     "n": 3,
     "title": "What the free plans can connect, by the vendors' own pages",
     "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
-    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu only. Claude Free: Web search and one custom connector, by Anthropic's page. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
+    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's page. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-search-vs-connector": {
@@ -88,11 +88,11 @@
     "page": "/guides/change-in-open-interest"
   },
   "chatgpt-connector-steps": {
-    "hash": "86a977460fb7",
+    "hash": "68649aacbf3d",
     "n": 4,
     "title": "Adding a market data connector to ChatGPT",
     "caption": "From NSE's ChatGPT steps (read 9 Dec 2026) and Zerodha's Kite MCP ChatGPT page (read 28 Nov 2026). We didn't run them: our ChatGPT account was on the free plan.",
-    "alt": "Figure 4: Adding a market data connector to ChatGPT. 5 steps. 1. Turn on Developer Mode. In Settings; NSE's page gives the path for the browser and the desktop app. 2. Open Plugins, then Add. New Plugin in the browser, Add MCP Server in the desktop app. 3. Enter a name and the server URL. NSE's two servers take No Auth. Kite MCP signs you in on Kite's page. 4. Switch the plugin on in a new chat. NSE's page says to check both of its plugins are on. 5. Ask for a figure with its time. Then compare it with NSE's page. Result: ChatGPT fetches figures from the server when you ask, instead of searching the web.",
+    "alt": "Figure 4: Adding a market data connector to ChatGPT. 5 steps. 1. Turn on Developer Mode. Browser: Profile icon, Settings, Security and login. Desktop app: Settings, Apps & Connectors, Advanced settings. 2. Open Plugins, then Add. New Plugin in the browser, Add MCP Server in the desktop app. 3. Enter a name and the server URL. NSE's two servers take No Auth. Kite MCP, at https://mcp.kite.trade/mcp, signs you in on Kite's page. 4. Switch the plugin on in a new chat. NSE's page says to check both of its plugins are on. 5. Ask for a figure with its time. Then compare it with NSE's page. Result: ChatGPT fetches figures from the server when you ask, instead of searching the web.",
     "page": "/guides/chatgpt-live-stock-prices"
   },
   "chatgpt-data-routes": {
@@ -144,11 +144,11 @@
     "page": "/guides/connect-claude-market-data"
   },
   "connect-claude-what-to-block": {
-    "hash": "040f6d3a104f",
+    "hash": "ed6321bb9607",
     "n": 4,
     "title": "What to block on each server before your first question",
     "caption": "From Claude's tool lists for NSE's servers (9 Dec 2026) and Kite MCP (4 Dec 2026), and the brokers' own pages, read 9 Dec 2026.",
-    "alt": "Figure 4: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: The trading tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
+    "alt": "Figure 4: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: trading_agent_tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
     "page": "/guides/connect-claude-market-data"
   },
   "day-job-alert-vs-gtt": {

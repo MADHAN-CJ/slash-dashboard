@@ -5,9 +5,9 @@ answer: "Add an MCP server as a custom connector in Claude's settings. NSE's two
 keyTakeaways:
   - "NSE runs two free MCP servers with 43 tools between them and no sign-in. In Claude on 9 Dec 2026, its Nifty 50 figure was 1.20 points off NSE's own page, a minute apart."
   - "NSE's servers carry no options, open interest, BSE or MCX data. Asked for the 26,000 call's open interest, Claude said plainly that they can't give it."
-  - "For options, connect a broker's server. Kite MCP's open interest for the 26,000 call was within 0.3% of NSE's page; Claude printed it in units under a heading that said contracts."
+  - "For options, connect a broker's server. Kite MCP's 26,000 call and put open interest were 0.23% and 0.43% off NSE's page, a minute apart; Claude printed units under a contracts heading."
   - "Anthropic says a free Claude account can add one custom connector; NSE's page says Pro, Max, Team or Enterprise. On Team plans only an Owner adds connectors, for everyone."
-  - "Broker servers read your account. Kite MCP and Dhan MCP can place orders you approve, while Upstox's and FYERS's servers place none. Block the tools you don't need."
+  - "Broker servers read your account. Kite MCP places orders after you approve each one, Dhan MCP after showing you the details, and Upstox's and FYERS's servers place none. Block what you don't need."
 peopleAlsoAsk:
   - "How do I connect Claude to live NSE data?"
   - "Is there an MCP server for the Indian stock market?"
@@ -22,7 +22,22 @@ checkedOn: 2026-12-09
 sources:
   - name: "NSE: NSE market data for your AI (MCP)"
     url: "https://www.nseindia.in/nse-mcp"
-    note: "Two free servers and their addresses, no account or API key, cash market only, intraday data delayed by 1 to 3 minutes, Claude steps, and the plans it names; not meant for real-time trading, investment advice or commercial products. Read 9 Dec 2026"
+    note: "Two free servers and their addresses, no account or API key, cash market only, intraday data delayed by 1 to 3 minutes, end-of-day history for 3,500+ listed equities over five years, not adjusted for splits or bonuses; Claude and ChatGPT steps, and the plans it names; not meant for real-time trading, investment advice or commercial products. Read 9 Dec 2026"
+  - name: "OpenAI Help: connecting custom MCP servers in ChatGPT"
+    url: "https://help.openai.com/en/articles/12584461"
+    note: "Custom MCP servers for Business and Enterprise/Edu customers, on ChatGPT on the web. Read 9 Dec 2026"
+  - name: "Zerodha Support: static IP for API orders"
+    url: "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/static-ip"
+    note: "A static IP for orders placed through Zerodha's APIs from 1 Apr 2026; reading data works from any IP. Read 28 Nov and 4 Dec 2026"
+  - name: "Kite Connect forum: fee revised from ₹2,000 to ₹500"
+    url: "https://kite.trade/forum/discussion/15015/revising-kite-connect-fees-from-2000-to-500-per-month"
+    note: "The May 2025 price cut. Read 28 Nov 2026"
+  - name: "Groww: Groww MCP announcement page"
+    url: "https://groww.in/updates/groww-mcp"
+    note: "Returned 404 on 8 and 9 Dec 2026, while the server address mcp.groww.in answered and asked for a sign-in. Read 9 Dec 2026"
+  - name: "Angel One: SmartAPI docs"
+    url: "https://smartapi.angelone.in/docs"
+    note: "No MCP server listed. Read 9 Dec 2026"
   - name: "NSE: Market Watch, indices"
     url: "https://www.nseindia.com/market-data/live-market-indices"
     note: "NIFTY 50 at 25,924.05 as on 09-Dec-2026 11:18 IST; open 25,937.90, high 26,041.85, low 25,887.05. Read 9 Dec 2026"
@@ -49,7 +64,7 @@ sources:
     note: "Access tokens expire at 6 AM the next day. Read 28 Nov 2026"
   - name: "DhanHQ docs: Dhan MCP"
     url: "https://docs.dhanhq.co/markdown/mcp.md"
-    note: "Server address, apps, real orders after showing the details, and the Data API for live quotes and option chains. Read 9 Dec 2026"
+    note: "Server address, apps, real orders after showing the details (trading_agent_tool), and the Data API for live quotes and option chains: without it, all actions return Unauthorized. Read 9 Dec 2026"
   - name: "Upstox: MCP integration"
     url: "https://upstox.com/developer/api-documentation/mcp-integration/"
     note: "Server address, apps named, read-only account data, a daily sign-in, and a separate skill that can place orders. Read 9 Dec 2026"
@@ -88,7 +103,7 @@ import addNse from "../../assets/guides/connect-claude-market-data/claude-add-ns
 import nseAnswer from "../../assets/guides/connect-claude-market-data/claude-nse-nifty-answer.png";
 import kiteAnswer from "../../assets/guides/connect-claude-market-data/claude-kite-oi-answer.png";
 
-**To connect Claude to Indian market data, add an MCP server as a custom connector: NSE's two free servers give cash-market prices with no sign-in, and a broker's server, such as Zerodha's Kite MCP, gives live options, BSE and MCX quotes after you sign in.** This guide is for traders who use Claude and want its answers to come from market data rather than memory. On Wednesday 9 December 2026 we added NSE's servers and Kite MCP to a Claude Team workspace, asked each for a live figure between 11:17 and 11:22 am IST, and read NSE's own pages in the same minute. We build slash.markets, a web app where an AI agent answers market questions from live data, and its own Claude connector is coming; the section near the end says where it fits today. It's one of our [guides to connecting your AI](/guides).
+**To connect Claude to Indian market data, add an MCP server as a custom connector: NSE's two free servers give cash-market prices with no sign-in, and a broker's server, such as Zerodha's Kite MCP, gives live options, BSE and MCX quotes after you sign in.** This guide is for traders who use Claude and want its answers to come from market data rather than memory. On Wednesday 9 December 2026 we added NSE's servers and Kite MCP to a Claude Team workspace, asked each for a live figure between 11:17 and 11:22 am IST, and read NSE's own pages in the same minute. We build slash.markets, a web app where an AI agent answers market questions, using your Kite login for live data, and its own Claude connector is coming; the section near the end says where it fits today. It's one of our [guides to connecting your AI](/guides).
 
 ## How do I connect Claude to live NSE data?
 
@@ -122,7 +137,9 @@ What we clicked, as an Owner of a Team workspace:
   caption="Adding NSE's live server in a Claude Team workspace's Admin settings, 9 Dec 2026 at about 11:16 am IST, before we renamed it cm-market."
 />
 
-In a new chat, both connectors were already switched on under + then Plugins then Connectors. On Free, Pro, Max and Ultra plans you add connectors yourself, on the Plugins page that replaced Claude's separate connectors and skills tabs; Anthropic's help page says Team plans get that page from 30 November 2026. We tested only the Team workspace.
+In a new chat, both connectors were already switched on under + then Plugins then Connectors.
+
+On Free, Pro, Max and Ultra plans you add connectors yourself. NSE's steps say to open Settings, then Connectors, and click Add custom connector; in Claude's current apps that list sits on the Plugins page, which Anthropic's help page says replaced the separate connectors and skills tabs, reaching Team plans from 30 November 2026. We tested only the Team workspace.
 
 The two vendors disagree on plans. Anthropic's help page says custom connectors work on "Free, Pro, Max, Ultra, Team, and Enterprise", with one custom connector on Free. NSE's page says Claude Pro, Max, Team or Enterprise. On a free account, the live server is the one to add.
 
@@ -178,11 +195,11 @@ Claude called the figure live; NSE's own page says the server's intraday data is
 | Upstox | `https://mcp.upstox.com/mcp` | Upstox, once a day | Holdings, orders, positions, mutual funds, funds and profile | None: read-only |
 | FYERS | `https://mcp.fyers.in/mcp` | FYERS | Quotes, market depth with open interest, option chains, watchlists and alerts | None, but it edits watchlists and price alerts |
 
-The servers' own pages, read on 9 December 2026. Groww runs a server at `mcp.groww.in`, but its page returned an error on 8 and 9 December, so we couldn't check what it offers. We found no official server from Angel One.
+We connected NSE's two servers and Kite MCP ourselves on 9 December 2026; the other rows come from each broker's own page, read that day. Kite's docs list BSE and MCX instruments beside NSE's, but we queried only an NSE option. Groww runs a server at `mcp.groww.in`, but its announcement page returned an error on 8 and 9 December, so we couldn't check what it offers. Angel One's developer docs listed no MCP server.
 
 NSE's two servers are the only ones with no account behind them, so they're the safest first connection. NSE's page sets the terms: the data is for "information and learning", not real-time trading, investment advice or commercial products. The same page warns that old prices are not adjusted for splits or bonus issues, so ask Claude to check corporate actions when you compare long periods.
 
-Unofficial servers with names like "NSE MCP" or "Indian stock market MCP" are someone else's code. Use them only after you've checked who publishes them and what they ask for.
+Unofficial servers with names like "NSE MCP" or "Indian stock market MCP" are someone else's code. Check the publisher's GitHub organisation before you add one, and walk away if it asks you for an API key, an API secret or a TOTP.
 
 ## Is there an MCP server for option chain data?
 
@@ -194,11 +211,21 @@ Can the NSE connectors give me the open interest at the 26,000 call and put for 
 
 ```output
 No, they can't. Both NSE connectors you have cover the cash market and indices only: live index and stock quotes, gainers and losers, and daily bhavcopy history. Neither has an option chain or any F&O data, so I can't get open interest for the 26,000 CE/PE on the 15 Dec expiry from them.
+
+[…]
 ```
 
-Claude on the web with NSE's connectors, 9 Dec 2026 at about 11:20 am IST. It called no data tool.
+Claude on the web with NSE's connectors, 9 Dec 2026 at about 11:20 am IST; […] marks our cut. It called no data tool. The cut line offered to read NSE's option chain page in our browser, through another connector this workspace has; we didn't take it up.
 
-Then we connected Kite MCP. Kite's consent page asked us to allow access, and because our browser was already logged in to Kite, Zerodha's step passed without a password. We asked the same question of it:
+Then we connected Kite MCP, in five steps:
+
+1. **An Owner adds `https://mcp.kite.trade/mcp` as a custom connector.** Claude detected OAuth as the sign-in method. On a personal plan you add it yourself.
+2. **Each member opens Plugins, finds Kite MCP under Not active and clicks Connect.**
+3. **Allow access on Kite MCP's consent page,** on mcp.kite.trade, which lists what Claude will reach.
+4. **Sign in on Zerodha's own page.** Ours passed without a password because the browser was already logged in to Kite; Kite MCP then showed as active.
+5. **Ask, then convert.** Divide Kite's open interest by Nifty's lot of 65 before you compare it with NSE's option chain.
+
+We asked the same question of it:
 
 ```prompt
 Using Kite MCP, what's the open interest at the 26,000 call and put for the 15 Dec 2026 Nifty expiry right now? Give the time of your data.
@@ -243,11 +270,11 @@ FYERS's page lists an option chain tool and puts open interest in its market dep
 
 **Yes, once you approve each order: when we connected on 9 December 2026, Kite MCP's consent page still said order requests need your separate approval, and that the approval doesn't cover GTT or alert changes.** Zerodha's product page still said "Read-only access" that day. Our [Kite MCP guide](/guides/zerodha-kite-mcp) shows the server's tool list against Zerodha's pages, and how the approval form works.
 
-The other servers differ. Dhan MCP places real orders after showing you the details, Upstox's server is read-only, and FYERS says its server "does not place, modify or cancel orders". Every broker has applied SEBI's retail algo framework since 1 April 2026: API orders carry an exchange tag, and brokers allow API access only through a client-specific key and a whitelisted static IP.
+The other servers differ. Dhan MCP places real orders after showing you the details, Upstox's server is read-only, and FYERS says its server "does not place, modify or cancel orders". SEBI's retail algo framework applies to every broker from 1 April 2026: API orders carry an exchange tag, and the circular ties API access to a client-specific key and a whitelisted static IP. Zerodha applies its static IP rule to orders placed through its APIs, not to reading data, and doesn't say how the rule applies to the hosted Kite MCP.
 
 ## Is it safe to connect my trading account to Claude?
 
-**Your broker password stays on the broker's page, but everything a tool returns goes to Anthropic, and a broker's order tools can act on your account.** Set each tool's permission before your first question: in Claude, every tool takes Always allow, Needs approval or Blocked.
+**Your broker password stays on the broker's page, but everything a tool returns goes to Anthropic, and a broker's order tools can act on your account.** Set each tool's permission before your first question: in Claude, every tool takes Always allow, Needs approval or Blocked. On a Team plan, an Owner sets the limits under Admin settings, then Connectors, then the connector's Tool permissions tab; you set your own on the Plugins page, under the connector's Permissions.
 
 <Tiles
   id="connect-claude-what-to-block"
@@ -255,9 +282,9 @@ The other servers differ. Dhan MCP places real orders after showing you the deta
   title="What to block on each server before your first question"
   tiles={[
     { title: "NSE cm-market", text: "Nothing: all 18 tools only read." },
-    { title: "NSE nse-bhavcopy", text: "Force gc, the one tool Claude files under write and delete. The other 24 only read." },
+    { title: "NSE nse-bhavcopy", text: "Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read." },
     { title: "Kite MCP", text: "orders, gtt and alerts. GTT and alert changes skip Kite's approval step." },
-    { title: "Dhan MCP", text: "The trading tool, which places real orders, unless you mean to trade from a chat." },
+    { title: "Dhan MCP", text: "trading_agent_tool, which places real orders, unless you mean to trade from a chat." },
     { title: "Upstox", text: "Nothing in the server: it reads your account only. Its separate skill can place orders." },
     { title: "FYERS", text: "The watchlist and alert tools, if you don't want Claude to change them." },
   ]}
@@ -275,10 +302,10 @@ Never paste a broker password, TOTP, API key or API secret into Claude. A broker
 **Skills teach Claude a method, not the data: the official ones we found come from Dhan, Upstox and FYERS, and they're written for coding agents such as Claude Code.** A skill is a set of instructions and scripts Claude reads when a task needs them.
 
 - **Dhan's dhanhq-skills,** under the MIT licence, covers orders, portfolio, market data and option chains, and defaults to 1 share or 1 lot when you give no quantity.
-- **Upstox's upstox-skill** "can place and manage orders", unlike Upstox's read-only server.
+- **Upstox's upstox-skill** can place and manage orders, unlike Upstox's read-only server.
 - **FYERS AI Skills** runs order code as a dry run until you switch to live mode and confirm.
 
-AI engines also name community skill packs on GitHub. Read one before you install it, as you would any code that can reach your broker. None of the skills brings data by itself: each works through its broker's API, with your keys.
+None of the three is for the Claude chat app this guide sets up: each is written for coding agents such as Claude Code and Codex, and works through its broker's API with your own keys. We didn't run any of them. AI engines also name community skill packs on GitHub; treat those as you would an unofficial server, and check who publishes one before you install it.
 
 ## What did AI engines say about connecting Claude to Indian market data?
 
@@ -291,7 +318,7 @@ AI engines also name community skill packs on GitHub. Read one before you instal
 | Can Claude place trades on my Zerodha account? | Perplexity: yes; Gemini: "not out of the box"; AI Mode: no; ChatGPT and AI Overviews: read-only except GTT | Gemini put Kite Connect at ₹2,000 a month, its price before May 2025 |
 | Which Claude skills work for the Indian stock market? | Community GitHub repositories | AI Overviews: there's "no single official list" |
 
-Across the seven questions, ten answers named NSE's MCP, thirteen named Kite MCP and three named Dhan MCP. The engines cited 227 links, and 12 were NSE or SEBI pages. Our own connection on 4 December, and the consent page on 9 December, showed Kite MCP offering orders with approval, which three of the five answers about Zerodha missed.
+Across the seven questions, ten answers named NSE's MCP, thirteen named Kite MCP and three named Dhan MCP. The engines cited 227 links, and 12 were NSE or SEBI pages. Our own connection on 4 December, and the consent page on 9 December, showed Kite MCP offering orders with approval, which three of the five answers about Zerodha missed. So check an engine's claim about a server on the vendor's own page before you act on it; Kite Connect, for one, has cost ₹500 a month since May 2025.
 
 ## Where slash.markets fits
 
@@ -323,7 +350,7 @@ STRIKE | CALL OI CHANGE | PUT OI CHANGE | EFFECT ON PCR
 Rising OI doesn't say who is buying and who is writing. The labels above are the usual reading, not something the data confirms.
 ```
 
-An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at 14:45 IST, a follow-up to a 10:00 answer in the same chat; […] marks our cuts. Five of its six rows equal NSE's change in open interest between the option chain as on 09:59:59 and 14:45:35. It covered 17 strikes, not the whole chain.
+An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at 14:45 IST, a follow-up to a 10:00 answer in the same chat; […] marks our cuts. Five of its six rows equal NSE's change in open interest between the option chain as on 09:59:59 and 14:45:35. It covered 17 strikes, not the whole chain. One cut line said the PCR rose from 0.87 to 1.01, but those figures came from two different strike windows; over every strike, NSE's PCR fell, from 1.016 to 0.975.
 
 ## If Claude can't reach the server
 
@@ -344,4 +371,4 @@ An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at 14:45 IST
 4. **Sign in to your broker on its own page,** if you added one. Done when the connector shows as connected.
 5. **Block the tools you don't need,** starting with order tools and NSE's Force gc. Done when the connector's permissions show them as Blocked.
 6. **Ask for one figure with its time.** Done when the figure is within a few minutes of NSE's page, in the same units.
-7. **Log out of your broker when you finish.** Done when Claude says the broker session has ended, or you've removed the connector.
+7. **Log out of your broker when you finish:** ask Claude to "Log out of Kite MCP", or disconnect the connector on the Plugins page. Done when Claude says you're logged out, or the connector shows under Not active.

@@ -234,7 +234,7 @@ Branch: `astro-foundation`. One pull request.
 | `/disclaimer` | 28 Nov | | Prefer's text (28 Nov) | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
 | `/guides` | 28 Nov | | intro 28 Nov | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
 | `/best` | 28 Nov | | intro and method note 28 Nov | draft (Phase 2) | | |
-| `/rules` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
+| `/rules` | 28 Nov; description and intro trimmed to the pages that exist, 10 Dec | | intro 28 Nov | Phase 2 | 10 Dec (his review of the rules pages, recorded by Prefer) | goes out with the four rules pages on 15 Dec |
 | `/compare` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
 | `/use-cases` | | | | | | |
 | `/works-with` | | | | | | |

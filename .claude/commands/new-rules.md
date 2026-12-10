@@ -48,7 +48,7 @@ draft: true
 - Figures (`.mdx`, no import needed): three, as on the reference page. A `StepPath` timeline of the changes, `Tiles` for last year's exceptions and a `Compare` of before and after. Give each an `id` prefixed by the page's topic, a number `n` and a caption naming its sources and the date you read them. Write a time in a figure with a non-breaking space (`3:30 pm`) so it stays on one line on phones.
 - After adding or changing a figure, run `npm run figures`. Keep only the PNGs whose text changed and restore the rest with `git checkout`. Then run `npm run og` for the share card.
 - The AI-engine section uses Prefer's latest tracking run for the page's questions. Give the run's date and time, and quote fewer than 15 words of any answer.
-- The "Ask slash.markets" output is captured in the app, never written by hand. Until it is, the page stays a draft.
+- The "Ask slash.markets" output is captured in the app, never written by hand. Until it is, the page stays a draft. Show only output that matches the official source, and never the app's errors (`compliance.md`).
 - Product facts come from `facts.json` through `<Fact>`; section 3 of `.claude/commands/new-guide.md` lists the names.
 
 ## 4. Staying current

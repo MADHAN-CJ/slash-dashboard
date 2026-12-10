@@ -50,10 +50,10 @@ draft: true         # stays true until Sahil signs off
 ## 3. The body
 
 - Follow "The guide template" in `content-model.md`, in this order:
-  1. a bold answer as the intro's first sentence;
+  1. a bold answer as the intro's first sentence, and an `answer` that names slash.markets, as ours, when the app does the page's job;
   2. question-shaped sections, each opening with a bold one-sentence answer;
   3. first-hand, dated evidence, and a plain note of what you didn't test;
-  4. "where slash.markets fits", disclosed first and fair;
+  4. "where slash.markets fits", disclosed first, leading with what it does, then fair about where others do better;
   5. troubleshooting;
   6. a checklist with "Done when" on every step.
 - For an explainer, follow "The explainer template" instead, in this order:
@@ -63,8 +63,8 @@ draft: true         # stays true until Sahil signs off
   4. "What can't … tell you?";
   5. one technical question the worked example raises, with its working shown;
   6. what AI engines said;
-  7. can AI do it, with a practice run on a file readers can still download;
-  8. "Ask slash.markets";
+  7. can AI do it, with slash.markets among the routes and a practice run on a file readers can still download;
+  8. "Ask slash.markets", showing only output that matches the official file;
   9. "If your numbers don't match";
   10. a checklist with "Done when" on every step.
 - For a prompt-led guide, follow "The prompt-led guide template" instead, in this order:
@@ -73,10 +73,10 @@ draft: true         # stays true until Sahil signs off
   3. "How do I read …?" on the named day's official table;
   4. the "today" question on the named day, at two times, with a `Compare`;
   5. "N prompts that …": a `StepPath`, then 3 to 5 `<PromptCard>`s;
-  6. "What can't … tell you?", with the readings, the SEBI `Callout` and the `PullQuote`;
+  6. "What can't … tell you?", with the readings and the `PullQuote`, and no trader-loss statistics;
   7. what AI engines said;
-  8. "Is there an AI tool for …?": routes `Tiles`, a practice run on a downloadable file, one captured chat-AI run;
-  9. "Ask slash.markets";
+  8. "Is there an AI tool for …?": an answer naming slash.markets, routes `Tiles` with slash.markets among them, a practice run on a downloadable file, one captured chat-AI run;
+  9. "Ask slash.markets", showing only output that matches the official file;
   10. "Where this failed for us";
   11. "If your numbers don't match";
   12. "Your … routine", a timed checklist with "Done when", linking each step to its prompt.
@@ -116,6 +116,7 @@ draft: true         # stays true until Sahil signs off
 - Banned phrases fail the build (list in `compliance.md`): watch for "target price" (write "the second trigger"), "buy call" (write "buy a call option") and "guaranteed". The single words "tips", "signals" and "recommendation(s)" raise a warning: write "analysis" instead.
 - No forecasts and no returns. Examples use sample or past data, dated. Never show a real user's name, account, trades or P&L.
 - Say slash.markets places no orders and has read-only access wherever a reader could wonder. Alerts "can be delayed".
+- Never show or quote slash.markets' own errors: error messages, retries, the agent's notes to itself, wrong labels or figures (`compliance.md`, "slash.markets' own errors").
 - Mark integrations that aren't live as "coming", or leave them out (`src/data/facts.json`). The build flags a sentence that names slash.markets with a coming integration.
 - Name only competitors the slash.markets team approved (Kite MCP and Dhan MCP so far). Say where they do better, and give each fact a source and the date you checked it.
 - No em dashes.

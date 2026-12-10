@@ -81,7 +81,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   - **Figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images. After adding or changing one, run `npm run figures`. Commit `src/assets/figures/figures.json` and the PNGs of the figures whose text changed, and restore the others with `git checkout`: the capture redraws every figure, with small pixel shifts. The build fails when a figure's text no longer matches its PNG.
   - **Share cards.** Run `npm run og` after adding an article or changing a title, and commit the JPEG it writes to `public/og/<hub>/<slug>.jpg`.
 - **Product facts.** Never type the data delay, prices, markets or integration status into an article.
-  - In `.mdx`, write `<Fact name="data.delayMinutes" />`. Articles and legal pages get the component without an import. Lists read as prose (`data.exchanges` gives "NSE, BSE and MCX"), `link` turns an email into a mailto link, and an unknown name fails the build.
+  - In `.mdx`, write `<Fact name="data.delayMinutes" />`. Articles and legal pages get the component without an import. Lists read as prose (`analytics.optionChain` gives "PCR, max pain and OI walls"), `link` turns an email into a mailto link, and an unknown name fails the build.
   - In `.md`, describe the feature in words that carry no number that can change.
 - **Year in titles.** Allowed ("in 2027"). Never in the slug.
 
@@ -94,6 +94,7 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
   - Then say who the guide is for, what we checked ourselves and when, and link the hub.
   - If slash.markets appears later, the intro discloses that we build it.
   - `answer` is the short answer to `peopleAlsoAsk[0]`. Five `keyTakeaways` sit under it.
+  - When slash.markets does the job the page is about, `answer` names it, with the disclosure in the same sentence ("slash.markets, which we make"; `compliance.md`). Pages about another product, or about a market rule, leave it out (Sahil, 9 Dec 2026).
 - **Sections.**
   - Use question-shaped `##` headings, each opening with a bold one-sentence answer.
   - Explain in prose. Keep lists for steps, sets of items and checklists.
@@ -109,8 +110,9 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
 - **Product claims** come from `facts.json` through `<Fact>`, including how the app answers and what it never does. A claim that isn't there goes to Prefer to confirm first.
 - **Where slash.markets fits.**
   - Disclose first: "We build slash.markets".
-  - Say where the other product does better.
-  - Back each difference with `facts.json` or a dated capture.
+  - Lead with what slash.markets does that the other routes don't. Never open by saying the reader can do without it (Sahil, 9 Dec 2026).
+  - Then say where the other products do better.
+  - Back each difference with `facts.json` or a dated capture, and show only app output that matches the official source (`compliance.md`, "slash.markets' own errors").
 - **The end.**
   - A troubleshooting list of named failure modes, each with its fix.
   - A checklist where every step ends "Done when" and a check the reader can make.
@@ -134,7 +136,7 @@ Rules page #27, `src/content/rules/nifty-expiry-day.mdx`, is the reference rules
   5. The timing rule, with a worked example on a named date (Figure 3: before and after a change).
   6. What AI engines said, from Prefer's latest tracking run for the page's questions: the run's date and time, which engines got each question right, how many citations were official, and what the reader should check instead.
   7. "How do you check … yourself?": numbered steps on the exchange's own pages, each ending "Done when", including what to do before the official list is out.
-  8. "Ask slash.markets": disclose first, use `<Fact>` for what the app covers, and show one prompt with the output captured in the app. The caption gives the date, the time and whether you were logged in with Kite, and says where the output differs from the official source.
+  8. "Ask slash.markets": disclose first, use `<Fact>` for what the app covers, and show one prompt with the output captured in the app. The caption gives the date, the time and whether you were logged in with Kite. Show only output that matches the official source, and mark any cut line with […] (`compliance.md`, "slash.markets' own errors").
 - **No forecasts.** State the rule and its dates. Never say what to trade or where a price is going.
 - **Freshness.** Re-check every fact on the release day and update `checkedOn`. Once a worked example's date has passed, put it in the past tense and check it against that day's records. After release, "Rules pages stay current" below applies.
 
@@ -150,16 +152,17 @@ Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference 
   - Add a "rebuild it yourself" block: the file, the filters, a spreadsheet formula and a "Done when" with the exact result.
 - **Readings, not rules** (`compliance.md`, "Forecasts"). When traders read a number as a level or a direction, quote who reads it which way, with a date, and give the opposite reading. Never say where the market goes, and never test how often an indicator was right.
 - **Sections after the explainer's own questions, in this order:**
-  1. "What can't … tell you?": the limits, with the regulator's latest figures where they apply, in a warning `Callout`.
+  1. "What can't … tell you?": the limits, with the one line a reader must not miss in a warning `Callout`. No trader-loss statistics (`compliance.md`).
   2. One technical question the worked example raises, answered with its working shown in a table (in #21, why call and put IVs differ at the same strike).
   3. What AI engines said: as in the rules template, from Prefer's latest tracking run.
   4. Can AI do it?
-     - A dated `Tiles` figure of the routes, with what each costs and returns.
+     - A bold answer that names slash.markets, as ours, when the app does the job.
+     - A dated `Tiles` figure of the routes, slash.markets among them, with what each costs and returns.
      - A numbered practice run on a file readers can still download, with a prompt and the figures to check its answer against.
      - One captured run in a named chat AI, with the app, model, plan, date and time, and where it matched or missed.
   5. "Ask slash.markets": disclose first, use `<Fact>`, and show one capture on the same data date as the worked example.
-     - Check it against the official file.
-     - State every miss: missing figures, cut-offs and retries.
+     - Check it against the official file, and show only what matches it.
+     - Never show or quote the app's errors, tries or retries (`compliance.md`, "slash.markets' own errors").
      - Mark cuts with […].
   6. "If your numbers don't match": named failure modes, each with its fix.
   7. A checklist with "Done when" on every step, ending with a routine to repeat.
@@ -179,7 +182,7 @@ Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the
 - **Prompt cards.** 3 to 5 `<PromptCard>`s in reading order, each the prompt as we ran it, with:
   - **Check it against:** the exchange page or file field its answer must match;
   - **Done when:** a check the reader can make;
-  - **If it goes wrong:** the failure we saw, named, and its fix;
+  - **If it goes wrong:** a failure a reader may meet with any AI, named, and its fix, never our app's own errors;
   - **Takes:** the time it took when we ran it, or an estimate labelled as one.
   - A `StepPath` before the cards shows the routine in order. Say which prompts we ran and when, and never present a prompt as run before it was.
 - **At least one prompt run live** in market hours and checked against the exchange's page at the same minute. The others may run on a past day's file.
@@ -188,11 +191,11 @@ Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the
   2. "How do I read …?": the method, on the named day's official table.
   3. The "today" question on the named day, at two times (above).
   4. "N prompts that …": the `StepPath` and the cards.
-  5. "What can't … tell you?": the limits, the readings (who reads them which way, and the opposite reading), the SEBI warning `Callout` and the `PullQuote`.
+  5. "What can't … tell you?": the limits, the readings (who reads them which way, and the opposite reading) and the `PullQuote`. No trader-loss statistics (`compliance.md`).
   6. What AI engines said, from Prefer's latest tracking run, counted from the verbatim answers.
-  7. "Is there an AI tool for …?": a dated `Tiles` figure of the routes, with what each costs and how it gets the baseline, a practice run on a file readers can still download, and one captured run in a named chat AI with a screenshot of what it drew.
-  8. "Ask slash.markets": disclose first, `<Fact>` for what the app covers, its answers to the prompts checked against the exchange's file, a `Compare` of its answer and the official figures, and every miss.
-  9. "Where this failed for us": one first-person account of a mistake we made, scoped to what the evidence shows, with the lesson in bold.
+  7. "Is there an AI tool for …?": a bold answer that names slash.markets, as ours; a dated `Tiles` figure of the routes, slash.markets among them, with what each costs and how it gets the baseline; a practice run on a file readers can still download; and one captured run in a named chat AI with a screenshot of what it drew.
+  8. "Ask slash.markets": disclose first, `<Fact>` for what the app covers, its answers to the prompts checked against the exchange's file, and a `Compare` of its answer and the official figures. Show only output that matches; never its errors (`compliance.md`).
+  9. "Where this failed for us": one first-person account of a mistake we made as testers, never one the app made, scoped to what the evidence shows, with the lesson in bold.
   10. "If your numbers don't match": named failure modes, each with its fix.
   11. "Your … routine": a timed checklist with "Done when" on every step, each step linked to its prompt card, plus a free path for a reader with no data tool. It is the reader's artifact.
 - **Figures.** Four: a `Compare` of one contract at two times, the routine's `StepPath`, the routes' `Tiles`, and a `Compare` of our app's answer and the official file. A screenshot of what a chat AI drew is evidence, not a numbered figure.

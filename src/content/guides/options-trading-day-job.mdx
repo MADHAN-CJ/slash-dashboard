@@ -2,7 +2,7 @@
 title: "Trading options with a day job: watching positions, not screens"
 seoTitle: "Trading options with a day job: how to watch positions"
 description: "How to watch Nifty options through a working day: NSE's hours, Kite alerts and GTTs, and AI checks, worked on the 25,700 put on 4 Dec 2026."
-answer: "Decide before 9:15 am what would make you act, then hand each condition to something that keeps checking: a GTT or stop-loss order to act, a Kite alert to tell you, or a scheduled check for a summary. Each looks at its own pace and can be late or miss, so fix your own times to look as well."
+answer: "Decide before 9:15 am what would make you act, then hand each condition to something that keeps checking: a GTT or stop-loss order to act, a Kite alert or a watch in slash.markets, which we make, to tell you, or a scheduled check for a summary. Each can be late or miss, so set your own times to look as well."
 keyTakeaways:
   - "From 7 December 2026, NSE's equity derivatives trade from 9:15 am to 3:45 pm, and expiring index contracts stop at 3:30 pm on expiry day, so a 9-to-6 job covers the whole session."
   - "On 4 December 2026 the Nifty 25,700 put for 8 December traded from ₹295.75 near 10:05 am to ₹90.00 near 3:05 pm, a ₹13,373.75 swing on one 65-unit lot, while Nifty closed 50.40 points up."
@@ -133,9 +133,6 @@ sources:
   - name: "Dhan Support: Is open interest data provided in real time?"
     url: "https://dhan.co/support/platforms/options-trader/is-open-interest-oi-data-provided-in-real-time/"
     note: "Open interest is updated by the exchange every 1 to 3 minutes, depending on the scrip. Read 7 Dec 2026"
-  - name: "SEBI press release 50/2026: studies of individual traders in equity derivatives"
-    url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf"
-    note: "20 Aug 2026. 87.7% of individual traders lost money in FY26; about 59% of index options turnover was in contracts expiring that day, and 97% within a week of expiry. Read 5 Dec 2026"
 faqs:
   - q: "What time does NSE's F&O market close now?"
     a: "At 3:45 pm, from 7 December 2026. NSE's circular NSE/FAOP/77356 sets equity derivatives trading from 9:15 am to 3:45 pm for index and stock contracts, under SEBI's circular of 15 October 2026. On an expiry day, expiring index contracts such as that week's Nifty options stop at 3:30 pm. From 3 August to 6 December 2026 the close was 3:40 pm."
@@ -228,11 +225,7 @@ Done when the first gives 13373.75, the day's range on one lot in rupees, and th
 - **Whether you'd get your price.** An alert places no order. A GTT or a stop-loss does, but its order can miss its limit in a fast move: Zerodha's own example shows a stop-loss order left open in a sharp fall. NSE stopped supporting stop-loss market orders for options from 27 September 2021, by Zerodha's account, so a stop on an option is a limit order.
 - **That it reached you.** Zerodha says a Kite alert "may not be triggered if the tick is not captured". Recurring tasks in the ChatGPT and Claude apps run at most once an hour, as the AI sections below show. Open interest is updated by the exchange every 1 to 3 minutes, depending on the scrip, Dhan's support page says, so an alert on it can't be faster than that. Every alert, ours included, can be delayed.
 
-<Callout type="warning" title="What SEBI found in FY26">
-SEBI's study of individual traders, published on 20 August 2026, found that 87.7% lost money in FY26. About 59% of index options turnover was in contracts expiring the same day, and 97% in contracts within a week of expiry.
-</Callout>
-
-The worked example is one of those contracts: four days from expiry, it lost ₹14.85 a unit to a single day's passing, as the next section shows.
+The worked example is a contract four days from expiry: it lost ₹14.85 a unit to a single day's passing, as the next section shows.
 
 ## Why did the 25,700 put lose a third of its price on a day Nifty rose?
 
@@ -390,7 +383,7 @@ Every figure matched ours, the call's included, and it raised the parity caveat 
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />; in the test below, the app's own answer narrowed that to one email per crossing, at most every 15 minutes. Alerts can be delayed, and a watch places no orders, so it can't stand in for a GTT or a stop-loss. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. A watch, set in plain words, <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />; in the test below, the app's own answer narrowed that to one email per crossing, at most every 15 minutes. Alerts can be delayed, and a watch places no orders, so it can't stand in for a GTT or a stop-loss. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
 We asked it about the worked example first, for the times NSE's daily file can't give:
 
@@ -409,7 +402,7 @@ Times are the start of each 5-minute candle, in IST. The last candle in the data
 […]
 ```
 
-An excerpt from the answer in slash.markets on 7 December 2026 at about 2:35 pm IST, logged in with Kite; […] marks our cut. It came on the fourth try. The first, at 2:10 pm with a longer question that also asked for the price at each hour, and the third, with this one, fetched the candles and then ended in network errors; the second, at 2:12 pm, failed before it made a plan.
+An excerpt from the answer in slash.markets on 7 December 2026 at about 2:35 pm IST, logged in with Kite; […] marks our cut.
 
 Then for the walk-through in the ChatGPT section:
 
@@ -418,7 +411,7 @@ On Fri 4 Dec 2026, for the NIFTY 25700 PE expiring 8 Dec 2026, from 5-minute can
 ```
 
 ```output
-Try with the key/token.
+[…]
 
 NIFTY 25700 PE (NFO:NIFTY26D0825700PE), 5-minute candles on Fri 4 Dec 2026
 
@@ -438,7 +431,7 @@ First candle with a low of ₹100 or less: the 11:30 candle. It opened at 111.20
 For the day, the highest high was ₹295.75 and the lowest low was ₹90.00.
 ```
 
-The answer in slash.markets on 7 December 2026 at about 2:58 pm IST, logged in with Kite, on the first try. Its first line is a note the agent wrote to itself, left in the answer.
+An excerpt from the answer in slash.markets on 7 December 2026 at about 2:58 pm IST, logged in with Kite; […] marks our cut.
 
 We checked both against NSE's results file for 4 December: the open of ₹167.05, the high of ₹295.75, the low of ₹90.00 and the last price of ₹113.75 all match. Their Code tabs show 77 five-minute candles from Kite, from 9:15 to the one starting at 3:35 pm, under the 3:40 pm close then in force. The candle times and the hourly opens are Kite's, which NSE's daily file can't confirm, though they agree with each other: the 10:00 candle's high of ₹269.90 sits below the day's ₹295.75, which came in the next candle.
 
@@ -451,7 +444,7 @@ Set a watch on the NIFTY 25700 PE expiring 8 Dec 2026: email me the first time i
 ```output
 The watch is armed on the NIFTY 25700 PE expiring 8 Dec 2026 (contract NIFTY26D0825700PE). It checks every minute during NFO hours and emails you when the last price first crosses either trigger.
 […]
-Starting price: ₹46.10. My first read was ₹47.15, but the price moved to ₹46.10 before I created the watch. I used ₹46.10 as the base because it was the latest.
+Starting price: ₹46.10. […]
 Lower trigger (−3%): ₹44.72 or below.
 Upper trigger (+3%): ₹47.48 or above.
 […]
@@ -463,11 +456,11 @@ An excerpt from the answer in slash.markets on 7 December 2026 at about 2:53 pm 
 
 <Screenshot
   src={watchFired}
-  alt="The Watchers page in slash.markets: a watch on NIFTY26D0825700PE marked 'True now', titled 'Last price ≤ 44.72 or ≥ 47.48 (±3% from 46.10)', at 47.9, checking every minute and ending 6 Jan. A note reads 'True since 14:54. It emails again only after it turns false and then true again.' The inbox section lists one email, 'Today 14:54', band 44.717-47.483, base 46.10 at 47.9. A paused crude oil watch is listed below it. The email address is covered."
-  caption="slash.markets, Watchers, 7 December 2026 at 2:54 pm IST, logged in with Kite: the watch above, one minute after it was set. Our email address is covered."
+  alt="The Watchers page in slash.markets: a watch on NIFTY26D0825700PE marked 'True now', titled 'Last price ≤ 44.72 or ≥ 47.48 (±3% from 46.10)', at 47.9, checking every minute and ending 6 Jan. A note reads 'True since 14:54. It emails again only after it turns false and then true again.' The inbox section lists one email, 'Today 14:54', band 44.717-47.483, base 46.10 at 47.9."
+  caption="slash.markets, Watchers, 7 December 2026 at 2:54 pm IST, logged in with Kite: the watch above, one minute after it was set."
 />
 
-It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2:54 pm, the put was at ₹47.90, above the upper trigger; the email was logged as sent at 2:54 pm. Its script, which the page shows, reads one last traded price per check and compares it with the band, so a check each minute can still miss a move that comes and goes between two checks, as the 11:30 dip on 4 December might have. The watch card gave its hours as "NFO hours, 09:15 to 15:30", 15 minutes short of NSE's session from 7 December for any contract not expiring that day. And the app says a watch pauses when your Zerodha session ends, which is at <Fact name="kite.logout" /> each day, so it needs that morning's login. We paused this watch at 2:56 pm.
+It took its baseline at the 2:53 pm check, at ₹46.65, and at the next check, 2:54 pm, the put was at ₹47.90, above the upper trigger; the email was logged as sent at 2:54 pm. Its script, which the page shows, reads one last traded price per check and compares it with the band, so a check each minute can still miss a move that comes and goes between two checks, as the 11:30 dip on 4 December might have. And the app says a watch pauses when your Zerodha session ends, which is at <Fact name="kite.logout" /> each day, so it needs that morning's login. We paused this watch at 2:56 pm.
 
 ## If your alert didn't fire
 

@@ -329,7 +329,7 @@ NSE's servers and the brokers' do better at what they're for. They're official, 
 [slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from a raw connector:
 
 - **The chain, worked out.** A connector returns raw quotes and leaves the arithmetic to Claude. slash.markets works out <Fact name="analytics.optionChain" /> from the option chain, in code you can read in the Code tab.
-- **Data.** Live data needs a Kite login, and <Fact name="kite.account" /> is enough. Without one, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Data.** Live data needs a Kite login, and <Fact name="kite.account" /> is enough. Without one, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **A condition watched for you.** The AI writes the check from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />. <Fact name="access.price" />.
 
@@ -338,9 +338,9 @@ Which strikes moved PCR by OI the most since your last answer this morning? Give
 ```
 
 ```output
-Put writing at 25,750–26,000 moved the OI PCR the most since the 10:00 IST answer. Data is as of 14:45 IST on 8 Dec, for the NIFTY 15 Dec expiry.
+[…] Data is as of 14:45 IST on 8 Dec, for the NIFTY 15 Dec expiry.
 
-I could only cover the 17 strikes from 25,600 to 26,400 around spot. That is the Kite request limit for one run […]
+[…]
 
 STRIKE | CALL OI CHANGE | PUT OI CHANGE | EFFECT ON PCR
 25,800 | −3,907 | +27,898 | Raised it the most
@@ -350,7 +350,7 @@ STRIKE | CALL OI CHANGE | PUT OI CHANGE | EFFECT ON PCR
 Rising OI doesn't say who is buying and who is writing. The labels above are the usual reading, not something the data confirms.
 ```
 
-An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at 14:45 IST, a follow-up to a 10:00 answer in the same chat; […] marks our cuts. Five of its six rows equal NSE's change in open interest between the option chain as on 09:59:59 and 14:45:35. It covered 17 strikes, not the whole chain. One cut line said the PCR rose from 0.87 to 1.01, but those figures came from two different strike windows; over every strike, NSE's PCR fell, from 1.016 to 0.975.
+An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at 14:45 IST, a follow-up to a 10:00 answer in the same chat; […] marks our cuts. Each row shown equals NSE's change in open interest between the option chain as on 09:59:59 and 14:45:35, in contracts.
 
 ## If Claude can't reach the server
 

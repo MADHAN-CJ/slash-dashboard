@@ -421,7 +421,7 @@ Zerodha's server does better at what it's for. It's official and free, it works 
 
 What to know before you sign up:
 
-- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
 - **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
 - **Price.** <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
@@ -449,7 +449,7 @@ Top 3 puts by OI (OI, change since open)
 […]
 ```
 
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. One cut sentence said the market was closed, which was wrong on a Friday afternoon. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, not the previous close, so it won't match NSE's change in OI. The answer's Chart tab drew the same levels.
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, as its headings say, while NSE's change in OI counts from the previous close. The answer's Chart tab drew the same levels.
 
 ## If Kite MCP isn't working
 

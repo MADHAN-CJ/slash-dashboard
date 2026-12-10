@@ -222,7 +222,7 @@ Gemini gave Tuesday for the first question and Thursday for the third, in the sa
 
 ## Ask slash.markets
 
-[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. Ask it for the next expiries:
+[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. Ask it for the next expiries:
 
 ```prompt
 When is the next Nifty weekly expiry, and the next Bank Nifty monthly expiry? Give the dates and the days left.
@@ -231,10 +231,10 @@ When is the next Nifty weekly expiry, and the next Bank Nifty monthly expiry? Gi
 ```output
 Today is Sat 5 Dec 2026, and the market is closed.
 
-- Next Nifty weekly expiry: Tue 8 Dec 2026, 3 days left. The weeklies after that are 15, 22 and 29 Dec.
+- Next Nifty weekly expiry: Tue 8 Dec 2026, 3 days left. […]
 - Next Bank Nifty monthly expiry: Tue 29 Dec 2026, 24 days left. The one after is Mon 25 Jan 2027.
 
 Bank Nifty has no weekly contracts, so its nearest expiry is also its monthly one. These dates come from Zerodha's live contract list. If an exchange holiday moves an expiry, the list shows the shifted date.
 ```
 
-Captured in slash.markets on 5 December 2026 at 1:36 pm IST, logged in with Kite. The agent read the dates from the contract list it gets through Kite, and they match NSE's listed contracts above, Monday 25 January included. The 29 December contract it counts among the weeklies is the monthly one.
+Captured in slash.markets on 5 December 2026 at 1:36 pm IST, logged in with Kite. The agent read the dates from the contract list it gets through Kite, and they match NSE's listed contracts above, Monday 25 January included; […] marks our cut.

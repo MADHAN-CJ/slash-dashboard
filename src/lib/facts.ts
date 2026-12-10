@@ -12,7 +12,8 @@ const Facts = z.object({
   // option chain answers) and confirmed by Prefer for the team. Each value reads inside a sentence:
   // "slash.markets <Fact name="alerts.how" />". Copy that mentions alerts also says they can be delayed.
   alerts: z.object({ how: z.string().min(20), lasts: z.string() }),
-  kite: z.object({ account: z.string(), logout: z.string(), access: z.string().min(20) }),
+  // kite.data: what a Kite login adds to the NSE-only delayed feed (Sahil, 9 Dec 2026): "it reads <Fact name="kite.data" />".
+  kite: z.object({ account: z.string(), logout: z.string(), access: z.string().min(20), data: z.string().min(20) }),
   analytics: z.object({ optionChain: z.array(z.string()).min(1) }),
   // The tabs each answer in the app shows, seen on 3 Dec 2026 and confirmed by Prefer for the team:
   // "then shows the result in <Fact name="agent.answerTabs" /> tabs".

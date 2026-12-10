@@ -24,11 +24,11 @@
     "page": "/guides/ai-for-trading-india"
   },
   "alerts-app-vs-nse": {
-    "hash": "c6e0b02100ad",
+    "hash": "54fa8fd197b5",
     "n": 4,
     "title": "The OI watch on 8 Dec 2026: our app's figures and NSE's",
     "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59 and 14:34:29 IST and its F&O results file, read 8 Dec 2026.",
-    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes, 9:15 am to 3:30 pm. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Contracts not expiring that day trade until 3:45 pm. Close: 41,239 contracts, by the evening results file.",
+    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Every read after 10:14 am above the base. Close: 41,239 contracts, by the evening results file.",
     "page": "/guides/option-position-alerts"
   },
   "alerts-put-oi-two-times": {
@@ -56,11 +56,11 @@
     "page": "/guides/option-position-alerts"
   },
   "change-in-oi-ai-routes": {
-    "hash": "18cac598f9f6",
+    "hash": "135b1fcef32c",
     "n": 4,
-    "title": "Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
-    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026.",
-    "alt": "Figure 4: Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 4 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest.",
+    "title": "Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
+    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026; our own app, used 7 Dec 2026.",
+    "alt": "Figure 4: Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 5 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest. slash.markets, ours: Free for now. Its own AI reads futures OI through Kite and works out the change in code you can open; without a Kite login, NSE data delayed by 15 minutes.",
     "page": "/guides/change-in-open-interest"
   },
   "change-in-oi-method": {
@@ -304,11 +304,11 @@
     "page": "/rules/mcx-trading-hours"
   },
   "oi-chart-app-vs-nse": {
-    "hash": "ae6ff2f60b45",
+    "hash": "d192510468d6",
     "n": 4,
-    "title": "Prompt 1 at the 7 Dec 2026 close: our app's answer and NSE's file",
-    "caption": "Our app's answer of 7 Dec 2026 and our arithmetic on NSE's F&O results files for 4 and 7 Dec 2026, read 7 Dec 2026.",
-    "alt": "Figure 4: Prompt 1 at the 7 Dec 2026 close: our app's answer and NSE's file. Two columns. slash.markets (Asked 7 Dec 2026, 7:37 pm IST): OI in units, though we asked for contracts. 21 strikes, 25,400 to 26,400. PCR 0.98. 26,000 call: +17,810 units since 4 Dec. NSE's F&O results file (7 Dec 2026): OI in units; contracts are units ÷ 65. 134 strikes, 22,050 to 28,700. PCR 1.29 (0.98 over the same 21 strikes). 26,000 call: -2,70,465 units since 4 Dec.",
+    "title": "Prompt 2 at 9:57 am on 8 Dec 2026: our app's answer and NSE's option chain",
+    "caption": "Our app's answer of 8 Dec 2026 and NSE's option chain download for the 15 Dec 2026 expiry as on 09:56:49 IST, read 8 Dec 2026; the multiplication is ours.",
+    "alt": "Figure 4: Prompt 2 at 9:57 am on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Asked 8 Dec 2026, 9:54 am IST): 26,000 call: +12,23,040 units. 25,900 call: +5,53,995 units. 26,400 call: +5,28,190 units. Change from the 7 Dec close. NSE's option chain (As on 09:56:49 IST, 8 Dec 2026): 26,000 call: +18,816 contracts × 65 = 12,23,040. 25,900 call: +8,523 × 65 = 5,53,995. 26,400 call: +8,126 × 65 = 5,28,190. CHNG IN OI, from the previous close.",
     "page": "/guides/nifty-open-interest-chart"
   },
   "oi-chart-four-prompts": {
@@ -320,11 +320,11 @@
     "page": "/guides/nifty-open-interest-chart"
   },
   "oi-chart-intraday-routes": {
-    "hash": "2722b9f1edb6",
+    "hash": "ab36a2c01d9e",
     "n": 3,
-    "title": "Four ways to get Nifty OI through the day, checked 7 Dec 2026",
-    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, and DhanHQ's docs, all read 7 Dec 2026.",
-    "alt": "Figure 3: Four ways to get Nifty OI through the day, checked 7 Dec 2026. 4 tiles. NSE's option chain: Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps. Kite: OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account. Dhan's Data APIs: Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month. NSE's own MCP: Free, but cash market only: no option contracts and no open interest.",
+    "title": "Five ways to get Nifty OI through the day, checked 7 Dec 2026",
+    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, and DhanHQ's docs, all read 7 Dec 2026, and our own app, used 7 Dec 2026.",
+    "alt": "Figure 3: Five ways to get Nifty OI through the day, checked 7 Dec 2026. 5 tiles. NSE's option chain: Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps. Kite: OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account. Dhan's Data APIs: Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month. NSE's own MCP: Free, but cash market only: no option contracts and no open interest. slash.markets, ours: Free for now. With a Kite login, its AI reads OI through the day from Kite's candles and charts it; without one, NSE data delayed by 15 minutes.",
     "page": "/guides/nifty-open-interest-chart"
   },
   "oi-chart-noon-close": {
@@ -336,11 +336,11 @@
     "page": "/guides/nifty-open-interest-chart"
   },
   "option-chain-ai-routes": {
-    "hash": "4c4c04b949b5",
+    "hash": "df79f8c9ea45",
     "n": 4,
-    "title": "Four ways to get an option chain to your AI, checked 5 Dec 2026",
-    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
-    "alt": "Figure 4: Four ways to get an option chain to your AI, checked 5 Dec 2026. 4 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest.",
+    "title": "Five ways to get an option chain to your AI, checked 5 Dec 2026",
+    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026, and our own app, used 5 Dec 2026.",
+    "alt": "Figure 4: Five ways to get an option chain to your AI, checked 5 Dec 2026. 5 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest. slash.markets, ours: Free for now. Its own AI reads the chain and does the arithmetic in code you can open: live with a Kite login, otherwise NSE data delayed by 15 minutes.",
     "page": "/guides/option-chain-analysis"
   },
   "option-chain-oi-units": {
@@ -368,11 +368,11 @@
     "page": "/guides/option-chain-analysis"
   },
   "pcr-app-vs-nse": {
-    "hash": "a3527af5be00",
+    "hash": "6244cc3d944f",
     "n": 4,
-    "title": "Prompt 2 at 2:42 pm on 8 Dec 2026: our app's answer and NSE's option chain",
-    "caption": "Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain downloads for the 15 Dec 2026 expiry as on 09:59:59 and 14:44:09 IST, read 8 Dec 2026.",
-    "alt": "Figure 4: Prompt 2 at 2:42 pm on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Data as of 2:42 pm IST): 41 strikes, 24,950 to 26,950; at 10 am it read 25,000 to 27,000. PCR by OI 1.01, by volume 1.02. Max pain 26,000. \"Since 10:00 IST: the OI PCR has moved from 0.87 to 1.01\" NSE's option chain (As on 2:44:09 pm IST): 118 strikes, 22,850 to 28,700. PCR by OI 0.97, by volume 1.09; 1.01 and 1.02 over the same 41 strikes. Max pain 26,000. Since 10 am, PCR by OI fell from 1.02 to 0.97 over every strike.",
+    "title": "Prompt 2 at 10 am on 8 Dec 2026: our app's answer and NSE's option chain",
+    "caption": "Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain download for the 15 Dec 2026 expiry as on 09:59:59 IST, read 8 Dec 2026.",
+    "alt": "Figure 4: Prompt 2 at 10 am on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Data as of 10:00 IST): 41 strikes, 25,000 to 27,000. PCR by OI 0.87, by volume 1.00. Max pain 25,900. NSE's option chain (As on 09:59:59 IST): The same 41 strikes: PCR by OI 0.87, by volume 1.00. Max pain 25,900, over all 118 strikes. All 118 strikes: PCR by OI 1.02, by volume 1.23.",
     "page": "/guides/nifty-pcr-max-pain"
   },
   "pcr-automation-routes": {

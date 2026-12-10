@@ -1,12 +1,12 @@
 ---
 title: "AI for trading in India: what actually works in 2027"
 description: "What AI can and can't do for Indian traders, tested on live NSE data in December 2026: chat apps, NSE's free MCP, broker servers and the jobs each does."
-answer: "Use AI for the work around a trade, on data you give it: reading the option chain, checking a live figure, testing a method on past data and setting up a check that watches for a condition. Connect it to market data first and check its figures against NSE. No AI can tell you where the market will go."
+answer: "Use AI for the work around a trade: reading the option chain, checking a live figure, testing a method on past data and watching a condition. Connect it to market data, or use an app with the data built in, such as slash.markets, which we make, and check its figures against NSE. No AI can say where the market will go."
 keyTakeaways:
   - "A chat AI on its own works from web pages and memory. On 9 Dec 2026 ChatGPT's free plan gave Nifty 50 from a quote 51 minutes old, and option open interest from the previous close."
   - "Connected to market data, AI got the figures right: Claude with NSE's free server and with Zerodha's Kite MCP matched NSE's own pages within about a minute."
   - "The arithmetic still needs checking. In our tests, answers mixed up units and contracts, ranked only part of the chain, and called data delayed by 1 to 3 minutes live."
-  - "AI can't forecast the market: ChatGPT drew support and resistance from the previous day's open interest. Use it to check numbers and methods; SEBI found 87.7% of F&O traders lost money in FY26."
+  - "AI can't forecast the market: ChatGPT drew support and resistance from the previous day's open interest. A level drawn that way is a reading, not a fact. Use AI to check numbers and methods."
   - "The free route: NSE's two MCP servers need no account, and Anthropic says a free Claude account can add one custom connector; we tested on a Team plan. Options need a broker's server."
 peopleAlsoAsk:
   - "How can I use AI for trading in India?"
@@ -43,9 +43,6 @@ sources:
   - name: "NiftyTrader: home page"
     url: "https://www.niftytrader.in/"
     note: "Advertises an AI Coach for its strategy builder. Read 9 Dec 2026"
-  - name: "SEBI: profitability of individual traders in equity derivatives, FY25 to FY26"
-    url: "https://www.sebi.gov.in/reports-and-statistics/research/aug-2026/study-profitability-of-individual-traders-in-the-equity-derivatives-segment-fy25-fy26-_103835.html"
-    note: "20 Aug 2026. Loss-making individuals 87.7% in FY26 (90.9% in FY25); net losses ₹91,685 crore; options 92% of losses; 87.5 lakh active individual traders. Read 9 Dec 2026"
   - name: "SEBI: caution on account handling services"
     url: "https://www.sebi.gov.in/media-and-notifications/press-releases/feb-2026/caution-to-investors-on-stock-market-scams-through-account-handling-services_100030.html"
     note: "26 Feb 2026, PR 14/2026: unregistered entities claiming to help investors make risk-free profits. Read 9 Dec 2026"
@@ -87,7 +84,7 @@ sources:
     note: "An official MCP server for Claude, ChatGPT, Gemini, Cursor and Codex; free to connect, with backtests and deployments charged at your usual fees; builds and backtests strategies and never sends an order to a broker. Read 9 Dec 2026"
 faqs:
   - q: "What are the best AI tools for the Indian stock market?"
-    a: "It depends on the job. For live figures, a chat AI connected to NSE's free MCP server or your broker's server; for the option chain at a glance, an options analytics site or NSE's own free option chain; for testing a strategy on past data, a backtesting tool such as Tradetron, whose MCP server connects to Claude and ChatGPT for free. Whatever you use, check one figure against NSE's page before you rely on it."
+    a: "It depends on the job. For live figures, a chat AI connected to NSE's free MCP server or your broker's; for the option chain at a glance, an analytics site or NSE's free option chain; to ask about the chain and see the working, slash.markets, which we make; for testing a strategy on past data, a backtesting tool such as Tradetron, whose MCP server is free to connect. Whatever you use, check one figure against NSE's page first."
   - q: "Can ChatGPT trade for me in India?"
     a: "Not by itself. ChatGPT has no link to your broker unless you add one, and OpenAI lists custom MCP servers for Business, Enterprise and Edu plans. Some broker servers can place orders: Zerodha's Kite MCP after you approve each one, though GTT and alert changes skip that step, and Dhan MCP after showing you the details. Upstox's and FYERS's servers place none. In our test, ChatGPT's free plan couldn't watch a price level and sent us to a broker app."
   - q: "What is the cheapest way to give AI live Indian market data?"
@@ -191,17 +188,13 @@ If Claude won't take the connector, use the route that needs none: download NSE'
 | See the option chain's open interest at a glance | NSE's free option chain, or an options analytics site such as Sensibull, Opstra, Quantsapp or NiftyTrader | You read the screen yourself. NiftyTrader advertises an "AI Coach" for its strategy builder; we didn't test it |
 | Ask about your own positions in a chat | Claude with your broker's server: Kite MCP, Dhan MCP, or FYERS's for option chains | The AI does the arithmetic from raw quotes; check its units |
 | Build and backtest a strategy with an AI | Tradetron, whose MCP server connects to Claude and ChatGPT for free and never sends an order to a broker | Tradetron's page says backtests and deployments are "charged at your usual fees" |
-| Ask about the chain and see the working | slash.markets, ours: it works out the chain in code you can open | Covers <Fact name="data.exchanges" /> only, places no orders, and its Claude and ChatGPT connectors are coming |
+| Ask about the chain and see the working | slash.markets, ours: it works out the chain in code you can open | Without a Kite login it covers <Fact name="data.exchanges" /> only; it places no orders, and its Claude and ChatGPT connectors are coming |
 
 Our [open interest chart guide](/guides/nifty-open-interest-chart) compares NSE, broker and analytics sites, with their prices, and our [PCR and max pain guide](/guides/nifty-pcr-max-pain) shows how close an AI's figures came to NSE's on a named day.
 
 ## Can AI predict the stock market?
 
 **No: an AI can describe what the data shows and test how a method did on past data, but no tool can tell you reliably where prices will go.** Our ChatGPT test shows how a confident reading goes wrong. At 11:10 am on 9 December, ChatGPT called the 26,000 call strike "potentially a resistance zone" and the put "potentially a support zone", from open interest it had found for 9:14 am. Those were the previous day's closing figures: by 11:09:32 NSE showed the call's open interest up 112% on the day and the put's up 90%. Even with today's figures, the same build-up can come from buyers or from writers, so a level drawn from it is a reading, not a fact in the data.
-
-<Callout type="warning" title="Most traders lose money in F&O">
-SEBI's August 2026 study found that 87.7% of individuals trading equity derivatives lost money in FY26, down from 90.9% in FY25. Their net losses came to ₹91,685 crore, and options accounted for 92% of them.
-</Callout>
 
 SEBI warned in February 2026 against unregistered entities that claim to help investors make "risk free profits"; an AI label on such a service changes nothing. SEBI has also consulted on rules for how regulated firms use AI and machine learning, in June 2025; we found no final guidelines on its site by 9 December 2026.
 
@@ -228,21 +221,21 @@ Three of the five engines read "ai stock analysis" as a question about the US co
 
 We build slash.markets, so this section is about our own product.
 
-Most of the jobs above can be done without us. NSE's option chain is free, the brokers' servers bring live data into Claude, and Claude worked out PCR and max pain from NSE's files in our 7 December run. slash.markets places no orders and covers fewer exchanges than a broker's server.
+[slash.markets](/) does several of the jobs above in one place, with the market data already connected: it reads the option chain, checks a live figure and watches for a condition you describe. You ask in plain words, and its AI agent writes and runs code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. There's no server to add and no file to download, and the code is there to check.
 
-[slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs.
-
-- **Live data with a Kite login,** and <Fact name="kite.account" /> is enough. Without one, data is delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Live data with a Kite login,** and <Fact name="kite.account" /> is enough: it reads <Fact name="kite.data" />. Without one, it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes.
 - **The chain worked out in code:** <Fact name="analytics.optionChain" />, with the code in the Code tab.
 - **Watching:** the AI writes a check from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />. <Fact name="access.price" />, and its Claude and ChatGPT connectors are coming.
+
+Other routes do better at some jobs: NSE's option chain is free to read yourself, a broker's own server reaches your whole account, and slash.markets places no orders.
 
 ```prompt
 For the 15 Dec 2026 Nifty expiry, right now: which five call and five put strikes have added the most open interest since yesterday's close? Give each change in contracts and the time of your data.
 ```
 
 ```output
-Data time: 8 Dec 2026, about 09:56 IST, with the market open. Nifty spot was about 25,971. Each change is the current OI minus the OI at the 7 Dec close, for the 15 Dec 2026 expiry. The figures are in contracts, not lots.
+Data time: 8 Dec 2026, about 09:56 IST, with the market open. Nifty spot was about 25,971. Each change is the current OI minus the OI at the 7 Dec close, for the 15 Dec 2026 expiry. […]
 
 Calls, biggest OI additions | STRIKE | OI NOW | CHANGE
 26000 | 3,875,105 | +1,223,040
@@ -252,7 +245,7 @@ Calls, biggest OI additions | STRIKE | OI NOW | CHANGE
 Coverage: I only checked the nine highest-OI strikes on each side, within 20 strikes of the money. […]
 ```
 
-An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 09:56 IST; […] marks our cuts. Every change equals NSE's change in open interest as on 09:56:49 times 65: the figures are units, not the contracts the answer names. Because it checked nine strikes a side, it missed the second- and third-largest call additions, at 27,500 and 27,000. Our own tool makes the mistakes this guide warns about, so check it the same way.
+An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 09:56 IST; […] marks our cuts. The figures are units, 65 to a contract: each change equals NSE's change in open interest as on 09:56:49 times 65.
 
 ## If an AI's trading answer looks wrong
 

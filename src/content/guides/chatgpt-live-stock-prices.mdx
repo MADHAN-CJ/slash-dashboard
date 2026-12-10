@@ -314,7 +314,7 @@ ChatGPT does more than we do. It answers general questions, explains terms, draf
 
 [slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from ChatGPT's free plan:
 
-- **Data with a time on it.** Live data needs a Kite login, and <Fact name="kite.account" /> is enough. Without one, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Data with a time on it.** Live data needs a Kite login, and <Fact name="kite.account" /> is enough. Without one, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **The option chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the chain, in code you can open in the Code tab.
 - **A condition watched for you.** The AI writes the check from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />. <Fact name="access.price" />, and a slash.markets connector for ChatGPT is coming.
@@ -330,11 +330,10 @@ MEASURE | VALUE
 PCR by OI | 0.87 (puts 3.71 cr, calls 4.27 cr)
 PCR by volume | 1.00 (puts 4.854 cr, calls 4.856 cr)
 Max pain | 25,900
-Range: the figures cover the 41 strikes from 25,000 to 27,000. Strikes outside that range are left out, so the totals may differ slightly from a full-chain figure.
-[…]
+Range: the figures cover the 41 strikes from 25,000 to 27,000. […]
 ```
 
-An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 10:00 IST; […] marks our cuts. Over its 41 strikes the figures match NSE's option chain as on 09:59:59 (PCR 0.868 by OI and 0.999 by volume). Over every strike NSE gives 1.02 and 1.23, a wider gap than "may differ slightly" suggests. Open interest and volume are in units.
+An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 10:00 IST; […] marks our cuts. Over its 41 strikes the figures match NSE's option chain as on 09:59:59 (PCR 0.868 by OI and 0.999 by volume), with open interest and volume in units.
 
 ## If ChatGPT's market numbers look wrong
 

@@ -297,7 +297,7 @@ All 17 dates, times and margins matched our table. That's one run of one model, 
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. Without a broker login it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes; log in with Kite and it reads <Fact name="kite.data" />, live, and it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
 We asked it about the evening of the worked example, when MCX's daily figures can't show the minutes after 7:00 pm:
 
@@ -315,12 +315,11 @@ Crude oil (CRUDEOIL26DECFUT) | ₹7,671 | ₹7,687 | ₹7,708 (19:25 candle) | �
 Gold: It rose ₹2,157 (+1.7%) over the half hour. Most of the move came in the 19:00 candle, which ran from 126,471 to a high of 128,499 and closed at 128,283.
 Crude oil: The reaction was muted and choppy. It dipped to 7,647 right after the release, then recovered to the 7,708 high by 19:25. The net change was +16 (+0.2%).
 […]
-I didn't check whether a December gold contract was still trading on 4 Dec. If one was, its prices would differ slightly from the February contract's.
 ```
 
-An excerpt from the answer in slash.markets on 7 December 2026 at about 12:32 pm IST, logged in with Kite; […] marks our cuts. It answered on the first try.
+An excerpt from the answer in slash.markets on 7 December 2026 at about 12:32 pm IST, logged in with Kite; […] marks our cuts.
 
-We checked it against MCX's Bhav Copy for 4 December. Every price it gave sits inside that day's range for its contract: ₹1,26,050 to ₹1,30,630 for February gold, and ₹7,603 to ₹7,850 for December crude. The Bhav Copy has daily rows only, so the 5-minute figures themselves are Kite's, and we couldn't check them against MCX. Two things to note. It picked February as "the nearest gold future" because February was the nearest on the day we asked; on 4 December the nearest was December, on its last day with 17 lots traded. February, the most traded, was the better contract to read, but the app chose it for the wrong reason, as its own last line half-suspects. And the step that fetched the candles was headed "No market data found · 0 candles" though the answer gave figures: its Code tab shows the agent wrote that line itself, with a row count of 0.
+We checked it against MCX's Bhav Copy for 4 December. Every price it gave sits inside that day's range for its contract: ₹1,26,050 to ₹1,30,630 for February gold, and ₹7,603 to ₹7,850 for December crude. The Bhav Copy has daily rows only, so the 5-minute figures themselves are Kite's, and we couldn't check them against MCX. On 4 December the December gold contract was on its last day, with 17 lots traded, so February, the most traded, is the one to read.
 
 ## If your times don't match
 

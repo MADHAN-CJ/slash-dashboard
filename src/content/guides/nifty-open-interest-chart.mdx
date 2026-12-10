@@ -97,7 +97,8 @@ faqs:
     a: "Not from NSE's website, which shows the latest figures with an \"As on\" time. Kite Connect's historical data adds OI to each candle when asked, at intervals from one minute to a day, and Kite MCP's historical mode has the same option. Dhan's Data APIs, at ₹499 a month, return intraday candles with OI. On 7 December 2026 our app read the day's 30-minute OI for two strikes through Kite."
   - q: "Why does change in OI differ between apps?"
     a: "Because they measure from different points. NSE's option chain and results file count from the previous day's close. Some tools count from the day's first candle, from a past hourly candle, or from their own last reading, and the gap can turn a fall into a rise. Ask any tool for its baseline, and check one strike against the CHNG IN OI column on NSE's option chain before you trust the rest."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 import { facts } from "../../lib/facts";

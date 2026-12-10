@@ -96,7 +96,8 @@ faqs:
     a: "NSE's page gives ChatGPT steps: switch on Developer Mode, add each server under Plugins with no authentication, then turn both on in a new chat. NSE says this needs a paid ChatGPT plan, while OpenAI's help page lists custom MCP servers for Business, Enterprise and Edu. We couldn't test it on our free ChatGPT account; our ChatGPT guide covers what it does without a connector."
   - q: "Kite MCP or Dhan MCP: which should I connect to Claude?"
     a: "The one for the broker you trade with, since each reads only its own broker's account. The data differs too: Kite MCP's quotes, option chains included, come free with a Zerodha account, while Dhan MCP needs Dhan's paid Data API for live quotes and option chains. Both can place orders, Kite's after you approve each one and Dhan's after showing you the details, so block the order tools if you only want to read."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 import addNse from "../../assets/guides/connect-claude-market-data/claude-add-nse-connector.png";

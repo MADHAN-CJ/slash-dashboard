@@ -2,7 +2,13 @@
 
 **Goal.** By Friday 18 December 2026, slash.markets runs on Astro with all 19 pages live, compliance sign-off recorded on each. Articles flow in as Markdown pull requests from week 2. Every rule in `CLAUDE.md` is checked by the build.
 
-Last updated 5 Dec 2026. Update the page tracker and the open items as work lands.
+Last updated 8 Dec 2026. Update the page tracker and the open items as work lands.
+
+**Status (8 Dec 2026), Month 1 articles:**
+- **Written (11 of 16):** guides #1 and #2 (marked live in `main` on 7 Dec with Prefer's sign-off; Sahil to review), rules pages #27 to #30, explainers #21, #23, #24 and #26, and prompt-led pilot #19 (`nifty-open-interest-chart`). #19 passed both content reviews in their second round on 8 Dec, which froze the prompt-led template (`content-model.md`).
+- **Draft PR #9 (`month-1-articles`):** #19, the `PromptCard` component and the prompt-led template.
+- **Still to write (5):** prompt-led guides #18 and #12; guides #8, #9 and #6 on the guide template.
+- **Production:** Netlify builds it but hasn't published it; Madhan to publish and unlock auto-publishing.
 
 **Status (5 Dec 2026), Month 1 articles:**
 - **Launch batch of 16:** 7 are drafted and pass both content reviews: guides #1 and #2, rules pages #27 to #30 (`nifty-expiry-day`, `sensex-expiry-day`, `mcx-trading-hours`, `nifty-lot-size`), and explainer #21 (`option-chain-analysis`). All are `draft: true` with `publishedAt` set, waiting for Sahil's sign-off. They are on branch `month-1-articles`, built on `articles-kite-dhan` (PR #5).
@@ -228,7 +234,7 @@ Branch: `astro-foundation`. One pull request.
 | `/disclaimer` | 28 Nov | | Prefer's text (28 Nov) | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
 | `/guides` | 28 Nov | | intro 28 Nov | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
 | `/best` | 28 Nov | | intro and method note 28 Nov | draft (Phase 2) | | |
-| `/rules` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
+| `/rules` | 28 Nov; description and intro trimmed to the pages that exist, 10 Dec | | intro 28 Nov | Phase 2 | 10 Dec (his review of the rules pages, recorded by Prefer) | goes out with the four rules pages on 15 Dec |
 | `/compare` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
 | `/use-cases` | | | | | | |
 | `/works-with` | | | | | | |

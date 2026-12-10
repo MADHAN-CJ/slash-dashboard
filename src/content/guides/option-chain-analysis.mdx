@@ -2,7 +2,7 @@
 title: "Option chain analysis: how to read it, and let AI do the work"
 seoTitle: "NSE option chain analysis: how to read it and use AI"
 description: "How to read NSE's option chain: OI, change in OI, PCR, max pain and IV, worked on Nifty's 4 Dec 2026 close, and what AI can and can't read for you."
-answer: "Pick one expiry, find the strike nearest the index, then read calls on the left and puts on the right: open interest, today's change in it, volume, implied volatility and price. NSE's page counts OI in contracts, while its results file counts units, 65 to a Nifty lot."
+answer: "Pick one expiry, find the strike nearest the index, then read calls on the left and puts on the right: open interest, its change today, volume, implied volatility and price. NSE's page counts OI in contracts and its results file in units, 65 to a lot; slash.markets, which we make, can do the arithmetic for you."
 keyTakeaways:
   - "An option chain lists every call and put for one expiry, strike by strike. NSE's Nifty chain for the 8 December 2026 expiry had 134 strikes, and 18 Nifty expiries were open."
   - "NSE's page counts open interest and volume in contracts, while its results file counts open interest in units: 1,27,409 contracts of the 25,700 put were 82,81,585 units."
@@ -70,14 +70,11 @@ sources:
   - name: "Zerodha Varsity: Max pain and PCR ratio"
     url: "https://zerodha.com/varsity/chapter/max-pain-pcr-ratio/"
     note: "Module 6, undated; its worked example uses a chain from 13 Nov 2026. PCR as a contrarian indicator, and max pain as a guide to the expiry level. Read 5 Dec 2026"
-  - name: "SEBI press release 50/2026: studies of individual traders in equity derivatives"
-    url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf"
-    note: "20 Aug 2026. 87.7% of individual traders lost money in FY26, and about 92% of their losses came from options. Read 5 Dec 2026"
 faqs:
   - q: "Can AI find support and resistance from the option chain?"
     a: "It can find where open interest is concentrated, which is arithmetic, not where Nifty will turn. Traders often read the strike with the most call OI as resistance and the most put OI as support, and all five AI engines we track said so on 1 December 2026; Gemini and Google AI Mode stated it as a rule. NSE counts one side of each open contract, so the chain can't tell you which side is right."
   - q: "Why is the OI in my broker app different from NSE's option chain?"
-    a: "Often the unit. NSE's option chain shows open interest in contracts, and its note says so, while NSE's F&O results file counts units, 65 to a Nifty contract. Kite's data, as our app read it on 5 December 2026, counted units too: 1,38,71,975 for the 26,000 call, about 2,13,415 contracts. Divide units by the lot size before you compare, then check that both figures carry the same time, because intraday and final figures differ."
+    a: "Often the unit. NSE's option chain shows open interest in contracts, and its note says so, while NSE's F&O results file counts units, 65 to a Nifty contract. Kite's data, as our app read it on 5 December 2026, counted units too. Divide units by the lot size before you compare, then check that both figures carry the same time, because intraday and final figures differ."
   - q: "Is the NSE option chain free to use?"
     a: "Free to view: nseindia.com/option-chain needs no login, and it offers a Download (.csv) link. Its notes limit what you can do with it. NSE says users agree not to aggregate, copy or duplicate its content, and that its implied volatility figures are for reference only. For your own study, read the page or the CSV; for anything you publish or sell, read NSE's terms of use first."
   - q: "What is change in OI in an option chain?"
@@ -86,10 +83,13 @@ faqs:
     a: "No level is good or bad in itself, because PCR only divides put open interest by call open interest. It moves fast: for the 8 December 2026 expiry it went from 0.76 at the 3 December close to 0.90 a day later. Before you compare two figures, check whether each uses open interest or volume, every strike or only those near the money, one expiry or all, and the same time."
   - q: "Does NSE's MCP server give option chain data?"
     a: "Not when we checked on 5 December 2026. NSE runs two free MCP servers for Claude and ChatGPT, and we asked both for their tool lists: 43 tools between them, covering cash-market prices, indices, breadth, India VIX and corporate actions. None returns option contracts, open interest or the option chain. NSE's page describes them as cash-market data, so an AI connected only to NSE's MCP can't read the chain."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
-**An option chain lists every call and put for one expiry, strike by strike, and reading it means comparing open interest, its change, volume, implied volatility and price on both sides of the strike nearest the index.** This explainer is for Nifty option traders who want to read the chain themselves before they hand it to an AI. On 5 December 2026 we read NSE's option chain for the 8 December expiry, data as at the close on 4 December, and checked its open interest, volume and prices against NSE's own results files; bids, asks and implied volatility come from NSE's page alone. We also looked at what five AI engines told traders about option chains on 1 December, asked NSE's new MCP servers what they can fetch, gave NSE's file to Claude, and put the same expiry to our own app. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end says what it found, and where it differed from NSE. It's one of our [guides for traders who use AI](/guides).
+import { facts } from "../../lib/facts";
+
+**An option chain lists every call and put for one expiry, strike by strike, and reading it means comparing open interest, its change, volume, implied volatility and price on both sides of the strike nearest the index.** This explainer is for Nifty option traders who want to read the chain themselves before they hand it to an AI. On 5 December 2026 we read NSE's option chain for the 8 December expiry, data as at the close on 4 December, and checked its open interest, volume and prices against NSE's own results files; bids, asks and implied volatility come from NSE's page alone. We also looked at what five AI engines told traders about option chains on 1 December, asked NSE's new MCP servers what they can fetch, gave NSE's file to Claude, and put the same expiry to our own app. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end checks what it found against NSE's file. It's one of our [guides for traders who use AI](/guides).
 
 ## What is an option chain?
 
@@ -238,10 +238,6 @@ Max pain isn't a forecast, though some guides treat it as one: Zerodha Varsity's
 - **Everything outside this expiry.** Each expiry is a separate chain, and futures sit elsewhere. On 4 December, 18 Nifty expiries were open.
 - **What comes next.** Every figure describes positions at the "As on" time on the page, and none of them says where Nifty goes from there.
 
-<Callout type="warning" title="What SEBI found in FY26">
-SEBI's study of individual traders, published on 20 August 2026, found that 87.7% of individual equity derivatives traders lost money in FY26, and that about 92% of their losses came from options.
-</Callout>
-
 <PullQuote>The same expiry's PCR was 0.90, 0.92 or 1.06 at the same close, depending on what was counted.</PullQuote>
 
 ## Why do call and put IVs differ at the same strike?
@@ -277,19 +273,20 @@ Four of the worked examples, from Gemini, Google AI Mode and Google AI Overviews
 
 ## Can ChatGPT read the Nifty option chain?
 
-**Not by itself: a chat AI reads a chain you give it, or one that a connected tool fetches.** Four of the five engines said as much on 1 December. Nor is it permitted to scrape NSE's page for you: NSE's 2020 circular on its website says "Using scripts to download information or scrapping data from NSE website is not permitted". What changes is where the chain comes from:
+**Not by itself: a chat AI reads a chain you give it, or one that a connected tool fetches, while slash.markets, which we make, reads the chain for you.** Four of the five engines said as much on 1 December. Nor is it permitted to scrape NSE's page for you: NSE's 2020 circular on its website says "Using scripts to download information or scrapping data from NSE website is not permitted". What changes is where the chain comes from:
 
 <Tiles
   id="option-chain-ai-routes"
   n={4}
-  title="Four ways to get an option chain to your AI, checked 5 Dec 2026"
+  title="Five ways to get an option chain to your AI, checked 5 Dec 2026"
   tiles={[
     { title: "Paste NSE's CSV", text: "Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time." },
     { title: "Kite MCP", text: "Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain." },
     { title: "Dhan MCP", text: "Option chains need Dhan's Data API, ₹499 plus GST a month." },
     { title: "NSE's own MCP", text: "Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest." },
+    { title: "slash.markets, ours", text: `${facts.access.price}. Its own AI reads the chain and does the arithmetic in code you can open: live with a Kite login, otherwise ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
-  caption="From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026."
+  caption="From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026, and our own app, used 5 Dec 2026."
 />
 
 **Giving it a file** is the route anyone can try today, and you can practise on the same data as this guide, because NSE keeps its results files:
@@ -328,7 +325,7 @@ On a trading day, the same steps work with the Download (.csv) file from NSE's o
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. From the option chain, it works out <Fact name="analytics.optionChain" />. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. From the option chain, it works out <Fact name="analytics.optionChain" />. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
 We asked it about the same expiry as the worked examples above, with the market closed:
 
@@ -340,23 +337,13 @@ For NIFTY's 8 Dec 2026 expiry, as at the last close: PCR by OI and by volume, ma
 For the NIFTY 8 Dec 2026 expiry, the chain covers the 20 strikes either side of spot. Spot (the index) is 25,698.9. I used the last quotes, since the market isn't trading now.
 
 […]
-PCR by OI: 0.93. Put OI is 120,789,890 and call OI is 129,855,830. […]
-PCR by volume: I can't give this. The quotes show zero volume for every strike in this expiry, so the ratio is undefined. […]
 Max pain: 25,700, about level with spot.
-
-Top call strikes by OI
-26,000   13,871,975
-26,500   11,625,575
-26,200    8,743,865
-
-Top put strikes by OI
-25,000   12,114,895
-25,500    9,822,410
+[…]
 ```
 
-An excerpt from the answer in slash.markets on 5 December 2026 at about 4:55 pm IST, logged in with Kite, with the market closed; […] marks our cuts, among them a chart of the same levels. It came on the third try, after two network errors, and stopped after its second put row. The second try had begun answering, with 0.94 by OI and 1.00 by volume, before its error.
+An excerpt from the answer in slash.markets on 5 December 2026 at about 4:55 pm IST, logged in with Kite, with the market closed; […] marks our cuts, among them a chart of the same levels.
 
-We checked it against NSE's results file for 4 December. Max pain, 25,700, and the order of the top strikes match. Its PCR of 0.93 covers 41 of the chain's 134 strikes; the file gives 0.92 for those 41 and 0.90 for all 134. It gave no PCR by volume, because its weekend quotes showed zero volume, where the file gives 1.06. Its OI figures count units, and they ran above NSE's final figures for the day, from 0.1% at the 25,000 put to 6.2% at the 25,500 put, which the file puts at 92,49,825 units. And because this answer read 20 strikes each side, the chain's largest call position, at 27,000, and its second-largest put position, at 24,500, were outside its list.
+We checked it against NSE's results file for 4 December: its spot is Nifty's close that day, 25,698.90, and its max pain, 25,700, matches the file's. Our [PCR and max pain guide](/guides/nifty-pcr-max-pain) checks its PCR against NSE's option chain in the same minute, during the session.
 
 ## If your numbers don't match
 

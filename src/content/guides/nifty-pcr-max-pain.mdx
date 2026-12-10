@@ -1,0 +1,312 @@
+---
+title: "Nifty PCR and max pain before expiry: a weekly check you can automate"
+seoTitle: "Nifty PCR and max pain before expiry: a weekly check"
+description: "Check Nifty's put-call ratio and max pain every expiry week with three prompts, worked on NSE's files for the 8 Dec 2026 expiry, and the ways to automate it."
+answer: "NSE's option chain, analytics sites and slash.markets, which we make, give Nifty PCR and max pain, but before 9:15 am each figure is the previous close's, as options open at 9:15. Check both by OI and by volume over every strike each evening: the 8 Dec 2026 expiry's PCR by OI went from 0.68 to 1.29 in four sessions."
+keyTakeaways:
+  - "Options trade from 9:15 am; NSE's 9:00 am pre-open session is for futures only. So before the open, every PCR and max pain figure is the previous close's."
+  - "PCR by OI and PCR by volume are different counts. For the 8 Dec 2026 expiry, PCR by OI went from 0.68 to 1.29 between 2 and 7 Dec, while PCR by volume stayed between 1.05 and 1.11."
+  - "Max pain moved from 25,700 to 25,800 on 7 Dec, and its neighbours tell you how firm it is: 1.4% above it on 4 Dec, 9.2% on 7 Dec."
+  - "Give every PCR a time and a fixed set of strikes. On 8 Dec 2026 the 15 Dec expiry's PCR by OI went 0.93, 1.02, 0.90 from the previous close to the close, while 41 strikes near the money gave 0.87 at 10 am."
+  - "Name the expiry date in every prompt. On an expiry day, 'this week's expiry' can mean the contract that stopped trading at 3:30 pm."
+peopleAlsoAsk:
+  - "What tool shows Nifty PCR and max pain before the open?"
+  - "What is Nifty's put call ratio today?"
+  - "How firm is Nifty's max pain before expiry?"
+  - "Can I automate a weekly PCR and max pain check?"
+publishedAt: 2026-12-15
+author: raunaq
+group: options-data
+useCase: option-chain
+checkedOn: 2026-12-08
+sources:
+  - name: "NSE: F&O results files (bhavcopy), 2, 3, 4, 7 and 8 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261207_F_0000.csv.zip"
+    note: "Every Nifty option expiring 8 Dec 2026 at each close, with open interest in units and volume in contracts; the other days' files have the same name with their date. The 8 Dec file gives the 15 Dec expiry's close. Read 7 and 8 Dec 2026"
+  - name: "NSE: F&O results files, 16, 20 and 30 November 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261130_F_0000.csv.zip"
+    note: "The trading day before the 17 Nov, 23 Nov and 1 Dec 2026 expiries. Read 7 Dec 2026"
+  - name: "NSE: index closing values"
+    url: "https://nsearchives.nseindia.com/content/indices/ind_close_all_07122026.csv"
+    note: "Nifty 50 closes from 13 Nov to 8 Dec 2026, among them 26,150.55 on 30 Nov, 25,921.20 on 7 Dec and 25,935.35 on 8 Dec. Read 7 and 8 Dec 2026"
+  - name: "NSE circular NSE/FAOP/77356: equity derivatives timings from 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip"
+    note: "6 Nov 2026. The pre-open session, 9:00 am to about 9:10 am with a random close in its last 2 minutes, is for futures only; the normal market opens at 9:15 am for all derivatives and closes at 3:45 pm, or 3:30 pm for expiring index contracts. Read 5 Dec 2026"
+  - name: "NSE circular NSE/FAOP/70616: revision in market lot of index derivative contracts"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP70616.pdf"
+    note: "3 Oct 2025. Nifty's lot from 75 to 65 units; weekly and monthly contracts kept 75 to the 30 December 2025 expiry. Read 5 Dec 2026"
+  - name: "NSE: option chain (equity derivatives)"
+    url: "https://www.nseindia.com/option-chain"
+    note: "The Total row gives each side's OI and volume for the chosen expiry; no max pain. The 15 Dec 2026 expiry downloaded as on 08-Dec-2026 09:59:59, 14:38:49, 14:44:09, 14:45:35 and 15:45:00 IST. Read 7 and 8 Dec 2026"
+  - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
+    url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
+    note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 5 Dec 2026"
+  - name: "OpenAI Help Center: scheduled tasks in ChatGPT"
+    url: "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+    note: "Free users can schedule a task at most once a day; eligible paid plans up to once an hour. Read 7 Dec 2026"
+  - name: "Claude Help Center: schedule recurring tasks in Claude Cowork"
+    url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
+    note: "On paid plans; hourly, daily, weekly, on weekdays or by hand; tasks run even when the computer is asleep. Read 7 Dec 2026"
+  - name: "Kite MCP docs: Tools and FAQ"
+    url: "https://mcp.kite.trade/reference/tools/"
+    note: "Quotes return OI; the option chain mode makes no live quote calls; no PCR or max pain tool. The hosted server is free with a Zerodha account. Read 7 Dec 2026"
+  - name: "DhanHQ docs: option chain and feature matrix"
+    url: "https://docs.dhanhq.co/api/v2/option-chain"
+    note: "Each strike's OI and previous OI, in the Data APIs at ₹499 a month. Read 7 Dec 2026"
+  - name: "NiftyTrader: Nifty open interest, PCR and max pain"
+    url: "https://www.niftytrader.in/live-nifty-open-interest"
+    note: "Tabs for OI, change in OI, PCR, volume PCR and max pain by expiry; its FAQ says the data refreshes every minute; Volume PCR is marked Prime. Prime at ₹5,390 a year with GST on its home page and ₹5,990 on its Prime plans page (niftytrader.in/primeplans). Read 7 and 8 Dec 2026"
+  - name: "Sensibull: plans"
+    url: "https://sensibull.com/"
+    note: "Open Interest Charts (OI, OI change, PCR and futures OI) are a Pro feature; Pro shows ₹0 a month on the Zerodha tab and ₹800 on the other tab. Read 7 Dec 2026"
+  - name: "Quantsapp: pricing"
+    url: "https://www.quantsapp.com/pricing"
+    note: "The free plan includes the live option chain and basic PCR; OI analytics are in Pro. Read 7 Dec 2026"
+  - name: "Zerodha Varsity: Max pain and PCR ratio"
+    url: "https://zerodha.com/varsity/chapter/max-pain-pcr-ratio/"
+    note: "PCR read as a contrarian indicator, and max pain as a guide to the expiry level. Read 5 Dec 2026"
+faqs:
+  - q: "What is Nifty's put call ratio today?"
+    a: "It changes through the session, so check the time and the strikes counted. On 8 December 2026, the 15 December expiry's PCR by OI across all 118 strikes on NSE's option chain was 0.93 at the previous close, 1.02 at 10 am, 0.97 at 2:44 pm and 0.90 at the close. For today's figure, divide the Total row's put OI by its call OI on NSE's option chain, and note the \"As on\" time."
+  - q: "What tool shows Nifty PCR and max pain before the open?"
+    a: "Any of them, but before 9:15 am they all show the previous close. NSE's option chain gives each side's total OI and volume, from which you can work out PCR yourself; NiftyTrader, Sensibull and Quantsapp show PCR, and NiftyTrader and slash.markets, which we make, show max pain too. Options trade only from 9:15 am, since NSE's 9:00 am pre-open session is for futures, so nothing changes in between. Check the time stamp before you compare."
+  - q: "Why do PCR by OI and PCR by volume differ?"
+    a: "They count different things. PCR by OI divides open put contracts by open call contracts; PCR by volume divides the day's traded puts by traded calls. For Nifty's 8 December 2026 expiry, PCR by OI rose from 0.68 on 2 December to 1.29 on 7 December, while PCR by volume stayed between 1.05 and 1.11. Say which one you mean, and which strikes and expiry, before comparing figures."
+  - q: "How do I know how firm max pain is?"
+    a: "Look at the total payout at the strikes either side of it. If they're only a little higher, a small shift in open interest can move max pain. On 4 December 2026, the 8 December expiry's next-best strike was 1.4% above max pain at 25,700; on 7 December, both neighbours of 25,800 were about 9.2% above it. That says how the open positions sit, not where Nifty settles."
+  - q: "Can I automate a weekly PCR and max pain check?"
+    a: "Partly. Claude's scheduled tasks run on paid plans, hourly to weekly, and ChatGPT's run at most once a day on the free plan and hourly on paid plans, but neither reaches option data by itself: the AI needs a connected source such as Kite MCP, or a file you give it. NSE doesn't permit scripts that download data from its website. We didn't set up a scheduled task for this guide."
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
+---
+
+**Before 9:15 am, every Nifty put-call ratio and max pain figure is the previous close's; the check that matters is how they move through the expiry week, counted the same way each time.** This guide is for Nifty option traders who look at PCR and max pain before an expiry and want an AI to do the arithmetic every week. We worked it on NSE's F&O results files for the four sessions of the 8 December 2026 expiry's week, 2 to 7 December, and the trading day before each of the three weekly expiries before it, then followed the 15 December expiry through Tuesday 8 December on NSE's option chain, and checked every market figure below against them. We read NSE's timings circular, the scheduled-task pages of OpenAI and Anthropic, and the pages of the tools traders use, gave the four files to Claude, asked our own app, and read what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent works out PCR and max pain for you; the section near the end checks its answer against NSE's figures. By the end you'll have three prompts for an expiry week and a routine to run them, with the figure each answer should match. It's one of our [guides for traders who use AI](/guides).
+
+## What tool shows Nifty PCR and max pain before the open?
+
+**Every tool shows the previous close's figures before 9:15 am, because options only start trading then; they differ in how they count.** Since 7 December 2026, NSE's pre-open session, from 9:00 am to about 9:10 am, is for futures only, and the normal market opens at 9:15 am for all derivatives, under [NSE/FAOP/77356](https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip). Here is what each place showed when we checked:
+
+| Where to see Nifty PCR and max pain, checked 7 and 8 Dec 2026 | What it shows | Cost and counting |
+|---|---|---|
+| NSE's option chain | Each side's total OI and volume for one expiry, in its Total row. No PCR or max pain: you divide | Free; contracts, every listed strike |
+| NiftyTrader | Tabs for OI, change in OI, PCR, volume PCR and max pain by expiry, refreshed every minute by its FAQ | Volume PCR is marked Prime; its own pages gave Prime at ₹5,390 and ₹5,990 a year with GST |
+| Sensibull | PCR among its open interest charts | Pro, shown at ₹0 a month on its Zerodha tab and ₹800 on its other tab |
+| Quantsapp | Basic PCR beside the live option chain | Free; its OI analytics are in Pro |
+| slash.markets, which we make | PCR by OI and by volume and max pain for the expiry you name, worked out in code you can open, with the strikes it counted | <Fact name="access.price" />; with a Kite login, units |
+| A chat AI | Whatever it can work out from a file you give it or data a connected tool fetches | Depends on the route; see the automation section |
+
+Facts for NiftyTrader, Sensibull and Quantsapp come from their own pages, read on 7 December, and NiftyTrader's prices on 8 December; we didn't sign up for any of them. Before you compare two of them, check four things: PCR by OI or by volume, every strike or only those near the money, which expiry, and the time of the data.
+
+## How do I read PCR and max pain before expiry?
+
+**Read PCR by OI and by volume side by side, then look at max pain together with the strikes either side of it.** Our [option chain guide](/guides/option-chain-analysis) shows how both are worked out. Two habits make the weekly figures comparable:
+
+- **Keep the two PCRs apart.** PCR by OI divides open put contracts by open call contracts; PCR by volume divides the day's traded puts by traded calls. At the close on 7 December, for the 8 December expiry, they were 1.29 and 1.05.
+- **Read max pain with its neighbours.** For each strike S, add up call OI × (S − K) over the strikes K below it and put OI × (K − S) over the strikes above it; max pain is the strike with the lowest total, the settlement level at which open options would pay out least. Then compare the next-best strike's total: a small gap means a modest shift in open interest can move max pain.
+
+## How did PCR and max pain move through one expiry's week?
+
+**For the 8 December 2026 expiry, PCR by OI nearly doubled in four sessions while PCR by volume barely moved, and max pain stepped up 100 points on the last day.**
+
+| Close | Nifty | PCR by OI | PCR by volume | Max pain | Next-best strike, and its extra payout |
+|---|---|---|---|---|---|
+| Wed 2 Dec | 25,670.00 | 0.68 | 1.08 | 25,700 | 25,650, +2.8% |
+| Thu 3 Dec | 25,648.50 | 0.76 | 1.11 | 25,700 | 25,650, +2.6% |
+| Fri 4 Dec | 25,698.90 | 0.90 | 1.06 | 25,700 | 25,750, +1.4% |
+| Mon 7 Dec | 25,921.20 | 1.29 | 1.05 | **25,800** | 25,750, +9.2% |
+
+Our arithmetic on NSE's F&O results files for each day, all 134 strikes of the 8 December expiry; Nifty is the file's underlying value, which matches NSE's index closing values.
+
+Two things stand out. Put open interest rose by 16,75,659 contracts between the 2 and 7 December closes while call open interest rose by 1,63,176, which is what moved PCR by OI; the day's trading, in PCR by volume, stayed close to even. And max pain was shallow on 4 December, when 25,750 would have paid only 1.4% more than 25,700, then sharp on 7 December, when 25,750 and 25,850 would each have paid about 9.2% more than 25,800.
+
+The same check on the trading day before each of the three weekly expiries before it shows how far the figures swing from week to week:
+
+| Expiry | Day before | Nifty | PCR by OI | PCR by volume | Max pain |
+|---|---|---|---|---|---|
+| Tue 17 Nov | Mon 16 Nov | 25,291.10 | 0.94 | 1.04 | 25,200 |
+| Mon 23 Nov | Fri 20 Nov | 25,800.60 | 1.67 | 0.83 | 25,500 |
+| Tue 1 Dec | Mon 30 Nov | 26,150.55 | 1.27 | 0.91 | 25,900 |
+| Tue 8 Dec | Mon 7 Dec | 25,921.20 | 1.29 | 1.05 | 25,800 |
+
+Our arithmetic on NSE's F&O results files for each day before. The 23 November expiry fell on a Monday because 24 November was a trading holiday, as our [Nifty expiry page](/rules/nifty-expiry-day) explains.
+
+## What is Nifty's put call ratio today?
+
+**It depends on when you look, so any answer needs a time: on 8 December 2026, the 15 December expiry's PCR by OI was 0.93 before the open, 1.02 at 10 am, 0.97 by 2:44 pm and 0.90 at the close, counting every strike.** We read NSE's option chain for that expiry through the day, downloaded it each time, and took the close from that evening's results file:
+
+| 8 Dec 2026, 15 Dec expiry | Nifty | PCR by OI | PCR by volume | Max pain, and the next-best strike |
+|---|---|---|---|---|
+| Before 9:15 am: the 7 Dec close | 25,921.20 | 0.93 | 1.00 | 25,800; 25,850, +2.4% |
+| 10:00 am, NSE's option chain | 25,987.85 | 1.02 | 1.23 | 25,900; 25,850, +1.6% |
+| 2:44 pm, NSE's option chain | 25,976.30 | 0.97 | 1.09 | 26,000; 25,950, +3.1% |
+| Close, NSE's results file | 25,935.35 | 0.90 | 1.08 | 26,000; 25,950, +2.0% |
+
+Our arithmetic on NSE's option chain downloads as on 09:59:59 and 14:44:09 IST (118 strikes, in contracts) and its F&O results files for 7 and 8 December 2026. PCR by volume before the open is 7 December's. NSE's page as on 15:45:00 showed a little more open interest than the evening file, 13,75,333 calls and 12,44,286 puts, for the same 0.90.
+
+<Compare
+  id="pcr-today-two-times"
+  n={1}
+  title="The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close"
+  left={{ title: "10:00 am, NSE's option chain", note: "As on 09:59:59 IST; Nifty at 25,987.85", items: ["PCR by OI 1.02; by volume 1.23", "Max pain 25,900; 25,850 would pay 1.6% more", "Open contracts: 9,04,488 puts, 8,90,392 calls"] }}
+  right={{ title: "Close, NSE's F&O results file", note: "8 Dec 2026; Nifty at 25,935.35", items: ["PCR by OI 0.90; by volume 1.08", "Max pain 26,000; 25,950 would pay 2.0% more", "Open contracts: 12,31,893 puts, 13,72,548 calls"] }}
+  caption="From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts, across all 118 strikes; the file's units divided by 65."
+/>
+
+It ended the day near where it started, 0.90 against 0.93, after rising to 1.02 by 10 am. Between 10 am and the close, calls added 4,82,156 contracts and puts 3,27,405, so PCR by OI fell while both sides grew. More than a quarter of those calls came in the last hour, the largest share at one strike: the 26,300 call's open interest went from 47,341 contracts at 2:44 pm to 83,461 at the close. Max pain moved up twice, from 25,800 at the previous close to 25,900 by 10 am and 26,000 by the afternoon, and at the close 25,950 would have paid only 2.0% more. Read at 10 am and at the close, the same expiry's PCR by OI differed by 0.12; that's why every prompt below asks for the time of the data.
+
+## Three prompts for the weekly check
+
+**Check the week from NSE's files in the evening, ask for the live figures in the session with the time attached, and repeat after 2:45 pm.** Prompt 1 is the one we ran in Claude on 7 December; prompts 2 and 3 are the ones we ran in our app on 8 December, prompt 3 in the same chat as prompt 2, since it refers back to the earlier answer. Change the dates and expiry to yours. For prompt 1, download each day's results file from NSE's archives and keep the rows where TckrSymb is NIFTY, FinInstrmTp is IDO and XpryDt is the expiry date: on 7 December that cut about 39,400 rows to 268.
+
+<StepPath
+  id="pcr-weekly-steps"
+  n={2}
+  title="A weekly PCR and max pain check, in the order we run it"
+  steps={[
+    { label: "Each evening of the week", note: "Prompt 1 on NSE's results file: PCR both ways, max pain and its neighbours." },
+    { label: "Before 9:15 am", note: "Nothing to run: options haven't traded, so the evening's figures stand." },
+    { label: "Late morning", note: "Prompt 2: the live figures, with the time of the data." },
+    { label: "After 2:45 pm", note: "Prompt 3: the same, and what moved since the morning." },
+  ]}
+  outcome="You know how the expiry's open positions changed through the week, counted the same way each time."
+  caption="Our routine, built on NSE's F&O results files and its timings circular NSE/FAOP/77356, read 5 and 7 Dec 2026."
+/>
+
+<PromptCard
+  n={1}
+  title={`Check the week from NSE's files`}
+  prompt={`These four files are NSE's F&O results files for 2, 3, 4 and 7 Dec 2026, each filtered to Nifty options expiring 8 Dec 2026. OpnIntrst is in units, 65 to a contract, and TtlTradgVol is in contracts. For each day, work out PCR by open interest and by volume across every strike, and max pain, with the strike next to it and how much higher its total is. Put the four days in one table with the Nifty close (UndrlygPric), and show the formulas you used.`}
+  check={`The week's table above, or your own spreadsheet on the same files.`}
+  done={`Both PCRs, max pain and the next-best strike match for every day.`}
+  wrong={`It mixes expiries, or reads a strike window instead of every strike. Name the expiry date and say every strike.`}
+  takes={`About a minute in Claude on Sonnet on 7 December, after a few minutes to download and filter the four files.`}
+/>
+
+<PromptCard
+  n={2}
+  title={`Ask for the live figures, with the time`}
+  prompt={`PCR by OI and by volume, and max pain, for the 15 Dec expiry, now, with the time of your data.`}
+  check={`NSE's option chain page for the same expiry at the same minute: divide its Total row's put OI by its call OI, and the volumes likewise. The downloaded CSV has no Total row; apply the max pain rule above to it.`}
+  done={`It states its time and its strikes, and its PCR matches NSE's over those same strikes.`}
+  wrong={`It covers a window, not the chain. Ask it to name its strikes, or to count every strike.`}
+  takes={`About a minute in our app at 10 am on 8 December.`}
+/>
+
+<PromptCard
+  n={3}
+  title={`Ask what moved it since the morning`}
+  prompt={`Which strikes moved PCR by OI the most since your last answer this morning? Give the change in put and call OI at each, in contracts.`}
+  check={`NSE's option chain CSV from the morning and from now: subtract each strike's OI, calls and puts.`}
+  done={`Its changes match the two downloads at every strike it lists, and it names the strikes it read and its baseline time.`}
+  wrong={`It explains one set of strikes with another. Ask for the PCR of the same strikes at both times.`}
+  takes={`About two and a half minutes in our app at 2:45 pm on 8 December.`}
+/>
+
+## What can't PCR and max pain tell you?
+
+**They can't tell you who holds the positions, why they were opened, or where Nifty settles.**
+
+- **Who and why.** A put bought as a hedge and a put written for its premium both add one contract to PCR by OI. NSE counts one side of each contract, so the ratio can't say which side was keener.
+- **Where Nifty settles.** Max pain is a sum over the positions open at one moment. Zerodha Varsity's chapter on it presents max pain as a guide to where the market may expire, and reads PCR as a contrarian indicator; Google AI Overviews told traders on 6 December that "Nifty does not always expire at max pain". We haven't tested how often either reading held, and this page won't.
+- **What counts as high.** On 6 December, ChatGPT and Gemini called a PCR above 1.0 high, Google AI Mode said "typically above 0.7", and Google AI Overviews said Nifty's PCR tends to "swing between roughly 0.8 and 1.3". On 8 December, the 15 December expiry's own PCR by OI rose above 1.0 by 10 am and was back below it by 2:34 pm. Judge a reading against the same expiry's own week, not a fixed line.
+
+<PullQuote>The same expiry's PCR by OI was 0.68 on 2 December and 1.29 on 7 December; PCR by volume never left 1.05 to 1.11.</PullQuote>
+
+## What did AI engines say about PCR and max pain?
+
+**All five gave the right max pain method, but they disagreed on what a high PCR is, none quoted a real figure, and none cited NSE.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer. In the run of Sunday 6 December 2026 at 11:11 am IST, three questions were on this topic:
+
+| Question | What they said | What went wrong |
+|---|---|---|
+| What tool shows Nifty PCR and max pain before the open? | Four of five said the figures before 9:15 am are the previous session's; ChatGPT: "Previous-session PCR and Max Pain are not live pre-open positioning." | No answer named NSE's own option chain or a chat AI that reads option data. Gemini gave the pre-open window as 9:00 to 9:15 am, where NSE's runs to about 9:10 am and is for futures only |
+| How is max pain calculated for Nifty? | All five gave the right method | Gemini's worked example had it backwards: "Puts below 25,100 (like a 25,200 or 25,150 PE)" finish in the money, though both strikes are above 25,100. It also gave the lot size as "25 or 65 units"; it is 65 for every contract expiring after 30 December 2025, as our [lot size page](/rules/nifty-lot-size) sets out |
+| What does a high put call ratio mean? | All five gave both readings, bearish and contrarian | They disagreed on the threshold, and ChatGPT and Google AI Mode defined PCR by volume only; only Google AI Overviews said the OI and volume versions differ |
+
+Across the 15 answers the engines cited 86 links, and none was an NSE, BSE or SEBI page. No answer gave a PCR or max pain figure for an actual day. The one to distrust most was Gemini's example, because a method stated correctly and then applied backwards reads as right; check an AI's worked example against the rule in the reading section before you trust its arithmetic.
+
+## Can I automate a weekly PCR and max pain check?
+
+**Partly: a scheduled AI task can run the prompt for you, but it still needs the option data from a connected tool or a file, and NSE doesn't permit scripts on its website.** We didn't set up a scheduled task for this guide; here is what each route offered when we read their pages:
+
+<Tiles
+  id="pcr-automation-routes"
+  n={3}
+  title="Ways to automate a weekly PCR and max pain check, checked 7 Dec 2026"
+  tiles={[
+    { title: "Claude scheduled tasks", text: "Paid plans; hourly, daily, weekly or on weekdays, even with your computer asleep. The data still has to come from a connector or a file." },
+    { title: "ChatGPT scheduled tasks", text: "Once a day on the free plan, up to hourly on paid plans. Its help page lists apps such as Gmail, Slack and GitHub, not market data." },
+    { title: "Kite MCP or Dhan's API", text: "The data side: Kite MCP is free with a Zerodha account and returns OI; Dhan's option chain costs ₹499 a month. Neither works out PCR or max pain for you." },
+    { title: "A script on NSE's site", text: "Not permitted: NSE's 2020 circular bars scripts that download or scrape its website." },
+  ]}
+  caption="From OpenAI's and Anthropic's help pages on scheduled tasks, Kite MCP's tools reference and FAQ, DhanHQ's docs and NSE circular NSE/WEB/45032, all read 7 Dec 2026 except the circular, read 5 Dec 2026."
+/>
+
+What a reader can automate today without any of these is the evening download: NSE keeps each day's results file in its archives, and you can fetch it by hand and run prompt 1 on it, as we did. Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers adding the data side to Claude.
+
+We ran prompt 1 in Claude on the web:
+
+```output
+Date   Nifty close  PCR (OI)  PCR (volume)  Max pain (total)        Next strike (total)     Next strike's extra
+2 Dec  25,670.00    0.679     1.077         25,700 (₹708.42 cr)     25,650 (₹728.39 cr)     +₹19.97 cr (+2.82%)
+3 Dec  25,648.50    0.755     1.106         25,700 (₹700.10 cr)     25,650 (₹718.43 cr)     +₹18.33 cr (+2.62%)
+4 Dec  25,698.90    0.903     1.058         25,700 (₹689.67 cr)     25,750 (₹699.09 cr)     +₹9.42 cr (+1.37%)
+7 Dec  25,921.20    1.292     1.049         25,800 (₹558.76 cr)     25,750 (₹609.89 cr)     +₹51.13 cr (+9.15%)
+[…]
+7 Dec: max pain moved up to 25,800. The strike above, 25,850, is only ₹0.32 cr higher than 25,750, so the payout curve is nearly flat on both sides of 25,800.
+```
+
+An excerpt from Claude on the web, Sonnet 5.5 at Medium effort on a Team plan, with the four files attached, asked on 7 December 2026 at 9:41 pm IST; […] marks our cut of its formulas. It answered in about a minute.
+
+Every figure in its table matched ours. Its one comment on the curve was backwards, though: 25,750 and 25,850 sat level with each other, but both about 9.2% above 25,800, so 7 December's minimum was the sharpest of the four days, not flat. Read an AI's figures against the file, and its comments with more care.
+
+## Ask slash.markets
+
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. From the option chain, it works out <Fact name="analytics.optionChain" />. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+
+We asked it prompt 2 at 9:59 am on Tuesday 8 December, for the 15 December expiry:
+
+```output
+NIFTY, 15 Dec 2026 weekly expiry. I assumed NIFTY because you didn't name an underlying. Data is as of 8 Dec 2026, 10:00 IST, with the market open. The NIFTY spot was 25,976.65.
+
+MEASURE | VALUE
+PCR by OI | 0.87 (puts 3.71 cr, calls 4.27 cr)
+PCR by volume | 1.00 (puts 4.854 cr, calls 4.856 cr)
+Max pain | 25,900
+Range: the figures cover the 41 strikes from 25,000 to 27,000. […]
+Max pain and PCR describe positioning. They don't predict where NIFTY will settle.
+```
+
+An excerpt from the answer in slash.markets on 8 December 2026 at about 10:00 am IST, logged in with Kite; […] marks our cuts, among them its three-line reading.
+
+We downloaded NSE's option chain for the same expiry as on 09:59:59 IST. Over the 41 strikes it named, its figures match NSE's to two decimals, with open interest and volume in units, 65 to a contract, and its max pain matches NSE's over every strike. It said which strikes it counted, which is the habit that makes a PCR comparable: over all 118 strikes, NSE's PCR was 1.02 by OI and 1.23 by volume, because puts further from the money held enough contracts to lift the ratio past 1.
+
+<Compare
+  id="pcr-app-vs-nse"
+  n={4}
+  title="Prompt 2 at 10 am on 8 Dec 2026: our app's answer and NSE's option chain"
+  left={{ title: "slash.markets", note: "Data as of 10:00 IST", items: ["41 strikes, 25,000 to 27,000", "PCR by OI 0.87, by volume 1.00", "Max pain 25,900"] }}
+  right={{ title: "NSE's option chain", note: "As on 09:59:59 IST", items: ["The same 41 strikes: PCR by OI 0.87, by volume 1.00", "Max pain 25,900, over all 118 strikes", "All 118 strikes: PCR by OI 1.02, by volume 1.23"] }}
+  caption="Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain download for the 15 Dec 2026 expiry as on 09:59:59 IST, read 8 Dec 2026."
+/>
+
+## Where this failed for us
+
+**Our first script for this page counted the wrong week on an expiry day.** It took the nearest expiry in each day's results file. On Tuesday 1 December, an expiry day, that was the contract that had expired that afternoon, so it reported a PCR of 0.77 for a chain nobody could trade any more. The expiry that mattered by that evening, 8 December's, stood at 0.90. **Name the expiry date in every prompt, never "this week's expiry".**
+
+## If your PCR or max pain doesn't match
+
+- **Your PCR is very different from a website's.** Check whether it counts OI or volume: on 7 December they were 1.29 and 1.05 for the same expiry.
+- **Your PCR is close, but not the same.** Check the strikes: a window near the money gives a different ratio from every strike. At 10 am on 8 December, 41 strikes near the money gave 0.87 and all 118 gave 1.02.
+- **Your PCR moved more than the chain's.** Check that you counted the same strikes both times: at 10 am on 8 December, moving a 41-strike range down 50 points changed the ratio from 0.87 to 0.98 within the same minute.
+- **Your max pain differs by one strike.** Check the totals either side: on 4 December the next-best strike was only 1.4% worse, so a little more open interest at one strike would move it.
+- **Your figures haven't changed since last night.** Check the time: before 9:15 am they can't have, as the first section explains.
+- **Your AI reports an expiry that has passed.** On an expiry day after 3:30 pm, the expiring contract no longer trades. Name the expiry date.
+
+## Your weekly PCR and max pain routine
+
+1. **On the first evening of the expiry's week, download NSE's results file, filter it as the prompts section says, and run [prompt 1](#prompt-1).** Done when you have PCR by OI and by volume, max pain and its next-best strike for that expiry, all strikes counted.
+2. **Each evening after, run prompt 1 on that day's file and add its row.** Done when your table has one row per close, like the one above.
+3. **Before 9:15 am, check the date on any figure you read.** Done when it carries the previous close's date, not today's.
+4. **In the session, run [prompt 2](#prompt-2) and read NSE's option chain at the same time.** Done when your AI names its time and its strikes, and its PCR by OI matches NSE's over those same strikes. No live-data AI? Divide the Total row's put OI by its call OI on NSE's option chain page, and note the "As on" time.
+5. **After 2:45 pm, run [prompt 3](#prompt-3) in the same chat.** Done when it names the strikes it counted and its baseline time, and the strikes are the same at both times.
+6. **On expiry day, switch to the next expiry after 3:30 pm.** Done when every prompt names the new expiry date.

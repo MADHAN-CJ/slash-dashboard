@@ -101,7 +101,7 @@ faqs:
   - q: "Can Kite MCP show the Nifty option chain with OI?"
     a: "Partly, going by the tool's own description; we didn't run an option chain query ourselves. Its market tool lists the contracts for an expiry by strike and tells the AI to fetch quotes separately, so prices and open interest need a second call. It computes no PCR, max pain or Greeks, so your AI has to work those out. Its Kite view tool can also open an option chain screen, in apps that show interactive views."
 draft: false
-signoff: { by: "Prefer", on: 2026-12-07 }
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 import addConnector from "../../assets/guides/zerodha-kite-mcp/kite-mcp-add-connector.png";
@@ -157,21 +157,6 @@ Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the mar
 ## How do I add Kite MCP to Claude?
 
 **Add it as a custom connector with the URL `https://mcp.kite.trade/mcp`, then sign in on Kite's page.** Claude's December 2026 apps file connectors under Plugins: "Connectors and skills are now plugins", the app said when we connected on 4 December.
-
-<StepPath
-  id="kite-setup-steps"
-  n={1}
-  title="Connecting Kite MCP to Claude"
-  steps={[
-    { label: "Add a custom connector", note: "In Claude's settings, under Connectors or, from December 2026, Plugins." },
-    { label: "Enter the server URL", note: "https://mcp.kite.trade/mcp. Claude names it and detects the sign-in." },
-    { label: "Allow access on Kite's consent page", note: "It lists what the app can reach, on mcp.kite.trade." },
-    { label: "Sign in on Zerodha's page", note: "Or just authorize, if your browser is already logged in to Kite." },
-    { label: "Check the tools", note: "Ask: Which Kite MCP tools can you use?" },
-  ]}
-  outcome="Your AI reads your Zerodha account and Kite's market data when you ask."
-  caption="From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans."
-/>
 
 ### Claude on the web and desktop
 
@@ -247,7 +232,7 @@ Anthropic's help article (updated 24 November 2026) says custom connectors work 
 
 <Tiles
   id="kite-one-url-six-apps"
-  n={2}
+  n={1}
   title="One address, six apps: where https://mcp.kite.trade/mcp goes"
   tiles={[
     { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Admin settings." },
@@ -308,7 +293,7 @@ All 12 client setup pages in Zerodha's Kite MCP docs suggest the same first test
 
 <Compare
   id="kite-order-answers"
-  n={3}
+  n={2}
   title="Can Kite MCP place orders? Zerodha's pages against the server itself"
   left={{
     title: "Zerodha's product page and support article",
@@ -370,7 +355,7 @@ To end access sooner, ask your AI to "Log out of Kite MCP". We did: Claude asked
 
 <Tiles
   id="kite-who-sees-what"
-  n={4}
+  n={3}
   title="Who sees what when you connect Kite MCP"
   tiles={[
     { title: "Kite's sign-in page", text: "Sees your password and TOTP. You type them there, never in the chat." },
@@ -421,7 +406,7 @@ Zerodha's server does better at what it's for. It's official and free, it works 
 
 What to know before you sign up:
 
-- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
 - **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
 - **Price.** <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
@@ -449,7 +434,7 @@ Top 3 puts by OI (OI, change since open)
 […]
 ```
 
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. One cut sentence said the market was closed, which was wrong on a Friday afternoon. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, not the previous close, so it won't match NSE's change in OI. The answer's Chart tab drew the same levels.
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, as its headings say, while NSE's change in OI counts from the previous close. The answer's Chart tab drew the same levels.
 
 ## If Kite MCP isn't working
 

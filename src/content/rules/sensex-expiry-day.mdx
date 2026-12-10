@@ -84,7 +84,8 @@ faqs:
     a: "No. BSE stopped creating weekly Sensex futures from 1 July 2025 and ended them after 12 August 2025, in the same notice that moved expiry to Thursday. Sensex futures now trade as three monthly contracts that expire on the last Thursday of the month. Sensex options still come as weekly, monthly, quarterly and half-yearly contracts, and the weekly ones expire every Thursday."
   - q: "Do NSE and BSE contracts expire on the same day?"
     a: "No. Since 1 September 2025, NSE's index contracts expire on Tuesdays and BSE's on Thursdays, after SEBI's circular of 26 May 2025 limited each exchange to one of the two days. Nifty 50 weekly options expire every Tuesday and Sensex weekly options every Thursday. From 7 December 2026, expiring index contracts on both exchanges stop trading at 3:30 pm, 15 minutes before the 3:45 pm close."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 **Sensex options expire every Thursday, while Bankex and Sensex 50 expire only on the last Thursday of each month.** It's for traders who hold Sensex or Bankex options into expiry week, or trade on both NSE and BSE. We read every SEBI circular and BSE notice behind these rules on 5 December 2026, checked the contracts BSE has listed and its daily F&O results files for 2026, and looked at what five AI engines told traders on 1 December. From 7 December 2026, an expiring index contract also stops trading at 3:30 pm. NSE's Tuesday expiries have [their own page](/rules/nifty-expiry-day), and the [rules hub](/rules) has the other exchange rules we check this way.
@@ -213,7 +214,7 @@ Across the five answers to "sensex expiry day" the engines cited 26 links, and o
 
 ## Ask slash.markets
 
-[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. BSE contracts aren't in its delayed feed, so we asked about them while logged in with Kite:
+[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. BSE contracts aren't in its delayed feed, so we asked about them while logged in with Kite:
 
 ```prompt
 When is the next Sensex weekly expiry, and the next Bankex monthly expiry? Give the dates and the days left.

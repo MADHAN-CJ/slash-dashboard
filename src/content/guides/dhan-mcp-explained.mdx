@@ -149,7 +149,7 @@ faqs:
   - q: "Should I use a community Dhan MCP server?"
     a: "Use the official one. Dhan's server signs you in with OAuth and keeps the session on its side; its docs say 'No tokens in config files.' A server that runs on your computer needs a Dhan API access token, which Dhan's support pages say stays valid for up to 24 hours. Until it expires, anything that can read that token can call Dhan's APIs as you, orders included."
 draft: false
-signoff: { by: "Prefer", on: 2026-12-07 }
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 **Dhan MCP is Dhan's free, official MCP server: add `https://mcp.dhan.co/mcp` to your AI app, sign in on Dhan's page, and your AI can read your portfolio and place real orders, while live market data needs Dhan's paid Data API.** This guide is for Dhan traders using Claude, ChatGPT, Cursor or Codex. It covers the nine tools Dhan documents, what they cost, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation and its staff's forum posts on 28 November 2026 and its Dhan Skills and Dhan Cloud pages on 1 December. We didn't connect Dhan MCP for this guide, so every Dhan detail comes from Dhan's own pages, each named. We build slash.markets, a web app where an AI agent answers market questions, and the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
@@ -228,23 +228,15 @@ The "Unclear" is Dhan's own. Its feature matrix puts historical candles in the p
 
 ## How do I set up Dhan MCP in Claude?
 
-**Add a custom connector, then sign in to Dhan.** These steps are from Dhan's installation page; we didn't run them ourselves.
+**Add a custom connector, then sign in to Dhan.** These steps are from Dhan's installation page, read 28 Nov 2026; we didn't run them ourselves.
 
-<StepPath
-  id="dhan-setup-steps"
-  n={2}
-  title="Setting up Dhan MCP in Claude"
-  steps={[
-    { label: "Open Settings, then Connectors", note: "Plugins, in Claude's December 2026 apps." },
-    { label: "Click Add, then Add custom connector", note: "Add is at the top right." },
-    { label: "Set the Name to dhan_mcp" },
-    { label: "Set the MCP server URL", note: "https://mcp.dhan.co/mcp" },
-    { label: "Click Continue, then Connect", note: "Finish the sign-in on Dhan's page." },
-    { label: "Restart the app if the Dhan tools don't appear" },
-  ]}
-  outcome="Claude can call the Dhan tools you leave switched on."
-  caption="From Dhan's installation page, read 28 Nov 2026."
-/>
+1. **Open Settings, then Connectors.** In Claude's December 2026 apps, open Plugins instead.
+2. **Click Add, at the top right, then Add custom connector.**
+3. **Set the Name to `dhan_mcp` and the MCP server URL to `https://mcp.dhan.co/mcp`.**
+4. **Click Continue, then Connect,** and finish the sign-in on Dhan's page.
+5. **Restart the app if the Dhan tools don't appear.**
+
+Claude can then call the Dhan tools you leave switched on.
 
 Dhan's installation page files these steps under "Claude Web" but writes them for the Claude desktop app. Either works: Anthropic says custom connectors run in Claude on the web and in Claude Desktop. Two things differ in Claude's December 2026 apps. Connectors sit under Plugins, as we saw when we connected Kite MCP on 4 December. And on Team and Enterprise plans, Anthropic's help article says an Owner or Primary Owner adds the connector for the whole organization; each member then connects their own Dhan account.
 
@@ -297,7 +289,7 @@ Dhan's page also covers OpenCode, and gives the details for any other MCP app: t
 
 <Compare
   id="dhan-order-paths"
-  n={3}
+  n={2}
   title="Two ways an order leaves Dhan MCP"
   left={{
     title: "An order you ask for",
@@ -370,7 +362,7 @@ Dhan MCP is the right tool for anything that touches your account: it reads your
 
 What to know before you sign up:
 
-- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by at least <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
 - **Price.** <Fact name="access.price" />, and sign-up is open.
 - **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app, next to Dhan MCP in your AI app.
@@ -389,11 +381,10 @@ Strike, put OI added today (lakh), total put OI (lakh), put LTP (₹)
 25,650  +66.5  85.9  82.50
 25,800  +45.4  70.0  143.35
 25,750  +38.0  45.2  120.35
-
-The overall PCR is 1.07.
+[…]
 ```
 
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:09 IST. The answer's Chart tab drew the same put OI levels.
+An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:09 IST; […] marks our cut. The answer's Chart tab drew the same put OI levels.
 
 If you also have a Zerodha account, our [Kite MCP guide](/guides/zerodha-kite-mcp) covers the same ground for Zerodha's server.
 

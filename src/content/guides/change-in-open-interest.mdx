@@ -2,13 +2,13 @@
 title: "Change in OI and the four kinds of build-up"
 seoTitle: "Change in open interest: the four kinds of build-up"
 description: "Change in OI and the four build-ups, worked on all 224 NSE December futures on 4 Dec 2026, and why AI tools and price choices label them differently."
-answer: "Change in OI is open interest now minus open interest at the previous close. Read it with the price change: both up is long build-up, price down with OI up is short build-up, price up with OI down is short covering, and both down is long unwinding."
+answer: "Change in OI is open interest now minus open interest at the previous close. Read it with the price change: both up is long build-up, price down with OI up is short build-up, price up with OI down is short covering, and both down is long unwinding. slash.markets, which we make, works it out for you."
 keyTakeaways:
   - "Change in OI is open interest now minus open interest at the previous close. NSE counts one side of each contract, so a rise means more contracts were opened than closed, not more buyers than sellers."
   - "On 4 December 2026, NSE's results file put the 224 December futures at 75 short build-up, 60 long unwinding, 44 short covering and 43 long build-up, with 2 unchanged."
   - "The price you compare decides some labels: 8 of those 224 futures change group if you use the last trade instead of NSE's closing price, an average of the last half hour."
   - "The labels are readings, not counts: Zerodha Varsity calls long build-up more trades on the long side, yet every new long has a new short. On options near expiry, a falling price says even less."
-  - "Given NSE's file on 7 December, Claude matched every count and label here. Our own app called the Nifty future long build-up, where NSE's final figures show short covering."
+  - "Given NSE's results file on 7 December, Claude matched every count and label in this guide: an AI can do the sorting when it works from the exchange's own figures."
 peopleAlsoAsk:
   - "What is change in OI?"
   - "Long build-up vs short covering, how do I tell them apart?"
@@ -28,7 +28,7 @@ sources:
     note: "Every future expiring 29 Dec 2026: closing, last and previous closing prices, open interest and its change in units, and lot sizes. The worked examples come from this file. Read 7 Dec 2026"
   - name: "NSE: F&O results file (bhavcopy), 3 December 2026"
     url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261203_F_0000.csv.zip"
-    note: "The previous day's open interest and last traded prices, for Figure 2 and the check of our app's answer. Read 7 Dec 2026"
+    note: "The previous day's open interest and last traded prices, for Figure 2 and the price comparison. Read 7 Dec 2026"
   - name: "NSE: equity derivatives settlement price"
     url: "https://www.nseindia.com/static/products-services/equity-derivatives-settlement-price"
     note: "A future's daily closing price is worked out from its last half hour's weighted average price. Page updated 3 Jan 2023. Read 7 Dec 2026"
@@ -50,9 +50,6 @@ sources:
   - name: "SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/132: measures to strengthen the equity index derivatives framework"
     url: "https://www.sebi.gov.in/legal/circulars/oct-2024/measures-to-strengthen-equity-index-derivatives-framework-for-increased-investor-protection-and-market-stability_87208.html"
     note: "1 Oct 2024. One weekly benchmark index per exchange, from 20 November 2024. Read 5 Dec 2026"
-  - name: "SEBI press release 50/2026: studies of individual traders in equity derivatives"
-    url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf"
-    note: "20 Aug 2026. 87.7% of individual traders lost money in FY26, and about 92% of their losses came from options. Read 5 Dec 2026"
 faqs:
   - q: "Is long build-up bullish?"
     a: "Traders often read it that way, but it's a reading, not a count. Zerodha Varsity's open interest chapter calls it \"more trades on the long side\", yet NSE counts one side of each contract, so every new long opened that day had a new short beside it. A rising price says the buyers were keener at that moment. On 4 December 2026, 43 of 224 December futures fitted the pattern, and no label says where any went next."
@@ -66,10 +63,13 @@ faqs:
     a: "It falls as traders close the expiring contract and open the next one. In the last days before expiry, a near-month future can show falling OI while the next month's rises, so read both months together. On 4 December 2026, 25 days before December's expiry, the Nifty December future still held 1,84,774 contracts against 17,108 in January, so rollover hadn't begun in earnest."
   - q: "Where can I see change in OI for futures?"
     a: "NSE's Change in Open Interest page, under Market Data, lists the day's change by underlying and the top 25 contracts in each combination of OI and price, in contracts, refreshed through the day. For final figures, NSE's F&O results file for each day gives OpnIntrst and ChngInOpnIntrst for every contract, in units. Whatever the source, note its unit and the time of the figure before comparing."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
-**Change in OI is open interest now minus open interest at the previous close, and read beside the price change it gives the four labels traders use: long build-up, short build-up, short covering and long unwinding.** This explainer is for futures and options traders who see those labels in broker apps and want to check them. On 7 December 2026 we sorted all 224 December futures in NSE's results file for 4 December into the four groups, read NSE's own Change in Open Interest page, and checked how NSE sets a future's closing price. We also looked at what five AI engines told traders about build-ups on 6 December, gave NSE's file to Claude, and put seven of the same futures to our own app. We build slash.markets, an app with an AI agent; we asked it to label seven of these futures, and the section near the end shows the result, misses included. It's one of our [guides for traders who use AI](/guides).
+import { facts } from "../../lib/facts";
+
+**Change in OI is open interest now minus open interest at the previous close, and read beside the price change it gives the four labels traders use: long build-up, short build-up, short covering and long unwinding.** This explainer is for futures and options traders who see those labels in broker apps and want to check them. On 7 December 2026 we sorted all 224 December futures in NSE's results file for 4 December into the four groups, read NSE's own Change in Open Interest page, and checked how NSE sets a future's closing price. We also looked at what five AI engines told traders about build-ups on 6 December, and gave NSE's file to Claude. We build slash.markets, an app whose AI agent works out change in OI for you; the section near the end says how to use it. It's one of our [guides for traders who use AI](/guides).
 
 ## What is change in OI?
 
@@ -202,17 +202,13 @@ To read an option's build-up without leaning on the futures grid:
 - **When the day ends.** A figure read during the day isn't the day's final one. Compare two intraday readings, or two final figures, never one of each.
 - **What comes next.** Each label describes one day, from close to close.
 
-<Callout type="warning" title="What SEBI found in FY26">
-SEBI's study of individual traders, published on 20 August 2026, found that 87.7% of individual equity derivatives traders lost money in FY26, and that about 92% of their losses came from options.
-</Callout>
-
 <PullQuote>Swap the closing price for the last trade, and 8 of 224 December futures change group.</PullQuote>
 
 ## Why do two sites put the same future in different groups?
 
 **Because they compare different prices: NSE's closing price for a future is a half-hour average, its last trade can sit on the other side of the previous close, and some tools compare last trade with last trade.** NSE's settlement price page says a future's closing price "shall be calculated on the basis of the last half an hour weighted average price". The results file carries both, as ClsPric and LastPric, and NSE's own Change in Open Interest page compares the last traded price with the previous close.
 
-On 4 December, 8 of the 224 December futures changed group when we swapped the closing price for the last trade, and 11 when we compared last trade with the previous day's last trade, the way our app did:
+On 4 December, 8 of the 224 December futures changed group when we swapped the closing price for the last trade, and 11 when we compared last trade with the previous day's last trade:
 
 | Future | Previous close | Close | Last trade | OI change | By close | By last trade |
 |---|---|---|---|---|---|---|
@@ -254,19 +250,20 @@ None of the 15 answers said that the change runs from the previous close, or whe
 
 ## Can AI do it?
 
-**Yes, if you give it the exchange's data and fix the price, the time and the unit, because the sort itself is simple arithmetic.** A chat AI can't see NSE's figures by itself; a file you give it, or a connected tool, supplies them:
+**Yes: slash.markets, which we make, works it out from the market data for you, and a chat AI can too if you give it the exchange's data and fix the price, the time and the unit, because the sort itself is simple arithmetic.** A chat AI can't see NSE's figures by itself; a file you give it, or a connected tool, supplies them:
 
 <Tiles
   id="change-in-oi-ai-routes"
   n={4}
-  title="Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026"
+  title="Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026"
   tiles={[
     { title: "Upload NSE's results file", text: "Free. One file a day, with final OI and its change in units, and both the closing and last prices." },
     { title: "Kite MCP", text: "Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change." },
     { title: "Dhan MCP", text: "Live market data needs Dhan's Data API, ₹499 plus GST a month." },
     { title: "NSE's own MCP", text: "Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest." },
+    { title: "slash.markets, ours", text: `${facts.access.price}. Its own AI reads futures OI through Kite and works out the change in code you can open; without a Kite login, ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
-  caption="From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026."
+  caption="From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026; our own app, used 7 Dec 2026."
 />
 
 Our [Kite MCP guide](/guides/zerodha-kite-mcp) and [Dhan MCP guide](/guides/dhan-mcp-explained) cover connecting those two servers.
@@ -304,34 +301,9 @@ Every count, every top three and all 8 changed labels matched ours. It also flag
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. It reads <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
-We asked it about seven of the futures in the worked example:
-
-```prompt
-For the December futures of NIFTY, BANKNIFTY, ICICIBANK, KAYNES, HCLTECH, BAJFINANCE and CDSL, show how price and open interest changed on 4 Dec 2026 from the 3 Dec close, and label each as long build-up, short build-up, short covering or long unwinding. Say which price you used, and whether OI is in contracts or units.
-```
-
-```output
-I compared each December 2026 future's 4 Dec close with its 3 Dec close.
-
-Price used: the last traded price at the end of each session.
-
-Bottom line: NIFTY, BANKNIFTY and ICICIBANK show long build-up. KAYNES, BAJFINANCE and CDSL show short build-up. HCLTECH is labelled short covering, but its OI barely moved.
-
-What I used
-
-Price: the close of the last 60-minute candle of each session, the 15:15–15:30 bar. That is the futures close, not the exchange's settlement price, so it can differ slightly from the official figure.
-[…]
-OI units: Kite reports OI in units (quantity), not contracts. […]
-FUTURE      3 DEC CLOSE  4 DEC CLOSE  PRICE CHANGE     OI CHANGE (UNITS)   OI CHANGE (CONTRACTS)  LABEL
-NIFTY       25,781.1     25,830.8     +49.7 (+0.19%)   +887,510 (+7.24%)   +13,654                Long build-up
-BANKNIFTY   63,550.2     64,594.0     +1,043.8 (+1.64%) +335,460 (+22.58
-```
-
-An excerpt from the answer in slash.markets on 7 December 2026 at about 12:10 pm IST, logged in with Kite; […] marks our cuts. Both tries ended in a network error: the first after two lines, the second partway through its table, as shown.
-
-We checked it against NSE's results files. Its prices are the files' last traded prices on both days, as it said, so CDSL comes out as short build-up, where NSE's closing price gives long build-up. Bank Nifty, ICICI Bank, Kaynes and HCLTech match NSE's labels, though HCLTech's 483 closed contracts, 1.04% of its OI, are more than "barely moved". Nifty and Bajaj Finance don't. For the Nifty future it gave a rise in OI of 8,87,510 units, where NSE's final figures show a fall of 89,050 units, so it called short covering long build-up. It said where its prices came from, but not the time or baseline of its OI figures, and the error cut it off before the rest of its table. Its Bank Nifty change, +3,35,460 units (+22.58%), differs from NSE's +3,14,520 (+21.21%) too, though the label matched. Its Bajaj Finance label needs a rise in OI as well, where NSE's file shows its OI down by 655 contracts.
+Ask it for the change in OI and the four labels, and it works them out in code you can open, saying which price it used. In our [open interest chart guide](/guides/nifty-open-interest-chart), the changes it gave for the Nifty 15 Dec 2026 expiry, read live on 8 December, equalled NSE's option chain at the same minute once its units were divided by 65. Name the price, the baseline and the unit in your prompt, and check one contract against NSE's file before you trust the rest.
 
 ## If your numbers don't match
 

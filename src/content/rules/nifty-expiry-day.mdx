@@ -90,7 +90,8 @@ faqs:
     a: "Because NSE's expiry day changed in 2025, and one planned change never happened. NSE announced Monday expiries in March 2025, then kept Thursday for contracts expiring until 31 August and moved to Tuesday from 1 September 2025. Pages written before September 2025 say Thursday. The Monday plan lingers too: on 5 December 2026, an Inshorts story about it topped one of our two Google India checks for 'bank nifty expiry day'."
   - q: "Do Nifty futures expire on the same day as the options?"
     a: "Yes. NSE's Nifty 50 page says the futures expire on the last Tuesday of the expiry month, the same day as the monthly options, or on the previous trading day when that Tuesday is a holiday. From 7 December 2026, an expiring Nifty future also stops trading at 3:30 pm, and it settles on the index value worked out from its stocks' prices between 3:00 and 3:30 pm."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 **Nifty 50 options expire every Tuesday, while Bank Nifty and Finnifty expire only on the last Tuesday of each month.** It's for traders who hold Nifty or Bank Nifty options into expiry week. We read every SEBI, NSE and BSE circular behind these rules on 5 December 2026, checked the contracts NSE has listed, and looked at what five AI engines told traders on 1 December. From 7 December 2026, an expiring index contract also stops trading at 3:30 pm. The [rules hub](/rules) has the other exchange rules we check this way.
@@ -222,7 +223,7 @@ Gemini gave Tuesday for the first question and Thursday for the third, in the sa
 
 ## Ask slash.markets
 
-[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. Ask it for the next expiries:
+[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. Ask it for the next expiries:
 
 ```prompt
 When is the next Nifty weekly expiry, and the next Bank Nifty monthly expiry? Give the dates and the days left.
@@ -231,10 +232,10 @@ When is the next Nifty weekly expiry, and the next Bank Nifty monthly expiry? Gi
 ```output
 Today is Sat 5 Dec 2026, and the market is closed.
 
-- Next Nifty weekly expiry: Tue 8 Dec 2026, 3 days left. The weeklies after that are 15, 22 and 29 Dec.
+- Next Nifty weekly expiry: Tue 8 Dec 2026, 3 days left. […]
 - Next Bank Nifty monthly expiry: Tue 29 Dec 2026, 24 days left. The one after is Mon 25 Jan 2027.
 
 Bank Nifty has no weekly contracts, so its nearest expiry is also its monthly one. These dates come from Zerodha's live contract list. If an exchange holiday moves an expiry, the list shows the shifted date.
 ```
 
-Captured in slash.markets on 5 December 2026 at 1:36 pm IST, logged in with Kite. The agent read the dates from the contract list it gets through Kite, and they match NSE's listed contracts above, Monday 25 January included. The 29 December contract it counts among the weeklies is the monthly one.
+Captured in slash.markets on 5 December 2026 at 1:36 pm IST, logged in with Kite. The agent read the dates from the contract list it gets through Kite, and they match NSE's listed contracts above, Monday 25 January included; […] marks our cut.

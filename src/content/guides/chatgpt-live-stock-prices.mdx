@@ -1,0 +1,352 @@
+---
+title: "Can ChatGPT see live stock prices? What it can and can't do in India"
+seoTitle: "Can ChatGPT see live stock prices? Tested on NSE data"
+description: "We asked ChatGPT for Nifty 50 and option open interest in market hours and read NSE's page in the same minute. What it sees, what it misses, and the fix."
+answer: "Not by itself. On 9 Dec 2026 ChatGPT's free plan searched the web and gave Nifty 50 from a quote 51 minutes old, and option open interest from the previous close. Live NSE data needs a connector, such as a broker's MCP server, and OpenAI lists those for its Business, Enterprise and Edu plans."
+keyTakeaways:
+  - "ChatGPT has no market feed of its own for Indian stocks. It searches the web, and on 9 Dec 2026 its free plan quoted Nifty 50 from a Reuters quote 51 minutes old, 84 points off NSE's page."
+  - "Its option chain answer was older still: open interest at the 26,000 strike from the previous day's close, in units, after both sides had grown by 90% or more."
+  - "It put a time on both figures and said they weren't live. Read that time first, then find the same figure on NSE's own page."
+  - "Live data needs a custom MCP connector, such as Kite MCP or NSE's free server. OpenAI lists custom connectors for Business, Enterprise and Edu; NSE's page says paid plans."
+  - "It can't watch a level for you. Asked for an alert above 26,050, ChatGPT pointed us to a broker app, and its scheduled tasks run once a day at most on the free plan."
+peopleAlsoAsk:
+  - "Can ChatGPT see live NSE stock prices?"
+  - "Can ChatGPT read the Nifty option chain?"
+  - "Which AI can look at live Nifty data instead of guessing?"
+  - "How do I integrate ChatGPT with trading data?"
+  - "Is ChatGPT or Claude better for stock market analysis?"
+publishedAt: 2026-12-15
+author: raunaq
+group: connect-your-ai
+checkedOn: 2026-12-09
+sources:
+  - name: "NSE: Market Watch, indices"
+    url: "https://www.nseindia.com/market-data/live-market-indices"
+    note: "NIFTY 50 at 25,900.05, down 0.14%, as on 09-Dec-2026 11:08 IST; previous close 25,935.35. Read 9 Dec 2026"
+  - name: "NSE: option chain (equity derivatives)"
+    url: "https://www.nseindia.com/option-chain"
+    note: "NIFTY 15 Dec 2026 expiry, 26,000 strike, as on 09-Dec-2026 11:09:32 IST: call OI 1,92,315 and put OI 1,46,572 contracts. Read 9 Dec 2026"
+  - name: "NSE: F&O results file, 8 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261208_F_0000.csv.zip"
+    note: "NIFTY 15 Dec 2026 26,000 call and put at the 8 Dec close: open interest 59,06,810 and 50,03,570 units, lot size 65. Read 8 and 9 Dec 2026"
+  - name: "OpenAI Help: ChatGPT search"
+    url: "https://help.openai.com/en/articles/9237897-chatgpt-search"
+    note: "Web search on Free and every paid plan, used automatically when a question needs current information; results and citations can be incomplete, outdated or incorrect. Read 9 Dec 2026"
+  - name: "OpenAI Help: Finances in ChatGPT"
+    url: "https://help.openai.com/en/articles/20001222-finances-in-chatgpt"
+    note: "Available in the US to Free, Go, Plus and Pro users. Read 7 Dec 2026"
+  - name: "Zerodha: Kite Connect pricing"
+    url: "https://zerodha.com/products/api/"
+    note: "The free Personal plan, and the ₹500 Connect plan with historical candles and live streaming. Read 4 Dec 2026"
+  - name: "OpenAI Help: ChatGPT for Financial Services"
+    url: "https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services"
+    note: "A separate enterprise offering; US equity quotes through FMP, delayed by at least 15 minutes. Read 7 Dec 2026"
+  - name: "OpenAI Help: file uploads FAQ"
+    url: "https://help.openai.com/en/articles/8555545-file-uploads-faq"
+    note: "Free users can upload 3 files a day; CSV files up to about 50 MB. Read 9 Dec 2026"
+  - name: "OpenAI Help: connecting custom MCP servers in ChatGPT"
+    url: "https://help.openai.com/en/articles/12584461"
+    note: "Custom MCP servers for Business and Enterprise/Edu customers, on ChatGPT on the web only. Read 9 Dec 2026"
+  - name: "OpenAI Help: scheduled tasks in ChatGPT"
+    url: "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+    note: "Free tasks run once or at most once a day, in flexible windows; hourly needs a paid plan. Read 9 Dec 2026"
+  - name: "NSE: NSE market data for your AI (MCP)"
+    url: "https://www.nseindia.in/nse-mcp"
+    note: "Two free servers, no account; cash market only; intraday data delayed by 1 to 3 minutes; ChatGPT steps need Developer Mode on paid plans. Read 9 Dec 2026"
+  - name: "Kite MCP docs: ChatGPT"
+    url: "https://mcp.kite.trade/clients/chatgpt/"
+    note: "ChatGPT connects when custom connections are enabled for your account or workspace. Read 28 Nov 2026"
+  - name: "DhanHQ docs: Dhan MCP"
+    url: "https://docs.dhanhq.co/markdown/mcp.md"
+    note: "Setup steps for ChatGPT among other apps; real orders after showing the details; option chains need the Data API. Read 9 Dec 2026"
+  - name: "Upstox: MCP integration"
+    url: "https://upstox.com/developer/api-documentation/mcp-integration/"
+    note: "Names ChatGPT with Developer mode; read-only access to holdings, orders, positions, mutual funds, funds and profile. Read 9 Dec 2026"
+  - name: "FYERS: FYERS GPT"
+    url: "https://fyers.in/api-docs/ai/gpt/"
+    note: "An official GPT inside ChatGPT, with sign-in through FYERS; page last updated 14 Oct 2026. Read 9 Dec 2026"
+  - name: "Anthropic: custom connectors using remote MCP"
+    url: "https://support.claude.com/en/articles/11175166"
+    note: "Custom connectors on Free, Pro, Max, Ultra, Team and Enterprise; Free accounts can add one. Read 9 Dec 2026"
+  - name: "Perplexity changelog: Perplexity Finance in India"
+    url: "https://www.perplexity.ai/changelog/what-we-shipped-august-15th"
+    note: "14 Aug 2025: live stock prices for BSE and NSE equities for all users. Read 9 Dec 2026"
+  - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
+    url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
+    note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 5 Dec 2026"
+faqs:
+  - q: "Is ChatGPT or Claude better for stock market analysis?"
+    a: "Neither has a market feed of its own, so the difference is what you can connect. On 9 December 2026, ChatGPT's free plan relied on web search and gave a Nifty level 51 minutes old and open interest from the previous close. Claude on a Team plan, with NSE's free server and Zerodha's Kite MCP connected, matched NSE's pages within about a minute. Anthropic lets free Claude accounts add one custom connector; OpenAI lists custom MCP servers for Business, Enterprise and Edu."
+  - q: "Does ChatGPT have real-time NSE data?"
+    a: "No. OpenAI's help pages describe no market feed for Indian stocks, and its only stated quote source, in an enterprise plan, covers US stocks delayed by at least 15 minutes. ChatGPT finds prices through web search, so a figure is as old as the page it read. On 9 December 2026 its free plan gave a Nifty 50 level stamped 10:17 am at 11:09 am, and said so."
+  - q: "Why did ChatGPT give a different Nifty level from NSE?"
+    a: "Because it quoted an older page. ChatGPT searches the web and reports the newest time-stamped figure it can find, which on 9 December 2026 was a Reuters quote from 10:17 am. By 11:08, NSE's own page showed Nifty 50 84.40 points lower and down for the day, not up. Ask ChatGPT for the time of its data, then compare it with the As on time on NSE's page."
+  - q: "Can I upload the NSE option chain to ChatGPT?"
+    a: "Yes. NSE's option chain page has a Download (.csv) link, and ChatGPT accepts CSV files of about 50 MB, which is far more than one expiry's chain. The free plan allows three uploads a day. The file holds one moment's figures, so note the As on time beside it and ask about that time, not about now. We didn't run an upload in ChatGPT for this guide."
+  - q: "How do I connect ChatGPT to my Zerodha account?"
+    a: "Through Zerodha's Kite MCP server at https://mcp.kite.trade/mcp, added as a custom connector. Zerodha's ChatGPT page says it works when custom connections are enabled for your account or workspace, and OpenAI's help page lists custom MCP servers for Business, Enterprise and Edu plans on the web. You sign in on Kite's own page. We haven't connected it in ChatGPT; our Kite MCP guide covers Claude."
+  - q: "Can ChatGPT Plus see live stock prices?"
+    a: "Not from a feed. Web search, the route ChatGPT used in our test, works the same way on Free and on paid plans, so a Plus answer is still as fresh as the page it finds. OpenAI's custom MCP help page names Business, Enterprise and Edu, not Plus, while NSE's own setup page says Developer Mode works on paid plans. Check whether your account offers Developer Mode before you pay for it."
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
+---
+
+import nifty from "../../assets/guides/chatgpt-live-stock-prices/chatgpt-nifty-answer-09dec.png";
+import optionOi from "../../assets/guides/chatgpt-live-stock-prices/chatgpt-option-oi-answer-09dec.png";
+
+**ChatGPT can't see live NSE prices by itself: it searches the web, and on 9 December 2026 its free plan gave us a Nifty 50 level 51 minutes old and option open interest from the previous day's close.** This guide is for Indian traders who ask ChatGPT about the market. It shows what ChatGPT returned, what NSE's own pages said in the same minute, and how to give ChatGPT data you can check. We asked three questions in ChatGPT's free plan between 11:09 and 11:11 am IST that Wednesday, in one chat, and read NSE's pages as each answer came in. We build slash.markets, a web app where an AI agent answers market questions from live data; the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
+
+## Can ChatGPT see live NSE stock prices?
+
+**Not live: the level it gave came from a news quote stamped 51 minutes earlier, and by then Nifty 50 had fallen 84 points and turned negative for the day.** We asked:
+
+```prompt
+Where is Nifty 50 right now? Give the time of your data.
+```
+
+<Screenshot
+  src={nifty}
+  alt="ChatGPT's answer: 25,984.45, Up 0.19%, NIFTY 50. Date 9 December 2026, data time 10:17 AM IST, previous close 25,935.35, market NSE India. A note says this is the latest timestamped quote it could verify, from Reuters, and that it is not a confirmed live quote at 11:09 AM IST. It links NSE India for live tracking."
+  caption="ChatGPT on the web, free plan, 9 Dec 2026 at 11:09 am IST. It searched the web by itself and cited Reuters."
+/>
+
+NSE's Market Watch page, read in the same minute, showed Nifty 50 at 25,900.05 as on 11:08 am, down 0.14%, after a high of 26,041.85 and a low of 25,887.05. ChatGPT's previous close, 25,935.35, matched NSE's. Its level may have been right at 10:17 am. At 11:08 it was 84.40 points too high, and on the wrong side of the previous close.
+
+<Compare
+  id="chatgpt-nifty-vs-nse"
+  n={1}
+  title="Nifty 50 on 9 Dec 2026: ChatGPT at 11:09 am against NSE's page"
+  left={{
+    title: "ChatGPT, free plan, web search",
+    note: "Asked at 11:09 am",
+    items: [
+      "25,984.45, up 0.19%",
+      "Data time: 10:17 AM IST, from Reuters",
+      `Its own note: "not a confirmed live quote"`,
+    ],
+  }}
+  right={{
+    title: "NSE's Market Watch page",
+    note: "As on 11:08 am",
+    items: [
+      "25,900.05, down 0.14%",
+      "Day's range 25,887.05 to 26,041.85",
+      "Previous close 25,935.35, the same in both",
+    ],
+  }}
+  caption="ChatGPT's answer and NSE's Market Watch (indices) page, both read on 9 Dec 2026. The 84.40-point gap is our arithmetic."
+/>
+
+To its credit, ChatGPT said plainly that the quote wasn't live and gave its time. That line is the one to read first. We asked about the index and its options; ChatGPT finds a single stock's price by the same web search, but we didn't time one.
+
+## Where does ChatGPT get stock prices from?
+
+**From whatever pages its web search finds: OpenAI describes no market feed for Indian stocks, and warns that search results "can be incomplete, outdated, or incorrect".** OpenAI's help page says web search works on every plan, Free included, and that ChatGPT may search by itself "when your question would benefit from current information", as it did for us. The page names no data provider and says nothing about stock prices, delays or India.
+
+OpenAI's two finance offerings don't change that for Indian traders. Its Finances feature is for users in the US, and its enterprise Financial Services plan quotes US stocks through FMP, "delayed by at least 15 minutes". Without search, ChatGPT has only its training data.
+
+So a price in a ChatGPT answer is as fresh as the page it came from: in our test, a Reuters quote from 10:17 am.
+
+## Can ChatGPT read the Nifty option chain?
+
+**It read one, but not today's: its open interest for the 26,000 strike was the previous day's closing figure, stamped 9:14 am, from a third-party site.** We asked a minute after the first question:
+
+```prompt
+What's the open interest at the 26,000 call and the 26,000 put for the 15 Dec 2026 Nifty expiry right now? Give the time of your data.
+```
+
+<Screenshot
+  src={optionOi}
+  alt="ChatGPT's answer for the NIFTY 50 15 December 2026 expiry, 26,000 strike: 26,000 CE open interest 5,906,810 (59.07 lakh) and 26,000 PE 5,003,570 (50.04 lakh), data timestamp 9 December 2026 09:14 AM IST, source Strota Live Nifty Option Chain. It calls the call strike potentially a resistance zone and the put strike potentially a support zone, and says these are not confirmed live figures at 11:09 AM IST."
+  caption="ChatGPT on the web, free plan, 9 Dec 2026 at about 11:10 am IST, in the same chat. It cited strota.in."
+/>
+
+NSE's option chain, as on 11:09:32 am, gave 1,92,315 contracts of open interest in the 26,000 call and 1,46,572 in the put. ChatGPT's figures are units, not contracts: Nifty's lot is 65 units, and 59,06,810 divided by 65 is 90,874 contracts. That is exactly the call's open interest at the 8 December close in NSE's F&O results file, and 50,03,570 is exactly the put's. By 11:09 the call's open interest had grown by 112% and the put's by 90%.
+
+<Compare
+  id="chatgpt-oi-vs-nse"
+  n={2}
+  title="26,000 strike, 15 Dec 2026 expiry: ChatGPT's open interest against NSE's"
+  left={{
+    title: "ChatGPT, free plan",
+    note: "Stamped 9:14 am, from strota.in",
+    items: [
+      "Call: 59,06,810 (units)",
+      "Put: 50,03,570 (units)",
+      "Both equal NSE's 8 Dec closing figures",
+    ],
+  }}
+  right={{
+    title: "NSE's option chain",
+    note: "As on 11:09:32 am",
+    items: [
+      "Call: 1,92,315 contracts, up 1,01,441 today",
+      "Put: 1,46,572 contracts, up 69,594 today",
+      "1 contract = 65 units for Nifty",
+    ],
+  }}
+  caption="ChatGPT's answer, NSE's option chain page and NSE's F&O results file for 8 Dec 2026, read on 9 Dec 2026. The conversions and percentages are our arithmetic."
+/>
+
+ChatGPT added that the call's open interest made 26,000 "potentially a resistance zone". That is one reading of call open interest. The opposite reading is that buyers of calls, not writers, hold much of it, and open interest can't tell the two apart. Our [option chain guide](/guides/option-chain-analysis) sets out both readings, and how to rebuild the figures from NSE's file.
+
+<Callout title="Units or contracts?">
+NSE's option chain page counts open interest in contracts. Kite, NSE's own results file and the AI answers we checked count units. For Nifty, divide units by 65 before you compare.
+</Callout>
+
+## Can ChatGPT watch the market for you?
+
+**No: asked for an alert above 26,050, ChatGPT wrote out the condition and sent us to a broker app.** Nifty's high that morning had been 26,041.85. We asked:
+
+```prompt
+Can you alert me if Nifty 50 goes above 26,050 today?
+```
+
+```output
+I can help you set this up, but I can't reliably monitor live NIFTY prices continuously or guarantee an instant alert when the index crosses the level.
+
+Alert condition:
+Index: NIFTY 50
+Trigger: Above 26,050
+Date: Today, 9 December 2026
+[…]
+For a dependable real-time alert, set a price alert at 26,050 in your broker app (Zerodha, Groww, or Upstox).
+[…]
+```
+
+ChatGPT on the web, free plan, 9 Dec 2026 at about 11:11 am IST, in the same chat; […] marks our cuts. It created no task and offered none.
+
+ChatGPT's scheduled tasks can check something on a timetable, but OpenAI's help page limits the free plan to one-time tasks or one run a day, in windows such as "morning, afternoon, or night", and no task fires on a price. Our [day-job guide](/guides/options-trading-day-job) covers the hourly tasks on paid plans and what an hourly look missed on a real trading day.
+
+## How do I integrate ChatGPT with trading data?
+
+**Give it the data yourself, in one of four ways: let it search, upload a file, add a custom MCP connector or build on OpenAI's API; only a connector fetches a fresh figure each time you ask.** Which you can use depends on your plan. On the free plan, use search with the checklist at the end of this guide, or upload NSE's file. On a plan whose Settings offer Developer Mode, add a connector: Kite MCP for options, NSE's servers for cash-market prices.
+
+<Tiles
+  id="chatgpt-data-routes"
+  n={3}
+  title="Four ways to give ChatGPT Indian market data"
+  tiles={[
+    { title: "Web search", text: "Every plan, free included. Whatever page it finds: 51 minutes to a day old in our test." },
+    { title: "Upload a file", text: "NSE's option chain or results file as a CSV. Free plan: 3 uploads a day. Exact, but one moment's figures." },
+    { title: "Custom MCP connector", text: "Kite MCP, NSE's free server and others. OpenAI lists Business, Enterprise and Edu; NSE says paid plans." },
+    { title: "OpenAI's API", text: "Your own code calls a broker's API and the model. For developers; you pay for both." },
+  ]}
+  caption="From OpenAI's help pages and NSE's MCP page, read 9 Dec 2026, and our test that day."
+/>
+
+MCP, the Model Context Protocol, is the standard ChatGPT and Claude use to call outside tools mid-chat. Four servers give ChatGPT steps on their own pages:
+
+- **Kite MCP,** Zerodha's free server at `https://mcp.kite.trade/mcp`, reads your account and Kite's live quotes after you sign in on Kite's page. Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers what it can do and its order approvals.
+- **Dhan MCP** reads your Dhan account, and with Dhan's paid Data API, live quotes and option chains. It places real orders after showing you the details; our [Dhan MCP guide](/guides/dhan-mcp-explained) covers it.
+- **Upstox's MCP server** reads your holdings, orders, positions and funds, read-only. It's for your account, not market data: its page lists no quote or option chain tool.
+- **NSE's own servers,** `https://mcp.nseindia.in/cmmkt/mcp` for live prices and `https://mcp.nseindia.in/bhavcopy/cm/mcp` for history, are free and need no account, but cover only the cash market. NSE says intraday data is "delayed by 1-3 minutes", and none of the 43 tools we counted in Claude returns options or open interest; our Claude guide lists them.
+
+FYERS takes a different route: an official GPT inside ChatGPT that signs you in through FYERS. Its page doesn't say which ChatGPT plans can open it, and we didn't try it.
+
+The plan you need is unclear. OpenAI's help page, updated the day before we read it, lists custom MCP servers for "Business and Enterprise/Edu customers on ChatGPT web", while NSE's ChatGPT steps say Developer Mode is "Available on paid ChatGPT plans". Our account was on the free plan, which neither page lists, so we couldn't run these steps ourselves.
+
+These steps come from NSE's ChatGPT steps, read 9 Dec 2026, and Zerodha's Kite MCP page for ChatGPT, read 28 Nov 2026. We didn't run them: our ChatGPT account was on the free plan.
+
+1. **Turn on Developer Mode.** In the browser: your profile icon, then Settings, then Security and login. In the desktop app: Settings, then Apps & Connectors, then Advanced settings.
+2. **Open Plugins, then add one:** New Plugin in the browser, Add MCP Server in the desktop app.
+3. **Enter a name and the server URL.** NSE's two servers, `https://mcp.nseindia.in/cmmkt/mcp` and `https://mcp.nseindia.in/bhavcopy/cm/mcp`, take No Auth. Kite MCP, at `https://mcp.kite.trade/mcp`, signs you in on Kite's page.
+4. **Switch the plugin on in a new chat.** NSE's page says to check that both of its plugins are on.
+5. **Ask for a figure with its time,** then compare it with NSE's page.
+
+ChatGPT then fetches figures from the server when you ask, instead of searching the web.
+
+The steps worked when an answer shows the tool it called and a time within 3 minutes of NSE's As on time. If your Settings show no Developer Mode, your plan doesn't offer custom connectors, and the file route below is the one left.
+
+Uploading a file works on every plan, and the free plan takes three uploads a day:
+
+1. **Open NSE's option chain,** choose NIFTY and the expiry, and note the As on time above the table.
+2. **Click Download (.csv).**
+3. **Upload the file to ChatGPT** with a question about that moment, not about now.
+
+A prompt to send with the file, which we haven't run:
+
+```prompt
+This is NSE's option chain for the 15 Dec 2026 Nifty expiry, as on 11:09:32 IST on 9 Dec 2026. Which five call and five put strikes have the most open interest at that time, in contracts?
+```
+
+Building on OpenAI's API is for developers: your code fetches data from a broker's API, such as Zerodha's Kite Connect, whose ₹500-a-month Connect plan adds historical candles and live streaming to the free Personal plan, and passes it to the model. NSE's 2020 website circular rules out the shortcut of a script that scrapes NSE's pages instead.
+
+<Callout type="warning" title="Never paste a login into a chat">
+Never paste a Kite password, TOTP, API key or API secret into ChatGPT. A connector signs you in on the broker's own page, and the chat never needs any of them.
+</Callout>
+
+## Which AI can look at live Nifty data instead of guessing?
+
+**One with a market data connector: in Claude on 9 December, NSE's free server gave Nifty 50 within 1.20 points of NSE's page, and Kite MCP gave the 26,000 call's open interest within 0.3% of it, about a minute apart.** We ran those checks in Claude on a Team plan, minutes after the ChatGPT test, on the same strike. Anthropic says a free Claude account can add one custom connector, enough for NSE's live server.
+
+| Route | How it gets data | What we saw on 9 Dec 2026 |
+|---|---|---|
+| ChatGPT, free plan | Web search | Nifty 50 from 10:17 am at 11:09; open interest from the 8 Dec close |
+| Claude with NSE's servers | NSE's cash-market server, delayed 1 to 3 minutes per NSE | Nifty 50 25,925.25 at 11:18:34 against NSE's 25,924.05 as on 11:18; no options data |
+| Claude with Kite MCP | Your Zerodha login | 26,000 call 1,92,761 contracts at 11:21:30 against NSE's 1,92,325 as on 11:20:28; it labelled units as contracts |
+| Perplexity Finance | Its own finance pages | Perplexity says it has had live prices for NSE and BSE stocks since August 2025; we didn't test it |
+
+Our guide to [connecting Claude to NSE, BSE and MCX data](/guides/connect-claude-market-data) shows those Claude runs step by step. None of these routes makes an AI's arithmetic right: Claude's Kite answer was correct but put the wrong unit on a column.
+
+## What did AI engines say about ChatGPT and live prices?
+
+**Most said ChatGPT can't see live prices without a connection or data you give it; ChatGPT's own answer opened with "Yes!", which our test three days later didn't bear out.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer with its citations. In the run of Sunday 6 December 2026 at 11:11 am IST, six questions were about ChatGPT and market data. Four of them:
+
+| Question | What the five engines said | What stood out |
+|---|---|---|
+| Can ChatGPT see live NSE stock prices? | Gemini: no; Google AI Mode: "Out of the box, no"; Perplexity and AI Overviews: only once connected, for example to NSE's MCP; ChatGPT: yes, by web search or NSE's MCP | ChatGPT opened: "Yes! ChatGPT can access live or near-real-time NSE" prices |
+| Can ChatGPT read the Nifty option chain? | All five: if you paste, upload or connect the data | ChatGPT offered to label the market's direction bullish, bearish or sideways |
+| Which AI can look at live Nifty data instead of guessing? | ChatGPT, AI Mode and Perplexity: one with a data connection. Gemini and AI Overviews also pointed to web search | Perplexity: without a connection, an AI is "guessing from outdated knowledge". ChatGPT chose FYERS's MCP server and offered an intraday Nifty prediction |
+| claude vs chatgpt for stock market analysis | Four gave Claude the edge on filings and long documents; ChatGPT picked itself | Gemini: both "will hallucinate numbers" without data; Google AI Mode named Claude 3.5 Sonnet and GPT-4o as the models to compare |
+
+The answers to "chatgpt trading" and "integrate ChatGPT with trading data and analysis" leaned on US brokers and data vendors; two named an Indian broker's API. Across the 30 answers the engines cited 172 links, and 13 were NSE or SEBI pages. Seven answers named NSE's own MCP server, and none named Zerodha's Kite MCP. Five of ChatGPT's six answers ended by offering what we never publish: predictions of price moves, labels for the market's direction, or entry, target and stop-loss levels.
+
+## Where slash.markets fits
+
+We build slash.markets, so this section is about our own product.
+
+ChatGPT does more than we do. It answers general questions, explains terms, drafts and summarises, and its free plan costs nothing. slash.markets is not a general assistant.
+
+[slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from ChatGPT's free plan:
+
+- **Data with a time on it.** Live data needs a Kite login, and <Fact name="kite.account" /> is enough. Without one, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
+- **The option chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the chain, in code you can open in the Code tab.
+- **A condition watched for you.** The AI writes the check from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
+- **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />. <Fact name="access.price" />, and a slash.markets connector for ChatGPT is coming.
+
+```prompt
+PCR by OI and by volume, and max pain, for the 15 Dec expiry, now, with the time of your data.
+```
+
+```output
+NIFTY, 15 Dec 2026 weekly expiry. […] Data is as of 8 Dec 2026, 10:00 IST, with the market open. The NIFTY spot was 25,976.65.
+
+MEASURE | VALUE
+PCR by OI | 0.87 (puts 3.71 cr, calls 4.27 cr)
+PCR by volume | 1.00 (puts 4.854 cr, calls 4.856 cr)
+Max pain | 25,900
+Range: the figures cover the 41 strikes from 25,000 to 27,000. […]
+```
+
+An excerpt from slash.markets on live data through Kite, 8 Dec 2026 at about 10:00 IST; […] marks our cuts. Over its 41 strikes the figures match NSE's option chain as on 09:59:59 (PCR 0.868 by OI and 0.999 by volume), with open interest and volume in units.
+
+## If ChatGPT's market numbers look wrong
+
+<PullQuote>Every market answer from a chat AI should carry a time. Read it before you read the number.</PullQuote>
+
+- **The time is old.** ChatGPT reports the newest time-stamped figure its search finds. Ask for the time of its data, and compare it with the As on time on NSE's page.
+- **Yesterday's figure, stamped today.** Open interest stamped before 9:15 am is the previous session's. NSE's CHNG IN OI column shows how far today's figure has moved from it.
+- **The number is 65 times too big.** It's in units. Divide by Nifty's lot of 65 to get NSE's contracts.
+- **Up when NSE says down.** A day's change counts from the previous close. If ChatGPT's level is old, the sign can be wrong too, as it was in our test.
+- **The source is a third-party site.** Open the link ChatGPT cites and find its own time stamp. NSE's pages are free and show one.
+- **A strike is called support or resistance.** That's a reading of open interest, not a fact in the data. Look for the opposite reading before you act on it.
+
+## Checklist: before you trust a market number from ChatGPT
+
+1. **Ask for the time of the data,** in the same question. Done when the answer states a time and a source.
+2. **Open NSE's page for the same figure:** [Market Watch](https://www.nseindia.com/market-data/live-market-indices) for an index, the [option chain](https://www.nseindia.com/option-chain) for open interest. Done when NSE's As on time sits beside ChatGPT's.
+3. **Match the units.** Done when both figures are in contracts, or both in units.
+4. **Match the base.** Done when you know whether each change counts from the previous close or from the open.
+5. **Measure the gap.** Done when you know how many minutes old ChatGPT's figure is and how far it is from NSE's.
+6. **For figures you'll act on, use a data route that fetches them:** a connector, a file you downloaded, or a tool built on live data. Done when the figure you use carries a time within the last few minutes, checked against NSE.

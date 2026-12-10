@@ -22,6 +22,8 @@ const CARRIED_OVER = { by: "carried over unchanged from the old site", on: "2026
 const RENAMED = CARRIED_OVER;
 // Sahil's sign-off on /disclaimer and /guides, relayed by Prefer on 28 Nov 2026.
 const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
+// The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by Prefer on 10 Dec.
+const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
 
 export const PAGES: PageEntry[] = [
   { path: "/", title: "slash.markets · Search the market like the web", description: "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like the web", nav: "none", status: "live", signoff: RENAMED },
@@ -57,12 +59,13 @@ export const PAGES: PageEntry[] = [
   {
     path: "/rules",
     title: "F&O and MCX rules: expiry, lot sizes, hours · slash.markets",
-    description: "Expiry days, lot sizes, trading hours, the F&O ban list and tax rules for NSE, BSE and MCX traders, each checked against the official source and dated.",
+    description: "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders, each checked against the official source and dated.",
     h1: "Indian market rules, checked and dated",
     label: "Rules",
-    intro: "Expiry days, lot sizes, trading hours, margins and taxes for NSE, BSE and MCX traders. Each page is checked against the official source, links to it, and shows the date we checked. Rules change often, so look at that date before you rely on a page.",
+    intro: "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders. Each page is checked against the official source, links to it, and shows the date we checked. Rules change often, so look at that date before you rely on a page.",
     nav: "footer",
-    status: "draft",
+    status: "live",
+    signoff: SAHIL_10_DEC,
   },
   {
     path: "/compare",

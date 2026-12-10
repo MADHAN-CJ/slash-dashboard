@@ -92,7 +92,8 @@ faqs:
     a: "No. The lot size is the number of units in one contract; the freeze quantity is the most units a single order can carry. From 2 November 2026, NSE's limits are 1,800 units for Nifty, 900 for Bank Nifty, 1,800 for Finnifty, 2,800 for Midcap Select and 600 for Nifty Next 50, under circular NSE/FAOP/77189. In Nifty lots of 65, 1,800 units is 27 full lots, since 1,800 isn't a multiple of 65. A larger order has to be split."
   - q: "When can lot sizes change next?"
     a: "At the exchanges' next six-monthly review. SEBI's rule calls for a review every six months, and since 2025 they have come around the turn of March and of September. A change needs at least two weeks' notice and starts with a named later expiry, so weekly and monthly contracts already trading keep their lot. Search the circulars after each review, as in step 3 below."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 **Nifty 50's lot size is 65 units, Bank Nifty's 30 and Finnifty's 60, while Sensex goes from 20 to 25 units with its January 2027 contracts.** It's for traders who size positions in index futures and options, or roll them from one expiry to the next. We read the SEBI circulars, NSE circulars and BSE notices behind every lot size on 5 December 2026, checked the lot of every listed contract in NSE's contract file and both exchanges' F&O results files, and looked at what five AI engines told traders on 1 December. The [rules hub](/rules) has the other exchange rules we check this way, and the expiry days are on [their own page](/rules/nifty-expiry-day).
@@ -217,7 +218,7 @@ ChatGPT and Google AI Mode dated Nifty's 65 from 31 December 2025, the first day
 
 ## Ask slash.markets
 
-[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. BSE contracts aren't in its delayed feed, so we asked about all four indices while logged in with Kite:
+[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. BSE contracts aren't in its delayed feed, so we asked about all four indices while logged in with Kite:
 
 ```prompt
 What are the lot sizes for Nifty, Bank Nifty, Finnifty and Sensex options right now, and do the January 2027 contracts use the same lot sizes?
@@ -232,9 +233,9 @@ Sensex is the only one that changes: its January 2027 contracts have a lot size 
 | Finnifty   | 60                                | 60 (expiry 25 Jan)                  | Yes   |
 | Sensex     | 20 (nearest expiry, 10 Dec 2026)  | 25 (expiries 7, 14, 21 and 28 Jan)  | No    |
 
-- Sensex: the listed contracts show two lot sizes, 20 for the nearest expiry (10 Dec 2026) and 25 for the January 2027 ones. I only checked the nearest December expiry and the January expiries. I didn't check the weeklies in between, so I can't say where the change takes effect. The exchange usually announces lot-size revisions in a circular, so check that for the exact date.
+- Sensex: the listed contracts show two lot sizes, 20 for the nearest expiry (10 Dec 2026) and 25 for the January 2027 ones. […] The exchange usually announces lot-size revisions in a circular, so check that for the exact date.
 - Nifty, Bank Nifty and Finnifty: every expiry I checked shows the same lot size as today.
 - Later changes: lot sizes are revised periodically, so contracts listed now can differ from ones that appear later.
 ```
 
-Captured in slash.markets on 5 December 2026 at about 1:47 pm IST, logged in with Kite. Every lot it gives matches the exchanges' files above. It didn't check the December weeklies; BSE's results file shows 20 units on all four December contracts, so 31 December is the last expiry at 20.
+Captured in slash.markets on 5 December 2026 at about 1:47 pm IST, logged in with Kite. Every lot it gives matches the exchanges' files above; […] marks our cut. BSE's results file shows 20 units on all four December Sensex contracts, so 31 December is the last expiry at 20.

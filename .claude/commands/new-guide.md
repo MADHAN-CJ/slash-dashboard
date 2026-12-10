@@ -9,6 +9,8 @@ Read `CLAUDE.md`, `.claude/rules/content-model.md` (above all "The guide templat
 
 **Explainers.** An explainer teaches a market concept on real exchange data, then shows how to get an AI to do the work. For one, also read "The explainer template" in `content-model.md` and the reference explainer, `src/content/guides/option-chain-analysis.mdx`, in full. Follow its section order in step 3 instead of the connect-your-AI order, and its "Readings, not rules" line in `compliance.md`. Start an evidence folder outside the repo before you write: the exchange files, page reads, scripts, AI answers and app captures go there.
 
+**Prompt-led guides.** A prompt-led guide teaches one job a trader does with AI on live data, as 3 to 5 numbered prompts, each checked against an exchange record. For one, also read "The prompt-led guide template" in `content-model.md` and the reference, `src/content/guides/nifty-open-interest-chart.mdx`, in full, including its `PromptCard`s. Follow its section order in step 3. Run at least one prompt live in market hours, with the exchange's page read at the same minute, and tell the person you work for before any app capture. Time every run: the cards say how long each took.
+
 ## 1. The file
 
 - `src/content/guides/<slug>.md`. The slug is the file name: 3 to 6 lowercase words joined by hyphens, with no year. It becomes `/guides/<slug>`.
@@ -48,10 +50,10 @@ draft: true         # stays true until Sahil signs off
 ## 3. The body
 
 - Follow "The guide template" in `content-model.md`, in this order:
-  1. a bold answer as the intro's first sentence;
+  1. a bold answer as the intro's first sentence, and an `answer` that names slash.markets, as ours, when the app does the page's job;
   2. question-shaped sections, each opening with a bold one-sentence answer;
   3. first-hand, dated evidence, and a plain note of what you didn't test;
-  4. "where slash.markets fits", disclosed first and fair;
+  4. "where slash.markets fits", disclosed first, leading with what it does, then fair about where others do better;
   5. troubleshooting;
   6. a checklist with "Done when" on every step.
 - For an explainer, follow "The explainer template" instead, in this order:
@@ -61,10 +63,23 @@ draft: true         # stays true until Sahil signs off
   4. "What can't … tell you?";
   5. one technical question the worked example raises, with its working shown;
   6. what AI engines said;
-  7. can AI do it, with a practice run on a file readers can still download;
-  8. "Ask slash.markets";
+  7. can AI do it, with slash.markets among the routes and a practice run on a file readers can still download;
+  8. "Ask slash.markets", showing only output that matches the official file;
   9. "If your numbers don't match";
   10. a checklist with "Done when" on every step.
+- For a prompt-led guide, follow "The prompt-led guide template" instead, in this order:
+  1. the same top, ending with an outcome line;
+  2. "Where can I see …?", a dated table of places with cost and unit;
+  3. "How do I read …?" on the named day's official table;
+  4. the "today" question on the named day, at two times, with a `Compare`;
+  5. "N prompts that …": a `StepPath`, then 3 to 5 `<PromptCard>`s;
+  6. "What can't … tell you?", with the readings and the `PullQuote`, and no trader-loss statistics;
+  7. what AI engines said;
+  8. "Is there an AI tool for …?": an answer naming slash.markets, routes `Tiles` with slash.markets among them, a practice run on a downloadable file, one captured chat-AI run;
+  9. "Ask slash.markets", showing only output that matches the official file;
+  10. "Where this failed for us";
+  11. "If your numbers don't match";
+  12. "Your … routine", a timed checklist with "Done when", linking each step to its prompt.
 - No `#` heading: the template renders the H1. Start at `##`; the `##` headings become the contents box.
 - Show real prompts and outputs in fenced blocks, with a caption line under the output:
 
@@ -81,12 +96,13 @@ draft: true         # stays true until Sahil signs off
   ````
 
 - Setup blocks (JSON, commands) go in fenced code blocks. They scroll sideways on phones.
-- Figures and callouts (`.mdx`, no import needed): aim for 3 or more figures and 1 or 2 callouts. Give each figure an `id` first (kebab-case, prefixed by the guide: `kite-setup-steps`), number figures in reading order with `n`, and give each a caption with its source and date.
-  - `<StepPath id="" n={1} title="" steps={[{ label: "", note: "" }]} outcome="" caption="" />` for a setup flow;
+- Figures and callouts (`.mdx`, no import needed): aim for 3 or more figures and 1 or 2 callouts; a setup guide may have 2, because its steps are text. Give each figure an `id` first (kebab-case, prefixed by the guide: `kite-order-answers`), number figures in reading order with `n`, and give each a caption with its source and date.
+  - `<StepPath id="" n={1} title="" steps={[{ label: "", note: "" }]} outcome="" caption="" />` for a method, a routine or a timeline. Setup steps are a numbered list in the text, never a figure;
   - `<Compare id="" n={2} title="" left={{ title: "", note: "", items: [""] }} right={{ ... }} caption="" />` for two sources, plans or paths;
   - `<Tiles id="" n={3} title="" tiles={[{ title: "", text: "" }]} caption="" />` for a small set, such as who sees what;
   - `<Callout type="warning" title="">…</Callout>` (or `type="note"`) for the line a reader must not miss;
   - `<PullQuote>…</PullQuote>`, once, for a line worth quoting on its own, away from the sentence it restates;
+  - `` <PromptCard n={1} title={`…`} prompt={`…`} check={`…`} done={`…`} wrong={`…`} takes={`…`} /> `` for each prompt in a prompt-led guide. Its fields are plain text, so put links in the paragraph around it; link a step to a card with `#prompt-1`;
   - `<Screenshot src={file} alt="" caption="" />` for a capture, with `import file from "../../assets/guides/<slug>/<name>.png";` at the top. Caption it with the app, plan, date and time, and cover anything personal with a solid box.
   - Put quotes with double quotes inside backtick strings: `` items: [`Support article: "All operations are read-only."`] ``.
   - Figure text is plain text, and browsers may break a line after a hyphen. Write a command flag in a figure with non-breaking hyphens (`‑‑transport`); code blocks keep normal ones.
@@ -100,6 +116,7 @@ draft: true         # stays true until Sahil signs off
 - Banned phrases fail the build (list in `compliance.md`): watch for "target price" (write "the second trigger"), "buy call" (write "buy a call option") and "guaranteed". The single words "tips", "signals" and "recommendation(s)" raise a warning: write "analysis" instead.
 - No forecasts and no returns. Examples use sample or past data, dated. Never show a real user's name, account, trades or P&L.
 - Say slash.markets places no orders and has read-only access wherever a reader could wonder. Alerts "can be delayed".
+- Never show or quote slash.markets' own errors: error messages, retries, the agent's notes to itself, wrong labels or figures (`compliance.md`, "slash.markets' own errors").
 - Mark integrations that aren't live as "coming", or leave them out (`src/data/facts.json`). The build flags a sentence that names slash.markets with a coming integration.
 - Name only competitors the slash.markets team approved (Kite MCP and Dhan MCP so far). Say where they do better, and give each fact a source and the date you checked it.
 - No em dashes.

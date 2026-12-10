@@ -51,7 +51,8 @@ faqs:
     a: "Only some. Cotton, cotton seed wash oil and kapas trade into the evening, to 9:00 pm, and MCX's holidays page lists 5:00 pm to 9:00 pm for internationally linked agri commodities. Every other agri commodity stops at 5:00 pm, when the morning session ends. Crude oil, natural gas, bullion and base metals trade on to 11:55 pm until 12 March 2027."
   - q: "Do NSE and BSE commodity segments keep MCX's hours?"
     a: "Yes, in the two things we checked, the hours and the 2026 holidays. NSE's commodity segment set the same 9:00 am to 11:55 pm window for internationally referenceable non-agri contracts, from 2 November 2026 to 12 March 2027, in circular NSE/COM/76446. BSE's commodity holiday list uses the same two sessions, and for 2026 it matched MCX's list day for day, except that it also includes Thursday 15 January."
-draft: true
+draft: false
+signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
 **Crude oil, gold and other non-agri commodities trade on MCX from 9:00 am to 11:55 pm IST until 12 March 2027; agri commodities stop at 5:00 pm or 9:00 pm.** It's for traders who follow MCX into the evening, around a day job or US data releases. We read MCX's own hours circular and holidays page on 5 December 2026, checked them against NSE's and BSE's commodity segments, and looked at what five AI engines told traders on 1 December. The [rules hub](/rules) has the other exchange rules we check this way.
@@ -172,7 +173,7 @@ The two MCX links were ChatGPT's to an MCX FAQ page and Google AI Overviews' to 
 
 ## Ask slash.markets
 
-[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by at least <Fact name="data.delayMinutes" /> minutes, or from live data when you log in with Kite. Each MCX contract also has its own expiry date, so we asked it for the next ones while logged in with Kite:
+[slash.markets](/) is our product. Its AI agent answers from <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or, when you log in with Kite, from <Fact name="kite.data" />, live. MCX isn't in its delayed feed, and each MCX contract has its own expiry date, so we asked it for the next ones while logged in with Kite:
 
 ```prompt
 When do the current MCX crude oil and gold futures expire? Give the dates and the days left.
@@ -191,4 +192,4 @@ As of 5 Dec 2026, these are the nearest live contracts:
 I counted the days left from today's date. Expiry dates are as listed on Kite.
 ```
 
-Captured in slash.markets on 5 December 2026 at 3:18 pm IST, logged in with Kite. Both nearest expiries match the contracts on MCX's own home page that day, CRUDEOIL 18DEC2026 and GOLD 05FEB2027. Its line about liquidity is a general remark, not a figure from the data.
+Captured in slash.markets on 5 December 2026 at 3:18 pm IST, logged in with Kite. Both nearest expiries match the contracts on MCX's own home page that day, CRUDEOIL 18DEC2026 and GOLD 05FEB2027.

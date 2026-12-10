@@ -67,9 +67,10 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   Sample data, 12 Nov 2026.
   ````
 
-- **Figures and callouts** (`src/components/article/`, available in `.mdx` without an import, like `<Fact>`). Prefer's guides set the bar: 3 or more figures and 1 or 2 callouts per article.
-  - `<StepPath>` (a setup flow: `steps` of `{ label, note? }`, optional `outcome`), `<Compare>` (two sides: `left` and `right`, each `{ title, note?, items }`) and `<Tiles>` (`tiles` of `{ title, text }`). Each takes `id` (written first: a kebab-case anchor prefixed by the guide, such as `kite-setup-steps`), `n` (number figures in reading order), `title` and `caption`.
+- **Figures and callouts** (`src/components/article/`, available in `.mdx` without an import, like `<Fact>`). Prefer's guides set the bar: 3 or more figures and 1 or 2 callouts per article, except that setup steps are never a figure (below).
+  - `<StepPath>` (a sequence such as a method, a routine or a timeline: `steps` of `{ label, note? }`, optional `outcome`), `<Compare>` (two sides: `left` and `right`, each `{ title, note?, items }`) and `<Tiles>` (`tiles` of `{ title, text }`). Each takes `id` (written first: a kebab-case anchor prefixed by the guide, such as `kite-order-answers`), `n` (number figures in reading order), `title` and `caption`.
   - Every caption names its source and the date it was read.
+  - **Setup steps are text, never a figure** (decided 10 Dec 2026). Write them as a numbered list: readers copy URLs and settings from them, and engines quote them. Keep figures for comparisons and data, and screenshots for evidence (what an AI answered, dated) or for a screen the reader must act on.
   - `<Callout>` (`type` is `note` or `warning`, optional `title`) sets apart the one line a reader must not miss. Reuse a sentence from the text rather than repeating it.
   - `<PromptCard>` (prompt-led guides only): `n`, a verb-first `title`, the `prompt` as we ran it, then `check`, `done`, `wrong` and `takes`, shown as Check it against, Done when, If it goes wrong and Takes. It is text, not a numbered figure. Its anchor is `prompt-<n>`, so the routine can link each step to its prompt.
   - All of it is server-rendered text, with no client JavaScript and no images.
@@ -102,7 +103,7 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
   - Test the product yourself and date what you saw. Screenshots name the app, plan, date and time in the caption. Prompt and output blocks get a dated caption.
   - Say plainly what you didn't test, for example "We placed no order, so we haven't seen the approval form ourselves."
   - When a vendor's own pages disagree with its product, show both, dated, as #1's `Compare` figure does.
-- **Figures.** Use 3 or 4, each with an `id`, a number and a caption naming its source and date.
+- **Figures.** Use 2 to 4, for comparisons and data, each with an `id`, a number and a caption naming its source and date. The setup steps are a numbered list in the text, never a figure.
 - **One `PullQuote`.** Choose a line worth quoting on its own, and keep it away from the sentence it restates.
 - **Sources.**
   - Every fact from someone else's page gets a `sources` entry, with the date you read it in the note. Name and date third-party guides too.

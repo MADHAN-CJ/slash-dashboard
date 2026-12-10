@@ -96,8 +96,8 @@ draft: true         # stays true until Sahil signs off
   ````
 
 - Setup blocks (JSON, commands) go in fenced code blocks. They scroll sideways on phones.
-- Figures and callouts (`.mdx`, no import needed): aim for 3 or more figures and 1 or 2 callouts. Give each figure an `id` first (kebab-case, prefixed by the guide: `kite-setup-steps`), number figures in reading order with `n`, and give each a caption with its source and date.
-  - `<StepPath id="" n={1} title="" steps={[{ label: "", note: "" }]} outcome="" caption="" />` for a setup flow;
+- Figures and callouts (`.mdx`, no import needed): aim for 3 or more figures and 1 or 2 callouts; a setup guide may have 2, because its steps are text. Give each figure an `id` first (kebab-case, prefixed by the guide: `kite-order-answers`), number figures in reading order with `n`, and give each a caption with its source and date.
+  - `<StepPath id="" n={1} title="" steps={[{ label: "", note: "" }]} outcome="" caption="" />` for a method, a routine or a timeline. Setup steps are a numbered list in the text, never a figure;
   - `<Compare id="" n={2} title="" left={{ title: "", note: "", items: [""] }} right={{ ... }} caption="" />` for two sources, plans or paths;
   - `<Tiles id="" n={3} title="" tiles={[{ title: "", text: "" }]} caption="" />` for a small set, such as who sees what;
   - `<Callout type="warning" title="">…</Callout>` (or `type="note"`) for the line a reader must not miss;

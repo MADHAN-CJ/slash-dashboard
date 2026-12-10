@@ -228,23 +228,15 @@ The "Unclear" is Dhan's own. Its feature matrix puts historical candles in the p
 
 ## How do I set up Dhan MCP in Claude?
 
-**Add a custom connector, then sign in to Dhan.** These steps are from Dhan's installation page; we didn't run them ourselves.
+**Add a custom connector, then sign in to Dhan.** These steps are from Dhan's installation page, read 28 Nov 2026; we didn't run them ourselves.
 
-<StepPath
-  id="dhan-setup-steps"
-  n={2}
-  title="Setting up Dhan MCP in Claude"
-  steps={[
-    { label: "Open Settings, then Connectors", note: "Plugins, in Claude's December 2026 apps." },
-    { label: "Click Add, then Add custom connector", note: "Add is at the top right." },
-    { label: "Set the Name to dhan_mcp" },
-    { label: "Set the MCP server URL", note: "https://mcp.dhan.co/mcp" },
-    { label: "Click Continue, then Connect", note: "Finish the sign-in on Dhan's page." },
-    { label: "Restart the app if the Dhan tools don't appear" },
-  ]}
-  outcome="Claude can call the Dhan tools you leave switched on."
-  caption="From Dhan's installation page, read 28 Nov 2026."
-/>
+1. **Open Settings, then Connectors.** In Claude's December 2026 apps, open Plugins instead.
+2. **Click Add, at the top right, then Add custom connector.**
+3. **Set the Name to `dhan_mcp` and the MCP server URL to `https://mcp.dhan.co/mcp`.**
+4. **Click Continue, then Connect,** and finish the sign-in on Dhan's page.
+5. **Restart the app if the Dhan tools don't appear.**
+
+Claude can then call the Dhan tools you leave switched on.
 
 Dhan's installation page files these steps under "Claude Web" but writes them for the Claude desktop app. Either works: Anthropic says custom connectors run in Claude on the web and in Claude Desktop. Two things differ in Claude's December 2026 apps. Connectors sit under Plugins, as we saw when we connected Kite MCP on 4 December. And on Team and Enterprise plans, Anthropic's help article says an Owner or Primary Owner adds the connector for the whole organization; each member then connects their own Dhan account.
 
@@ -297,7 +289,7 @@ Dhan's page also covers OpenCode, and gives the details for any other MCP app: t
 
 <Compare
   id="dhan-order-paths"
-  n={3}
+  n={2}
   title="Two ways an order leaves Dhan MCP"
   left={{
     title: "An order you ask for",

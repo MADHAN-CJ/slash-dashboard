@@ -110,27 +110,12 @@ import kiteAnswer from "../../assets/guides/connect-claude-market-data/claude-ki
 
 **Add NSE's server address as a custom connector: it needs no account or sign-in, and Claude answered from it at once.** MCP, the Model Context Protocol, is the standard Claude uses to call outside tools mid-chat. NSE publishes two servers: `cm-market` for live cash-market prices, indices and movers, and `nse-bhavcopy` for five years of end-of-day history.
 
-<StepPath
-  id="connect-claude-nse-steps"
-  n={1}
-  title="Connecting NSE's free servers to Claude"
-  steps={[
-    { label: "Open Connectors", note: "Admin settings on Team and Enterprise; your own Plugins page on Free, Pro, Max and Ultra." },
-    { label: "Add a custom connector", note: "Server URL https://mcp.nseindia.in/cmmkt/mcp. Claude detects that it needs no sign-in." },
-    { label: "Rename it cm-market", note: "Claude names both NSE servers Nseindia MCP, so give each NSE's own name." },
-    { label: "Add the second server", note: "https://mcp.nseindia.in/bhavcopy/cm/mcp, named nse-bhavcopy." },
-    { label: "Check both are on in a new chat", note: "Under + then Plugins, then Connectors." },
-  ]}
-  outcome="Claude answers cash-market questions from NSE's own data, delayed by 1 to 3 minutes."
-  caption="From NSE's Claude steps and our own setup in a Claude Team workspace, 9 Dec 2026, 11:15 to 11:21 am IST."
-/>
-
 What we clicked, as an Owner of a Team workspace:
 
 1. **Open Admin settings, then Connectors, then Add connector, then Add a custom connector.** Claude warns that after you add it, "all org members can use it".
-2. **Enter the server URL** and click Continue. Claude filled in the name Nseindia MCP and set the sign-in method to No sign-in, marked Detected.
-3. **Rename it and click Add.** Claude replied "Connected to cm-market." and listed 18 tools, all read-only.
-4. **Repeat for the history server.** Claude gave it the same name again, so we renamed it nse-bhavcopy. It listed 25 tools.
+2. **Enter the server URL,** `https://mcp.nseindia.in/cmmkt/mcp`, and click Continue. Claude filled in the name Nseindia MCP and set the sign-in method to No sign-in, marked Detected.
+3. **Rename it cm-market, NSE's own name for it, and click Add.** Claude replied "Connected to cm-market." and listed 18 tools, all read-only.
+4. **Repeat for the history server,** `https://mcp.nseindia.in/bhavcopy/cm/mcp`. Claude gave it the same name again, so we renamed it nse-bhavcopy. It listed 25 tools.
 
 <Screenshot
   src={addNse}
@@ -158,7 +143,7 @@ Using the NSE connectors, where is Nifty 50 right now? Give the time of your dat
 
 <Compare
   id="connect-claude-nifty-check"
-  n={2}
+  n={1}
   title="Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page"
   left={{
     title: "Claude with cm-market",
@@ -240,7 +225,7 @@ Using Kite MCP, what's the open interest at the 26,000 call and put for the 15 D
 
 <Compare
   id="connect-claude-kite-oi-check"
-  n={3}
+  n={2}
   title="26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain"
   left={{
     title: "Claude with Kite MCP",
@@ -279,7 +264,7 @@ The other servers differ. Dhan MCP places real orders after showing you the deta
 
 <Tiles
   id="connect-claude-what-to-block"
-  n={4}
+  n={3}
   title="What to block on each server before your first question"
   tiles={[
     { title: "NSE cm-market", text: "Nothing: all 18 tools only read." },

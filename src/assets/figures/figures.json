@@ -87,14 +87,6 @@
     "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
     "page": "/guides/change-in-open-interest"
   },
-  "chatgpt-connector-steps": {
-    "hash": "68649aacbf3d",
-    "n": 4,
-    "title": "Adding a market data connector to ChatGPT",
-    "caption": "From NSE's ChatGPT steps (read 9 Dec 2026) and Zerodha's Kite MCP ChatGPT page (read 28 Nov 2026). We didn't run them: our ChatGPT account was on the free plan.",
-    "alt": "Figure 4: Adding a market data connector to ChatGPT. 5 steps. 1. Turn on Developer Mode. Browser: Profile icon, Settings, Security and login. Desktop app: Settings, Apps & Connectors, Advanced settings. 2. Open Plugins, then Add. New Plugin in the browser, Add MCP Server in the desktop app. 3. Enter a name and the server URL. NSE's two servers take No Auth. Kite MCP, at https://mcp.kite.trade/mcp, signs you in on Kite's page. 4. Switch the plugin on in a new chat. NSE's page says to check both of its plugins are on. 5. Ask for a figure with its time. Then compare it with NSE's page. Result: ChatGPT fetches figures from the server when you ask, instead of searching the web.",
-    "page": "/guides/chatgpt-live-stock-prices"
-  },
   "chatgpt-data-routes": {
     "hash": "0424a594ecc7",
     "n": 3,
@@ -120,35 +112,27 @@
     "page": "/guides/chatgpt-live-stock-prices"
   },
   "connect-claude-kite-oi-check": {
-    "hash": "97719d2d9064",
-    "n": 3,
+    "hash": "608784eba806",
+    "n": 2,
     "title": "26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain",
     "caption": "Claude's answer and NSE's option chain page, read on 9 Dec 2026 about a minute apart. Contracts are units divided by Nifty's lot of 65, our arithmetic.",
-    "alt": "Figure 3: 26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain. Two columns. Claude with Kite MCP (Stamped 11:21:30 am): Call: 1,92,761 contracts (1,25,29,465 units). Put: 1,45,571 contracts (94,62,115 units). Last prices ₹179.75 and ₹201.00. NSE's option chain (As on 11:20:28 am): Call: 1,92,325 contracts. Put: 1,44,947 contracts. Last prices ₹179.50 and ₹201.25.",
+    "alt": "Figure 2: 26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain. Two columns. Claude with Kite MCP (Stamped 11:21:30 am): Call: 1,92,761 contracts (1,25,29,465 units). Put: 1,45,571 contracts (94,62,115 units). Last prices ₹179.75 and ₹201.00. NSE's option chain (As on 11:20:28 am): Call: 1,92,325 contracts. Put: 1,44,947 contracts. Last prices ₹179.50 and ₹201.25.",
     "page": "/guides/connect-claude-market-data"
   },
   "connect-claude-nifty-check": {
-    "hash": "b0dce4849275",
-    "n": 2,
+    "hash": "7e453eae1063",
+    "n": 1,
     "title": "Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page",
     "caption": "Claude's answer and NSE's Market Watch (indices) page, read within a minute of each other on 9 Dec 2026, and NSE's MCP page, read the same day. The 1.20-point gap is our arithmetic.",
-    "alt": "Figure 2: Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page. Two columns. Claude with cm-market (Stamped 11:18:34 am): 25,925.25, down 0.04%. Open, high and low the same as NSE's page. Its words: \"That's live, since the market is open.\" NSE's Market Watch page (As on 11:18 am): 25,924.05, down 0.04%. Week, month and year figures the same as Claude's. NSE's MCP page: intraday data \"delayed by 1-3 minutes\"",
-    "page": "/guides/connect-claude-market-data"
-  },
-  "connect-claude-nse-steps": {
-    "hash": "f7c8327e418b",
-    "n": 1,
-    "title": "Connecting NSE's free servers to Claude",
-    "caption": "From NSE's Claude steps and our own setup in a Claude Team workspace, 9 Dec 2026, 11:15 to 11:21 am IST.",
-    "alt": "Figure 1: Connecting NSE's free servers to Claude. 5 steps. 1. Open Connectors. Admin settings on Team and Enterprise; your own Plugins page on Free, Pro, Max and Ultra. 2. Add a custom connector. Server URL https://mcp.nseindia.in/cmmkt/mcp. Claude detects that it needs no sign-in. 3. Rename it cm-market. Claude names both NSE servers Nseindia MCP, so give each NSE's own name. 4. Add the second server. https://mcp.nseindia.in/bhavcopy/cm/mcp, named nse-bhavcopy. 5. Check both are on in a new chat. Under + then Plugins, then Connectors. Result: Claude answers cash-market questions from NSE's own data, delayed by 1 to 3 minutes.",
+    "alt": "Figure 1: Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page. Two columns. Claude with cm-market (Stamped 11:18:34 am): 25,925.25, down 0.04%. Open, high and low the same as NSE's page. Its words: \"That's live, since the market is open.\" NSE's Market Watch page (As on 11:18 am): 25,924.05, down 0.04%. Week, month and year figures the same as Claude's. NSE's MCP page: intraday data \"delayed by 1-3 minutes\"",
     "page": "/guides/connect-claude-market-data"
   },
   "connect-claude-what-to-block": {
-    "hash": "ed6321bb9607",
-    "n": 4,
+    "hash": "43f1cf06a06b",
+    "n": 3,
     "title": "What to block on each server before your first question",
     "caption": "From Claude's tool lists for NSE's servers (9 Dec 2026) and Kite MCP (4 Dec 2026), and the brokers' own pages, read 9 Dec 2026.",
-    "alt": "Figure 4: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: trading_agent_tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
+    "alt": "Figure 3: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: trading_agent_tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
     "page": "/guides/connect-claude-market-data"
   },
   "day-job-alert-vs-gtt": {
@@ -192,19 +176,11 @@
     "page": "/guides/dhan-mcp-explained"
   },
   "dhan-order-paths": {
-    "hash": "cb630ceacec2",
-    "n": 3,
+    "hash": "2eaaea055377",
+    "n": 2,
     "title": "Two ways an order leaves Dhan MCP",
     "caption": "From Dhan's orders and alerts pages, read 28 Nov 2026.",
-    "alt": "Figure 3: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
-    "page": "/guides/dhan-mcp-explained"
-  },
-  "dhan-setup-steps": {
-    "hash": "f2631642c268",
-    "n": 2,
-    "title": "Setting up Dhan MCP in Claude",
-    "caption": "From Dhan's installation page, read 28 Nov 2026.",
-    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. Plugins, in Claude's December 2026 apps. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
+    "alt": "Figure 2: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
     "page": "/guides/dhan-mcp-explained"
   },
   "expiry-2026-holiday-shifts": {
@@ -232,35 +208,27 @@
     "page": "/rules/nifty-expiry-day"
   },
   "kite-one-url-six-apps": {
-    "hash": "f1c791a1e8e6",
-    "n": 2,
+    "hash": "942c91e8cd35",
+    "n": 1,
     "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
     "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
-    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "alt": "Figure 1: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-order-answers": {
-    "hash": "6f9b547497c8",
-    "n": 3,
+    "hash": "ac0424fe683f",
+    "n": 2,
     "title": "Can Kite MCP place orders? Zerodha's pages against the server itself",
     "caption": "Zerodha's pages and the hosted server, both on 4 Dec 2026. Your own connection's tool list is the one to trust.",
-    "alt": "Figure 3: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
-    "page": "/guides/zerodha-kite-mcp"
-  },
-  "kite-setup-steps": {
-    "hash": "f088f66771fb",
-    "n": 1,
-    "title": "Connecting Kite MCP to Claude",
-    "caption": "From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans.",
-    "alt": "Figure 1: Connecting Kite MCP to Claude. 5 steps. 1. Add a custom connector. In Claude's settings, under Connectors or, from December 2026, Plugins. 2. Enter the server URL. https://mcp.kite.trade/mcp. Claude names it and detects the sign-in. 3. Allow access on Kite's consent page. It lists what the app can reach, on mcp.kite.trade. 4. Sign in on Zerodha's page. Or just authorize, if your browser is already logged in to Kite. 5. Check the tools. Ask: Which Kite MCP tools can you use? Result: Your AI reads your Zerodha account and Kite's market data when you ask.",
+    "alt": "Figure 2: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-who-sees-what": {
-    "hash": "e9f549cc6157",
-    "n": 4,
+    "hash": "e69a8346f402",
+    "n": 3,
     "title": "Who sees what when you connect Kite MCP",
     "caption": "From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026, and our connection on 4 Dec 2026.",
-    "alt": "Figure 4: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
+    "alt": "Figure 3: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "lot-size-rules": {

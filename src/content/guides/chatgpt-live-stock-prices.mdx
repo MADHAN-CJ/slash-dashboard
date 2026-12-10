@@ -246,20 +246,15 @@ FYERS takes a different route: an official GPT inside ChatGPT that signs you in 
 
 The plan you need is unclear. OpenAI's help page, updated the day before we read it, lists custom MCP servers for "Business and Enterprise/Edu customers on ChatGPT web", while NSE's ChatGPT steps say Developer Mode is "Available on paid ChatGPT plans". Our account was on the free plan, which neither page lists, so we couldn't run these steps ourselves.
 
-<StepPath
-  id="chatgpt-connector-steps"
-  n={4}
-  title="Adding a market data connector to ChatGPT"
-  steps={[
-    { label: "Turn on Developer Mode", note: "Browser: Profile icon, Settings, Security and login. Desktop app: Settings, Apps & Connectors, Advanced settings." },
-    { label: "Open Plugins, then Add", note: "New Plugin in the browser, Add MCP Server in the desktop app." },
-    { label: "Enter a name and the server URL", note: "NSE's two servers take No Auth. Kite MCP, at https://mcp.kite.trade/mcp, signs you in on Kite's page." },
-    { label: "Switch the plugin on in a new chat", note: "NSE's page says to check both of its plugins are on." },
-    { label: "Ask for a figure with its time", note: "Then compare it with NSE's page." },
-  ]}
-  outcome="ChatGPT fetches figures from the server when you ask, instead of searching the web."
-  caption="From NSE's ChatGPT steps (read 9 Dec 2026) and Zerodha's Kite MCP ChatGPT page (read 28 Nov 2026). We didn't run them: our ChatGPT account was on the free plan."
-/>
+These steps come from NSE's ChatGPT steps, read 9 Dec 2026, and Zerodha's Kite MCP page for ChatGPT, read 28 Nov 2026. We didn't run them: our ChatGPT account was on the free plan.
+
+1. **Turn on Developer Mode.** In the browser: your profile icon, then Settings, then Security and login. In the desktop app: Settings, then Apps & Connectors, then Advanced settings.
+2. **Open Plugins, then add one:** New Plugin in the browser, Add MCP Server in the desktop app.
+3. **Enter a name and the server URL.** NSE's two servers, `https://mcp.nseindia.in/cmmkt/mcp` and `https://mcp.nseindia.in/bhavcopy/cm/mcp`, take No Auth. Kite MCP, at `https://mcp.kite.trade/mcp`, signs you in on Kite's page.
+4. **Switch the plugin on in a new chat.** NSE's page says to check that both of its plugins are on.
+5. **Ask for a figure with its time,** then compare it with NSE's page.
+
+ChatGPT then fetches figures from the server when you ask, instead of searching the web.
 
 The steps worked when an answer shows the tool it called and a time within 3 minutes of NSE's As on time. If your Settings show no Developer Mode, your plan doesn't offer custom connectors, and the file route below is the one left.
 

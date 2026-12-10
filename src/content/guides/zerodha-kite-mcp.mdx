@@ -158,21 +158,6 @@ Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the mar
 
 **Add it as a custom connector with the URL `https://mcp.kite.trade/mcp`, then sign in on Kite's page.** Claude's December 2026 apps file connectors under Plugins: "Connectors and skills are now plugins", the app said when we connected on 4 December.
 
-<StepPath
-  id="kite-setup-steps"
-  n={1}
-  title="Connecting Kite MCP to Claude"
-  steps={[
-    { label: "Add a custom connector", note: "In Claude's settings, under Connectors or, from December 2026, Plugins." },
-    { label: "Enter the server URL", note: "https://mcp.kite.trade/mcp. Claude names it and detects the sign-in." },
-    { label: "Allow access on Kite's consent page", note: "It lists what the app can reach, on mcp.kite.trade." },
-    { label: "Sign in on Zerodha's page", note: "Or just authorize, if your browser is already logged in to Kite." },
-    { label: "Check the tools", note: "Ask: Which Kite MCP tools can you use?" },
-  ]}
-  outcome="Your AI reads your Zerodha account and Kite's market data when you ask."
-  caption="From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans."
-/>
-
 ### Claude on the web and desktop
 
 What we clicked on 4 December 2026, in a Claude Team workspace on the web:
@@ -247,7 +232,7 @@ Anthropic's help article (updated 24 November 2026) says custom connectors work 
 
 <Tiles
   id="kite-one-url-six-apps"
-  n={2}
+  n={1}
   title="One address, six apps: where https://mcp.kite.trade/mcp goes"
   tiles={[
     { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Admin settings." },
@@ -308,7 +293,7 @@ All 12 client setup pages in Zerodha's Kite MCP docs suggest the same first test
 
 <Compare
   id="kite-order-answers"
-  n={3}
+  n={2}
   title="Can Kite MCP place orders? Zerodha's pages against the server itself"
   left={{
     title: "Zerodha's product page and support article",
@@ -370,7 +355,7 @@ To end access sooner, ask your AI to "Log out of Kite MCP". We did: Claude asked
 
 <Tiles
   id="kite-who-sees-what"
-  n={4}
+  n={3}
   title="Who sees what when you connect Kite MCP"
   tiles={[
     { title: "Kite's sign-in page", text: "Sees your password and TOTP. You type them there, never in the chat." },

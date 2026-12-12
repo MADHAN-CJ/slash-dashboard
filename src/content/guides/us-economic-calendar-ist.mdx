@@ -79,7 +79,7 @@ faqs:
   - q: "Is MCX open when US CPI comes out?"
     a: "The evening session is, on every CPI date of 2027: CPI lands at 7:00 pm or 6:00 pm IST and the session runs from 5:00 pm to 11:55 pm in the US winter, an expected 11:30 pm in the summer. The catch is MCX's own calendar. Its 2027 holiday list was unpublished when we read its pages on 7 December 2026, and its 2026 list closes some evenings and not others, so check the list for your date."
   - q: "I trade MCX crude and silver in the evening after work. How can AI help me keep up with the US data that moves them?"
-    a: "Keep the calendar from the agencies' own pages, converted once and rechecked weekly, then check each release against the contracts you trade. This page is that calendar for 2027 in IST, and its four prompts pull the year's dates, flag EIA's holiday weeks, recheck the week every Sunday and ask what moved on the night. Silver trades in the same evening session as gold and crude, so the same times cover it."
+    a: "Keep the calendar from the agencies' own pages, converted once and rechecked weekly, then check each release against the contracts you trade. This page is that calendar for 2027 in IST, and its four prompts pull the year's dates, flag EIA's holiday weeks, recheck the week every Sunday and ask what moved on the night. MCX's FAQ gives internationally referenceable non-agri commodities one trading session; we checked its evening times in gold's and crude's contract specifications, not silver's."
   - q: "What is the next US release after this page comes out?"
     a: "EIA's crude inventories, on Wednesday 23 December 2026 at 9:00 pm IST, then Wednesday 30 December at the same time. The first jobs report of 2027 is Friday 8 January at 7:00 pm, the first CPI Wednesday 13 January at 7:00 pm, and the first Fed statement lands Thursday 28 January at 12:30 am IST, after MCX has closed. Christmas and New Year's Day fall on Fridays, so no EIA week moves."
 draft: true
@@ -97,9 +97,9 @@ import { facts } from "../../lib/facts";
 |---|---|---|
 | [BLS's CPI schedule](https://www.bls.gov/schedule/news_release/cpi.htm) | CPI's reference month, date and time, to 10 Dec 2027 | Free; Eastern time, 8:30 am |
 | [BLS's Employment Situation schedule](https://www.bls.gov/schedule/news_release/empsit.htm) | The jobs report's dates to 3 Dec 2027, the NFP of our title, after its payroll figure | Free; Eastern time, 8:30 am |
-| [EIA's WPSR schedule](https://www.eia.gov/petroleum/supply/weekly/schedule.php) | Every Wednesday release, with the holiday exceptions spelled out | Free; Eastern time |
-| [EIA's calendar file](https://www.eia.gov/petroleum/supply/weekly/includes/wpsr-calendar.json) | The same as a download: 62 entries, each with its date, time and a holiday flag | Free; Eastern time |
-| [The Fed's FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) | The 2027 meeting dates, each tentative, with the statement at 2:00 pm on day two | Free; Eastern time |
+| [EIA's WPSR schedule](https://www.eia.gov/petroleum/supply/weekly/schedule.php) | The standard release, 10:30 a.m. Eastern on Wednesday, with the holiday exceptions listed | Free; Eastern time |
+| [EIA's calendar file](https://www.eia.gov/petroleum/supply/weekly/includes/wpsr-calendar.json) | Each release as a download: 62 entries, each with its date, time and a holiday flag | Free; Eastern time |
+| [The Fed's FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) | The 2027 meeting dates, each tentative; the statement's 2:00 pm day-two time is from the Fed's 5 September 2025 release | Free; Eastern time |
 | A chat AI with a file attached | The conversion: dates in IST, holiday weeks flagged, each placed against MCX's close | Your chat plan; one run below |
 | slash.markets, which we make | The other half of the job: what gold and crude did around a release, on 5-minute candles | <Fact name="access.price" />; MCX data needs a Kite login |
 
@@ -145,7 +145,7 @@ Here are the dated releases of 2027, CPI, the jobs report and the Fed's statemen
 | Fri 3 Dec, 7:00 pm | Jobs report (November data) | Inside: 4h 55m before the expected 11:55 pm close |
 | Fri 10 Dec, 7:00 pm | CPI (November data) | Inside: 4h 55m before the expected 11:55 pm close |
 
-Our arithmetic on BLS's CPI and Employment Situation schedules and the Fed's 2027 meeting calendar, all read 7 December 2026, with each Fed statement released at 2 p.m. Eastern Time on the second day of its meeting.
+Our arithmetic on BLS's CPI and Employment Situation schedules and the Fed's 2027 meeting calendar, all read 7 December 2026; each Fed statement is released at 2 p.m. Eastern Time on the second day of its meeting, per the Fed's 5 September 2025 release that announced the 2027 schedule.
 
 Three shapes in that list. CPI and the jobs report never leave the session: all 24 land inside it, at worst 4 hours 55 minutes before the close. The Fed's two winter statements land at 12:30 am IST, 35 minutes after MCX has closed, so the first MCX trade on them comes at the 9:00 am open; its five summer statements land on the close minute itself, and the Chair's press conference follows each statement by half an hour, 1:00 am IST in winter, 12:00 midnight in summer. And October 2027 has no Fed row on purpose: the Fed's 26-27 October meeting is "dedicated to the discussion of broad monetary policy strategy issues", with no policy decision.
 
@@ -173,7 +173,7 @@ The one clock mechanic to hold onto, shown on one release in both seasons:
 
 ## What does a release evening look like on the charts?
 
-**On Friday 4 December 2026 the December jobs report came at 7:00 pm IST, and between 6:55 pm and 7:30 pm MCX February gold rose ₹2,157 while December crude rose ₹16.** The calendar had that evening marked for weeks; the table below is that evening on 5-minute candles. We asked slash.markets, logged in with Kite, for the nearest gold and crude contracts' prices at 6:55 pm and 7:30 pm and each one's high and low between 7:00 and 7:30 pm, and it answered from GOLD27FEBFUT and CRUDEOIL26DECFUT:
+**On Friday 4 December 2026 the November jobs report came at 7:00 pm IST, and between 6:55 pm and 7:30 pm MCX February gold rose ₹2,157 while December crude rose ₹16.** The calendar had that evening marked for weeks; the table below is that evening on 5-minute candles. We asked slash.markets, logged in with Kite, for the nearest gold and crude contracts' prices at 6:55 pm and 7:30 pm and each one's high and low between 7:00 and 7:30 pm, and it answered from GOLD27FEBFUT and CRUDEOIL26DECFUT:
 
 | Contract | 6:55 pm | 7:30 pm | High, 7:00 to 7:30 | Low, 7:00 to 7:30 |
 |---|---|---|---|---|
@@ -271,7 +271,7 @@ None of that was wrong on 6 December. The catch is that an engine's "next" is tr
   tiles={[
     { title: "BLS's schedule pages", text: "Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed." },
     { title: "EIA's schedule and file", text: "Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download." },
-    { title: "The Fed's FOMC calendar", text: "Free. 2027 meeting dates, each tentative; the statement at 2:00 pm Eastern on day two." },
+    { title: "The Fed's FOMC calendar", text: "Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release." },
     { title: "A chat AI with the file", text: "Your chat plan. Give it the file and the US clock-change dates; our run matched every row." },
     { title: "slash.markets, ours", text: `${facts.access.price}. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.` },
   ]}

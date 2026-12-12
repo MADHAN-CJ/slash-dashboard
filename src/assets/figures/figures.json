@@ -440,11 +440,11 @@
     "page": "/guides/us-economic-calendar-ist"
   },
   "us-eco-calendar-routes": {
-    "hash": "187be5c1cf37",
+    "hash": "e17a5aa06670",
     "n": 3,
     "title": "Five ways to build the 2027 calendar in IST, checked 7 Dec 2026",
     "caption": "From BLS's and EIA's schedule pages, EIA's calendar file, the Fed's FOMC calendar, all read 7 Dec 2026, and our own run in Claude the same day.",
-    "alt": "Figure 3: Five ways to build the 2027 calendar in IST, checked 7 Dec 2026. 5 tiles. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the statement at 2:00 pm Eastern on day two. A chat AI with the file: Your chat plan. Give it the file and the US clock-change dates; our run matched every row. slash.markets, ours: Free for now. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.",
+    "alt": "Figure 3: Five ways to build the 2027 calendar in IST, checked 7 Dec 2026. 5 tiles. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release. A chat AI with the file: Your chat plan. Give it the file and the US clock-change dates; our run matched every row. slash.markets, ours: Free for now. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.",
     "page": "/guides/us-economic-calendar-ist"
   },
   "us-eco-calendar-routine": {

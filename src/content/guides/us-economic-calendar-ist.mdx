@@ -87,11 +87,11 @@ draft: true
 
 import { facts } from "../../lib/facts";
 
-**There is no official US economic calendar in IST: BLS, EIA and the Fed print every date in US Eastern time, so this page is their calendar converted, every CPI, jobs report, EIA crude report and Fed decision from 17 December 2026 to 31 December 2027, each placed against MCX's evening session.** It's for MCX gold and crude traders who plan their evenings around US data. We read BLS's, EIA's and the Fed's schedules on 7 December 2026 and converted every date with a script, checking each row against the IANA time zone database; the IST times are our arithmetic on the agencies' dates. We also asked our own app, logged in with Kite, what the 4 December jobs report did to gold and crude, and set its answer against MCX's Bhav Copy. We build slash.markets, an app whose AI agent reads market data for you; the section near the end checks its answer. Why these releases move gold and crude, and how the US clock change works, is our [US data releases guide](/guides/us-data-releases-mcx)'s ground; MCX's sessions are on our [MCX trading hours page](/rules/mcx-trading-hours). By the end you'll have the 2027 calendar in IST, four prompts that keep it current and check what moved, and the agency figure each answer must match. It's one of our [guides for traders who use AI](/guides).
+**No official US economic calendar exists in IST: BLS, EIA and the Fed, the three agencies behind these releases, print their dates in US Eastern time, so this page is their calendar converted, every CPI, jobs report, EIA crude report and Fed decision from 17 December 2026 to 31 December 2027, each placed against MCX's evening session.** It's for MCX gold and crude traders who plan their evenings around US data. We read BLS's, EIA's and the Fed's schedules on 7 December 2026 and converted every date with a script, checking each row against the IANA time zone database; the IST times are our arithmetic on the agencies' dates. We also asked our own app, logged in with Kite, what the 4 December jobs report did to gold and crude, and set its answer against MCX's Bhav Copy. We build slash.markets, an app whose AI agent reads market data for you; the section near the end checks its answer. Why these releases move gold and crude, and how the US clock change works, is our [US data releases guide](/guides/us-data-releases-mcx)'s ground; MCX's sessions are on our [MCX trading hours page](/rules/mcx-trading-hours). By the end you'll have the 2027 calendar in IST, four prompts that keep it current and check what moved, and the agency figure each answer must match.
 
 ## Where can I see a US economic calendar in IST?
 
-**Nowhere official: every date lives on an agency page in Eastern time, and every IST calendar is somebody's conversion, this page's included.** The searches that lead here are large, "us economic calendar" at 5,400 a month in India and "economic calendar india" at 1,300, by the Google Ads data Prefer tracks for us. Here is where the 2027 dates actually live, as each page stood on 7 December 2026:
+**No agency prints one: every 2027 date lives on an agency page in Eastern time, and every IST calendar is somebody's conversion, this page's included.** The searches that lead here are large, "us economic calendar" at 5,400 a month in India and "economic calendar india" at 1,300, by the Google Ads data Prefer tracks for us. Here is where the 2027 dates actually live, as each page stood on 7 December 2026:
 
 | Where the 2027 dates live, checked 7 Dec 2026 | What it gives | Cost, zone |
 |---|---|---|
@@ -103,7 +103,7 @@ import { facts } from "../../lib/facts";
 | A chat AI with a file attached | The conversion: dates in IST, holiday weeks flagged, each placed against MCX's close | Your chat plan; one run below |
 | slash.markets, which we make | The other half of the job: what gold and crude did around a release, on 5-minute candles | <Fact name="access.price" />; MCX data needs a Kite login |
 
-The commercial calendar sites are what those searches mostly return, and we haven't read them: nothing on this page is checked against any. The closest we came was through the engines. Asked on 6 December which US releases move MCX gold, Google AI Mode told traders to "track exact upcoming release dates and consensus forecasts using the Investing.com Economic Calendar", and ChatGPT's answer to an evening-trader question described an economic calendar as one that "Lists important US releases in IST". Both are the engines' claims about sites we didn't open.
+The commercial calendar sites are what those searches mostly return, and we haven't read them: nothing on this page is checked against any. The closest we came was through the engines. Asked on 6 December which US releases move MCX gold, Google AI Overviews told traders to "track exact upcoming release dates and consensus forecasts using the Investing.com Economic Calendar", and ChatGPT's answer to an evening-trader question described an economic calendar as one that "Lists important US releases in IST". Both are the engines' claims about sites we didn't open.
 
 ## How do I read the 2027 calendar against MCX's evening session?
 
@@ -173,7 +173,7 @@ The one clock mechanic to hold onto, shown on one release in both seasons:
 
 ## What does a release evening look like on the charts?
 
-**On Friday 4 December 2026 the December jobs report came at 7:00 pm IST, and between 6:55 pm and 7:30 pm MCX February gold rose ₹2,157 while December crude rose ₹16.** The calendar had that evening marked for weeks; here is what it looked like on 5-minute candles. We asked slash.markets, logged in with Kite, for the nearest gold and crude contracts' prices at 6:55 pm and 7:30 pm and each one's high and low between 7:00 and 7:30 pm, and it answered from GOLD27FEBFUT and CRUDEOIL26DECFUT:
+**On Friday 4 December 2026 the December jobs report came at 7:00 pm IST, and between 6:55 pm and 7:30 pm MCX February gold rose ₹2,157 while December crude rose ₹16.** The calendar had that evening marked for weeks; the table below is that evening on 5-minute candles. We asked slash.markets, logged in with Kite, for the nearest gold and crude contracts' prices at 6:55 pm and 7:30 pm and each one's high and low between 7:00 and 7:30 pm, and it answered from GOLD27FEBFUT and CRUDEOIL26DECFUT:
 
 | Contract | 6:55 pm | 7:30 pm | High, 7:00 to 7:30 | Low, 7:00 to 7:30 |
 |---|---|---|---|---|
@@ -182,11 +182,11 @@ The one clock mechanic to hold onto, shown on one release in both seasons:
 
 From our app's 5-minute candles, asked 7 December 2026 at about 12:32 pm IST, logged in with Kite. Gold moved 1.7 per cent over the half hour, crude 0.2.
 
-Two contracts, one release, two very different half hours: gold did most of its move in the 19:00 candle, while crude dipped to ₹7,647 just after the release and recovered to ₹7,708 by 19:25. One evening shows the shape a calendar evening can take, not what the next one will do. What the two fixed times are for is pinning the release into the day's record, which the [Ask section](#ask-slash-markets) checks against MCX's own rows. We ran nothing live in market hours for this page: this capture was made on 7 December about the 4th.
+Two contracts, one release, two very different half hours: gold did most of its move in the 19:00 candle, while crude dipped to ₹7,647 just after the release and recovered to ₹7,708 by 19:25. One evening shows the shape a calendar evening can take, not what the next one will do. What the two fixed times are for is pinning the release into the day's record, which the [Ask section](#ask-slashmarkets) checks against MCX's own rows. We ran nothing live in market hours for this page: this capture was made on 7 December about the 4th.
 
 ## Four prompts that keep the calendar current
 
-**Pull the year's dates from the agencies' files, have the AI place each one against MCX's session, recheck the dates every week, and check what moved on the night.** We ran two of the four: the holiday-weeks prompt, whose shorter window we ran in Claude on 7 December 2026, and the release-evening prompt, whose 4 December form we ran in our app the same day. Both ran on past data; the other two we have not run, and their times are estimates. Nothing for this page was run live in market hours.
+**Pull the year's dates from the agencies' files, have the AI place each one against MCX's session, recheck the dates every week, and check what moved on the night.** We ran two of the four: the holiday-weeks prompt, whose shorter window we ran in Claude on 7 December 2026, and the release-evening prompt, whose 4 December form we ran in our app the same day. Both ran on past data. The other two we have not run, and their times are estimates: prompt 1's year-pull is the job our own script did for the tables above, prompt 3 is a weekly habit rather than a one-off, and prompt 4's printed evening, 8 January 2027, is still to come. Nothing for this page was run live in market hours.
 
 <StepPath
   id="us-eco-calendar-routine"
@@ -270,7 +270,7 @@ None of that was wrong on 6 December. The catch is that an engine's "next" is tr
   title="Five ways to build the 2027 calendar in IST, checked 7 Dec 2026"
   tiles={[
     { title: "BLS's schedule pages", text: "Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed." },
-    { title: "EIA's schedule and file", text: "Free. Every Wednesday with its exceptions, and wpsr-calendar.json downloads in one click." },
+    { title: "EIA's schedule and file", text: "Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download." },
     { title: "The Fed's FOMC calendar", text: "Free. 2027 meeting dates, each tentative; the statement at 2:00 pm Eastern on day two." },
     { title: "A chat AI with the file", text: "Your chat plan. Give it the file and the US clock-change dates; our run matched every row." },
     { title: "slash.markets, ours", text: `${facts.access.price}. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.` },
@@ -319,22 +319,22 @@ Every price the app gave sits inside MCX's day range for its contract, which is 
 
 ## If your dates don't match
 
-- **Your Fed statement is dated 27 January, ours 28 January.** In the US winter the 2:00 pm statement falls after midnight IST, on the next day's date; the meeting still ends on the 27th.
-- **Your summer CPI or jobs time is an hour later than ours.** From 14 March to 7 November 2027 add 9 hours 30 minutes to Eastern time, not 10:30.
-- **Your EIA week is missing its Wednesday report.** It moved to Thursday: the six holiday weeks are 21 January, 18 February, 3 June, 8 July, 9 September and 14 October 2027.
-- **Your list has a Fed decision on 26-27 October 2027.** That meeting is "dedicated to the discussion of broad monetary policy strategy issues": no decision, no statement, no row here.
-- **Your tool shows no EIA release in Christmas week.** Christmas and New Year's Day fall on Fridays, so 23 and 30 December 2026 stay Wednesdays, as EIA's file marks them.
-- **The date is right but MCX was shut.** MCX's holiday list marks the morning and evening sessions separately, and its 2027 list was unpublished on 7 December 2026. Check the evening column for your date.
-- **A BLS date has moved since you copied it.** BLS's calendar is "updated as needed"; recheck in the release week, as prompt 3 does.
-- **Your tool lists 2028 CPI dates.** BLS's schedule stopped at 10 December 2027 when we read it on 7 December; anything beyond that is the tool's guess, not the agency's.
+- **Move the Fed statement to the next day's IST date** if yours says 27 January where ours says 28 January: in the US winter the 2:00 pm statement falls after midnight IST, on the next day's date; the meeting still ends on the 27th.
+- **Add 9 hours 30 minutes to Eastern time, not 10:30, from 14 March to 7 November 2027,** if your summer CPI or jobs time is an hour later than ours.
+- **Find the moved EIA report** if your week is missing its Wednesday: it moved to Thursday, and the six holiday weeks are 21 January, 18 February, 3 June, 8 July, 9 September and 14 October 2027.
+- **Drop the Fed decision your list shows on 26-27 October 2027:** that meeting is "dedicated to the discussion of broad monetary policy strategy issues": no decision, no statement, no row here.
+- **Keep Christmas week's EIA report on the Wednesday** if your tool shows no release there: Christmas and New Year's Day fall on Fridays, so 23 and 30 December 2026 stay Wednesdays, as EIA's file marks them.
+- **Check the evening column for your date** if the date is right but MCX was shut: MCX's holiday list marks the morning and evening sessions separately, and its 2027 list was unpublished on 7 December 2026.
+- **Recheck in the release week if a BLS date has moved since you copied it.** BLS's calendar is "updated as needed".
+- **Check any 2028 CPI date against BLS's schedule.** BLS's schedule stopped at 10 December 2027 when we read it on 7 December; anything beyond that is the tool's guess, not the agency's.
 
 ## Your US-release evening routine
 
-1. **Sunday evening, recheck the week on the agencies' pages with [prompt 3](#prompt-3).** Done when every date on your list matches its agency page, opened that day.
+1. **Recheck the week on the agencies' pages every Sunday with [prompt 3](#prompt-3).** Done when every date on your list matches its agency page, opened that day.
 2. **Mark each IST time and where it sits in MCX's session**, inside, at the close or after it, from the tables above. Done when each calendar entry carries the IST time and the agency's URL.
-3. **On the twelve two-release evenings, mark both times**, the CPI or Fed release first, EIA second. Done when no evening on your list shows only one release.
-4. **On a release evening, note the price at two fixed minutes**, 6:55 pm and 7:30 pm for a 7:00 pm release, or run [prompt 4](#prompt-4) and let the AI read the candles. Done when every figure sits inside that day's Bhav Copy range for the same contract.
-5. **The morning after an after-close Fed decision**, 28 January and 18 November 2027, read the 9:00 am open as MCX's first trade on it. Done when your note names the decision and the open, nothing else.
+3. **Mark both times on the twelve two-release evenings**, the CPI or Fed release first, EIA second. Done when no evening on your list shows only one release.
+4. **Note the price at two fixed minutes on a release evening**, 6:55 pm and 7:30 pm for a 7:00 pm release, or run [prompt 4](#prompt-4) and let the AI read the candles. Done when every figure sits inside that day's Bhav Copy range for the same contract.
+5. **Read the 9:00 am open as MCX's first trade the morning after an after-close Fed decision**, 28 January and 18 November 2027. Done when your note names the decision and the open, nothing else.
 6. **Rebuild at each US clock change, 14 March and 7 November 2027**: rerun [prompt 1](#prompt-1) for the new season and read MCX's new circular on its evening close. Done when every IST time has moved an hour and the close matches the circular.
 
 **No data tool connected?** Steps 1 to 3 are reading, and step 4 runs on a broker terminal and MCX's Bhav Copy page alone: note the last price before the release and the price half an hour after, then check both inside the Bhav Copy's day range. Prompts 1 to 3 run in any chat AI; prompt 4 needs candles, which is where a Kite login comes in.

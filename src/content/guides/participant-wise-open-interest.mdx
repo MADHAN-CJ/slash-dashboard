@@ -1,0 +1,382 @@
+---
+title: "Participant-wise open interest: FII, DII, pro and client positions"
+seoTitle: "Participant-wise open interest data: FII, DII, pro, client"
+description: "How to read NSE's participant-wise open interest file: what Client, DII, FII and Pro mean, the FII net and long share, and the expiry-day traps."
+answer: "It's NSE's evening count of open F&O contracts held long and short by four groups: Client, DII, FII and Pro. To read FIIs, take their index futures long minus short. On 11 December 2026 that was 48,515 minus 1,31,265: a net short of 82,750 contracts, or a long share of 26.99%."
+keyTakeaways:
+  - "NSE posts the file each trading evening, in contracts, for index and stock futures and options. Its 29 files from 2 November to 11 December 2026 went up between 6:20 and 8:24 pm IST, 17 of them after 7 pm."
+  - "On 11 December 2026, FIIs were net short 82,750 index futures contracts and Clients net long 74,632. In all 29 files, the four groups' index futures nets added to zero: each open contract has a long and a short side."
+  - "The file mixes every index and expiry. NSE's FII statistics split FIIs' 1,79,780 open index futures by index, 67.1% of them Nifty, but they add long and short together, so they can't show a net."
+  - "Expiries move the figures. On 23 November 2026, the day November's futures expired, FIIs' long share of index futures fell from 34.14% to 20.13%. On the 8 December expiry, index option OI fell 40.1%."
+  - "Given NSE's files for 10 and 11 December, Claude matched all 17 figures we checked in under a minute. Asked on 13 December, Gemini gave figures for the same day with all eight put nets reversed in sign."
+peopleAlsoAsk:
+  - "What is participant wise open interest, and how do I read FII positions?"
+  - "What do Client, DII, FII and Pro mean?"
+  - "Where can I get participant wise open interest data?"
+  - "What is the FII long short ratio?"
+  - "What time does NSE publish participant wise OI?"
+  - "Can AI read participant wise open interest for me?"
+publishedAt: 2026-12-17
+author: raunaq
+group: options-data
+checkedOn: 2026-12-13
+sources:
+  - name: "NSE: participant-wise open interest, 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv"
+    note: "The worked example: long and short contracts for Client, DII, FII, Pro and TOTAL, titled \"(no. of contracts)\". Server time 6:26 pm IST. Read 13 Dec 2026"
+  - name: "NSE: participant-wise open interest, 10 December 2026"
+    url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_10122026.csv"
+    note: "The previous day's positions, for the changes and the practice run. Read 13 Dec 2026"
+  - name: "NSE: participant-wise open interest, 20 and 23 November 2026"
+    url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_23112026.csv"
+    note: "FIIs' index futures either side of November's expiry, for Figure 3; the 20 November file has the same address ending 20112026. We read all 29 files from 2 Nov to 11 Dec 2026. Read 13 Dec 2026"
+  - name: "NSE: All Reports, derivatives"
+    url: "https://www.nseindia.com/all-reports-derivatives"
+    note: "Lists F&O - Participant wise Open Interest (csv), Participant wise Trading Volumes and FII Derivatives Statistics. Redirects to nseindia.in. Read 13 Dec 2026"
+  - name: "NSE: FII derivatives statistics, 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/fii_stats_11-Dec-2026.xls"
+    note: "FIIs' open contracts and their value by product and index, with both buy and sell positions counted. Read 13 Dec 2026"
+  - name: "NSE: participant-wise trading volume, 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_vol_11122026.csv"
+    note: "Contracts traded that day by each group, for the volume against open interest comparison. Read 13 Dec 2026"
+  - name: "NSE: F&O results files (bhavcopy), 20 November to 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261211_F_0000.csv.zip"
+    note: "Open interest in units and lot sizes for every contract, used to check the TOTAL rows, the expiries of 23 November and 8 December, and the rounding. Files for 20 and 23 Nov and 7 and 8 Dec use the same address pattern. Read 13 Dec 2026"
+  - name: "NSE: F&O segment trading regulations (2026)"
+    url: "https://nsearchives.nseindia.com/web/mediaattachment/2026-04/NSEFORegulations2026_20260410112049.pdf"
+    note: "Clause 1.3.37 defines open interest, counting one side of each contract; clause 3.1.14 lets members trade for constituents or on their own account. Read 13 Dec 2026"
+  - name: "NSE Data & Analytics: post trade data technical specification, F&O"
+    url: "https://archives.nseindia.com/content/press/EOD_FAO.pdf"
+    note: "3 Jan 2013. The file name fao_participant_oi_ddmmyyyy.csv and its 15 field names. Read 13 Dec 2026"
+  - name: "NSE circular NSE/FAOP/71777: trading holidays for 2026"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf"
+    note: "12 Dec 2025. Holidays on 10 and 24 November 2026, and Muhurat trading on Sunday 8 November. Read 13 Dec 2026"
+  - name: "NSE circular NSE/FAOP/70616: revision in lot size of index derivatives"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP70616.pdf"
+    note: "3 Oct 2025. Nifty's lot from 75 to 65; existing quarterly and half-yearly contracts revised at the close on 30 Dec 2025. Read 13 Dec 2026"
+  - name: "NSE circular NSE/WEB/45032: content on the new NSE website"
+    url: "https://archives.nseindia.com/content/circulars/WEB45032.pdf"
+    note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 13 Dec 2026"
+  - name: "BSE: Participant wise Trading Volume/Open Interest Data"
+    url: "https://www.bseindia.com/markets/Derivatives/DeriReports/DeriMarketDisclosures_pg"
+    note: "BSE's own table for its equity derivatives, and its note that Client covers every category other than FII/FPI, DII and Proprietary. Text read from the page's script, 13 Dec 2026"
+  - name: "SEBI (Foreign Portfolio Investors) Regulations, 2019, amended up to 7 July 2026"
+    url: "https://www.sebi.gov.in/legal/regulations/jul-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-july-07-2026-_102902.html"
+    note: "Regulation 2(1)(j) defines a foreign portfolio investor as a person registered under Chapter II. Read 13 Dec 2026"
+  - name: "NSE: NSE MCP, market data for AI assistants"
+    url: "https://www.nseindia.in/nse-mcp"
+    note: "Free, no API key; one connection for NSE cash market data. Its two servers' 43 tools listed in our Claude session on 13 Dec 2026. Read 13 Dec 2026"
+  - name: "Kite MCP docs: Tools"
+    url: "https://mcp.kite.trade/reference/tools/"
+    note: "Nine tools for account, orders, alerts and market data; none for participant-wise positions. Read 13 Dec 2026"
+  - name: "Kite MCP docs: FAQ"
+    url: "https://mcp.kite.trade/reference/faq/"
+    note: "The hosted Kite MCP connection is free and needs a Zerodha account with Kite. Read 13 Dec 2026"
+  - name: "Quantsapp: Participant-wise Open Interest (glossary)"
+    url: "https://www.quantsapp.com/learn/glossary/participant-wise-oi"
+    note: "Describes DII and Pro, and the reading that FII futures shorts may hedge shares. Undated page showing 11 Dec 2026 data. Read 13 Dec 2026"
+  - name: "NiftyTrader: Participant Wise OI"
+    url: "https://www.niftytrader.in/participant-wise-oi"
+    note: "Labels each group's index futures net; says NSE publishes typically by 7:00 PM IST; free view showed the latest 2 sessions. Read 13 Dec 2026"
+faqs:
+  - q: "What is the FII long short ratio?"
+    a: "Usually it means FIIs' long index futures as a share of their long plus short contracts in NSE's participant-wise open interest file, though some sites divide longs by shorts instead. On 11 December 2026, FIIs held 48,515 long and 1,31,265 short, so the long share was 26.99% and longs divided by shorts came to 0.37. Before you compare two sites' figures, check which formula each uses and which day's file it read."
+  - q: "What time does NSE publish participant wise OI?"
+    a: "In the evening of each trading day, at no fixed time. For the 29 files NSE posted from 2 November to 11 December 2026, we read the time its server gives as each file's last change. The earliest was 6:20 pm and the latest 8:24 pm IST, and 17 of the 29 went up after 7 pm. Pages that say the file is out by 7 pm would have sent you looking too early on most of those days."
+  - q: "What does Pro mean in participant wise OI?"
+    a: "Pro is trading members' own accounts: positions brokers hold with their own money, as against trades for their clients. NSE's F&O trading regulations let members trade on behalf of their constituents or on their own account, and BSE's version of the table names the category Proprietary. On 11 December 2026, Pro traded 30.6 index option contracts for each one it still held at the close, more than any other group."
+  - q: "Is an FII net short in index futures bearish?"
+    a: "Some read it that way, but the file can't settle it. On 13 December 2026, NiftyTrader labelled FIIs' net short of 82,750 contracts \"Bearish, getting weaker\", while Google AI Mode noted that institutions often short index futures to hedge shares they hold. A short future can be a bet against the index or protection for a portfolio, and NSE's file has no column saying which. Track how the position changes, not just its sign."
+  - q: "Does participant wise OI include BSE's Sensex options?"
+    a: "No. NSE's participant-wise file counts contracts traded on NSE, so Sensex and Bankex options, which trade on BSE, aren't in it. BSE publishes its own participant-wise table for its equity derivatives, with the same four groups: FII/FPI, DII, Proprietary and Client. To see how each group stands in index options across both exchanges, you'd need to add the two tables yourself, and check both are for the same day."
+  - q: "Why is FII open interest different in NSE's FII statistics?"
+    a: "Because that file adds FIIs' long and short contracts together. On 11 December 2026, NSE's FII derivatives statistics gave FIIs 1,79,780 open index futures contracts, worth ₹31,535.46 crore. NSE's participant-wise file had 48,515 long and 1,31,265 short for FIIs, which add up to the same 1,79,780. The statistics split the total by index, but they can't show whether FIIs were net long or net short."
+  - q: "Can I see FII positions in Nifty futures alone?"
+    a: "Only with long and short added together. NSE's FII derivatives statistics for 11 December 2026 gave FIIs 1,20,675 open Nifty futures contracts, worth ₹20,421.71 crore and 67.1% of their index futures. Neither that file nor the participant-wise file splits an index into long and short, so a Nifty-only FII net isn't in either. The participant-wise file's index futures columns mix Nifty, Bank Nifty, Midcap Nifty and the rest."
+draft: true
+---
+
+import { facts } from "../../lib/facts";
+
+**Participant-wise open interest is NSE's daily count of open futures and options contracts held long and short by four groups, Client, DII, FII and Pro, and you read FII positions by netting their longs against their shorts and comparing the result with the day before.** This explainer is for index futures and options traders who see FII figures on tracker sites each evening and want to check them themselves. On 13 December 2026 we downloaded NSE's 29 participant-wise files from 2 November to 11 December, with its FII derivatives statistics and F&O results files for the same days. We read the exchange and SEBI definitions behind the four groups, read what five AI engines told traders that morning, and gave two of NSE's files to Claude. We build slash.markets, an app whose AI agent reads NSE's option chain for you; the section near the end says where it fits and what we didn't test. It's one of our [guides for traders who use AI](/guides).
+
+## What is participant wise open interest, and how do I read FII positions?
+
+**It's an end-of-day NSE file that splits every open equity derivatives contract into who holds the long side and who holds the short side, and you read FIIs by subtracting their short contracts from their long ones, one instrument at a time.** NSE lists it as "F&O - Participant wise Open Interest(csv)" on its [All Reports page for derivatives](https://www.nseindia.com/all-reports-derivatives). Here is what the file held when we read it:
+
+| NSE's participant-wise OI file, read 13 Dec 2026 | |
+|---|---|
+| Where | NSE's All Reports page for derivatives, free, no login. Each day's file sits at nsearchives.nseindia.com/content/nsccl/fao_participant_oi_DDMMYYYY.csv |
+| Rows | Client, DII, FII, Pro and TOTAL |
+| Columns | Long and short for index futures and stock futures; call long, put long, call short and put short for index options and stock options; total long and total short |
+| Units | Contracts: the title line reads "Participant wise Open Interest (no. of contracts) in Equity Derivatives" |
+| Time | Positions at the close of the date in the title. Posted between 6:20 and 8:24 pm IST on the 29 days we checked |
+| Covers | NSE's equity derivatives only, with every index and every expiry added together |
+| Reuse | Free to download by hand. NSE's 2020 circular on its website says using scripts to download its data is not permitted |
+
+Open interest itself is NSE's count of contracts not yet closed or settled, and NSE's F&O trading regulations add that "only one side of the Derivatives Contract is counted". The file shows both sides of that count. Every open contract has one long holder and one short holder, so the TOTAL row's longs equal its shorts in each instrument, and the four groups' nets should add up to zero. Our [change in OI guide](/guides/change-in-open-interest) shows how trades move the count.
+
+Here is NSE's file for Friday 11 December 2026, as downloaded, with its index columns:
+
+| Client Type | Future Index Long | Future Index Short | Option Index Call Long | Option Index Put Long | Option Index Call Short | Option Index Put Short |
+|---|---|---|---|---|---|---|
+| Client | 1,56,871 | 82,239 | 34,62,861 | 37,25,320 | 36,23,328 | 41,46,920 |
+| DII | 43,710 | 29,663 | 11,515 | 59,714 | 1,870 | 1,724 |
+| FII | 48,515 | 1,31,265 | 6,31,601 | 10,18,460 | 6,77,439 | 7,58,970 |
+| Pro | 35,048 | 40,977 | 11,27,985 | 12,19,634 | 9,31,325 | 11,15,513 |
+| TOTAL | 2,84,144 | 2,84,144 | 52,33,962 | 60,23,128 | 52,33,962 | 60,23,128 |
+
+Contracts, from NSE's fao_participant_oi_11122026.csv, which prints them without commas. The TOTAL for index futures, 2,84,144, equals the index futures open that day in NSE's F&O results file, once each contract's open interest in units is divided by its lot size (our arithmetic).
+
+Figure 1 is the order we read it in:
+
+<StepPath
+  id="participant-oi-reading-order"
+  n={1}
+  title="Reading NSE's participant-wise OI file in five steps"
+  steps={[
+    { label: "Check the date in the title line", note: "The file name runs day, month, year: 11122026 is 11 December 2026." },
+    { label: "Net each group's index futures", note: "Long minus short, in contracts. The four nets add up to zero." },
+    { label: "Work out the long share", note: "Long divided by long plus short, and say which formula you used." },
+    { label: "Compare longs and shorts with the day before", note: "Which side moved: added longs, added shorts, or both." },
+    { label: "Net the options, calls and puts apart", note: "The columns run call long, put long, call short, put short." },
+  ]}
+  outcome="You know how each group's positions stood at the close and how they moved, not why they were opened or what comes next."
+  caption="Our reading order, using the columns of NSE's participant-wise open interest file for 11 Dec 2026, read 13 Dec 2026."
+/>
+
+FIIs held 48,515 index futures long and 1,31,265 short, a net short of 82,750 contracts. Their long share was 48,515 ÷ 1,79,780 = 26.99%. Clients were net long 74,632 contracts with a long share of 65.61%, DIIs net long 14,047, and Pro net short 5,929. Add the four nets and you get zero, as every one of the 29 files we checked did for index futures.
+
+Day to day, read the long and short columns apart, not just the net. Here are FIIs' index futures across the five files from 7 to 11 December:
+
+| Date | Long | Short | Net | Change in net | Long share |
+|---|---|---|---|---|---|
+| Mon 7 Dec 2026 | 41,633 | 1,30,451 | -88,818 | +388 | 24.19% |
+| Tue 8 Dec 2026 | 45,046 | 1,31,534 | -86,488 | +2,330 | 25.51% |
+| Wed 9 Dec 2026 | 43,517 | 1,31,033 | -87,516 | -1,028 | 24.93% |
+| Thu 10 Dec 2026 | 46,560 | 1,31,263 | -84,703 | +2,813 | 26.18% |
+| Fri 11 Dec 2026 | 48,515 | 1,31,265 | -82,750 | +1,953 | 26.99% |
+
+Contracts, our arithmetic on NSE's five files. The change in net is against the previous file.
+
+Over the week, FIIs' net short shrank by 6,068 contracts. Their longs rose by 6,882 and their shorts by 814, so the shrink came from added longs; FIIs' shorts didn't fall. A headline saying FIIs covered shorts can't be checked from the net alone; the two columns settle it.
+
+The option columns need one more step, because the file lists call long, put long, call short and put short in that order. Net each type separately. On 11 December FIIs were net short 45,838 index calls (6,31,601 − 6,77,439) and net long 2,59,490 index puts (10,18,460 − 7,58,970). Clients were net short both: 1,60,467 calls and 4,21,600 puts. A contract here is a contract whatever its strike or expiry, so a far out-of-the-money put counts the same as one at the money.
+
+Traders read these numbers in opposite ways. On 13 December NiftyTrader's participant page labelled the FII figure "Bearish, getting weaker", and ChatGPT's answer that morning gave a table in which an FII long share "Below 40%" meant "Bearish positioning", before calling its thresholds "trading conventions, not official NSE thresholds". The opposite reading came from Google AI Mode the same morning: "institutions often short index futures to hedge existing cash-market stock holdings". Quantsapp's glossary says the same of FII futures shorts. The file can't settle which reading is right: it has no column for why a position was opened, and a short future that protects a portfolio looks exactly like one that bets against the index.
+
+To rebuild the 11 December figures yourself:
+
+1. **Download [NSE's file for 11 December 2026](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv)** and open it in a spreadsheet. Row 1 is the title, row 2 the headers, rows 3 to 6 Client, DII, FII and Pro, and row 7 TOTAL.
+2. **Write `=B3-C3` in P3 and fill it down to P6.** Those are the four index futures nets.
+3. **Write `=B3/(B3+C3)` in Q3, format it as a percentage, and fill it down to Q6.** Those are the long shares.
+4. **Write `=SUM(P3:P6)` in P7.**
+
+Done when P5 shows -82750, Q5 shows 26.99% and P7 shows 0. For index puts, `=G3-I3` gives the net, and G5 minus I5 gives FIIs' 259490.
+
+## What do Client, DII, FII and Pro mean?
+
+**FII is foreign portfolio investors, DII domestic institutions, Pro trading members' own accounts and Client everyone else, though NSE's file defines none of them.** These are the official words we found:
+
+- **FII.** SEBI's Foreign Portfolio Investors Regulations, 2019 define a foreign portfolio investor as "a person who has been registered under Chapter II" of those regulations. NSE titles its cash-market page "FII/FPI & DII trading activity", and BSE writes the group as "FII / FPI".
+- **Pro.** NSE's F&O trading regulations let trading members trade "on behalf of their constituents or on their own account". Pro is the second kind; BSE's table names the group "Proprietary".
+- **Client.** BSE's participant-wise table says "Client category include data of all other categories other than FII / FPI, DII and Proprietary".
+- **DII.** We found no definition of DII on the NSE and BSE pages behind these files. Quantsapp's glossary, one of the pages AI engines cited, describes the group as "domestic institutions such as mutual funds, insurers and banks".
+
+Client is not another word for retail. By BSE's definition it's every account outside the other three groups, whatever its size. On 11 December, Clients held 66.2% of all long index calls and 69.2% of all short ones, and they were net short both index calls and index puts.
+
+DIIs hold little in index options but dominate one column: they held 45,17,124 short stock futures against 3,50,578 long, 57.3% of every short stock future open on NSE. Gemini's answer on 13 December read that DII short as one that "typically reflects cash-futures arbitrage and portfolio hedging". That's a reading too: the file shows the short, not the shares that may sit behind it.
+
+Pro shows why open interest and trading differ. NSE's companion file, participant-wise trading volume, counts contracts traded during the day. Its long columns are buys and its short columns sells: on 11 December its FII row matched the buys and sells in NSE's FII statistics in all four products, such as 13,994 index futures bought and 12,041 sold. That day Pro accounted for 50.4% of all index calls bought, yet held 21.6% of the long index calls still open at the close. For index options, each group traded this many contracts for every one it held at the close:
+
+| Group | Index options traded on 11 Dec | Held at the close | Traded per contract held |
+|---|---|---|---|
+| Pro | 13,46,03,123 | 43,94,457 | 30.6 |
+| Client | 11,62,59,496 | 1,49,58,429 | 7.8 |
+| FII | 1,84,57,351 | 30,86,470 | 6.0 |
+| DII | 15,452 | 74,823 | 0.2 |
+
+Contracts, both sides added: calls and puts, long and short. Our arithmetic on NSE's participant-wise trading volume and open interest files for 11 December 2026.
+
+## Where can I get participant wise open interest data?
+
+**From NSE's All Reports page for derivatives, where a CSV appears each trading evening next to two companion reports: participant-wise trading volumes and FII derivatives statistics.** To find it:
+
+1. Open [nseindia.com/all-reports-derivatives](https://www.nseindia.com/all-reports-derivatives). It redirects to nseindia.in.
+2. Pick the date, and find "F&O - Participant wise Open Interest(csv)" in the list.
+3. Download it. For an older date, change the date in the address: NSE's archive returned a file for every trading day we tried, back to 2 November 2026.
+
+There's no fixed release time. For each file we read the time NSE's server gives as its last change, its Last-Modified header:
+
+| Trading date | File posted |
+|---|---|
+| Mon 7 Dec 2026 | 7:07 pm |
+| Tue 8 Dec 2026 | 7:49 pm |
+| Wed 9 Dec 2026 | 6:20 pm |
+| Thu 10 Dec 2026 | 6:32 pm |
+| Fri 11 Dec 2026 | 6:26 pm |
+
+IST, from the Last-Modified header of each file, read 13 Dec 2026.
+
+<Callout type="note" title="No fixed time">Across all 29 files from 2 November to 11 December 2026, the earliest went up at 6:20 pm and the latest at 8:24 pm IST, and 17 went up after 7 pm.</Callout>
+
+NSE's FII derivatives statistics, a spreadsheet on the same page, look like the same data but count it differently. Their open interest column adds FIIs' long and short contracts together, and their notes say "Both buy and sell positions have been considered". Figure 2 sets the two files side by side for 11 December:
+
+<Compare
+  id="participant-oi-two-files"
+  n={2}
+  title="FIIs' index futures on 11 Dec 2026, in two NSE files"
+  left={{ title: "Participant-wise open interest", note: "fao_participant_oi_11122026.csv", items: ["Long: 48,515 contracts", "Short: 1,31,265 contracts", "Net: -82,750 contracts", "Every index together, no rupee values"] }}
+  right={{ title: "FII derivatives statistics", note: "fii_stats_11-Dec-2026.xls", items: ["Open interest: 1,79,780 contracts, long and short added", "Value: ₹31,535.46 crore", "Nifty 1,20,675, Bank Nifty 39,170, Midcap Nifty 19,457 contracts", "No long or short split"] }}
+  caption="From NSE's participant-wise open interest file and its FII derivatives statistics for 11 Dec 2026, both read 13 Dec 2026. 48,515 + 1,31,265 = 1,79,780."
+/>
+
+The statistics add what the participant file can't: the index behind each contract and a value in rupees. On 11 December, 67.1% of FIIs' open index futures were Nifty. For index futures, stock futures and stock options, the statistics' open interest equalled the participant file's FII long plus short on all nine days we compared, 1 to 11 December; for index options it was up to 2 contracts higher. The participant file is the one that tells you which side FIIs were on.
+
+BSE publishes its own participant-wise table for its contracts, such as Sensex options, so NSE's file doesn't include them. Sites such as NiftyTrader, Quantsapp and Moneycontrol republish NSE's figures with their own charts and daily changes. NiftyTrader's free view showed "the latest 2 trading sessions" on 13 December. Check any site's date and figures against NSE's file before you use them.
+
+## What happens to participant wise OI on expiry day?
+
+**Contracts that expire leave the count at that day's close, so longs, shorts and every ratio built on them can jump in a day because of what expired.** Figure 3 shows FIIs' index futures either side of November's expiry:
+
+<Compare
+  id="participant-oi-expiry"
+  n={3}
+  title="FIIs' index futures either side of November 2026's expiry"
+  left={{ title: "Fri 20 Nov 2026", note: "Before the November futures expired", items: ["Long: 75,864 contracts", "Short: 1,46,318 contracts", "Net: -70,454 contracts", "Long share: 34.14%"] }}
+  right={{ title: "Mon 23 Nov 2026", note: "The day they expired", items: ["Long: 30,649 contracts", "Short: 1,21,598 contracts", "Net: -90,949 contracts", "Long share: 20.13%"] }}
+  caption="Our arithmetic on NSE's participant-wise open interest files for 20 and 23 Nov 2026; expiry dates from NSE's F&O results file for 20 Nov 2026. All read 13 Dec 2026."
+/>
+
+NSE's F&O results file for 20 November listed every index and stock future of the November series as expiring on Monday 23 November, a day early because Tuesday 24 November was a trading holiday; our [Nifty expiry page](/rules/nifty-expiry-day) explains the rule. The participant file for 23 November leaves the expired contracts out: its 2,64,916 index futures each side match the results file for that day only once the contracts that expired are removed. FIIs' longs fell by 45,215 contracts and their shorts by 24,720, so their net short grew by 20,495 contracts that day. The file can't say how much of that came from trades during the day and how much from contracts simply running out.
+
+Weekly expiries do the same to index options. On Tuesday 8 December, when Nifty's weekly options expired, the open index options fell 40.1%, from 1,16,35,001 contracts each side to 69,65,906, while index futures moved 0.1%. FIIs' net long in index puts rose from 1,85,953 to 2,51,101 that day, because their short puts fell by 41.9% and their long puts by 26.4%. On an expiry day, check what expired before you read a jump in any group's options position as fresh buying or selling.
+
+## What can't participant wise OI tell you?
+
+**It can't tell you which index, expiry or strike a position is in, what it's worth, why it was opened, or anything about contracts traded on BSE.**
+
+- **Which index or expiry.** Index futures and index options add up Nifty, Bank Nifty, Midcap Nifty and the rest, across every expiry. Of NSE's three participant reports, only the FII statistics split positions by index, for FIIs alone and with long and short added together.
+- **Which strike.** There's no strike column. Where positions sit by strike is in the option chain, which our [option chain guide](/guides/option-chain-analysis) reads.
+- **What it's worth.** A contract is one lot at its current size: 65 units of Nifty, 30 of Bank Nifty, 120 of Midcap Nifty. A Nifty contract and a Bank Nifty contract count the same. Our [lot size page](/rules/nifty-lot-size) has the sizes.
+- **Why.** A hedge, an arbitrage and a bet look the same. Each group is many accounts added together.
+- **BSE.** Sensex and Bankex contracts are in BSE's table, not NSE's.
+- **During the day.** The file is a snapshot of the close.
+
+<Callout type="warning" title="Contracts, not views">The file counts contracts across every index and expiry. It can't show where FIIs stand in Nifty alone, at a strike, in rupees, or why they hold what they hold.</Callout>
+
+So a claim that FIIs are bearish on Nifty goes two steps beyond the file: it picks one index out of a total that mixes them, and it reads a reason into a count.
+
+<PullQuote>On 23 November 2026, the day November's futures expired, FIIs' long share of index futures fell from 34.14% to 20.13%.</PullQuote>
+
+## Why don't the four rows add up to NSE's TOTAL row?
+
+**Because NSE rounds each cell to a whole contract, and some long-dated Nifty option positions aren't a whole number of today's 65-unit lots, so the rounded rows can miss the rounded total by one contract.** Add up the four groups' short index puts on 11 December and you get 60,23,127, while the TOTAL row says 60,23,128. Here is the working, from NSE's own files:
+
+| Index puts, 11 Dec 2026 | Long side | Short side |
+|---|---|---|
+| NSE's F&O results file: every index put's open interest in units, divided by its lot size | 60,23,127.769 | 60,23,127.769 |
+| Participant-wise file: TOTAL row | 60,23,128 | 60,23,128 |
+| Participant-wise file: Client + DII + FII + Pro | 60,23,128 | 60,23,127 |
+
+Contracts. The first row is our arithmetic on NSE's F&O results file for 11 December 2026; the others add up NSE's participant-wise file for the same day.
+
+The fraction comes from 62 rows of that day's results file, all Nifty options expiring between 29 December 2026 and 24 December 2029, whose open units weren't a multiple of 65. NSE's [circular NSE/FAOP/70616](https://nsearchives.nseindia.com/content/circulars/FAOP70616.pdf) cut Nifty's lot from 75 to 65 and revised the lot of existing quarterly and half-yearly contracts at the close on 30 December 2025, so positions opened before then needn't divide into 65s. Round 60,23,127.769 and you get the TOTAL row; round each group's share separately and the four can land a contract short.
+
+In 28 of the 29 files we checked, at least one index option column or total missed by exactly one contract. Index futures, stock futures and stock options always added up, and so did all nine participant-wise trading volume files. A one-contract gap in the index option columns is NSE's rounding, not your spreadsheet.
+
+## What did AI engines say about participant wise open interest?
+
+**All five engines described the same method, longs minus shorts for each group, but Gemini reversed the sign of every put net in its figures for 11 December, and the 7 pm release time it gave was wrong on 17 of the 29 days we checked.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
+
+| Question | Where they agreed | What went wrong |
+|---|---|---|
+| What is participant wise open interest, and how do I read FII positions? | Four of the five gave the net as long minus short; Gemini gave a long-to-short ratio instead. Four said FII futures shorts can be hedges | Gemini stated a rule: "When FIIs and Pros are heavily net long while Clients are heavily net short, the market typically trends upward". Perplexity read a level as a change: "FII net long: FIIs are adding bullish exposure" |
+| participant wise open interest data | All five sent readers to NSE's file or its report name | Gemini's table for 11 December had every index futures figure right but all eight put nets reversed, index and stock: Client +4,21,600 in index puts where the file gives -4,21,600. Gemini put publication "typically by 7:00 PM IST". Google AI Mode's NSE link was the file for 12 October 2026 |
+
+Gemini's figures for index futures, calls and stock futures matched NSE's file to the contract, so the slip was in the puts alone. The 7 pm time also appears on NiftyTrader's page, which Gemini cited; it held on 12 of the 29 days we checked. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page.
+
+Prefer stored 68 cited links with the 10 answers. Seventeen went to NSE or BSE addresses, 9 of them in Perplexity's answer to the data question, and none to SEBI. Take the engines' method, then work the figures out from NSE's file yourself.
+
+## Can AI read participant wise open interest for me?
+
+**Yes, if you give it NSE's file: the arithmetic is simple and Claude matched every figure we checked, while an AI that searches the web takes its figures from other sites, and none of the connectors we checked returns the file.** The routes, as we found them:
+
+<Tiles
+  id="participant-oi-ai-routes"
+  n={4}
+  title="Five ways to get participant positions to your AI, checked 13 Dec 2026"
+  tiles={[
+    { title: "Upload NSE's file", text: "Free. Download the evening CSV by hand and give it to any chat AI with a prompt that names the columns." },
+    { title: "Ask a chat AI to search", text: "Free, but its figures come from other sites' pages. Gemini's 11 Dec table had all eight put nets reversed." },
+    { title: "Kite MCP", text: "Zerodha's free server. Its tools reference lists quotes, candles and option chains, but no participant-wise data." },
+    { title: "NSE's own MCP", text: "Free, no API key. Its 43 tools cover the cash market, and none is named for participant or derivatives positions." },
+    { title: "slash.markets, ours", text: `${facts.access.price}. Its AI works out ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)} from the option chain, live with a Kite login or on ${facts.data.exchanges.join(' and ')} data delayed by ${facts.data.delayMinutes} minutes. We didn't ask it for participant positions.` },
+  ]}
+  caption="From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; Prefer's AI tracking run of 13 Dec 2026; slash.markets' product facts."
+/>
+
+Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers that server's setup. NSE's 2020 circular says scripts that download or scrape its website aren't permitted, so the dependable route is the file you download yourself. You can practise on the same files as this guide:
+
+1. **Download NSE's files for [10 December](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_10122026.csv) and [11 December 2026](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv).** Done when both open and their title lines show those dates.
+2. **Upload both to your AI with a prompt that fixes the files, the units and the formulas:**
+
+```prompt
+These are NSE's participant-wise open interest files for 10 and 11 December 2026. The first line of each file is a title; the column headers are on the second line, and every figure is a number of contracts. For Client, DII, FII and Pro, work out on 11 December: the net position (long minus short) in index futures, index calls and index puts; the change in each group's index futures net since 10 December; and FII's long share of index futures, long ÷ (long + short). Then check whether the four groups' nets add up to zero in each column, and say where they don't. Show the formula you used for each figure.
+```
+
+3. **Check its answer against this guide.** Done when it gives FIIs -82,750 in index futures and +2,59,490 in index puts, a change of +1,953, a long share of 26.99%, and a one-contract gap in index puts. If a put net comes out with the wrong sign, ask it which two columns it subtracted.
+
+We ran it in Claude Code, Anthropic's agent:
+
+```output
+Net positions on 11 Dec 2026 (all figures in contracts)
+
+Net = long − short, using the 11 Dec file.
+
+| Group | Index futures net | Index calls net | Index puts net |
+|---|---|---|---|
+| Client | +74,632 | −160,467 | −421,600 |
+| DII | +14,047 | +9,645 | +57,990 |
+| FII | −82,750 | −45,838 | +259,490 |
+| Pro | −5,929 | +196,660 | +104,121 |
+[…]
+Index puts, 11 Dec: the nets sum to +1, not 0. The four groups' put longs add to 6,023,128, which matches the TOTAL row. Their put shorts add to 6,023,127, but the TOTAL row says 6,023,128. So the one-contract gap is on the put short side.
+[…]
+```
+
+An excerpt from Claude Code on Claude Sonnet 5.5, run as a fresh session with only the two files, sent on 13 December 2026 at 6:49 pm IST; […] marks our cuts. It answered in under a minute.
+
+All 17 figures we checked matched ours: the 12 nets, the four changes and FIIs' long share. Claude also found both one-contract gaps, on the short side of 11 December's puts and the long side of 10 December's, and called them "a rounding or reporting difference" without saying why; the rounding section above has the cause. A single run of a single model proves little, so check two of its figures whenever an AI does these sums.
+
+## Ask slash.markets
+
+This section is about [slash.markets](/), the app we build. You ask its AI agent a market question in plain words; it works the answer out from market data and shows it in <Fact name="agent.answerTabs" /> tabs, so you can see the code behind a figure. On an expiry's option chain it works out <Fact name="analytics.optionChain" />. Without a login it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes; log in with Kite and the data is live, and the app <Fact name="kite.access" />. <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
+
+The chain is the view the participant file lacks. The file tells you FIIs held 10,18,460 long index puts on 11 December across every index and expiry; the chain tells you at which strikes puts are open for the expiry you trade. Our [option chain guide](/guides/option-chain-analysis) checked the app's answer against NSE's results file. We didn't ask slash.markets for participant-wise positions for this guide, so there's no app output here. Whatever tool gives you participant figures, check them against NSE's file, as the practice run above does.
+
+## If your numbers don't match
+
+- **Your spreadsheet treats the title as the header.** The first line is a title. Skip one row when you import, so "Client Type" heads the first column.
+- **A column name doesn't match.** Two headers carry trailing spaces in NSE's file: "Future Stock Short" and "Total Long Contracts". Trim them before you look them up.
+- **A put net has the wrong sign.** The option columns run call long, put long, call short, put short. Put net is put long minus put short: G minus I in the spreadsheet above.
+- **The four rows miss TOTAL by one.** That's NSE's rounding, explained above. It shows up only in the index option columns and the totals.
+- **Your FII figure is far bigger than a site's.** You may be reading the FII derivatives statistics, which add long and short together: 1,79,780 index futures on 11 December, against a net of -82,750.
+- **Your long share differs from a site's.** Check the formula. Long ÷ (long + short) gave 26.99% on 11 December; long ÷ short gave 0.37.
+- **Longs or shorts fell sharply overnight.** Check whether contracts expired that day, as on 23 November.
+- **You downloaded another day.** File names run day, month, year: fao_participant_oi_12102026.csv is 12 October 2026, not 10 December. Check the title line's date too.
+- **There's a file for a Sunday.** NSE posted one for 8 November 2026, the Muhurat trading session in its 2026 holiday circular.
+
+## Participant wise OI checklist
+
+1. **Open NSE's All Reports page in the evening.** Done when the day's participant-wise file is listed; on our 29 days it went up between 6:20 and 8:24 pm.
+2. **Pick that file and the previous trading day's.** Done when you have both, named fao_participant_oi_DDMMYYYY.csv.
+3. **Check the title line's date.** Done when it matches the day you meant.
+4. **Write each group's index futures net, long minus short.** Done when the four nets add to zero.
+5. **Add FIIs' long share, long ÷ (long + short).** Done when you've noted the formula beside the figure: 26.99% on 11 December.
+6. **Compare longs and shorts with the day before.** Done when you can say which side moved. In the week to 11 December, FIIs' longs rose by 6,882 and their shorts by 814.
+7. **Map the option columns before you net them: call long, put long, call short, put short.** Done when each group's put net is put long minus put short.
+8. **Check for an expiry.** Done when you know whether any futures or options expired that day; our [Nifty expiry page](/rules/nifty-expiry-day) lists the dates.
+9. **Write the reading and its opposite.** Done when, beside any "bearish" or "bullish" label, you've noted the hedging reading too.
+10. **Verify two figures whenever an AI does the sums.** Done when its FII futures net and one put net match yours.
+11. **Track it after each evening's file.** Done when your sheet has one row per trading day: the date, the four index futures nets and FIIs' long share.

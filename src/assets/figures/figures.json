@@ -335,6 +335,38 @@
     "alt": "Figure 3: The 8 Dec 2026 Nifty expiry at two closes. Two columns. 3 Dec 2026 close (Nifty 25,648.50): Call OI: 25,35,608 contracts. Put OI: 19,14,846 contracts. PCR by OI: 0.76. Max pain: 25,700, with 25,650 next. 4 Dec 2026 close (Nifty 25,698.90): Call OI: 28,50,314 contracts. Put OI: 25,72,747 contracts. PCR by OI: 0.90. Max pain: 25,700, with 25,750 next.",
     "page": "/guides/option-chain-analysis"
   },
+  "participant-oi-ai-routes": {
+    "hash": "1a6c106bde61",
+    "n": 4,
+    "title": "Five ways to get participant positions to your AI, checked 13 Dec 2026",
+    "caption": "From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; Prefer's AI tracking run of 13 Dec 2026; slash.markets' product facts.",
+    "alt": "Figure 4: Five ways to get participant positions to your AI, checked 13 Dec 2026. 5 tiles. Upload NSE's file: Free. Download the evening CSV by hand and give it to any chat AI with a prompt that names the columns. Ask a chat AI to search: Free, but its figures come from other sites' pages. Gemini's 11 Dec table had all eight put nets reversed. Kite MCP: Zerodha's free server. Its tools reference lists quotes, candles and option chains, but no participant-wise data. NSE's own MCP: Free, no API key. Its 43 tools cover the cash market, and none is named for participant or derivatives positions. slash.markets, ours: Free for now. Its AI works out PCR, max pain and OI walls from the option chain, live with a Kite login or on NSE data delayed by 15 minutes. We didn't ask it for participant positions.",
+    "page": "/guides/participant-wise-open-interest"
+  },
+  "participant-oi-expiry": {
+    "hash": "e8f54b9a6e56",
+    "n": 3,
+    "title": "FIIs' index futures either side of November 2026's expiry",
+    "caption": "Our arithmetic on NSE's participant-wise open interest files for 20 and 23 Nov 2026; expiry dates from NSE's F&O results file for 20 Nov 2026. All read 13 Dec 2026.",
+    "alt": "Figure 3: FIIs' index futures either side of November 2026's expiry. Two columns. Fri 20 Nov 2026 (Before the November futures expired): Long: 75,864 contracts. Short: 1,46,318 contracts. Net: -70,454 contracts. Long share: 34.14%. Mon 23 Nov 2026 (The day they expired): Long: 30,649 contracts. Short: 1,21,598 contracts. Net: -90,949 contracts. Long share: 20.13%.",
+    "page": "/guides/participant-wise-open-interest"
+  },
+  "participant-oi-reading-order": {
+    "hash": "a37bca958531",
+    "n": 1,
+    "title": "Reading NSE's participant-wise OI file in five steps",
+    "caption": "Our reading order, using the columns of NSE's participant-wise open interest file for 11 Dec 2026, read 13 Dec 2026.",
+    "alt": "Figure 1: Reading NSE's participant-wise OI file in five steps. 5 steps. 1. Check the date in the title line. The file name runs day, month, year: 11122026 is 11 December 2026. 2. Net each group's index futures. Long minus short, in contracts. The four nets add up to zero. 3. Work out the long share. Long divided by long plus short, and say which formula you used. 4. Compare longs and shorts with the day before. Which side moved: added longs, added shorts, or both. 5. Net the options, calls and puts apart. The columns run call long, put long, call short, put short. Result: You know how each group's positions stood at the close and how they moved, not why they were opened or what comes next.",
+    "page": "/guides/participant-wise-open-interest"
+  },
+  "participant-oi-two-files": {
+    "hash": "a4ece0e3ce79",
+    "n": 2,
+    "title": "FIIs' index futures on 11 Dec 2026, in two NSE files",
+    "caption": "From NSE's participant-wise open interest file and its FII derivatives statistics for 11 Dec 2026, both read 13 Dec 2026. 48,515 + 1,31,265 = 1,79,780.",
+    "alt": "Figure 2: FIIs' index futures on 11 Dec 2026, in two NSE files. Two columns. Participant-wise open interest (fao_participant_oi_11122026.csv): Long: 48,515 contracts. Short: 1,31,265 contracts. Net: -82,750 contracts. Every index together, no rupee values. FII derivatives statistics (fii_stats_11-Dec-2026.xls): Open interest: 1,79,780 contracts, long and short added. Value: ₹31,535.46 crore. Nifty 1,20,675, Bank Nifty 39,170, Midcap Nifty 19,457 contracts. No long or short split.",
+    "page": "/guides/participant-wise-open-interest"
+  },
   "pcr-app-vs-nse": {
     "hash": "6244cc3d944f",
     "n": 4,

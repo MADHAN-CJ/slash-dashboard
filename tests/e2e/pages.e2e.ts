@@ -1,8 +1,11 @@
 // Every built page, at 1440, 390 and 320 px (one Playwright project per width): no sideways scrolling, no console
-// errors, and no serious or critical accessibility violations (axe). .claude/rules/quality-gates.md, "CI", step 5.
+// errors, no serious or critical accessibility violations (axe), and nothing the Content Security Policy in
+// dist/_headers would block (src/lib/csp.ts). .claude/rules/quality-gates.md, "CI", step 5.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { builtPages } from "./site";
+import { builtPages, reportOnlyPolicy } from "./site";
+
+const CSP = reportOnlyPolicy();
 
 /**
  * axe rules switched off on a page, each with its reason (.claude/rules/quality-gates.md, "Exceptions").
@@ -37,12 +40,31 @@ async function overflow(page: Page) {
 }
 
 for (const path of builtPages()) {
-  test(path, async ({ page }) => {
+  test(path, async ({ page, baseURL }) => {
     const errors: string[] = [];
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
     page.on("pageerror", (e) => errors.push(e.message));
+
+    // Serve each page with the policy Netlify will send (astro preview doesn't read _headers), and record what it
+    // reports. Report-only blocks nothing, so the rest of the checks see the page as visitors do.
+    if (CSP) {
+      await page.route(
+        (url) => url.origin === new URL(baseURL!).origin,
+        async (route) => {
+          if (route.request().resourceType() !== "document") return route.continue();
+          const res = await route.fetch();
+          await route.fulfill({ response: res, headers: { ...res.headers(), "content-security-policy-report-only": CSP } });
+        },
+      );
+      await page.addInitScript(() => {
+        const seen: string[] = ((window as unknown as { __csp: string[] }).__csp = []);
+        document.addEventListener("securitypolicyviolation", (e) =>
+          seen.push(`${e.effectiveDirective} would block ${e.blockedURI || "inline code"} (${e.sourceFile || "page"}:${e.lineNumber})`),
+        );
+      });
+    }
 
     const res = await page.goto(path, { waitUntil: "networkidle" });
     expect(res?.status(), `${path} should load`).toBeLessThan(400);
@@ -54,6 +76,11 @@ for (const path of builtPages()) {
       .filter((v) => v.impact === "serious" || v.impact === "critical")
       .map((v) => `${v.id} (${v.impact}): ${v.help}. ${v.nodes.length} element(s), first: ${v.nodes[0]?.target.join(" ")}`);
     expect(serious, `${path} has serious or critical axe violations`).toEqual([]);
+
+    if (CSP) {
+      const csp = await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
+      expect(csp, `${path} breaks the Content Security Policy`).toEqual([]);
+    }
 
     expect(errors, `${path} logged console errors`).toEqual([]);
   });

@@ -1,7 +1,7 @@
 // What the browser checks visit: every page the build wrote, read from dist/ (so drafts are included when the
 // build shows them), plus the 404 page. /brand/ and /brand-guidelines/ are files served as-is from public/, not
 // built pages, so they are left out, as the build gates leave them out.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const DIST = "dist";
@@ -23,4 +23,14 @@ export function builtPages(): string[] {
     .map((f) => "/" + f.replace(/\.html$/, "").replace(/(^|\/)index$/, ""))
     .map((p) => (p.length > 1 ? p.replace(/\/$/, "") : p))
     .sort();
+}
+
+/** The report-only CSP the build wrote to dist/_headers for every page (src/lib/csp.ts), or null if none. */
+export function reportOnlyPolicy(): string | null {
+  const file = join(DIST, "_headers");
+  if (!existsSync(file)) return null;
+  const line = readFileSync(file, "utf8")
+    .split("\n")
+    .find((l) => /^\s+Content-Security-Policy-Report-Only:/i.test(l));
+  return line ? line.slice(line.indexOf(":") + 1).trim() : null;
 }

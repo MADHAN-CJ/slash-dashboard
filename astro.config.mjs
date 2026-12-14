@@ -2,6 +2,7 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { SITE } from "./src/config/site.ts";
+import { csp } from "./src/lib/csp.ts";
 
 export default defineConfig({
   site: SITE.url,
@@ -9,7 +10,7 @@ export default defineConfig({
   build: { format: "file" },
   compressHTML: true,
 
-  integrations: [mdx()],
+  integrations: [mdx(), csp()], // csp(): the report-only policy in dist/_headers (src/lib/csp.ts)
   markdown: {
     // Light colours inline, as before; the dark set rides along as --shiki-dark for v2 pages (src/styles/theme-v2.css).
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, langAlias: { prompt: "text", output: "text" } },

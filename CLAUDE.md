@@ -46,7 +46,8 @@ The marketing website for slash.markets, served at https://slash.markets. It is 
 | `npm run build:calendar` | Production build and gates as of today and every scheduled release date ahead. Run it before merging articles with future dates |
 | `npm run check` | Type check (`astro check`) |
 | `npm run test` | Unit tests, including gate tests |
-| `npm run test:e2e` | Browser checks at 1440, 390 and 320 px |
+| `npm run test:e2e` | Browser checks at 1440, 390 and 320 px: overflow, console errors, axe and the CSP. Build first (`SHOW_DRAFTS=true npm run build` to include drafts) |
+| `npm run test:lighthouse` | Lighthouse CI's mobile budgets. Run after `npm run build` (a drafts build is `noindex`) |
 
 ## Where things live (target layout)
 
@@ -67,6 +68,8 @@ src/layouts/              Base, Page, Article, Hub
 src/pages/                routes and endpoints (sitemap, robots, llms, rss)
 public/                   files served as-is (homepage assets, /brand/, /brand-guidelines/)
 scripts/gates/            build gates run after every build
+tests/e2e/                browser checks (Playwright, axe, the CSP); lighthouserc.cjs holds the budgets
+netlify/edge-functions/   trailing-slash.ts: 301s /x/ to /x
 design/legacy-v1/         the previous homepage's files, not deployed
 ops/                      the waitlist's Google Apps Script backend
 ```

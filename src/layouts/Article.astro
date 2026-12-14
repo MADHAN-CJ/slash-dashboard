@@ -12,6 +12,7 @@ import Fact from "../components/Fact.astro";
 import ArticleLink from "../components/article/ArticleLink.astro";
 import Callout from "../components/article/Callout.astro";
 import Compare from "../components/article/Compare.astro";
+import PromptCard from "../components/article/PromptCard.astro";
 import PullQuote from "../components/article/PullQuote.astro";
 import Screenshot from "../components/article/Screenshot.astro";
 import StepPath from "../components/article/StepPath.astro";
@@ -140,7 +141,7 @@ const g = graph(
     )}
 
     <div class="body">
-      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PullQuote, Screenshot, a: ArticleLink }} />
+      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PromptCard, PullQuote, Screenshot, a: ArticleLink }} />
     </div>
 
     {paa.length > 0 && (

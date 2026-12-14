@@ -1,10 +1,66 @@
 {
-  "change-in-oi-ai-routes": {
-    "hash": "18cac598f9f6",
+  "ai-trading-five-jobs": {
+    "hash": "27d5174a6e2e",
+    "n": 1,
+    "title": "Five trading jobs, and how AI does at each",
+    "caption": "From our tests from 5 to 9 Dec 2026, checked against NSE's pages and files.",
+    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: Works, given NSE's file or a broker's server. Check the units and which strikes it read. Check a live figure: Works through a connector. Web search returns whatever page it finds, with that page's time. Test a method on past data: Works on NSE's daily results files. Check its arithmetic on one day by hand. Watch for a condition: Needs a watcher: a broker alert, an app, or a task on a timetable. A chat looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
+    "page": "/guides/ai-for-trading-india"
+  },
+  "ai-trading-free-routes": {
+    "hash": "e9a0a21573b5",
+    "n": 3,
+    "title": "What the free plans can connect, by the vendors' own pages",
+    "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
+    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's help pages. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
+    "page": "/guides/ai-for-trading-india"
+  },
+  "ai-trading-search-vs-connector": {
+    "hash": "7dc61063470d",
+    "n": 2,
+    "title": "One morning, two routes: web search against a market data connector",
+    "caption": "ChatGPT's and Claude's answers, NSE's Market Watch and option chain pages, and NSE's F&O results file for 8 Dec 2026, all read on 9 Dec 2026. Conversions from units to contracts (65 to a Nifty lot) are our arithmetic.",
+    "alt": "Figure 2: One morning, two routes: web search against a market data connector. Two columns. ChatGPT, free plan, web search (9 Dec 2026, 11:09 to 11:10 am): Nifty 50: 25,984.45, from a quote stamped 10:17 am. NSE at 11:08: 25,900.05. 26,000 call open interest: the 8 Dec closing figure, in units. It said plainly the figures weren't live. Claude with NSE's server and Kite MCP (9 Dec 2026, 11:18 to 11:21 am): Nifty 50: 25,925.25 at 11:18:34. NSE at 11:18: 25,924.05. 26,000 call: 1,92,761 contracts at 11:21:30. NSE at 11:20:28: 1,92,325. It printed units under a contracts heading.",
+    "page": "/guides/ai-for-trading-india"
+  },
+  "alerts-app-vs-nse": {
+    "hash": "54fa8fd197b5",
     "n": 4,
-    "title": "Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
-    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026.",
-    "alt": "Figure 4: Four ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 4 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest.",
+    "title": "The OI watch on 8 Dec 2026: our app's figures and NSE's",
+    "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59 and 14:34:29 IST and its F&O results file, read 8 Dec 2026.",
+    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Every read after 10:14 am above the base. Close: 41,239 contracts, by the evening results file.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-put-oi-two-times": {
+    "hash": "ff509486affe",
+    "n": 1,
+    "title": "The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close",
+    "caption": "From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts; the file's units divided by 65.",
+    "alt": "Figure 1: The NIFTY 15 Dec 2026 25,900 put on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): Open interest: 36,084 contracts. Change from the 7 Dec close: +15,973. Last price: ₹137.90. Close, NSE's F&O results file (8 Dec 2026; Nifty at 25,935.35): Open interest: 41,239 contracts. Change from the 7 Dec close: +21,128. Last price: ₹139.85.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-three-watches": {
+    "hash": "f5ffb1fe1fc1",
+    "n": 2,
+    "title": "Three alerts on an open option, in the order to set them",
+    "caption": "Our routine, from our watch tests on 7 and 8 Dec 2026 and NSE's timings circular NSE/FAOP/77356.",
+    "alt": "Figure 2: Three alerts on an open option, in the order to set them. 4 steps. 1. After 9:15 am. Note the option's price twice, 15 minutes apart, then set a price band wider than that move. 2. Same minute. An OI watch on the put at your strike, with its base and units. 3. Same minute. A VIX watch, from the level you see now. 4. By the close. Pause or cancel what you no longer need. Result: You'll hear when your option, the positions at your strike or market volatility move past a level you chose.",
+    "page": "/guides/option-position-alerts"
+  },
+  "alerts-where-each-lives": {
+    "hash": "9b5dcdae9875",
+    "n": 3,
+    "title": "Where each alert on an open option can live, checked 7 and 8 Dec 2026",
+    "caption": "From Zerodha's alert and GTT pages, TradingView's pricing and symbol pages, Quantsapp's and NiftyTrader's plan pages and NSE circular NSE/WEB/45032, read 7 and 8 Dec 2026, and our watch tests on those days.",
+    "alt": "Figure 3: Where each alert on an open option can live, checked 7 and 8 Dec 2026. 4 tiles. The option's price: A Kite alert, free and fired once; a TradingView alert, 3 on its free plan; or a watcher that reads the price. OI at your strike: Kite offers only the day's OI high and low. Quantsapp and NiftyTrader describe OI alerts; a watcher can read one strike's OI. India VIX: Not on Zerodha's alert pages. TradingView charts NSE:INDIAVIX; free data not confirmed. A watcher can read it. Acting on any of them: An alert places no order. The exit belongs in a stop-loss limit order or a GTT.",
+    "page": "/guides/option-position-alerts"
+  },
+  "change-in-oi-ai-routes": {
+    "hash": "135b1fcef32c",
+    "n": 4,
+    "title": "Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026",
+    "caption": "From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026; our own app, used 7 Dec 2026.",
+    "alt": "Figure 4: Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026. 5 tiles. Upload NSE's results file: Free. One file a day, with final OI and its change in units, and both the closing and last prices. Kite MCP: Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change. Dhan MCP: Live market data needs Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest. slash.markets, ours: Free for now. Its own AI reads futures OI through Kite and works out the change in code you can open; without a Kite login, NSE data delayed by 15 minutes.",
     "page": "/guides/change-in-open-interest"
   },
   "change-in-oi-method": {
@@ -30,6 +86,54 @@
     "caption": "From NSE's F&O results file for 4 Dec 2026, read 7 Dec 2026; the closing price rule from NSE's settlement price page, read 7 Dec 2026.",
     "alt": "Figure 3: One future, two prices: CDSL's December future on 4 Dec 2026. Two columns. By NSE's closing price (Last half hour's weighted average): Close ₹1,437.90: up ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: long build-up. By the last trade (LastPric in the same file): Last ₹1,432.10: down ₹2.90 on ₹1,435.00. OI: up 532 contracts. Label: short build-up.",
     "page": "/guides/change-in-open-interest"
+  },
+  "chatgpt-data-routes": {
+    "hash": "0424a594ecc7",
+    "n": 3,
+    "title": "Four ways to give ChatGPT Indian market data",
+    "caption": "From OpenAI's help pages and NSE's MCP page, read 9 Dec 2026, and our test that day.",
+    "alt": "Figure 3: Four ways to give ChatGPT Indian market data. 4 tiles. Web search: Every plan, free included. Whatever page it finds: 51 minutes to a day old in our test. Upload a file: NSE's option chain or results file as a CSV. Free plan: 3 uploads a day. Exact, but one moment's figures. Custom MCP connector: Kite MCP, NSE's free server and others. OpenAI lists Business, Enterprise and Edu; NSE says paid plans. OpenAI's API: Your own code calls a broker's API and the model. For developers; you pay for both.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "chatgpt-nifty-vs-nse": {
+    "hash": "64492da37c63",
+    "n": 1,
+    "title": "Nifty 50 on 9 Dec 2026: ChatGPT at 11:09 am against NSE's page",
+    "caption": "ChatGPT's answer and NSE's Market Watch (indices) page, both read on 9 Dec 2026. The 84.40-point gap is our arithmetic.",
+    "alt": "Figure 1: Nifty 50 on 9 Dec 2026: ChatGPT at 11:09 am against NSE's page. Two columns. ChatGPT, free plan, web search (Asked at 11:09 am): 25,984.45, up 0.19%. Data time: 10:17 AM IST, from Reuters. Its own note: \"not a confirmed live quote\" NSE's Market Watch page (As on 11:08 am): 25,900.05, down 0.14%. Day's range 25,887.05 to 26,041.85. Previous close 25,935.35, the same in both.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "chatgpt-oi-vs-nse": {
+    "hash": "f36fffe1ac07",
+    "n": 2,
+    "title": "26,000 strike, 15 Dec 2026 expiry: ChatGPT's open interest against NSE's",
+    "caption": "ChatGPT's answer, NSE's option chain page and NSE's F&O results file for 8 Dec 2026, read on 9 Dec 2026. The conversions and percentages are our arithmetic.",
+    "alt": "Figure 2: 26,000 strike, 15 Dec 2026 expiry: ChatGPT's open interest against NSE's. Two columns. ChatGPT, free plan (Stamped 9:14 am, from strota.in): Call: 59,06,810 (units). Put: 50,03,570 (units). Both equal NSE's 8 Dec closing figures. NSE's option chain (As on 11:09:32 am): Call: 1,92,315 contracts, up 1,01,441 today. Put: 1,46,572 contracts, up 69,594 today. 1 contract = 65 units for Nifty.",
+    "page": "/guides/chatgpt-live-stock-prices"
+  },
+  "connect-claude-kite-oi-check": {
+    "hash": "608784eba806",
+    "n": 2,
+    "title": "26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain",
+    "caption": "Claude's answer and NSE's option chain page, read on 9 Dec 2026 about a minute apart. Contracts are units divided by Nifty's lot of 65, our arithmetic.",
+    "alt": "Figure 2: 26,000 strike, 15 Dec 2026 expiry: Claude with Kite MCP against NSE's option chain. Two columns. Claude with Kite MCP (Stamped 11:21:30 am): Call: 1,92,761 contracts (1,25,29,465 units). Put: 1,45,571 contracts (94,62,115 units). Last prices ₹179.75 and ₹201.00. NSE's option chain (As on 11:20:28 am): Call: 1,92,325 contracts. Put: 1,44,947 contracts. Last prices ₹179.50 and ₹201.25.",
+    "page": "/guides/connect-claude-market-data"
+  },
+  "connect-claude-nifty-check": {
+    "hash": "7e453eae1063",
+    "n": 1,
+    "title": "Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page",
+    "caption": "Claude's answer and NSE's Market Watch (indices) page, read within a minute of each other on 9 Dec 2026, and NSE's MCP page, read the same day. The 1.20-point gap is our arithmetic.",
+    "alt": "Figure 1: Nifty 50 on 9 Dec 2026: Claude with NSE's server against NSE's page. Two columns. Claude with cm-market (Stamped 11:18:34 am): 25,925.25, down 0.04%. Open, high and low the same as NSE's page. Its words: \"That's live, since the market is open.\" NSE's Market Watch page (As on 11:18 am): 25,924.05, down 0.04%. Week, month and year figures the same as Claude's. NSE's MCP page: intraday data \"delayed by 1-3 minutes\"",
+    "page": "/guides/connect-claude-market-data"
+  },
+  "connect-claude-what-to-block": {
+    "hash": "43f1cf06a06b",
+    "n": 3,
+    "title": "What to block on each server before your first question",
+    "caption": "From Claude's tool lists for NSE's servers (9 Dec 2026) and Kite MCP (4 Dec 2026), and the brokers' own pages, read 9 Dec 2026.",
+    "alt": "Figure 3: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: trading_agent_tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
+    "page": "/guides/connect-claude-market-data"
   },
   "day-job-alert-vs-gtt": {
     "hash": "44b63a45caf8",
@@ -72,19 +176,11 @@
     "page": "/guides/dhan-mcp-explained"
   },
   "dhan-order-paths": {
-    "hash": "cb630ceacec2",
-    "n": 3,
+    "hash": "2eaaea055377",
+    "n": 2,
     "title": "Two ways an order leaves Dhan MCP",
     "caption": "From Dhan's orders and alerts pages, read 28 Nov 2026.",
-    "alt": "Figure 3: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
-    "page": "/guides/dhan-mcp-explained"
-  },
-  "dhan-setup-steps": {
-    "hash": "f2631642c268",
-    "n": 2,
-    "title": "Setting up Dhan MCP in Claude",
-    "caption": "From Dhan's installation page, read 28 Nov 2026.",
-    "alt": "Figure 2: Setting up Dhan MCP in Claude. 6 steps. 1. Open Settings, then Connectors. Plugins, in Claude's December 2026 apps. 2. Click Add, then Add custom connector. Add is at the top right. 3. Set the Name to dhan_mcp. 4. Set the MCP server URL. https://mcp.dhan.co/mcp. 5. Click Continue, then Connect. Finish the sign-in on Dhan's page. 6. Restart the app if the Dhan tools don't appear. Result: Claude can call the Dhan tools you leave switched on.",
+    "alt": "Figure 2: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
     "page": "/guides/dhan-mcp-explained"
   },
   "expiry-2026-holiday-shifts": {
@@ -112,35 +208,27 @@
     "page": "/rules/nifty-expiry-day"
   },
   "kite-one-url-six-apps": {
-    "hash": "f1c791a1e8e6",
-    "n": 2,
+    "hash": "942c91e8cd35",
+    "n": 1,
     "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
     "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
-    "alt": "Figure 2: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "alt": "Figure 1: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-order-answers": {
-    "hash": "6f9b547497c8",
-    "n": 3,
+    "hash": "ac0424fe683f",
+    "n": 2,
     "title": "Can Kite MCP place orders? Zerodha's pages against the server itself",
     "caption": "Zerodha's pages and the hosted server, both on 4 Dec 2026. Your own connection's tool list is the one to trust.",
-    "alt": "Figure 3: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
-    "page": "/guides/zerodha-kite-mcp"
-  },
-  "kite-setup-steps": {
-    "hash": "f088f66771fb",
-    "n": 1,
-    "title": "Connecting Kite MCP to Claude",
-    "caption": "From Zerodha's setup pages (read 28 Nov 2026) and our own connection in Claude on 4 Dec 2026. Labels vary between Claude apps and plans.",
-    "alt": "Figure 1: Connecting Kite MCP to Claude. 5 steps. 1. Add a custom connector. In Claude's settings, under Connectors or, from December 2026, Plugins. 2. Enter the server URL. https://mcp.kite.trade/mcp. Claude names it and detects the sign-in. 3. Allow access on Kite's consent page. It lists what the app can reach, on mcp.kite.trade. 4. Sign in on Zerodha's page. Or just authorize, if your browser is already logged in to Kite. 5. Check the tools. Ask: Which Kite MCP tools can you use? Result: Your AI reads your Zerodha account and Kite's market data when you ask.",
+    "alt": "Figure 2: Can Kite MCP place orders? Zerodha's pages against the server itself. Two columns. Zerodha's product page and support article (Both read again on 4 Dec 2026): Product page: \"Read-only access.\" Support article: \"All operations are read-only. Order placement is not available except for GTT orders.\" The hosted server, connected in Claude (4 Dec 2026): Its tools include orders, gtt and alerts. Its consent page: \"You must approve order requests separately in your app or browser, unless you allow orders without asking.\" \"This order approval does not cover GTT or Alerts/ATO changes.\"",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-who-sees-what": {
-    "hash": "e9f549cc6157",
-    "n": 4,
+    "hash": "e69a8346f402",
+    "n": 3,
     "title": "Who sees what when you connect Kite MCP",
     "caption": "From Zerodha's Kite MCP pages and Anthropic's connector help, read 28 Nov 2026, and our connection on 4 Dec 2026.",
-    "alt": "Figure 4: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
+    "alt": "Figure 3: Who sees what when you connect Kite MCP. 3 tiles. Kite's sign-in page: Sees your password and TOTP. You type them there, never in the chat. Zerodha's server: Holds your Kite session until 6 AM or until you log out. Your AI provider: Sees everything the tools return: holdings, positions, margins and your profile.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "lot-size-rules": {
@@ -183,12 +271,44 @@
     "alt": "Figure 1: An MCX trading day, 2 Nov 2026 to 12 Mar 2027. 4 steps. 1. 9:00 am: trading opens. Every commodity, in the morning session. 2. 5:00 pm: the morning session ends. Most agri commodities close, and the evening session starts. 3. 9:00 pm: cotton, cotton seed wash oil and kapas close. MCX's internationally linked agri commodities. 4. 11:55 pm: non-agri commodities close. 11:30 pm while US daylight saving time is on. Result: Crude oil, gold and other non-agri commodities trade for 14 hours 55 minutes a day.",
     "page": "/rules/mcx-trading-hours"
   },
-  "option-chain-ai-routes": {
-    "hash": "4c4c04b949b5",
+  "oi-chart-app-vs-nse": {
+    "hash": "d192510468d6",
     "n": 4,
-    "title": "Four ways to get an option chain to your AI, checked 5 Dec 2026",
-    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026.",
-    "alt": "Figure 4: Four ways to get an option chain to your AI, checked 5 Dec 2026. 4 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest.",
+    "title": "Prompt 2 at 9:57 am on 8 Dec 2026: our app's answer and NSE's option chain",
+    "caption": "Our app's answer of 8 Dec 2026 and NSE's option chain download for the 15 Dec 2026 expiry as on 09:56:49 IST, read 8 Dec 2026; the multiplication is ours.",
+    "alt": "Figure 4: Prompt 2 at 9:57 am on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Asked 8 Dec 2026, 9:54 am IST): 26,000 call: +12,23,040 units. 25,900 call: +5,53,995 units. 26,400 call: +5,28,190 units. Change from the 7 Dec close. NSE's option chain (As on 09:56:49 IST, 8 Dec 2026): 26,000 call: +18,816 contracts × 65 = 12,23,040. 25,900 call: +8,523 × 65 = 5,53,995. 26,400 call: +8,126 × 65 = 5,28,190. CHNG IN OI, from the previous close.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-four-prompts": {
+    "hash": "a5066494258a",
+    "n": 2,
+    "title": "Four prompts for a Nifty OI chart, in the order we run them",
+    "caption": "Our routine, built on NSE's option chain page and its F&O results files as read on 7 Dec 2026.",
+    "alt": "Figure 2: Four prompts for a Nifty OI chart, in the order we run them. 4 steps. 1. Draw the chart. One expiry, every strike, in contracts, with the time of the data. 2. Rank today's additions. Five strikes a side, measured from the previous close. 3. Follow two strikes. OI every 30 minutes since 9:15, with Nifty beside it. 4. Check the day in the evening. NSE's F&O results file, against what you saw at noon. Result: You know where positions sit, which strikes added them since the last close, and whether they were still open at the close.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-intraday-routes": {
+    "hash": "ab36a2c01d9e",
+    "n": 3,
+    "title": "Five ways to get Nifty OI through the day, checked 7 Dec 2026",
+    "caption": "From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, and DhanHQ's docs, all read 7 Dec 2026, and our own app, used 7 Dec 2026.",
+    "alt": "Figure 3: Five ways to get Nifty OI through the day, checked 7 Dec 2026. 5 tiles. NSE's option chain: Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps. Kite: OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account. Dhan's Data APIs: Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month. NSE's own MCP: Free, but cash market only: no option contracts and no open interest. slash.markets, ours: Free for now. With a Kite login, its AI reads OI through the day from Kite's candles and charts it; without one, NSE data delayed by 15 minutes.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "oi-chart-noon-close": {
+    "hash": "e140e0ad27cf",
+    "n": 1,
+    "title": "The Nifty 25,800 call (8 Dec 2026 expiry) on 7 Dec 2026, at 12:06 pm and at the close",
+    "caption": "From NSE's Change in Open Interest page as on 07-Dec-2026 12:06:25 IST and its F&O results file for 7 Dec 2026, both read 7 Dec 2026. Contracts; the file's units divided by 65.",
+    "alt": "Figure 1: The Nifty 25,800 call (8 Dec 2026 expiry) on 7 Dec 2026, at 12:06 pm and at the close. Two columns. 12:06 pm, NSE's Change in OI page (Nifty at 25,726.75): Open interest: 3,87,860 contracts. Change from the 4 Dec close: +2,66,224. Last price: ₹73.35. Close, NSE's F&O results file (Nifty at 25,921.20): Open interest: 1,33,260 contracts. Change from the 4 Dec close: +11,624. Last price: ₹138.90.",
+    "page": "/guides/nifty-open-interest-chart"
+  },
+  "option-chain-ai-routes": {
+    "hash": "df79f8c9ea45",
+    "n": 4,
+    "title": "Five ways to get an option chain to your AI, checked 5 Dec 2026",
+    "caption": "From NSE's MCP page and its two servers' tool lists, Kite MCP's FAQ and tools reference, and Dhan's market data and plans pages, all read 5 Dec 2026, and our own app, used 5 Dec 2026.",
+    "alt": "Figure 4: Five ways to get an option chain to your AI, checked 5 Dec 2026. 5 tiles. Paste NSE's CSV: Free. NSE's page has a Download (.csv) link. You fetch it, so you control the expiry and the time. Kite MCP: Zerodha's free server. Its option_chain mode lists contracts; prices need a separate quote call, and its tools reference lists no PCR or max pain. Dhan MCP: Option chains need Dhan's Data API, ₹499 plus GST a month. NSE's own MCP: Free, but its 43 tools cover cash-market data, and none returns option contracts or open interest. slash.markets, ours: Free for now. Its own AI reads the chain and does the arithmetic in code you can open: live with a Kite login, otherwise NSE data delayed by 15 minutes.",
     "page": "/guides/option-chain-analysis"
   },
   "option-chain-oi-units": {
@@ -214,6 +334,38 @@
     "caption": "Our arithmetic on NSE's F&O results files for 3 and 4 Dec 2026, read 5 Dec 2026: open interest in units divided by 65.",
     "alt": "Figure 3: The 8 Dec 2026 Nifty expiry at two closes. Two columns. 3 Dec 2026 close (Nifty 25,648.50): Call OI: 25,35,608 contracts. Put OI: 19,14,846 contracts. PCR by OI: 0.76. Max pain: 25,700, with 25,650 next. 4 Dec 2026 close (Nifty 25,698.90): Call OI: 28,50,314 contracts. Put OI: 25,72,747 contracts. PCR by OI: 0.90. Max pain: 25,700, with 25,750 next.",
     "page": "/guides/option-chain-analysis"
+  },
+  "pcr-app-vs-nse": {
+    "hash": "6244cc3d944f",
+    "n": 4,
+    "title": "Prompt 2 at 10 am on 8 Dec 2026: our app's answer and NSE's option chain",
+    "caption": "Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain download for the 15 Dec 2026 expiry as on 09:59:59 IST, read 8 Dec 2026.",
+    "alt": "Figure 4: Prompt 2 at 10 am on 8 Dec 2026: our app's answer and NSE's option chain. Two columns. slash.markets (Data as of 10:00 IST): 41 strikes, 25,000 to 27,000. PCR by OI 0.87, by volume 1.00. Max pain 25,900. NSE's option chain (As on 09:59:59 IST): The same 41 strikes: PCR by OI 0.87, by volume 1.00. Max pain 25,900, over all 118 strikes. All 118 strikes: PCR by OI 1.02, by volume 1.23.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-automation-routes": {
+    "hash": "58c93a7d44cc",
+    "n": 3,
+    "title": "Ways to automate a weekly PCR and max pain check, checked 7 Dec 2026",
+    "caption": "From OpenAI's and Anthropic's help pages on scheduled tasks, Kite MCP's tools reference and FAQ, DhanHQ's docs and NSE circular NSE/WEB/45032, all read 7 Dec 2026 except the circular, read 5 Dec 2026.",
+    "alt": "Figure 3: Ways to automate a weekly PCR and max pain check, checked 7 Dec 2026. 4 tiles. Claude scheduled tasks: Paid plans; hourly, daily, weekly or on weekdays, even with your computer asleep. The data still has to come from a connector or a file. ChatGPT scheduled tasks: Once a day on the free plan, up to hourly on paid plans. Its help page lists apps such as Gmail, Slack and GitHub, not market data. Kite MCP or Dhan's API: The data side: Kite MCP is free with a Zerodha account and returns OI; Dhan's option chain costs ₹499 a month. Neither works out PCR or max pain for you. A script on NSE's site: Not permitted: NSE's 2020 circular bars scripts that download or scrape its website.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-today-two-times": {
+    "hash": "4068d2e7f470",
+    "n": 1,
+    "title": "The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close",
+    "caption": "From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts, across all 118 strikes; the file's units divided by 65.",
+    "alt": "Figure 1: The Nifty 15 Dec 2026 expiry on 8 Dec 2026, at 10 am and at the close. Two columns. 10:00 am, NSE's option chain (As on 09:59:59 IST; Nifty at 25,987.85): PCR by OI 1.02; by volume 1.23. Max pain 25,900; 25,850 would pay 1.6% more. Open contracts: 9,04,488 puts, 8,90,392 calls. Close, NSE's F&O results file (8 Dec 2026; Nifty at 25,935.35): PCR by OI 0.90; by volume 1.08. Max pain 26,000; 25,950 would pay 2.0% more. Open contracts: 12,31,893 puts, 13,72,548 calls.",
+    "page": "/guides/nifty-pcr-max-pain"
+  },
+  "pcr-weekly-steps": {
+    "hash": "f6b18f48b6fa",
+    "n": 2,
+    "title": "A weekly PCR and max pain check, in the order we run it",
+    "caption": "Our routine, built on NSE's F&O results files and its timings circular NSE/FAOP/77356, read 5 and 7 Dec 2026.",
+    "alt": "Figure 2: A weekly PCR and max pain check, in the order we run it. 4 steps. 1. Each evening of the week. Prompt 1 on NSE's results file: PCR both ways, max pain and its neighbours. 2. Before 9:15 am. Nothing to run: options haven't traded, so the evening's figures stand. 3. Late morning. Prompt 2: the live figures, with the time of the data. 4. After 2:45 pm. Prompt 3: the same, and what moved since the morning. Result: You know how the expiry's open positions changed through the week, counted the same way each time.",
+    "page": "/guides/nifty-pcr-max-pain"
   },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",

@@ -22,9 +22,12 @@ slash.markets is a charting and analytics application. It is not registered with
 - **Only what is live today.**
   - Integrations, markets and features not live yet are marked "coming" or left out.
   - The status comes from `src/data/facts.json`, never from memory.
-- **Data.** Say data is "delayed by at least N minutes", with N from `facts.json`. Never "real-time" unless `facts.json` says so.
+- **Data.** Say data is "delayed by N minutes", with N from `facts.json`. Never "real-time" unless `facts.json` says so.
+  - The legal pages (/terms and /disclaimer) keep "delayed by at least N minutes" (Sahil, 9 Dec 2026).
+  - The delayed feed covers `data.exchanges` only (NSE, cash and F&O). Anything more, such as BSE or MCX, needs a Kite login: `kite.data`.
 - **Alerts.** Say they "can be delayed", and say how they are delivered today.
 - **Results.** No returns, profit figures, win rates, accuracy guarantees or backtest results.
+- **Trader losses.** Don't cite studies of how many traders lose money, such as SEBI's studies of individual F&O traders (Sahil, 9 Dec 2026).
 - **Orders.** slash.markets places no orders and has read-only access. Say so wherever someone could wonder.
 
 ## Forecasts
@@ -44,11 +47,28 @@ slash.markets is a charting and analytics application. It is not registered with
 - **Never name a real user** or quote one by name, including in commit messages and file names.
 - **Quotes** from users are allowed only anonymised and with the user's written consent, recorded by the slash.markets team.
 
+## slash.markets' own errors
+
+Never show or quote an error of our own product on the site (decided 10 Dec 2026, after Sahil's review).
+
+- **What counts:**
+  - error messages, such as "network error";
+  - failed, stalled or retried tries, and answers that turn up in another chat;
+  - notes the agent wrote to itself;
+  - wrong labels, figures or readings in its answers.
+- **Show only app output that matches the official source.** Cut a wrong line and mark the cut with […], or capture the answer again. Never show a wrong figure as right.
+- **Captions** give the date, the time and whether you were logged in with Kite. They don't say how many tries an answer took or what went wrong.
+- **Still allowed:**
+  - other products' errors, dated;
+  - our own mistakes as testers, such as "Where this failed for us";
+  - telling readers to check any tool's figures against the exchange.
+
 ## Comparisons and best lists
 
 - **Rank products, never securities.** Judge them by fit for a job, with the reason.
 - **Competitor facts** (features, prices, plans) need a source link and the date you checked it. Show the date on the page (`reviewedOn`).
 - **Disclose that we make slash.markets.** When slash.markets appears in a list or comparison, say so in the first lines.
+  - In a short answer, or any line an engine may quote on its own, the disclosure goes in the same sentence: "slash.markets, which we make".
 - **Be fair:** state where other tools are better.
 - **Naming competitors** needs the slash.markets team's approval. Sahil's sign-off on the page records it.
 

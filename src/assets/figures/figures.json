@@ -430,5 +430,37 @@
     "caption": "Dates from BLS's Employment Situation schedule, read 7 Dec 2026; IST by our arithmetic; MCX closes from its circular MCX/TRD/550/2026 and its FAQ, read 5 and 7 Dec 2026.",
     "alt": "Figure 2: One jobs report time, two IST times. Two columns. Fri 4 Dec 2026 (US on standard time, EST): 8:30 am EST. 7:00 pm IST. MCX open until 11:55 pm. Fri 2 Apr 2027 (US on daylight time, EDT): 8:30 am EDT. 6:00 pm IST. MCX expected open until 11:30 pm.",
     "page": "/guides/us-data-releases-mcx"
+  },
+  "us-eco-app-vs-bhavcopy": {
+    "hash": "e44fd7b59fd9",
+    "n": 4,
+    "title": "The 4 Dec 2026 jobs report evening: our app's answer and MCX's Bhav Copy",
+    "caption": "Our app's answer of 7 Dec 2026 against MCX's Bhav Copy rows for 4 Dec 2026, read the same day. Every 5-minute price sits inside the day's range; the Bhav Copy has daily rows only, so the 5-minute figures themselves are Kite's, beyond what MCX publishes.",
+    "alt": "Figure 4: The 4 Dec 2026 jobs report evening: our app's answer and MCX's Bhav Copy. Two columns. slash.markets (Asked 7 Dec 2026, logged in with Kite): February gold: ₹1,26,389 at 6:55 pm, ₹1,28,546 at 7:30 pm. February gold, 7:00 to 7:30 pm: ₹1,26,471 to ₹1,28,744. December crude: ₹7,671 at 6:55 pm, ₹7,687 at 7:30 pm. December crude, 7:00 to 7:30 pm: ₹7,647 to ₹7,708. MCX's Bhav Copy (4 Dec 2026, read 7 Dec 2026): February gold: ₹1,26,050 to ₹1,30,630 across the day. February gold: 14,403 lots. December crude: ₹7,603 to ₹7,850 across the day. December crude: 34,266 lots.",
+    "page": "/guides/us-economic-calendar-ist"
+  },
+  "us-eco-calendar-routes": {
+    "hash": "e17a5aa06670",
+    "n": 3,
+    "title": "Five ways to build the 2027 calendar in IST, checked 7 Dec 2026",
+    "caption": "From BLS's and EIA's schedule pages, EIA's calendar file, the Fed's FOMC calendar, all read 7 Dec 2026, and our own run in Claude the same day.",
+    "alt": "Figure 3: Five ways to build the 2027 calendar in IST, checked 7 Dec 2026. 5 tiles. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release. A chat AI with the file: Your chat plan. Give it the file and the US clock-change dates; our run matched every row. slash.markets, ours: Free for now. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.",
+    "page": "/guides/us-economic-calendar-ist"
+  },
+  "us-eco-calendar-routine": {
+    "hash": "7cef494583d0",
+    "n": 2,
+    "title": "Four prompts around the 2027 calendar, in the order we run them",
+    "caption": "Our routine, built on BLS's and EIA's schedules, the Fed's calendar and MCX's Bhav Copy, read 7 Dec 2026.",
+    "alt": "Figure 2: Four prompts around the 2027 calendar, in the order we run them. 4 steps. 1. Pull the year. The agencies' files into one IST list, placed against MCX's session. 2. Flag the holiday weeks. EIA's six Thursdays, and the weeks that don't move. 3. Recheck every Sunday. The agencies' own pages, because dates can move. 4. Check the night. Two fixed minutes around the release, against the Bhav Copy. Result: A dated, checked calendar for the year, and a record of what each release did to the contracts you trade.",
+    "page": "/guides/us-economic-calendar-ist"
+  },
+  "us-eco-cpi-two-seasons": {
+    "hash": "a4b35a081c7e",
+    "n": 1,
+    "title": "One CPI release, both US seasons, against MCX's close",
+    "caption": "Dates from BLS's CPI schedule, read 7 Dec 2026; the IST times and gaps are our arithmetic; the winter close from MCX circular MCX/TRD/550/2026, the summer close from MCX's FAQ rule, expected, read 5 and 7 Dec 2026.",
+    "alt": "Figure 1: One CPI release, both US seasons, against MCX's close. Two columns. CPI, Thu 11 Feb 2027 (US on standard time (EST)): 8:30 am EST. 7:00 pm IST. Inside the session: 4h 55m before the 11:55 pm close. CPI, Tue 13 Apr 2027 (US on daylight time (EDT)): 8:30 am EDT. 6:00 pm IST. Inside the session: 5h 30m before the expected 11:30 pm close.",
+    "page": "/guides/us-economic-calendar-ist"
   }
 }

@@ -16,7 +16,8 @@
     "figures": "node scripts/images/figures.mjs",
     "og": "node scripts/images/og.mjs",
     "format": "prettier --write .",
-    "test:lighthouse": "lhci autorun"
+    "test:lighthouse": "lhci autorun",
+    "icons": "node scripts/images/icons.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",

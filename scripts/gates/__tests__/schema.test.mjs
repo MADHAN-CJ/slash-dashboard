@@ -20,6 +20,20 @@ describe("schema gate", () => {
     ]);
   });
 
+  it("needs the Organization's logo to be a file in dist/", () => {
+    const html = (logo) =>
+      fixture("page-pass.html").replace('"name":"slash.markets",', `"name":"slash.markets","logo":${JSON.stringify(logo)},`);
+    const logo = { "@type": "ImageObject", url: "https://slash.markets/logo-512.png", width: 512, height: 512 };
+    const files = new Set(["logo-512.png"]);
+    expect(schema(ctx({ files, pages: [page("/example", html(logo))] })).errors).toEqual([]);
+    expectErrors(schema(ctx({ files: new Set(), pages: [page("/example", html(logo))] })).errors, [
+      '/example: the Organization\'s logo "https://slash.markets/logo-512.png" is not a file in dist/',
+    ]);
+    expectErrors(schema(ctx({ files, pages: [page("/example", html("https://elsewhere.example/logo.png"))] })).errors, [
+      '/example: the Organization\'s logo "https://elsewhere.example/logo.png" is not a file in dist/',
+    ]);
+  });
+
   it("fails JSON-LD that does not parse", () => {
     expectErrors(schema(ctx({ pages: [page("/example", withGraph('{"@graph": ['))] })).errors, ["/example: JSON-LD does not parse"]);
   });

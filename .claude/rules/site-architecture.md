@@ -100,9 +100,10 @@ The page list comes from the site pages brief in the 90-day plan (the Claude Doc
   - `/privacy.html` to `/privacy` (301)
   - `/terms.html` to `/terms` (301)
   - `/index.html` to `/` (301)
-- **Check on the first deploy preview, then record the results here:**
-  - What `/how-it-works/` (trailing slash) returns.
-  - What `/privacy.html` returns. With `build.format: "file"`, the new page is itself built as `privacy.html`, so make sure the old URL ends on the clean one.
+- **Checked on production, 14 Dec 2026:**
+  - `/privacy.html`, `/terms.html` and `/index.html` return a 301 to the clean URL.
+  - A trailing slash on a page that exists (`/guides/`, `/guides/<slug>/`) returned a 200 with the same page, so the canonical tag was the only fix. A missing page with a slash (`/how-it-works/`) returns 404, as it should while the page is planned.
+- **Trailing slashes** get a 301 to the clean URL from `netlify/edge-functions/trailing-slash.ts` (from 14 Dec 2026). `_redirects` can't do it: Netlify ignores trailing slashes when it matches rules, so a rule would loop. The function runs only on paths ending in `/`, and leaves `/brand/` and `/brand-guidelines/` alone (folders served as-is).
 - **Acceptable results:** a 301 to the clean URL, or a 200 whose canonical tag points to the clean URL. Never a 404 for a URL that used to work.
 
 ## Renaming or removing a page

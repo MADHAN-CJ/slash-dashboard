@@ -24,6 +24,7 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
   - Articles have their own card from 4 Dec 2026. `npm run og` writes it to `public/og/<hub>/<slug>.jpg` (1200 by 630, the title on the v2 look), and `Article.astro` uses it when it exists, as `og:image` and as the Article's `image`. Core pages get theirs in Phase 4.
   - `og:site_name` is "slash.markets", `og:locale` is `en_IN`, and the card is `summary_large_image`.
 - **Verification tags.** Rendered only when `PUBLIC_GSC_VERIFICATION` or `PUBLIC_BING_VERIFICATION` is set (DNS verification also works).
+- **Icons.** The SVG logo mark (`SITE.logo`) is the main icon, with `/favicon.ico` (16, 32 and 48 px) for browsers and crawlers that ask for it, and `/apple-touch-icon.png` (180 px on white). `npm run icons` draws both from the logo mark; commit what it writes.
 - **Other.** An RSS `alternate` link to `/rss.xml`, and analytics (below).
 
 ## Structured data: `src/lib/graph.ts`
@@ -42,6 +43,7 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
   - Best lists and comparisons: ItemList.
   - FAQPage questions and answers must appear on the page as written. The `schema` gate checks it.
   - About: AboutPage, plus a Person node per founder.
+- **Organization logo.** `/logo-512.png` (512 by 512, on white, from `npm run icons`), with its width and height. The `schema` gate fails a logo that isn't a file in `dist/`.
 - **Missing facts.** `legalName` stays out of the Organization until the company entity is confirmed in `facts.json`.
 - **No Review or AggregateRating markup** for other companies' products.
 - **Why FAQ markup at all.** Google shows FAQ rich results for very few sites and no longer shows HowTo. We mark FAQs up for AI engines and accuracy, not for search-result features.

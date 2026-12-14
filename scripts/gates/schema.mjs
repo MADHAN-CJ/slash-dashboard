@@ -29,6 +29,11 @@ export default function schema(ctx) {
     const orgs = graph.filter((n) => typesOf(n).includes("Organization"));
     if (orgs.length !== 1) err(`${orgs.length} Organization nodes (exactly one required)`);
     else if (orgs[0]["@id"] !== ORG) err(`the Organization's @id is ${orgs[0]["@id"]}, not ${ORG}`);
+    // Its logo, when it has one, is a file this site serves (public/logo-512.png, from `npm run icons`).
+    const logo = orgs[0]?.logo;
+    const logoUrl = typeof logo === "string" ? logo : (logo?.contentUrl ?? logo?.url);
+    if (logo && !(typeof logoUrl === "string" && logoUrl.startsWith(`${ctx.site}/`) && ctx.files.has(new URL(logoUrl).pathname.slice(1))))
+      err(`the Organization's logo "${logoUrl}" is not a file in dist/`);
     // Never a second Organization, not even nested (an Organization author refers to the one by @id).
     const nested = [];
     const findOrgs = (v, top) => {

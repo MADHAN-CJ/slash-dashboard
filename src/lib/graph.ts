@@ -13,7 +13,7 @@ export const organization = (): Node => ({
   name: SITE.name,
   alternateName: [...SITE.alternateNames],
   url: abs("/"),
-  logo: { "@type": "ImageObject", url: abs(SITE.logo) },
+  logo: { "@type": "ImageObject", url: abs(SITE.logoPng.url), width: SITE.logoPng.width, height: SITE.logoPng.height },
   description: facts.description,
   email: facts.company.emails.hello,
   ...(facts.company.legalName ? { legalName: facts.company.legalName } : {}),

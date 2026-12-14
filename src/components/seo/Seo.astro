@@ -21,7 +21,9 @@ const robots = noindex || SHOW_DRAFTS ? "noindex, nofollow" : "index, follow, ma
 <meta name="description" content={description} />
 {!noindex && <link rel="canonical" href={canonical} />}
 <meta name="robots" content={robots} />
+<link rel="icon" href={SITE.favicon} sizes="32x32" />
 <link rel="icon" href={SITE.logo} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={SITE.appleTouchIcon} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content={SITE.ogLocale} />
 <meta property="og:type" content={ogType} />

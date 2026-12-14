@@ -17,6 +17,7 @@ import PullQuote from "../components/article/PullQuote.astro";
 import Screenshot from "../components/article/Screenshot.astro";
 import StepPath from "../components/article/StepPath.astro";
 import Tiles from "../components/article/Tiles.astro";
+import Table from "../components/article/Table.astro";
 import { SITE } from "../config/site";
 import { articlePath, crumb, hubPage, isoDate, related, scheduledFor, showDate, type ArticleEntry } from "../lib/content";
 import { figureImages } from "../lib/figures";
@@ -141,7 +142,7 @@ const g = graph(
     )}
 
     <div class="body">
-      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PromptCard, PullQuote, Screenshot, a: ArticleLink }} />
+      <Content components={{ Fact, StepPath, Compare, Tiles, Callout, PromptCard, PullQuote, Screenshot, a: ArticleLink, table: Table }} />
     </div>
 
     {paa.length > 0 && (
@@ -226,6 +227,8 @@ const g = graph(
   .body :global(h3) { font-family: var(--font-sans); font-size: 17px; font-weight: 600; color: var(--head); margin: 24px 0 4px; }
   .body :global(img) { max-width: 100%; height: auto; }
   .body :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+  /* Tables take keyboard focus so they can scroll (components/article/Table.astro); the ring matches the nav's. */
+  .body :global(table:focus-visible) { outline: 2px solid #8cb8ff; outline-offset: 2px; }
   .body :global(th), .body :global(td) { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
   .body :global(th) { background: var(--soft); font-weight: 600; }
   .body :global(code) { font-family: var(--font-mono); font-size: 0.88em; }

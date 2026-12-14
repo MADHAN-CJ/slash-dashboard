@@ -24,7 +24,7 @@ Every rule that a machine can check is checked on every build. A rule that lives
 |---|---|---|
 | `urls` | Every built page is in the registry or a collection route (`/guides/`, `/best/`, `/rules/`, `/compare/`), and vice versa. Slugs are lowercase with hyphens. Internal links have no trailing slash, no `.html` and no dead target. No link points at a redirected URL. Every URL segment has a page, so an article can't go live before its hub. Every `_redirects` target exists | error |
 | `meta` | Exactly one H1. Title and description present and within limits. The built title, description and H1 match the registry, or for articles the entry's frontmatter (`seoTitle` or `title`, `description`, `title`), which must be double-quoted. Canonical is absolute and self-referencing, with no trailing slash. `noindex` pages have no canonical. `og:url` equals the canonical. The `og:image` file exists. `<html lang="en">` | error |
-| `schema` | Exactly one `ld+json` block. It parses. Exactly one Organization, with `@id` `https://slash.markets/#organization`, and none nested anywhere else. A WebSite node. No `@id` reference without a matching node. The node types each page kind requires (see `seo-aeo.md`): breadcrumbs on articles and hubs, with a BreadcrumbList wherever breadcrumbs show; an Article with a Person or Organization author and the publisher; ItemList on best lists and comparisons; CollectionPage on hubs. FAQPage questions and answers appear on the page | error |
+| `schema` | Exactly one `ld+json` block. It parses. Exactly one Organization, with `@id` `https://slash.markets/#organization`, and none nested anywhere else. Its logo, if any, is a file in `dist/`. A WebSite node. No `@id` reference without a matching node. The node types each page kind requires (see `seo-aeo.md`): breadcrumbs on articles and hubs, with a BreadcrumbList wherever breadcrumbs show; an Article with a Person or Organization author and the publisher; ItemList on best lists and comparisons; CollectionPage on hubs. FAQPage questions and answers appear on the page | error |
 | `sitemap` | Every indexable page is in `/sitemap.xml`. No draft (registry status, or the `data-draft` marker on an entry) or `noindex` page is. Every sitemap URL exists in `dist/` | error |
 | `compliance` | The banned phrases in `compliance.md`, unless allowed in `compliance/allow.json`. A `/disclaimer` link on every page whenever `/disclaimer` is built (so previews check it before it goes live). A "coming" integration named in the same sentence as slash.markets, without "coming" or "soon" (error on registry pages, warning in articles, so articles can discuss Kite MCP and ChatGPT freely). Placeholder text in production (`TODO`, `TBD`, `Lorem`, `[copy]`). The name (CLAUDE.md, hard rule 1): the "/markets" word mark written as text anywhere (copy, `og:site_name`, structured data, llms.txt, RSS), and "slash markets" in copy | error |
 | `compliance-words` | The single words "tips", "signals" and "recommendation(s)", unless allowed in `compliance/allow.json` | warning |
@@ -58,9 +58,10 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
   - the homepage's current legacy scripts are exempt until the new Home replaces them.
 - **CSS:** 30 KB gzipped at most. HTML: 150 KB raw at most.
 - **Images:** no new image in `dist/` over 200 KB.
-- **Lighthouse (mobile)**, measured on `/`, `/guides`, one guide, one use case and `/faq`:
+- **Lighthouse (mobile)**, measured on `/`, `/guides`, one guide, one use case and `/faq` (`lighthouserc.cjs`; the use case and `/faq` join when they are built):
   - LCP under 2.5 s, CLS under 0.1, TBT under 200 ms;
   - Accessibility 95 or more; SEO 100.
+  - The median of three runs counts.
 
 ## The brief's sign-off checklist: what checks each item
 
@@ -85,11 +86,25 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 2. `npm run check`, then `prettier --check .` and `eslint .` (with `eslint-plugin-astro`)
 3. `npm run test`: unit tests for `src/lib/` and the gate fixtures
 4. `npm run build`: the production build plus every gate. Then `npm run build:calendar`, the same as of every release date ahead, and `SHOW_DRAFTS=true npm run build` to check that drafts build too
-5. `npm run test:e2e`: Playwright against `astro preview`, at 1440, 390 and 320 px. It checks:
+5. `npm run test:lighthouse`: Lighthouse CI on the pages above, using the budgets, right after the production build (a drafts build is `noindex`, which fails SEO).
+6. `npm run test:e2e`: Playwright against `astro preview`, at 1440, 390 and 320 px, on every page of the deploy-preview build (so drafts are checked too), in the runner's Google Chrome. It checks:
    - no horizontal overflow and no console errors;
    - no serious or critical axe violations;
-   - the waitlist form validates an empty and a malformed email without sending anything.
-6. Lighthouse CI on the five pages above, using the budgets.
+   - nothing the Content Security Policy in `dist/_headers` would block;
+   - the waitlist form validates an empty and a malformed email without sending anything. Not built yet: no page has the form today. Add it with the first page that does.
+7. On failure, CI keeps the Playwright results and Lighthouse reports as artifacts for 7 days. Reports are never uploaded to a public server.
+
+Both tools start `astro preview` with `--ignore-lock`: Astro 7 sends the preview server to the background when it detects an AI agent, and the test runner would lose track of it.
+
+## Exceptions
+
+Each one names the page, the rule and the reason, and goes when the page is fixed.
+
+| Page | Rule | Where | Reason |
+|---|---|---|---|
+| `/` | axe `color-contrast` | `tests/e2e/pages.e2e.ts` | The ported homepage's faint labels and inactive tabs (12 elements, such as `#bidbrk`, `.opt`, `.lab2`) are below 4.5:1. Sunny's design; the new Home replaces the page |
+| `/` | Lighthouse CLS and accessibility warn instead of failing | `lighthouserc.cjs` | The hero script resizes the hero after load (CLS about 0.82 on mobile, 14 Dec 2026), plus the contrast above. Speed and SEO still fail the build |
+| `/` | JavaScript budget | (budgets gate, not built) | The homepage's legacy scripts, until the new Home |
 
 **Branch protection on `main`** (Madhan sets it): pull requests only, the CI checks above must pass, and one approving review.
 
@@ -105,6 +120,8 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
   - `/brand/*` and `/brand-guidelines/*`: `X-Robots-Tag: noindex`.
   - Every path: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()` and `X-Frame-Options: DENY`.
   - Netlify already sends HSTS.
+  - **Content Security Policy, report-only** (from 14 Dec 2026): the build writes it to `dist/_headers` (`src/lib/csp.ts`), with a hash for every inline script it wrote. It allows Google Analytics and the waitlist endpoint. Netlify reads `_headers` beside `netlify.toml`. Enforce it by renaming the header in `csp.ts` once production runs clean: GA only loads in production, so watch the console there first.
+- **Edge function:** `netlify/edge-functions/trailing-slash.ts` 301s trailing-slash URLs to the clean ones (`site-architecture.md`, "Redirects").
 - **Delete `[build.processing] skip_processing`** when moving to Astro.
 - **Deploy previews** must send `X-Robots-Tag: noindex` (Netlify's default). Check it on the first preview.
 - **The morning build.** `.github/workflows/scheduled-publish.yml` posts to a Netlify build hook for `main` every day at 06:00 IST, so articles go live on their `publishedAt` date. It needs the repository secret `NETLIFY_BUILD_HOOK`, and fails with a clear message without it.

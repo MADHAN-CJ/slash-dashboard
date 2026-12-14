@@ -1,6 +1,5 @@
-# CI, first version (Phase 1): type check, tests, then the production and deploy-preview builds,
-# each followed by the gates. Later phases add Prettier, ESLint, Playwright, axe and Lighthouse CI
-# (.claude/rules/quality-gates.md).
+# CI (.claude/rules/quality-gates.md, "CI"): type check, unit tests, the production and deploy-preview builds with
+# the gates, then the browser checks (Playwright and axe) on the deploy-preview build. Prettier and ESLint come later.
 name: CI
 
 on:
@@ -38,3 +37,13 @@ jobs:
         run: npm run build
         env:
           SHOW_DRAFTS: "true"
+      # On the deploy-preview build, so drafts are checked before they go live. Uses the runner's Google Chrome.
+      - name: Browser checks at 1440, 390 and 320 px (overflow, console errors, axe)
+        run: npm run test:e2e
+      - name: Browser check report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

@@ -400,11 +400,11 @@
     "page": "/guides/nifty-pcr-max-pain"
   },
   "pre-market-brief-routes": {
-    "hash": "5a811d9a691a",
+    "hash": "3017c0deafad",
     "n": 4,
-    "title": "Four ways to get the morning numbers, checked 14 Dec 2026",
-    "caption": "From NSE's files for 11 Dec 2026 and OpenAI's scheduled tasks page, read 14 Dec 2026; our own chat AI run of 14 Dec 2026, below; the app's facts as of 14 Dec 2026.",
-    "alt": "Figure 4: Four ways to get the morning numbers, checked 14 Dec 2026. 4 tiles. NSE's own files: Free. Index, F&O, FII/DII and ban files for the last session. You read them; nothing arrives by itself. ChatGPT scheduled task: Paid plans: a set time, give or take five minutes. Free: once a day, in a morning window. Push or email. A chat AI given NSE's file: Upload Friday's F&O file and ask. Claude matched every figure here in about 32 seconds. You start it each morning. slash.markets, ours: Free for now. Ask for PCR, max pain and OI walls, and set a watch that emails you in market hours. No morning brief yet.",
+    "title": "Six ways to get the morning numbers, checked 14 Dec 2026",
+    "caption": "From NSE's files for 11 Dec 2026 and OpenAI's scheduled tasks page, read 14 Dec 2026; our own chat AI run of 14 Dec 2026, below; Prefer's run of 13 Dec 2026; the app's facts as of 14 Dec 2026.",
+    "alt": "Figure 4: Six ways to get the morning numbers, checked 14 Dec 2026. 6 tiles. NSE's own files: Free. Index, F&O, FII/DII and ban files for the last session. You read them; nothing arrives by itself. ChatGPT scheduled task: Paid plans: a set time, give or take five minutes. Free: once a day, in a morning window. Push or email. A chat AI given NSE's file: Upload Friday's option rows and ask. Claude matched every option figure we asked for in about 32 seconds. You start it each morning. A ready-made 8 am brief: Google AI Overviews named three sites that send one at 8:00 or 8:30 am. We haven't read them, so we can't say which data they use. Your own script: Gemini's route: a scheduled script that emails or messages you. You write and maintain it, and its data is only what you feed it. slash.markets, ours: Free for now. Ask for PCR, max pain and OI walls, and set a watch that emails you in market hours. No morning brief yet.",
     "page": "/guides/pre-market-routine"
   },
   "pre-market-gift-nifty-two-baselines": {
@@ -424,11 +424,11 @@
     "page": "/guides/pre-market-routine"
   },
   "pre-market-routine-steps": {
-    "hash": "6a6e23103837",
+    "hash": "b2bb41a47c5f",
     "n": 1,
     "title": "A 10-minute pre-market routine, before 9:00 am",
-    "caption": "Our method. Times are our estimate for a reader who has the files bookmarked. Sources: NSE's files and pages and NSE IX's circulars, all read 14 Dec 2026.",
-    "alt": "Figure 1: A 10-minute pre-market routine, before 9:00 am. 5 steps. 1. Read the last close: Nifty and India VIX. NSE's daily index file. 2 minutes. 2. Read the nearest expiry's open interest. NSE's F&O results file or option chain: the largest call and put OI, PCR, max pain, days to expiry. 3 minutes. 3. Read the flows and the ban list. NSE's provisional FII and DII figures, and the ban file for today's date. 1 minute. 4. Read GIFT Nifty against Nifty futures. Not against the spot close. 1 minute. 5. Write your levels and hand them over. To a broker alert or an app watch, before 9:00 am. 3 minutes. Result: You start the day knowing what changed overnight and what will tell you during work. It doesn't tell you where Nifty goes.",
+    "caption": "Our method. Times are our estimate, not a timed morning run, for a reader who has the file addresses in the checklist. Sources: NSE's files and pages and NSE IX's circulars, all read 14 Dec 2026.",
+    "alt": "Figure 1: A 10-minute pre-market routine, before 9:00 am. 5 steps. 1. Read the last close: Nifty and India VIX. NSE's daily index file. 2 minutes. 2. Read the nearest expiry's open interest. NSE's F&O results file or option chain: the largest call and put OI, PCR, max pain, days to expiry. 3 minutes. 3. Read the flows and the ban list. NSE's provisional FII and DII figures, and the ban file for today's date. 1 minute. 4. Read GIFT Nifty against Nifty futures. Not against the spot close. 1 minute. 5. Write your levels and hand them over. To a broker alert or an app watch, before 9:00 am. 3 minutes. Result: Seven figures copied from four NSE records, and two to four conditions, each with a tool watching it, before 9:00 am. None of it says where Nifty goes.",
     "page": "/guides/pre-market-routine"
   },
   "sensex-2026-holiday-shifts": {

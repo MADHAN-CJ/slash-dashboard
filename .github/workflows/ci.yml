@@ -1,5 +1,6 @@
 # CI (.claude/rules/quality-gates.md, "CI"): type check, unit tests, the production and deploy-preview builds with
-# the gates, then the browser checks (Playwright and axe) on the deploy-preview build. Prettier and ESLint come later.
+# the gates, Lighthouse budgets on the production build, then the browser checks (Playwright and axe) on the
+# deploy-preview build. Prettier and ESLint come later.
 name: CI
 
 on:
@@ -31,6 +32,16 @@ jobs:
         run: npm run test
       - name: Production build and gates
         run: npm run build
+      # On the production build: a deploy-preview build is noindex, which fails the SEO score.
+      - name: Lighthouse budgets (mobile)
+        run: npm run test:lighthouse
+      - name: Lighthouse reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 7
       - name: Production build and gates on every release date ahead (scheduled publishing)
         run: npm run build:calendar
       - name: Deploy-preview build and gates (drafts shown, noindex)

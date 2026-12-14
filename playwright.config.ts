@@ -22,7 +22,9 @@ export default defineConfig({
     { name: "320", use: { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } },
   ],
   webServer: {
-    command: `npx astro preview --port ${PORT}`,
+    // --ignore-lock keeps the server in the foreground: Astro 7 sends `astro preview` to the background when it
+    // detects an AI agent, and Playwright would lose track of it.
+    command: `npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
   },

@@ -216,19 +216,19 @@
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-two-designs": {
-    "hash": "496f9afca800",
+    "hash": "5ce250cb1441",
     "n": 2,
     "title": "A broker's server in your AI app, or an app with its own AI",
     "caption": "Kite MCP and Dhan MCP from their vendors' docs, read 15 Dec 2026; slash.markets from our product facts. We make slash.markets.",
-    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): Your AI app does the reasoning and any arithmetic. Its tools read one broker account and that broker's market data. Its order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent; Claude and ChatGPT connectors coming): Its agent writes and runs code next to the data. It works out option chain analytics itself. Live data comes through your Kite login.",
+    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): Your AI app does the reasoning and any arithmetic. Its tools read one broker account and that broker's market data. Its order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent): Its agent writes and runs code next to the data. It works out option chain analytics itself. Live data comes through your Kite login.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-who-suits": {
-    "hash": "ea8c6412cbfe",
+    "hash": "a70f12794c88",
     "n": 1,
     "title": "Who each one suits, checked 15 Dec 2026",
     "caption": "From Zerodha's and Dhan's own pages, read 15 Dec 2026, and slash.markets' product facts. We make slash.markets.",
-    "alt": "Figure 1: Who each one suits, checked 15 Dec 2026. 3 tiles. Zerodha Kite MCP: Zerodha clients who want Claude, ChatGPT or Cursor to read their account and Kite's market data at no cost, and who approve any order on a Kite page. Dhan MCP: Dhan clients who want an AI app to read their portfolio and place orders from a chat, and who will pay for the Data API if they need live prices. slash.markets (we make it): Zerodha clients who want option chain analytics worked out in code, and conditions watched for them, in a web app, with live data through Kite.",
+    "alt": "Figure 1: Who each one suits, checked 15 Dec 2026. 3 tiles. Zerodha Kite MCP: Zerodha clients who want Claude, ChatGPT or Cursor to read their account and Kite's market data, and who approve any order on a Kite page. Dhan MCP: Dhan clients who want an AI app to read their portfolio and place orders from a chat, with a preview of each order first. slash.markets (we make it): Zerodha clients who want option chain analytics worked out in code, and conditions watched for them, in a web app, with live data through Kite.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-one-url-six-apps": {

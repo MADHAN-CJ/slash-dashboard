@@ -2,7 +2,7 @@
 title: "Zerodha Kite MCP vs Dhan MCP vs slash.markets: which should you use?"
 seoTitle: "Kite MCP vs Dhan MCP vs slash.markets: price, orders, data"
 description: "Kite MCP, Dhan MCP and slash.markets, which we make, side by side: what each reads, which place orders, setup, price and who each suits."
-answer: "Kite MCP reads only Zerodha accounts and Dhan MCP only Dhan's. Kite MCP is free and holds each regular order for your approval; Dhan MCP places real orders after a preview, and its live data costs ₹499 plus GST a month. slash.markets, which we make, places no orders, and its Claude connector is coming."
+answer: "Kite MCP reads only Zerodha accounts and Dhan MCP only Dhan's. Kite MCP is free and holds each regular order for your approval unless you allow future orders; Dhan MCP places real orders after a preview, and its live data costs ₹499 plus GST a month. slash.markets, which we make, places no orders."
 keyTakeaways:
   - "Kite MCP and Dhan MCP are servers you add to your own AI app, and each reads only its own broker's account. slash.markets, which we make, is a web app with its own AI agent."
   - "Kite MCP's quotes and option chains come free with a Zerodha account. Dhan MCP is free to connect, but its live quotes and option chains need Dhan's Data API, at ₹499 plus GST a month."
@@ -29,9 +29,7 @@ faqs:
   - q: "Is Kite MCP read-only?"
     a: "Not any more, going by Zerodha's own Kite MCP docs. Its tools page says the server can place, modify and cancel orders, each held for your approval in a form or on a Kite page unless you allow future orders. Zerodha's product page and support article still said read-only on 15 December 2026, and four of five AI engines repeated that on 13 December. Ask your AI which Kite MCP tools it can use."
   - q: "Which is cheaper for live data, Kite MCP or Dhan MCP?"
-    a: "Kite MCP. Both servers are free to connect, but Dhan's live quotes and option chains need its Data API, at ₹499 plus GST a month, renewed every 30 days. Kite MCP's quotes and option chains come with a Zerodha account at no extra charge. Orders through Dhan MCP need no paid plan. Either way, your AI app may charge for its own plan. We checked these prices on 15 December 2026."
-  - q: "Can I use Kite MCP with a Dhan account?"
-    a: "No. Each server signs you in on its own broker's page and reads only that broker's account. Kite MCP needs a Zerodha account with Kite, and Dhan's requirements page lists a Dhan trading account as needed for everything. If you hold accounts at both brokers, connect each server separately, check that your AI app allows two custom connectors, and block the order tools of any server you only want to read."
+    a: "Kite MCP. Both servers are free to connect, but Dhan's live quotes and option chains need its Data API, at ₹499 plus GST a month, renewed every 30 days. Kite MCP's quotes and option chains come with a Zerodha account at no extra charge. Orders through Dhan MCP need no paid plan. Your AI app's plan is extra; Claude's Free plan allows one custom connector. We checked these prices on 15 December 2026."
   - q: "Which one works out PCR and max pain?"
     a: "slash.markets, which we make. Neither Kite MCP's nor Dhan MCP's documentation mentioned PCR or max pain when we read it on 15 December 2026: the servers return quotes and option chains, and your AI app does the arithmetic, if it can. Zerodha's examples page also says its server calculates no option Greeks. slash.markets works the figures out in code you can open, and it places no orders."
   - q: "Is slash.markets coming to Claude?"
@@ -54,7 +52,7 @@ draft: true
 | Live market data | Kite's quotes, candles and option chains | Live quotes and option chains need Dhan's Data API | <Fact name="data.exchanges" />, delayed by <Fact name="data.delayMinutes" /> minutes; live with a Kite login |
 | PCR and max pain | Not in its docs; your AI works them out | Not in its docs; your AI works them out | Works out <Fact name="analytics.optionChain" /> |
 | Places orders | Yes, each held for your approval | Yes, real orders after a preview | No |
-| Alerts | Kite price alerts and GTTs, set from a chat | Price and indicator alerts on equities and indices, with a linked order that fires automatically | Watches a condition you describe: it <Fact name="alerts.how" />. Alerts can be delayed |
+| Alerts | Kite price alerts and GTTs, set from a chat | Price and indicator alerts on equities and indices, with a linked order that fires automatically | Emails you when a condition you describe comes true; checks every 1 to 5 minutes in our tests. Alerts can be delayed |
 | Sign-in | On Kite's page; Kite's access tokens expire at 6 AM the next day | On Dhan's page; its MCP pages don't say how long a sign-in lasts | Kite login for live data, ending at <Fact name="kite.logout" /> |
 | Code | Open source, MIT licence | Not public: Dhan's GitHub account lists SDKs and a skills pack | A hosted web app |
 | What we tested | Connected in Claude, 4 and 9 Dec 2026; quote tool read from Claude Code beside NSE, 15 Dec 2026 | Not connected; from Dhan's docs | The same question beside Kite MCP and NSE, 15 Dec 2026; dated answers, 4 and 8 Dec 2026 |
@@ -85,11 +83,11 @@ slash.markets does a different job, set out under [Where does slash.markets fit?
 
 ## What's the difference between an MCP server and an AI app?
 
-**An MCP server adds tools to an AI app you already use; an AI app like slash.markets brings its own AI.** MCP, the Model Context Protocol, lets an AI app call outside tools mid-chat: ask Claude for your free margin, and it calls Kite MCP's `portfolio` tool. Kite MCP and Dhan MCP are servers. They give your chat tools such as reading your holdings, fetching a quote or placing an order, and your AI app decides when to call them and does any arithmetic on what comes back.
+**An MCP server adds tools to an AI app you already use; an AI app like slash.markets brings its own AI.** MCP, the Model Context Protocol, lets an AI app call outside tools mid-chat: ask Claude for your free margin, and it calls Kite MCP's `portfolio` tool. Kite MCP and Dhan MCP are servers: they add tools for your account, quotes and orders, and your AI app picks which to call.
 
-Your AI app also reads and labels what comes back. In our Claude test of 9 December 2026, Kite MCP's open interest for the Nifty 26,000 call and put was within 0.23% and 0.43% of NSE's option chain a minute apart, but Claude labelled Kite's units as contracts. Our [Claude guide](/guides/connect-claude-market-data) shows that answer.
+Your AI app also reads and labels what comes back. In our Claude test of 9 December 2026, Kite MCP's open interest for the Nifty 26,000 call and put was within 0.23% and 0.43% of NSE's option chain a minute apart, but Claude labelled Kite's units as contracts.
 
-slash.markets works the other way round. Its agent runs inside its own web app, writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs, so you can open the code behind an answer.
+slash.markets works the other way round. Its agent runs inside its own web app, writes and runs code next to the market data, then shows the result in tabs (<Fact name="agent.answerTabs" />), so you can open the code behind an answer. The Chart tab appears when an answer draws a chart, as on 7 December 2026, not on 8 December.
 
 <Compare
   id="kite-dhan-two-designs"
@@ -99,17 +97,17 @@ slash.markets works the other way round. Its agent runs inside its own web app, 
     title: "Kite MCP or Dhan MCP",
     note: "A server added to Claude, ChatGPT, Cursor and other AI apps",
     items: [
-      "Your AI app does the reasoning and any arithmetic",
-      "Its tools read one broker account and that broker's market data",
-      "Its order tools can send real orders to the broker",
+      "One broker account per server: Zerodha or Dhan",
+      "PCR, Greeks and OI change are left to your AI app's own maths",
+      "Order tools can send real orders to the broker",
     ],
   }}
   right={{
     title: "slash.markets (we make it)",
     note: "A web app with its own AI agent",
     items: [
-      "Its agent writes and runs code next to the data",
-      "It works out option chain analytics itself",
+      "One agent, in its own web app",
+      "It writes and runs Python next to the data",
       "Live data comes through your Kite login",
     ],
   }}
@@ -128,15 +126,15 @@ slash.markets works the other way round. Its agent runs inside its own web app, 
 
 **Yes, both can, with different checks, and slash.markets can't.**
 
-- **Kite MCP holds each order for you.** When your AI asks to place, modify or cancel an order, Kite MCP shows a form in apps that support one, or returns a link to review it on a Kite page. Nothing is submitted while it waits, and a review link expires after five minutes. You can also save an exact order with "Approve for later", which lets it through once, unchanged. A box on the review page lets one app trade without asking until it expires, you log out or you revoke it; it's unchecked by default. To check it later, ask your AI whether future orders are allowed: the orders tool reports it without changing it, and returns a link to turn it off when it's on.
+- **Kite MCP holds each order for you.** When your AI asks to place, modify or cancel an order, Kite MCP shows a form in apps that support one, or returns a link to review it on a Kite page. Nothing is submitted while it waits, and a review link expires after five minutes. A box on the review page lets one app trade without asking until it expires, you log out or you revoke it; it's unchecked by default. Your AI can check whether it's on, without changing it.
 - **Kite's GTTs and alerts skip that check.** Zerodha's tools page says GTT and alert changes "are outside this approval gate", and an ATO alert can submit a basket order when it triggers.
 - **Dhan MCP places real orders after a preview.** Its orders page says the assistant "always shows you the full order details before submitting" and runs a pre-trade margin check by default. Its sign-in metadata listed no scopes when we fetched it on 15 December 2026, and its MCP page describes a "Per-session permission model with explicit consent", so we found no read-only sign-in to choose. An alert's linked order fires on its own when the condition is met.
 - **slash.markets places no orders.** With Kite connected, it <Fact name="kite.access" />.
 
-Zerodha's own pages lag the server. On 15 December 2026 its product page still said "Read-only access", and its support article, last modified on 1 December, still said order placement "is not available except for GTT orders". The consent page we saw when we connected Kite MCP in Claude on 9 December said the opposite: "You must approve order requests separately in your app or browser".
+Zerodha's product page and support article still say read-only; [What do AI engines say about Kite MCP vs Dhan MCP?](#what-do-ai-engines-say-about-kite-mcp-vs-dhan-mcp) sets them beside the server's own pages.
 
 <Callout type="warning" title="Reading only? Block the order tools">
-Block the order tools before you ask anything, if you only want an AI to read your account. In Claude, open the connector's page under Plugins, then Permissions, and set each to Blocked: `orders`, `gtt` and `alerts` in Kite MCP, `trading_agent_tool` and `alerts_agent_tool` in Dhan MCP, whose alerts carry a linked order that fires automatically. Blocking Kite's `orders` also stops your AI reading today's orders and fills.
+Block the order tools before you ask anything, if you only want an AI to read your account. In Claude, open the connector's page under Plugins, then Permissions, and set each to Blocked: `orders`, `gtt` and `alerts` in Kite MCP, `trading_agent_tool` and `alerts_agent_tool` in Dhan MCP, whose alerts carry a linked order that fires automatically. Blocking Kite's `orders` also stops your AI reading today's orders and fills. In ChatGPT, OpenAI's guide puts a per-tool toggle on each app's details page in settings. Cursor's MCP docs, read 15 Dec 2026, switch only whole servers off: there, run Zerodha's server yourself with `EXCLUDED_TOOLS`, or remove the connector.
 </Callout>
 
 ## How much do Kite MCP and Dhan MCP cost?
@@ -151,7 +149,7 @@ Block the order tools before you ask anything, if you only want an AI to read yo
 
 Dhan's support page says the offer that made the Data API free after a minimum number of trades has been discontinued. Your AI app's plan is extra: Kite MCP's FAQ says your AI client "may have its own subscription or access requirements", and step 4 of the [checklist](#which-one-to-set-up-a-checklist) lists Claude's.
 
-Running Kite MCP's code yourself needs a Kite Connect app: its Personal plan is free, and its Connect plan, ₹500 a month, adds live streaming and historical candles. Dhan's Pro Traders API, ₹999 plus GST a month, adds 200-level market depth, technical data and news headlines.
+Running Kite MCP's code yourself needs a Kite Connect app: Zerodha's pricing page lists no quotes under the free Personal plan, so plan on the ₹500-a-month Connect plan, the "Full suite of APIs", for quotes and option chains. Dhan's Pro Traders API, ₹999 plus GST a month, adds 200-level market depth, technical data and news headlines.
 
 Before paying for Dhan's ₹999 tier to use through MCP, read a MadeForTrade thread: a trader asked on 16 November 2026 for fuller candle and indicator data in Dhan MCP, and a Dhan team member replied on 18 November that Dhan MCP didn't support it yet, and that improvements should be live in two to three weeks. When we read the thread on 15 December, it had no later post.
 
@@ -183,38 +181,14 @@ Kite MCP's FAQ says a session lasts "Up to seven days from login", then adds tha
 
 **Four of the five engines we track told traders that the hosted Kite MCP is read-only for regular orders, which Kite MCP's own docs contradict.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the question "Kite MCP vs Dhan MCP, which one should I use with Claude?" on a schedule and keep each answer. In the run of Sunday 13 December 2026 at 10:53 am IST:
 
-- **ChatGPT** wrote "GTT only on hosted MCP" for Kite MCP's orders, and gave its verdict as "My pick: Dhan MCP". It cited Zerodha's product page and support article, the two pages quoted under [Can Kite MCP and Dhan MCP place orders?](#can-kite-mcp-and-dhan-mcp-place-orders).
+- **ChatGPT** wrote "GTT only on hosted MCP" for Kite MCP's orders, and gave its verdict as "My pick: Dhan MCP". It cited Zerodha's product page and support article. On 15 December 2026 the first still said "Read-only access", and the second, last modified on 1 December, said order placement "is not available except for GTT orders". The consent page we saw in Claude on 9 December said the opposite: "You must approve order requests separately in your app or browser".
 - **Gemini** called Kite MCP "Read-only by default on the hosted server", and listed Dhan's cost as "Free Trading & Data APIs for Dhan users". Dhan charges for the Data API, as the [cost section](#how-much-do-kite-mcp-and-dhan-mcp-cost) shows.
 - **Google AI Overviews and Perplexity** also described Kite MCP as read-only for regular orders.
 - **Google AI Mode** said to pick the server for the broker where your account is, and didn't say whether Kite MCP places orders.
 - **None of the five** named slash.markets.
 
-<Compare
-  id="kite-dhan-engines-vs-docs"
-  n={3}
-  title="Can Kite MCP place orders? AI engines against Kite MCP's own pages"
-  left={{
-    title: "What AI engines said",
-    note: "Our tracking run, 13 Dec 2026, 10:53 IST",
-    items: [
-      `ChatGPT: "GTT only on hosted MCP"`,
-      `Gemini: "Read-only by default on the hosted server"`,
-      `Perplexity: "largely read-only for normal orders"`,
-    ],
-  }}
-  right={{
-    title: "What Kite MCP's pages say",
-    note: "Tools page read 15 Dec 2026; consent page seen 9 Dec 2026",
-    items: [
-      `Tools page: orders "require approval in your client or browser"`,
-      `Consent page: "You must approve order requests separately in your app or browser"`,
-      "GTT and alert changes sit outside that approval",
-    ],
-  }}
-  caption="Verbatim lines from three of the five answers in our tracking run of 13 Dec 2026, against Kite MCP's tools page, read 15 Dec 2026, and its consent page as we saw it in Claude on 9 Dec 2026."
-/>
 
-<PullQuote>ChatGPT and Google AI Overviews, the two engines that cited Zerodha's product page on 13 Dec 2026, both called Kite MCP read-only. Your own connection's tool list is the answer to trust.</PullQuote>
+<PullQuote>ChatGPT and Google AI Overviews, the two engines that cited Zerodha's product page on 13 Dec 2026, both described Kite MCP as read-only for regular orders. Your own connection's tool list is the answer to trust.</PullQuote>
 
 ## Where does slash.markets fit?
 
@@ -222,8 +196,8 @@ We build slash.markets, so this section is about our own product.
 
 **slash.markets does the analysis a raw server leaves to your AI: it works out <Fact name="analytics.optionChain" /> from the option chain in code.** [slash.markets](/) is a web app with its own AI agent: you ask a market question, and the agent writes and runs code next to the data, then answers with the code it ran. Its Claude and ChatGPT connectors are coming; until then it runs only in its own web app. Where it differs from both servers:
 
-- **The chain, worked out.** Neither server's docs mentioned PCR or max pain when we read them on 15 December 2026, and Zerodha's examples page says its server "does not calculate option Greeks". slash.markets does the chain arithmetic itself. In a second dated test, on 8 December 2026 at about 10:00 IST, its PCR and max pain for the 15 December Nifty expiry matched NSE's option chain over the 41 strikes it said it counted, 25,000 to 27,000; our [PCR and max pain guide](/guides/nifty-pcr-max-pain) shows it.
-- **A condition watched from your words.** Describe a condition and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed. We set one on an MCX crude oil future on 3 December 2026, a contract Dhan MCP's alerts don't cover.
+- **The chain, worked out.** Neither server's docs mention PCR or max pain; slash.markets does that arithmetic itself. In a second dated test, on 8 December 2026 at about 10:00 IST, its PCR and max pain for the 15 December Nifty expiry matched NSE's option chain over the 41 strikes it said it counted, 25,000 to 27,000; our [PCR and max pain guide](/guides/nifty-pcr-max-pain) shows it.
+- **A condition watched from your words.** For a price, slash.markets <Fact name="alerts.how" />. In our tests, a price watch on 7 December 2026 checked every minute, and OI and India VIX watches on 8 December every 5 minutes; [Figure 3](#kite-dhan-where-alerts-run) has the rest, and our [option position alerts guide](/guides/option-position-alerts) the tests. A watch lasts up to <Fact name="alerts.lasts" />, and alerts can be delayed. We also set one on an MCX crude oil future on 3 December, which Dhan MCP's alerts don't cover.
 
 ### One question, three sources, 15 December 2026
 
@@ -241,13 +215,38 @@ Open interest changed once, between 11:31:47 and 11:32:05. Divided by the lot si
 
 ## Where are Kite MCP and Dhan MCP better?
 
-**At orders, triggers on your account, and anything that has to happen inside Claude, ChatGPT or Cursor.** We make slash.markets, so we list these plainly.
+**At orders, triggers on your account, and anything that has to happen inside Claude, ChatGPT or Cursor.**
 
-- **They work in your AI app today.** Both run in Claude, ChatGPT, Cursor and other MCP apps.
-- **They act on your account.** Both place orders, and both can tie an order to a trigger: Kite's GTTs and ATO alerts, Dhan's alerts with linked orders.
-- **Dhan MCP is the route for a Dhan account.**
+- **They run inside the AI app you use.** Both work in Claude, ChatGPT, Cursor and other MCP apps.
+- **They act on your account.** Both place orders, and both can tie one to a trigger, as Figure 3 shows.
+- **Their triggers live at the broker.** Zerodha's tools page says GTT orders "persist across trading sessions"; a slash.markets watch, by its own description on 8 December 2026, pauses when your Zerodha session ends and waits for your next login.
 - **Dhan MCP checks margin before an order.** Its margin tool works out what an order or a basket needs before you place it.
 - **Kite MCP is open source.** Its README calls the `EXCLUDED_TOOLS` setting "useful for creating read-only instances".
+
+<Compare
+  id="kite-dhan-where-alerts-run"
+  n={3}
+  title="Where an alert runs, and when it stops"
+  left={{
+    title: "Kite MCP and Dhan MCP",
+    note: "Set from a chat, kept by the broker",
+    items: [
+      "Kite: GTTs and price alerts; Dhan: price and indicator alerts on equities and indices",
+      "Kite's GTTs persist across trading sessions",
+      "GTTs, ATO alerts and Dhan's linked orders fire when triggered",
+    ],
+  }}
+  right={{
+    title: "slash.markets (we make it)",
+    note: "Watches set in plain words, 7 and 8 Dec 2026",
+    items: [
+      "A price watch checked every minute; OI and India VIX watches every 5 minutes",
+      "First check sets a baseline, then at most one email every 15 minutes",
+      "Pauses when the Zerodha session ends, until you log in again",
+    ],
+  }}
+  caption="Kite MCP and Dhan MCP from their docs, read 15 Dec 2026; slash.markets from our watch tests of 7 and 8 Dec 2026. We make slash.markets."
+/>
 
 ## Is there a Kite MCP alternative?
 
@@ -262,7 +261,7 @@ Zerodha's own pieces are the server at mcp.kite.trade and the zerodha/kite-mcp-s
 
 ## If the tool you picked doesn't behave as you expected
 
-- **Your AI says Kite MCP can't place orders.** It may be repeating Zerodha's older pages. Ask it which Kite MCP tools it can use; if `orders` is in the list, your connection can place orders once you approve them.
+- **Your AI says Kite MCP can't place orders.** Check its tool list: if `orders` is there, it can, once you approve each one.
 - **Dhan MCP answers Unauthorized when you ask for prices.** Your Data API subscription isn't active. Subscribe on Dhan's plans page, or ask only for portfolio and orders.
 - **Kite data stops one morning.** Kite logins end at 6 AM. Sign in again in Kite MCP's connector, or reconnect Kite in slash.markets.
 - **A Dhan order went out that you didn't ask for today.** An alert with a linked order probably triggered. Ask Dhan MCP to show your active alerts, and delete the ones you don't want.
@@ -274,11 +273,13 @@ Zerodha's own pieces are the server at mcp.kite.trade and the zerodha/kite-mcp-s
 2. Choose whether an AI may place orders for you. Done when you know which tools you'll block: `orders`, `gtt` and `alerts` in Kite MCP, `trading_agent_tool` and `alerts_agent_tool` in Dhan MCP.
 3. Compare what live data will cost you, from the [cost section](#how-much-do-kite-mcp-and-dhan-mcp-cost). Done when you know whether you need Dhan's Data API, or already get Kite's data with your Zerodha account.
 4. Check that your AI app can add a remote MCP server. In Claude, Anthropic's help page, read 15 Dec 2026, lists custom connectors on the Free, Pro, Max, Ultra, Team and Enterprise plans, one connector on Free. On Pro or Max, go to the connectors page and click + Add, then Add custom connector; on a Team plan, only an Owner or Primary Owner can add one. Done when you see Add custom connector, or your Owner has added the server.
-5. Block those tools in your AI app, as the callout under [Can Kite MCP and Dhan MCP place orders?](#can-kite-mcp-and-dhan-mcp-place-orders) describes. Done when the connector's Permissions page shows each of them as Blocked.
-6. List the tools: ask your AI which Kite MCP tools it can use, or ask Dhan's own check, "What tools do you have from Dhan?". Done when none of the tools you blocked is in the list. A full list has nine tools for Kite MCP; Dhan's installation page names eight for Dhan MCP.
-7. Check whether future orders are allowed, if you kept Kite MCP's order tools. Done when your AI reports they're off.
-8. Compare one figure with your broker's own app. Done when a holding or margin figure your AI reports matches the same screen in Kite or the Dhan app.
-9. Test slash.markets, which we make, if you want the option chain worked out for you. Done when you can open the code behind an answer.
+5. Add the server's address, read the consent page and sign in on the broker's own page. Done when the connector shows as connected.
+6. Block those tools in your AI app, as the callout under [Can Kite MCP and Dhan MCP place orders?](#can-kite-mcp-and-dhan-mcp-place-orders) describes. Done when the connector's Permissions page shows each of them as Blocked.
+7. List the tools: ask your AI which Kite MCP tools it can use, or ask Dhan's own check, "What tools do you have from Dhan?". Done when none of the tools you blocked is in the list. A full list has nine tools for Kite MCP; Dhan's installation page names eight for Dhan MCP.
+8. Check whether future orders are allowed, if you kept Kite MCP's order tools. Done when your AI reports they're off.
+9. Check your Dhan alerts with Dhan's prompt, "Show all my active alerts." Done when no alert you didn't set carries a linked order.
+10. Compare one figure with your broker's own app. Done when a holding or margin figure your AI reports matches the same screen in Kite or the Dhan app.
+11. Test slash.markets, which we make, if you want the option chain worked out for you. Done when you can open the code behind an answer.
 
 ## Sources
 
@@ -288,6 +289,8 @@ Every page below was read on 15 December 2026 unless the note says otherwise.
 - [Zerodha: Kite MCP product page](https://zerodha.com/products/mcp/): still says "Read-only access".
 - [Zerodha Support: connect your Zerodha account to AI assistants](https://support.zerodha.com/category/trading-and-markets/general-kite/others-kite/articles/connect-zerodha-ai-assistant): read-only except GTT; modified 1 Dec 2026.
 - [Anthropic: custom connectors using remote MCP](https://support.claude.com/en/articles/11175166): Claude plans and steps for custom connectors.
+- [OpenAI: add a custom MCP server to ChatGPT](https://platform.openai.com/docs/guides/developer-mode): toggling tools per app.
+- [Cursor docs: MCP](https://cursor.com/docs/context/mcp): servers switched on or off.
 - [Kite MCP docs: quick start](https://mcp.kite.trade/guide/getting-started/)
 - [Kite MCP docs: tools](https://mcp.kite.trade/reference/tools/)
 - [Kite MCP docs: order approvals](https://mcp.kite.trade/reference/order-approvals/)

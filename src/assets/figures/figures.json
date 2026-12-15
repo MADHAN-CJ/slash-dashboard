@@ -336,11 +336,11 @@
     "page": "/guides/option-chain-analysis"
   },
   "participant-oi-ai-routes": {
-    "hash": "6b3284c5300d",
+    "hash": "21bc8e00ea32",
     "n": 4,
     "title": "Five ways to get participant positions to your AI, checked 13 Dec 2026",
     "caption": "From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; Prefer's AI tracking run of 13 Dec 2026; slash.markets' product facts.",
-    "alt": "Figure 4: Five ways to get participant positions to your AI, checked 13 Dec 2026. 5 tiles. Upload NSE's file: The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns. Ask a chat AI to search: No download. On 13 Dec only Gemini gave figures, citing NiftyTrader and JustTicks, with all eight put nets reversed. Kite MCP: Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data. NSE's own MCP: No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its 43 tools cover the cash market, not participant positions. slash.markets, ours: Free for now. Its AI works out PCR, max pain and OI walls from the option chain, live with a Kite login or on NSE data delayed by 15 minutes. We didn't ask it for participant positions.",
+    "alt": "Figure 4: Five ways to get participant positions to your AI, checked 13 Dec 2026. 5 tiles. Upload NSE's file: The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns. Ask a chat AI to search: No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and JustTicks, with all eight put nets reversed. Kite MCP: Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data. NSE's own MCP: No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its 43 tools cover the cash market, not participant positions. slash.markets, ours: Free for now. Its AI works out PCR, max pain and OI walls from the option chain, live with a Kite login or on NSE data delayed by 15 minutes. We didn't ask it for participant positions.",
     "page": "/guides/participant-wise-open-interest"
   },
   "participant-oi-expiry": {

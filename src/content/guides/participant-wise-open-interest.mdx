@@ -8,7 +8,7 @@ keyTakeaways:
   - "On 11 December 2026, FIIs were net short 82,750 index futures contracts and Clients net long 74,632. In all 29 files, the four groups' index futures nets added to zero: each open contract has a long and a short side."
   - "The file mixes every index and expiry. NSE's FII statistics split FIIs' 1,79,780 open index futures by index, 67.1% of them Nifty, but they add long and short together, so they can't show a net."
   - "Expiries move the figures. On 23 November 2026, the day November's futures expired, FIIs' long share of index futures fell from 34.14% to 20.13%. On the 8 December expiry, index option OI fell 40.1%."
-  - "In one run, allowed to run Python on NSE's files for 10 and 11 December, Claude matched all 17 figures we checked in under a minute. In its one answer on 13 December, Gemini reversed all eight put nets."
+  - "In one run, allowed to run Python on NSE's files for 10 and 11 December, Claude matched all 17 figures we checked in under a minute. In its answer to the data question on 13 December, Gemini reversed all eight put nets."
 peopleAlsoAsk:
   - "What is participant wise open interest, and how do I read FII positions?"
   - "What do Client, DII, FII and Pro mean?"
@@ -80,7 +80,7 @@ sources:
     note: "Labels each group's index futures net; says NSE publishes typically by 7:00 PM IST; free view showed the latest 2 sessions; stock put nets as quoted in the link in Gemini's answer. Read 13 Dec 2026"
 faqs:
   - q: "What is the FII long short ratio?"
-    a: "Sites use the name for two formulas. On 11 December 2026 FIIs held 48,515 long and 1,31,265 short index futures in NSE's participant-wise file, so long ÷ (long + short) gave a long share of 26.99% and long ÷ short gave 0.37. Of six tracker pages we read on 13 December, two called the long share the ratio and four gave long ÷ short. Before you compare two sites, check which formula each uses."
+    a: "Sites use the name for two formulas. On 11 December 2026 FIIs held 48,515 long and 1,31,265 short index futures in NSE's participant-wise file. Long ÷ (long + short) gives their long share, 26.99%; long ÷ short gives 0.37. Some sites call the first the long short ratio, some the second, and some show both. Before you compare two sites' figures, check which formula each uses and which day's file it read."
   - q: "What does Pro mean in participant wise OI?"
     a: "NSE's file doesn't define it. The usual reading is trading members' own accounts, as against trades for their clients: NSE's F&O trading regulations let members trade \"on behalf of their constituents or on their own account\", BSE's version of the table names the category Proprietary, and Quantsapp's glossary reads Pro the same way. On 11 December 2026, Pro traded 30.6 index option contracts for each one it still held at the close."
   - q: "Does participant wise OI include BSE's Sensex options?"
@@ -272,14 +272,14 @@ NSE doesn't publish its method, but the pattern fits: in 28 of the 29 files we c
 
 ## What did AI engines say about participant wise open interest?
 
-**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; Gemini, the only one to give figures, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
+**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; on the data question, Gemini, the only one to give figures for a real day, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
 
 | Question | Where they agreed | What went wrong |
 |---|---|---|
 | What is participant wise open interest, and how do I read FII positions? | Four of the five gave the net as long minus short; Gemini gave a long-to-short ratio instead. Four said FII futures shorts can be hedges | Gemini stated a rule: "When FIIs and Pros are heavily net long while Clients are heavily net short, the market typically trends upward". Perplexity read a level as a change: "FII net long: FIIs are adding bullish exposure" |
 | participant wise open interest data | All five sent readers to NSE's file or its report name | Gemini's table for 11 December had every index futures figure right but all eight put nets reversed, index and stock: Client +4,21,600 in index puts where the file gives -4,21,600. Gemini put publication "typically by 7:00 PM IST". Google AI Mode's NSE link was the file for 12 October 2026 |
 
-Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links Prefer stored with the 10 answers, 17 went to NSE or BSE addresses and none to SEBI.
+Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links Prefer stored with the 10 answers, 17 went to nseindia.com, nseindia.in or bseindia.com addresses, not counting one ChatGPT link to www.nse.in, and none to SEBI.
 
 ## Can AI read participant wise open interest for me?
 

@@ -400,35 +400,27 @@
     "page": "/guides/nifty-pcr-max-pain"
   },
   "pre-market-brief-routes": {
-    "hash": "3017c0deafad",
-    "n": 4,
+    "hash": "bc4abf807e30",
+    "n": 3,
     "title": "Six ways to get the morning numbers, checked 14 Dec 2026",
-    "caption": "From NSE's files for 11 Dec 2026 and OpenAI's scheduled tasks page, read 14 Dec 2026; our own chat AI run of 14 Dec 2026, below; Prefer's run of 13 Dec 2026; the app's facts as of 14 Dec 2026.",
-    "alt": "Figure 4: Six ways to get the morning numbers, checked 14 Dec 2026. 6 tiles. NSE's own files: Free. Index, F&O, FII/DII and ban files for the last session. You read them; nothing arrives by itself. ChatGPT scheduled task: Paid plans: a set time, give or take five minutes. Free: once a day, in a morning window. Push or email. A chat AI given NSE's file: Upload Friday's option rows and ask. Claude matched every option figure we asked for in about 32 seconds. You start it each morning. A ready-made 8 am brief: Google AI Overviews named three sites that send one at 8:00 or 8:30 am. We haven't read them, so we can't say which data they use. Your own script: Gemini's route: a scheduled script that emails or messages you. You write and maintain it, and its data is only what you feed it. slash.markets, ours: Free for now. Ask for PCR, max pain and OI walls, and set a watch that emails you in market hours. No morning brief yet.",
+    "caption": "From NSE's files for 11 Dec 2026 and OpenAI's scheduled tasks page, read 14 Dec 2026; our own chat AI run of 14 Dec 2026, below; Prefer's run of 13 Dec 2026; the app's facts as of 14 Dec 2026 and our alerts guide's test of 8 Dec 2026.",
+    "alt": "Figure 3: Six ways to get the morning numbers, checked 14 Dec 2026. 6 tiles. NSE's own files: Free. Index, F&O, FII/DII and ban files for the last session. You read them; nothing arrives by itself. ChatGPT scheduled task: Paid plans: a set time, give or take five minutes, and the result may arrive later. Free: once a day, in a morning window. A chat AI given NSE's file: Upload Friday's option rows and ask. Claude matched every option figure we asked for in about 32 seconds. You start it each morning. A ready-made 8 am brief: Google AI Overviews named three sites that send one at 8:00 or 8:30 am. We haven't read them, so we can't say which data they use. Your own script: Gemini's route: a scheduled script that emails or messages you. You write and maintain it, and its data is only what you feed it. slash.markets, ours: Free for now. Ask for PCR, max pain and OI walls; a price watch checks your condition every minute in market hours and emails you each time it is true. In our 8 Dec 2026 test, OI and VIX watches checked every 5 minutes, and two watches said they email once per false-to-true change, at most every 15 minutes. It sends no brief.",
     "page": "/guides/pre-market-routine"
   },
   "pre-market-gift-nifty-two-baselines": {
     "hash": "57bbf83fd0ba",
     "n": 2,
     "title": "GIFT Nifty's 26,087, measured from two baselines",
-    "caption": "GIFT Nifty's 26,087 as ChatGPT and Gemini quoted it in Prefer's run of 13 Dec 2026; we couldn't check it against NSE IX's own records. Nifty and its future from NSE's index and F&O files for 11 Dec 2026, read 14 Dec 2026. Gaps are our arithmetic.",
+    "caption": "GIFT Nifty's 26,087 as ChatGPT and Gemini quoted it in Prefer's run of 13 Dec 2026; we haven't checked it against NSE IX's records. Nifty and its future from NSE's index and F&O files for 11 Dec 2026, read 14 Dec 2026. Gaps are our arithmetic.",
     "alt": "Figure 2: GIFT Nifty's 26,087, measured from two baselines. Two columns. Against Nifty's spot close (What ChatGPT did on 13 Dec 2026): Nifty 50 close, 11 Dec: 25,921.80. Gap: 165.20 points. Includes the futures premium. Reported as a gap-up of about 165 points. Against Nifty's December future (Like for like): NSE's December future close: 26,016.70. Gap: 70.30 points. The premium mostly cancels out. Gemini put it at about 73 against the last trade.",
     "page": "/guides/pre-market-routine"
   },
-  "pre-market-pre-open-change": {
-    "hash": "3ff40bc1ba8b",
-    "n": 3,
-    "title": "NSE's equity pre-open, before and after 7 September 2026",
-    "caption": "From NSE's circular NSE/CMTR/74969 of 1 Jul 2026 and NSE's pre-open pages, updated 4 Sep 2026, read 14 Dec 2026.",
-    "alt": "Figure 3: NSE's equity pre-open, before and after 7 September 2026. Two columns. Until 6 Sep 2026 (NSE/CMTR/74969, current time): Order entry: 9:00 to 9:08 am. Random close at the end of entry. Matching: 9:08 to 9:12 am. Trading from 9:15 am. From 7 Sep 2026 (NSE/CMTR/74969, revised time): Market and limit orders: 9:00 to 9:05 am. Limit orders only: 9:05 to 9:10 am. Random close in the last 2 minutes. Matching: 9:10 to 9:12 am, then trading from 9:15.",
-    "page": "/guides/pre-market-routine"
-  },
   "pre-market-routine-steps": {
-    "hash": "b2bb41a47c5f",
+    "hash": "899bc007153f",
     "n": 1,
-    "title": "A 10-minute pre-market routine, before 9:00 am",
-    "caption": "Our method. Times are our estimate, not a timed morning run, for a reader who has the file addresses in the checklist. Sources: NSE's files and pages and NSE IX's circulars, all read 14 Dec 2026.",
-    "alt": "Figure 1: A 10-minute pre-market routine, before 9:00 am. 5 steps. 1. Read the last close: Nifty and India VIX. NSE's daily index file. 2 minutes. 2. Read the nearest expiry's open interest. NSE's F&O results file or option chain: the largest call and put OI, PCR, max pain, days to expiry. 3 minutes. 3. Read the flows and the ban list. NSE's provisional FII and DII figures, and the ban file for today's date. 1 minute. 4. Read GIFT Nifty against Nifty futures. Not against the spot close. 1 minute. 5. Write your levels and hand them over. To a broker alert or an app watch, before 9:00 am. 3 minutes. Result: Seven figures copied from four NSE records, and two to four conditions, each with a tool watching it, before 9:00 am. None of it says where Nifty goes.",
+    "title": "A pre-market routine, before 9:00 am",
+    "caption": "Our method, built from records read on 14 and 15 Dec 2026, not run before 9 am. Sources: NSE's files and pages, NSE IX's circulars and quote page, and PIB.",
+    "alt": "Figure 1: A pre-market routine, before 9:00 am. 5 steps. 1. Read the last close: Nifty and India VIX. NSE's daily index file. 2. Read the nearest expiry's open interest. NSE's F&O results file or option chain: the largest call and put OI, where OI changed most, PCR beside the day before's, days to expiry. 3. Read the flows, the ban list and the day's events. NSE's provisional FII and DII figures, the ban file for today's date, and the release and results calendars. 4. Read GIFT Nifty against Nifty futures. NSE IX's quote for the nearest expiry, not the spot close. 5. Write your levels and hand them over. To a broker alert or an app watch, before 9:00 am. Result: The last session's figures from four NSE records, the day's scheduled releases, and two to four conditions, each with a tool watching it, before 9:00 am.",
     "page": "/guides/pre-market-routine"
   },
   "sensex-2026-holiday-shifts": {

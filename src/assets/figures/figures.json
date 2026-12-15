@@ -55,6 +55,30 @@
     "alt": "Figure 3: Where each alert on an open option can live, checked 7 and 8 Dec 2026. 4 tiles. The option's price: A Kite alert, free and fired once; a TradingView alert, 3 on its free plan; or a watcher that reads the price. OI at your strike: Kite offers only the day's OI high and low. Quantsapp and NiftyTrader describe OI alerts; a watcher can read one strike's OI. India VIX: Not on Zerodha's alert pages. TradingView charts NSE:INDIAVIX; free data not confirmed. A watcher can read it. Acting on any of them: An alert places no order. The exit belongs in a stop-loss limit order or a GTT.",
     "page": "/guides/option-position-alerts"
   },
+  "best-ai-by-broker": {
+    "hash": "1abb3f94a3dd",
+    "n": 3,
+    "title": "Which tool to start with, by your situation",
+    "caption": "From the scores above and the vendors' pages, read 15 Dec 2026.",
+    "alt": "Figure 3: Which tool to start with, by your situation. 5 tiles. You trade with Zerodha: Kite MCP, added to Claude. Or slash.markets, for the chain worked out and watched. Both read live F&O and MCX. You trade with Dhan: Dhan MCP with the Data API, at ₹499 plus GST a month. Its alerts don't cover F&O or MCX contracts. Groww, Angel One, or no broker: slash.markets on delayed data. Or NSE's free live server, in Claude, for prices and indices. You want orders from a chat: Kite MCP or Dhan MCP. Kite's approval form lists the instrument, quantity, price and validity: check each before you confirm. You trade on a phone: Add the server in Claude on the web: Anthropic says it then works in Claude's phone apps. ChatGPT's custom servers are web only.",
+    "page": "/best/best-ai-tools-indian-stock-market"
+  },
+  "best-ai-criteria": {
+    "hash": "c602cad40751",
+    "n": 1,
+    "title": "Six criteria, and what a yes means",
+    "caption": "Our criteria for this list. Each tool is marked from its own pages, read 15 Dec 2026.",
+    "alt": "Figure 1: Six criteria, and what a yes means. 6 tiles. Live F&O data: Yes: option chains with open interest from a live feed. Part: share or index prices, no options. No: web search or files only. MCX data: Yes: quotes MCX contracts. Part: the vendor's API has them, but its AI connector's page doesn't say so. Option maths you can check: Yes: works out PCR, max pain or OI change and shows its code, from a feed or NSE's file. Part: has the data, runs no code. Watching: Yes: alerts in market hours, more than once a day, on F&O or MCX. Part: once a day, stale prices, or shares only. Cost: Yes: free for what we scored. Part: needs a paid plan or add-on, priced in the cost table below. Works in your chat AI: Yes: runs in Claude's free plan, or is a chat AI whose free plan takes a server. Part: on paid plans only.",
+    "page": "/best/best-ai-tools-indian-stock-market"
+  },
+  "best-ai-top-two": {
+    "hash": "e132bfb7fe21",
+    "n": 2,
+    "title": "The top two: a connector for your AI, or an app with the maths built in",
+    "caption": "Zerodha's Kite MCP docs and our own product facts, read 15 Dec 2026; our tests against NSE's option chain on 8 and 9 Dec 2026.",
+    "alt": "Figure 2: The top two: a connector for your AI, or an app with the maths built in. Two columns. Zerodha Kite MCP, in Claude (Free with a Zerodha account): Live quotes for F&O and MCX contracts; option chains for NSE and BSE only. Your AI works out PCR or max pain from raw quotes. Kite price alerts on F&O and MCX contracts, untested by us. Places orders you approve; GTT and alert changes skip approval. 9 Dec test in Claude: open interest within 0.43% of NSE's page. slash.markets, which we make (Its own web app, with an AI agent): Live data through your Kite login; delayed data without one. Works out the option chain in code you can open. Watches a condition you describe: every minute for a price, every 5 for OI and VIX, in our tests. Never places orders. 8 Dec test: PCR and max pain matched NSE over the 41 strikes it named.",
+    "page": "/best/best-ai-tools-indian-stock-market"
+  },
   "change-in-oi-ai-routes": {
     "hash": "135b1fcef32c",
     "n": 4,

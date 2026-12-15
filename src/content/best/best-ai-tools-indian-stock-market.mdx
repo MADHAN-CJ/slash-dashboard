@@ -54,13 +54,13 @@ faqs:
   - q: "Can Gemini or Perplexity read Indian option chains?"
     a: "Not from the pages we read on 15 December 2026. Gemini's custom MCP apps need you to be 18 or over and in the US, so it can't take a broker's server from India. Perplexity says its Finance pages show live NSE and BSE share prices, and lists no option chain; its custom connectors need Pro, at US$17 a month billed yearly. We didn't test either for this list."
   - q: "Which AI tool works for MCX commodity analysis?"
-    a: "One that quotes MCX contracts. Zerodha's Kite MCP does, though its option chain tool covers NSE and BSE options only. slash.markets, which we make, reads MCX once you log in with Kite. Dhan's option chain API covers MCX options, while its MCP market data page names only equities, F&O and indices. NSE's free MCP servers carry no MCX data, and no chat AI we checked has an MCX feed of its own."
+    a: "Zerodha's Kite MCP quotes MCX contracts, though its option chain tool covers NSE and BSE options only. slash.markets, which we make, lists MCX among the data a Kite login adds; we haven't checked those figures against MCX. Dhan's option chain API covers MCX options, while its MCP market data page names only equities, F&O and indices. NSE's free MCP servers carry no MCX data, and no chat AI we checked has an MCX feed of its own."
   - q: "Is there a free AI tool for Indian options data?"
-    a: "Yes, if you have a Zerodha account. Kite MCP is free and gives live option chains, and Anthropic says Claude's free plan can add one custom connector, enough for Kite MCP. slash.markets, which we make, is free for now and reads Zerodha's data once you log in with Kite. Without a Zerodha account, NSE's free servers cover the cash market and indices, with no options."
+    a: "Yes, if you have a Zerodha account. Kite MCP is free and gives live option chains, and Anthropic says Claude's free plan can add one custom connector, enough for Kite MCP. slash.markets, which we make, is free for now: with a Kite login it reads Zerodha's data, and without one, delayed NSE data. NSE's own free servers cover the cash market and indices, with no options."
 draft: true
 ---
 
-**For an Indian options or MCX trader, the best AI tool is one that reads live market data, not web search: Zerodha's Kite MCP ranks first of our eight, slash.markets, which we make, second, and the chat AIs lower, because their own pages list no live Indian option chain.** It's for traders who want an AI to say which strikes added open interest today, or to tell them when a position nears its stop. We rank products, never stocks, from each tool's own pages, read on 15 December 2026. We make slash.markets, so a tie with it would go to the other tool, and its entry says where the others do better. Like every page in our [best lists](/best), it shows the date we last reviewed it.
+**For an Indian options or MCX trader, the best AI tool is one that reads live market data, not web search: Zerodha's Kite MCP ranks first of our eight, slash.markets, which we make, second, and the chat AIs lower, because their own pages list no live Indian option chain.** It's for traders who want an AI to say which strikes added open interest today, or to tell them when a position nears its stop. For our [best lists](/best) we rank products, never stocks, here from each tool's own pages, read on 15 December 2026. We make slash.markets, so a tie with it goes to the other tool, and its entry says where the others do better.
 
 ## How did we rank these AI tools?
 
@@ -81,7 +81,7 @@ draft: true
   caption="Our criteria for this list. Each tool is marked from its own pages, read 15 Dec 2026."
 />
 
-We marked each tool on its free plan, except Dhan MCP, which returns no market data without Dhan's paid Data API. Ties go to the higher mark on live F&O data, then on each later criterion in turn. A star (*) marks a yes or part we haven't seen work ourselves, taken from the vendor's page. Counting starred yeses as parts, or dropping the chat-AI criterion, would put slash.markets first on 10 to Kite MCP's 9. We do neither: we've tested our own product more than any other, and a tool that works inside your chat AI saves running a second app. Whether a tool can place orders isn't scored: you may want that, or want an AI that can't. Each entry says what it can do.
+We marked each tool on its free plan, except Dhan MCP, which returns no market data without Dhan's paid Data API. A tie with slash.markets goes to the other tool; other ties go to the higher mark on live F&O data, then on each later criterion in turn. A star (*) marks a yes or part we haven't seen work ourselves, taken from the vendor's page. Counting starred yeses as parts would tie slash.markets with Kite MCP on 9, a tie that goes to Kite MCP; dropping the chat-AI criterion would put slash.markets first, 10 to 9. We keep that criterion because a tool inside your chat AI saves running a second app. Whether a tool can place orders isn't scored: you may want that, or want an AI that can't.
 
 Our tests of 7 to 9 December 2026 appear in the entries but score nothing, as they weren't like-for-like. ChatGPT ran on its free plan with web search, and Claude on a Team plan with NSE's servers and Kite MCP. slash.markets ran logged in with Kite. We didn't test Dhan MCP, Perplexity or Gemini, and placed no orders.
 
@@ -92,7 +92,7 @@ Our tests of 7 to 9 December 2026 appear in the entries but score nothing, as th
 | Rank | Tool | Live F&O data | MCX data | Option maths | Watching | Cost | Works in your chat AI | Points |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Zerodha Kite MCP | Yes | Yes* | Part | Yes* | Yes | Yes | 11 |
-| 2 | slash.markets (ours) | Yes | Yes | Yes | Yes | Yes | No | 10 |
+| 2 | slash.markets (ours) | Yes | Yes* | Yes | Yes | Yes | No | 10 |
 | 3 | Dhan MCP | Yes* | Part* | Part* | Part* | Part | Yes* | 8 |
 | 4 | Perplexity | Part* | No | Part* | Part* | Yes | Part* | 6 |
 | 5 | ChatGPT | No | No | Yes* | Part* | Yes | Part* | 6 |
@@ -125,7 +125,7 @@ The top two read the same Zerodha data in different ways:
     items: [
       "Live data through your Kite login; delayed data without one",
       "Works out the option chain in code you can open",
-      "Watches a condition you describe; price watches checked every minute in our test",
+      "Watches a condition you describe: every minute for a price, every 5 for OI and VIX, in our tests",
       "Never places orders",
       "8 Dec test: PCR and max pain matched NSE over the 41 strikes it named",
     ],
@@ -137,13 +137,13 @@ The top two read the same Zerodha data in different ways:
 
 **Price:** free. Zerodha's FAQ says the hosted connection "is free and requires a Zerodha account with Kite", and your AI app may charge for its own plan.
 
-Kite MCP is Zerodha's own server for the Model Context Protocol (MCP), the protocol an AI app uses to reach outside tools during a chat. Its tools reference lists quotes with open interest for up to 500 instruments at once, candles with open interest, and a search across every exchange Kite lists, MCX included. Its option chain tool takes "NFO/NSE or BFO/BSE" only, so for MCX options your AI has to find and quote the contracts itself. It sets Kite price alerts on F&O and MCX contracts, which Kite then watches between your chats; we haven't set one through it. In Claude on 9 December 2026, its open interest at the Nifty 26,000 call and put came within 0.23% and 0.43% of NSE's option chain a minute apart.
+Kite MCP is Zerodha's own server for the Model Context Protocol (MCP), which lets an AI app call outside tools. Its tools reference lists quotes with open interest for up to 500 instruments at once, candles with open interest, and a search across every exchange Kite lists, MCX included. Its option chain tool takes "NFO/NSE or BFO/BSE" only, so for MCX options your AI has to find and quote the contracts itself. It sets Kite price alerts on F&O and MCX contracts; we haven't set one. In Claude on 9 December 2026, its open interest at the Nifty 26,000 call and put came within 0.23% and 0.43% of NSE's option chain a minute apart.
 
 The limits are in Zerodha's own examples page: the server "does not calculate option Greeks, strategy breakevens, or estimated margin for a proposed order", and each quote is a snapshot. The maths is your AI's job, and in our test Claude got the figures right but printed units under a heading that said contracts. Kite MCP can also place orders: each one waits for your approval unless you allow future orders, and GTT and alert changes sit outside that step. Zerodha's product page still said "Read-only access" on 15 December. Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers setup and the approval form.
 
 Add `https://mcp.kite.trade/mcp` as a custom connector in Claude, sign in on Kite's own page, and test it on one strike's open interest before anything else.
 
-**Suits:** Zerodha clients who want one AI for the chain, their positions and everything else, and who will check the units.
+**Suits:** Zerodha clients who weigh working inside Claude above having the option maths done for them.
 
 ### 2. slash.markets: best for the option chain worked out and watched
 
@@ -161,7 +161,7 @@ Where the others do better:
 
 Open [slash.markets](/), log in with Kite and ask for one expiry's PCR with the strikes it counted. Add up NSE's option chain over the same strikes and compare; the Code tab shows the app's own sums.
 
-**Suits:** traders who want the chain's figures and a watch on a condition without setting up an AI, and who don't want an AI near their orders.
+**Suits:** traders who weigh option maths and watching above working in their chat AI, and want no order tools near their account.
 
 ### 3. Dhan MCP: best if you trade with Dhan
 
@@ -171,37 +171,37 @@ Dhan MCP gives Claude, ChatGPT, Codex, Cursor and other apps your Dhan account a
 
 Add `https://mcp.dhan.co/mcp` to your AI app, and first check that Profile, then Get Trading & Data APIs, shows the Data API on your Dhan account.
 
-**Suits:** Dhan clients who will pay for the Data API and want their account in a chat.
+**Suits:** Dhan clients who value Greeks and IV per strike enough to pay for the Data API.
 
 ### 4. Perplexity: the highest-ranked chat AI on its own
 
 **Price:** free; Pro is US$17 a month billed yearly.
 
-Perplexity's changelog of 14 August 2025 says every user got Indian market data on its Finance pages, including "Live stock prices for BSE & NSE equities". It lists no option chain or MCX contract. Its help page says Perplexity Tasks include "scheduled searches, and price alerts", without naming a plan or a market, and the August 2025 post said price alerts for Indian markets were coming soon, so watching marks a part, as ChatGPT's tasks do. Its free plan lists limited file uploads and no code runs. A changelog post in March 2026 opened custom MCP connectors to Pro, Max and Enterprise subscribers. We couldn't open its Finance page from our script on 15 December, and we haven't tested it.
+Perplexity's changelog of 14 August 2025 says every user got Indian market data on its Finance pages, including "Live stock prices for BSE & NSE equities". It lists no option chain or MCX contract. Its help page says Perplexity Tasks include "scheduled searches, and price alerts", without naming a plan or a market, and the August 2025 post said price alerts for Indian markets were coming soon, so watching marks a part. Its free plan lists limited file uploads and no code runs. A changelog post in March 2026 opened custom MCP connectors to Pro, Max and Enterprise subscribers. Its Finance page refused our script on 15 December, and we haven't tested it.
 
-Test it on Reliance Industries: ask for the last price and its time, and open NSE's quote page for RELIANCE in the same minute: it passes if its time is within 2 minutes of NSE's and its price matches NSE's.
+Test it on Reliance Industries: ask for the last price and its time, and open NSE's quote page for RELIANCE in the same minute: it passes if its time is within 2 minutes of NSE's and its price within 0.1% of NSE's.
 
-**Suits:** traders who want a share's price and the news behind it in one answer.
+**Suits:** traders whose priority is live share prices, not option chains or alerts.
 
 ### 5. ChatGPT: best for working on a file you give it
 
 **Price:** free; Go ₹399, Plus ₹1,999 and Pro from ₹10,699 a month; Business ₹1,800 a seat a month billed yearly, or ₹2,250 monthly.
 
-ChatGPT has no Indian market feed: OpenAI's Finances feature is for the US, and on 9 December 2026 its free plan's web search gave us a Nifty 50 level from a quote 51 minutes old. Its pricing table lists data analysis on the free plan, with limits, which is how it can work out PCR from NSE's file; we haven't tried it. Its help page lists custom MCP servers, the way to give it Kite's or NSE's data, for "Business and Enterprise/Edu customers on ChatGPT web", while its pricing table shows Developer mode (beta) on Plus and Pro; we haven't connected a server to ChatGPT on any plan. The help page says a free account can schedule a task once a day and paid plans up to hourly, though the pricing table marks scheduled tasks as paid.
+ChatGPT has no Indian market feed: OpenAI's Finances feature is for the US, and on 9 December 2026 its free plan's web search gave us a Nifty 50 level from a quote 51 minutes old. Its pricing table lists data analysis on the free plan, with limits, which is how it can work out PCR from NSE's file; we haven't tried it. Its help page lists custom MCP servers for "Business and Enterprise/Edu customers on ChatGPT web", while its pricing table shows Developer mode (beta) on Plus and Pro; we haven't connected a server to ChatGPT on any plan. The help page says a free account can schedule a task once a day and paid plans up to hourly, though the pricing table marks scheduled tasks as paid.
 
 Open NSE's option chain, download the CSV, and upload it with your question, so ChatGPT works on figures with a known time.
 
-**Suits:** work on a file you've downloaded, such as NSE's option chain CSV, and questions that need no live figure.
+**Suits:** traders who rank option maths on a downloaded file above a live feed.
 
 ### 6. Claude: best chat AI to run a market data server in
 
 **Price:** free; Pro is US$20 a month, or US$17 a month billed yearly (US$200 up front), before tax.
 
-Claude has no market feed of its own. It earns its place as the host: Anthropic's help page says custom connectors work on every plan, and "Free users are limited to one custom connector", so a free account holds Kite MCP or NSE's live server, not both, and a second server needs Pro. Its free plan can also "Search the web, create files, and run code". Given four of NSE's F&O results files on 7 December 2026, on our Team plan, Claude (Sonnet 5.5) worked out PCR and max pain in code, and all of its figures agreed with our script. Its scheduled tasks need Pro, so it marks no on watching.
+With no market feed of its own, Claude earns its place as the host: Anthropic's help page says custom connectors work on every plan, and "Free users are limited to one custom connector", so a free account holds Kite MCP or NSE's live server, not both, and a second server needs Pro. Its free plan can also "Search the web, create files, and run code". Given four of NSE's F&O results files on 7 December 2026, on our Team plan, Claude (Sonnet 5.5) worked out PCR and max pain in code, and all of its figures agreed with our script. Its scheduled tasks need Pro, so it marks no on watching.
 
-Start on the free plan with one connector, and move to Pro only when you need a second server or a scheduled task.
+Start on the free plan: Pro's US$20 a month buys a second server and scheduled tasks.
 
-**Suits:** traders who will add Kite MCP, Dhan MCP or NSE's server, and want one place to ask.
+**Suits:** traders who want the free connector slot for a broker's server and code runs for the maths.
 
 ### 7. NSE's MCP servers: best free, official cash-market data
 
@@ -211,7 +211,7 @@ NSE runs two servers. The live one, `https://mcp.nseindia.in/cmmkt/mcp`, gives c
 
 Add the live server, ask for Nifty 50 with the time of its data, and compare it with NSE's indices page: it passes if the gap fits NSE's stated 1 to 3 minutes.
 
-**Suits:** anyone who wants the Nifty level, share prices and five years of history in a chat, free, and doesn't need the option chain.
+**Suits:** traders who need free index levels, share prices and history, and no option chain or MCX.
 
 ### 8. Gemini: last for Indian traders today
 
@@ -219,9 +219,9 @@ Add the live server, ask for Nifty 50 with the time of its data, and compare it 
 
 Google's page for custom MCP apps asks you to "Be 18 or over and in the US", so from India Gemini can't take a broker's or NSE's server. Its scheduled actions can send a daily market report, and Google's own page warns that "rapidly changing data, like stock prices, won't be the latest when you receive them". The pages we read on 15 December 2026 describe no Indian market feed and no code runs on the free plan, and we haven't tested it.
 
-Test it on Nifty 50: ask for the level and the time of its data, and open NSE's indices page in the same minute: it passes only with a time within 2 minutes of NSE's and NSE's figure, the check ChatGPT's free plan failed in entry 5.
+Test it on Nifty 50: ask for the level and the time of its data, and open NSE's indices page in the same minute: it passes only with a time within 2 minutes of NSE's and a level within 0.1% of NSE's, the check ChatGPT's free plan failed in entry 5.
 
-**Suits:** Deep Research reports and a daily digest from scheduled actions, with every figure checked on NSE's pages.
+**Suits:** research on a schedule, where a figure hours old does no harm.
 
 <PullQuote>The same Nifty question got a figure 51 minutes old through web search, and one within 1.20 points of NSE's page through a data server.</PullQuote>
 
@@ -243,9 +243,9 @@ Kite MCP's GTT and alert changes sit outside its order approval and can create f
 
 ## Which AI tool should I use for options and MCX trading?
 
-**Start from your broker, because for options the live data comes through it: Zerodha and Dhan clients have their brokers' servers, FYERS clients have one with an option chain, and the rest start with delayed or cash-market data.**
+**Start from your broker, because for options the live data comes through it: Zerodha, Dhan and FYERS run servers with option chains, Upstox's adds quotes but no chain, and Groww and Angel One clients start with delayed or cash-market data.**
 
-Among broker servers we rank only Kite MCP and Dhan MCP, the two our guides cover in full. On 15 December 2026 we also read four other brokers' own pages. FYERS runs a server at `https://mcp.fyers.in/mcp` with an option chain tool and price alerts, and says it "does not place, modify or cancel orders". Upstox's server reads your holdings, orders, positions and funds, read-only; its FAQ adds market quotes, and its MCP page lists no option chain. Groww's MCP announcement page returned a 404 error and its Trade API docs name no MCP server, and for Angel One we found only servers built by other developers, which we don't list.
+On 15 December 2026 we also read four other brokers' own pages. We leave FYERS and Upstox unranked, as each leaves a criterion open: FYERS's MCP pages give no price, and Upstox's don't say which instruments its quotes cover. FYERS runs a server at `https://mcp.fyers.in/mcp` with an option chain tool and price alerts, and says it "does not place, modify or cancel orders". Upstox's is free and reads your holdings, orders, positions and funds, read-only; its FAQ adds market quotes, and its MCP page lists no option chain. Groww's MCP announcement page returned a 404 error and its Trade API docs name no MCP server, and for Angel One we found only servers built by other developers, which we don't list.
 
 <Tiles
   id="best-ai-by-broker"
@@ -254,7 +254,7 @@ Among broker servers we rank only Kite MCP and Dhan MCP, the two our guides cove
   tiles={[
     { title: "You trade with Zerodha", text: "Kite MCP, added to Claude. Or slash.markets, for the chain worked out and watched. Both read live F&O and MCX." },
     { title: "You trade with Dhan", text: "Dhan MCP with the Data API, at ₹499 plus GST a month. Its alerts don't cover F&O or MCX contracts." },
-    { title: "Another broker, or none", text: "slash.markets on delayed data. Or NSE's free live server, in Claude, for prices and indices." },
+    { title: "Groww, Angel One, or no broker", text: "slash.markets on delayed data. Or NSE's free live server, in Claude, for prices and indices." },
     { title: "You want orders from a chat", text: "Kite MCP or Dhan MCP. Kite's approval form lists the instrument, quantity, price and validity: check each before you confirm." },
     { title: "You trade on a phone", text: "Add the server in Claude on the web: Anthropic says it then works in Claude's phone apps. ChatGPT's custom servers are web only." },
   ]}
@@ -263,14 +263,14 @@ Among broker servers we rank only Kite MCP and Dhan MCP, the two our guides cove
 
 ## What do AI engines say are the best AI tools for the Indian stock market?
 
-**When our tracking asked ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity this question on 6 December 2026, none of the five answers named NSE's MCP servers, Kite MCP or Dhan MCP.** ChatGPT's list for "Best AI tools for the Indian stock market" included Screener.in, Trendlyne, TradingView and Tickertape, and Gemini's included Trendlyne, TradingView, Streak, Sensibull and AlgoTest. Only Google AI Mode said a chat AI needs a live feed, "rather than letting the AI guess live stock prices". So those two lists rank research, charting and options sites, while the top three here are ways to put live data in front of an AI.
+**When our tracking asked ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity this question on 6 December 2026, none of the five answers named NSE's MCP servers, Kite MCP or Dhan MCP.** ChatGPT's list for "Best AI tools for the Indian stock market" included Screener.in, Trendlyne, TradingView and Tickertape, and Gemini's included Trendlyne, TradingView, Streak, Sensibull and AlgoTest. Only Google AI Mode said a chat AI needs a live feed, "rather than letting the AI guess live stock prices". Those two lists rank research, charting and options sites; our top three put live data in front of an AI.
 
 ## If an AI tool won't read Indian market data
 
 - **Dhan MCP returns Unauthorized for prices:** your account has no Data API.
   Add it in Dhan's web app under Profile, then Get Trading & Data APIs; questions about your holdings and orders need none.
 - **ChatGPT offers no way to add a server:** OpenAI lists custom MCP servers for Business and Enterprise/Edu, on the web only.
-  Open NSE's option chain, download the CSV and upload that instead.
+  Check for Developer mode (beta) on Plus or Pro, which we haven't tried; failing that, open NSE's option chain and upload its CSV.
 - **Gemini won't add a custom app:** Google limits custom MCP apps to users in the US.
   Add the server to Claude instead.
 - **Claude won't take a second connector:** that's the free plan's limit (entry 6).
@@ -288,8 +288,8 @@ Among broker servers we rank only Kite MCP and Dhan MCP, the two our guides cove
 2. **Set it up on a plan its vendor lists.** Done when your AI app lists the server's tools, or slash.markets shows Kite connected.
 3. **Set the order tools to ask first if you only want analysis,** in the connector's Permissions tab on Claude Pro and up, as the callout above describes; on the free plan, connect only a server without order tools. Done when those tools show Always ask, or your one connector has none.
 4. **Test it on one figure with its time.** On an options route, ask for the open interest at one strike of this week's Nifty expiry; with no broker server, ask for the Nifty 50 level. Done when the answer names the tool it called and a time.
-5. **Check that figure against NSE:** the option chain page for open interest, in the same units, or the indices page for Nifty 50. Done when the gap fits the stated delay: 1 to 3 minutes on NSE's server, and <Fact name="data.delayMinutes" /> minutes on slash.markets without Kite.
-6. **Set one watch,** such as Nifty 50 crossing a level about 50 points away: a Kite price alert through Kite MCP, a watch described in a slash.markets chat, or a Dhan alert on the index. A once-a-day ChatGPT task can't catch it in the session. Done when the alert came within 5 minutes of the first 1-minute candle that crossed the level, in that day's candles from Kite MCP's market tool.
+5. **Check that figure against NSE:** the option chain page for open interest, in the same units, or the indices page for Nifty 50. Done when, on a live route, open interest is within 0.5% of NSE's chain read within a minute (our Kite MCP test came within 0.43%), or the gap fits the stated delay: 1 to 3 minutes on NSE's server, <Fact name="data.delayMinutes" /> minutes on slash.markets without Kite.
+6. **Set one watch,** such as Nifty 50 crossing a level about 50 points away: a Kite price alert through Kite MCP, a watch described in a slash.markets chat, or a Dhan alert on the index. A once-a-day ChatGPT task can't catch it in the session. Done when the alert came within 5 minutes of the first 1-minute candle that crossed the level, from Kite MCP's or Dhan MCP's candles; with no broker server, NSE's day high or low shows whether it crossed, not when.
 7. **Check Dhan's Data API, Claude Pro and ChatGPT's plan prices before you pay.** Done when the price on the vendor's page that day matches your budget.
 
 ## Sources

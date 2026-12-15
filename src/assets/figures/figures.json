@@ -207,6 +207,30 @@
     "alt": "Figure 1: How NSE's index expiry rules changed, 2024 to 2026. 6 steps. 1. 1 Oct 2024: SEBI allows one weekly index per exchange. From 20 Nov 2024. NSE keeps Nifty 50. 2. 13 to 19 Nov 2024: the other weekly contracts end. Bank Nifty 13 Nov, Midcap Select 18 Nov, Finnifty 19 Nov. 3. 1 Jan 2025: Bank Nifty, Finnifty and Midcap Select move to Thursday. Their monthly contracts, from Wednesday, Tuesday and Monday. 4. 26 May 2025: SEBI limits expiry days to Tuesday or Thursday. NSE picks Tuesday on 17 Jun 2025. 5. 1 Sep 2025: NSE contracts expire on Tuesdays. Weekly every Tuesday, monthly the last Tuesday. 6. 7 Dec 2026: expiring index contracts stop at 3:30 pm. Other index derivatives trade until 3:45 pm. Result: Nifty 50 weekly every Tuesday, and every NSE index monthly on the last Tuesday.",
     "page": "/rules/nifty-expiry-day"
   },
+  "kite-dhan-engines-vs-docs": {
+    "hash": "2ce5345053ec",
+    "n": 3,
+    "title": "Can Kite MCP place orders? AI engines against Kite MCP's own pages",
+    "caption": "Verbatim lines from three of the five answers in our tracking run of 13 Dec 2026, against Kite MCP's tools page, read 15 Dec 2026, and its consent page as we saw it in Claude on 9 Dec 2026.",
+    "alt": "Figure 3: Can Kite MCP place orders? AI engines against Kite MCP's own pages. Two columns. What AI engines said (Our tracking run, 13 Dec 2026, 10:53 IST): ChatGPT: \"GTT only on hosted MCP\" Gemini: \"Read-only by default on the hosted server\" Perplexity: \"largely read-only for normal orders\" What Kite MCP's pages say (Tools page read 15 Dec 2026; consent page seen 9 Dec 2026): Tools page: orders \"require approval in your client or browser\" Consent page: \"You must approve order requests separately in your app or browser\" GTT and alert changes sit outside that approval.",
+    "page": "/compare/kite-mcp-vs-dhan-mcp"
+  },
+  "kite-dhan-two-designs": {
+    "hash": "4659d75f869f",
+    "n": 2,
+    "title": "A broker's server in your AI app, or an app with its own AI",
+    "caption": "Kite MCP and Dhan MCP from their vendors' docs, read 15 Dec 2026; slash.markets from our product facts. We make slash.markets.",
+    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): Your AI app does the reasoning and any arithmetic. Its tools read one broker account and that broker's market data. Its order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent; Claude and ChatGPT connectors coming): Its agent writes and runs code next to the data. It works out option chain analytics itself. It reads your Kite account and places no orders.",
+    "page": "/compare/kite-mcp-vs-dhan-mcp"
+  },
+  "kite-dhan-who-suits": {
+    "hash": "98f7f7e65331",
+    "n": 1,
+    "title": "Who each one suits, checked 15 Dec 2026",
+    "caption": "From Zerodha's and Dhan's own pages, read 15 Dec 2026, and slash.markets' product facts. We make slash.markets.",
+    "alt": "Figure 1: Who each one suits, checked 15 Dec 2026. 3 tiles. Zerodha Kite MCP: Zerodha clients who want Claude, ChatGPT or Cursor to read their account and Kite's market data at no cost, and who approve any order on a Kite page. Dhan MCP: Dhan clients who want an AI app to read their portfolio and place orders from a chat, and who will pay for the Data API if they need live prices. slash.markets (we make it): Zerodha clients who want option chain analytics worked out in code, and conditions watched for them, in a web app that places no orders.",
+    "page": "/compare/kite-mcp-vs-dhan-mcp"
+  },
   "kite-one-url-six-apps": {
     "hash": "942c91e8cd35",
     "n": 1,

@@ -56,11 +56,11 @@
     "page": "/guides/option-position-alerts"
   },
   "best-ai-by-broker": {
-    "hash": "5839e9694e15",
+    "hash": "9140a243398d",
     "n": 3,
     "title": "Which tool to start with, by your situation",
     "caption": "From the scores above and the vendors' pages, read 15 Dec 2026.",
-    "alt": "Figure 3: Which tool to start with, by your situation. 6 tiles. You trade with Zerodha: Kite MCP, added to Claude. Or slash.markets, for the chain worked out and watched. Both read live F&O and MCX. You trade with Dhan: Dhan MCP with the Data API, at ₹499 plus GST a month. Its alerts don't cover F&O or MCX contracts. You trade with FYERS or Upstox: FYERS's own server lists an option chain and places no orders. Upstox's reads your account only. Another broker, or none: slash.markets on delayed data. Or NSE's free live server, in Claude, for prices and indices. You want orders from a chat: Kite MCP or Dhan MCP. Read every approval form before you confirm. You trade on a phone: Add the server in Claude on the web: Anthropic says it then works in Claude's phone apps. ChatGPT's custom servers are web only.",
+    "alt": "Figure 3: Which tool to start with, by your situation. 5 tiles. You trade with Zerodha: Kite MCP, added to Claude. Or slash.markets, for the chain worked out and watched. Both read live F&O and MCX. You trade with Dhan: Dhan MCP with the Data API, at ₹499 plus GST a month. Its alerts don't cover F&O or MCX contracts. Another broker, or none: slash.markets on delayed data. Or NSE's free live server, in Claude, for prices and indices. You want orders from a chat: Kite MCP or Dhan MCP. Kite's approval form lists the instrument, quantity, price and validity: check each before you confirm. You trade on a phone: Add the server in Claude on the web: Anthropic says it then works in Claude's phone apps. ChatGPT's custom servers are web only.",
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "best-ai-criteria": {
@@ -72,11 +72,11 @@
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "best-ai-top-two": {
-    "hash": "37a238c84988",
+    "hash": "855b67200b20",
     "n": 2,
     "title": "The top two: a connector for your AI, or an app with the maths built in",
     "caption": "Zerodha's Kite MCP docs and our own product facts, read 15 Dec 2026; our tests against NSE's option chain on 8 and 9 Dec 2026.",
-    "alt": "Figure 2: The top two: a connector for your AI, or an app with the maths built in. Two columns. Zerodha Kite MCP, in Claude (Free with a Zerodha account): Live quotes for F&O and MCX contracts; option chains for NSE and BSE only. Your AI works out PCR or max pain from raw quotes. Kite price alerts on F&O and MCX contracts. Places orders you approve; GTT and alert changes skip approval. 9 Dec test in Claude: open interest within 0.43% of NSE's page. slash.markets, which we make (Its own web app, with an AI agent): Live data through your Kite login; delayed data without one. Works out the option chain in code you can open. Watches a condition you describe and emails you. Never places orders. 8 Dec test: PCR and max pain matched NSE over the 41 strikes it named.",
+    "alt": "Figure 2: The top two: a connector for your AI, or an app with the maths built in. Two columns. Zerodha Kite MCP, in Claude (Free with a Zerodha account): Live quotes for F&O and MCX contracts; option chains for NSE and BSE only. Your AI works out PCR or max pain from raw quotes. Kite price alerts on F&O and MCX contracts, untested by us. Places orders you approve; GTT and alert changes skip approval. 9 Dec test in Claude: open interest within 0.43% of NSE's page. slash.markets, which we make (Its own web app, with an AI agent): Live data through your Kite login; delayed data without one. Works out the option chain in code you can open. Watches a condition you describe; price watches checked every minute in our test. Never places orders. 8 Dec test: PCR and max pain matched NSE over the 41 strikes it named.",
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "change-in-oi-ai-routes": {

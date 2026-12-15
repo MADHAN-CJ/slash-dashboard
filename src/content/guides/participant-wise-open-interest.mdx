@@ -4,11 +4,11 @@ seoTitle: "Participant-wise open interest data: FII, DII, pro, client"
 description: "How to read NSE's participant-wise open interest file: what Client, DII, FII and Pro mean, the FII net and long share, and the expiry-day traps."
 answer: "It's NSE's evening count of open F&O contracts held long and short by four groups: Client, DII, FII and Pro. To read FIIs, take their index futures long minus short. On 11 December 2026 that was 48,515 minus 1,31,265: a net short of 82,750 contracts, or a long share of 26.99%."
 keyTakeaways:
-  - "NSE posts the file each trading evening, in contracts, for index and stock futures and options. Its 29 files from 2 November to 11 December 2026 went up between 6:20 and 8:24 pm IST, 17 of them after 7 pm."
+  - "NSE posts the file each trading evening, in contracts, for index and stock futures and options. Its 29 files from 2 November to 11 December 2026 went up between 6:20 and 8:24 pm IST, with a median of 7:02 pm."
   - "On 11 December 2026, FIIs were net short 82,750 index futures contracts and Clients net long 74,632. In all 29 files, the four groups' index futures nets added to zero: each open contract has a long and a short side."
   - "The file mixes every index and expiry. NSE's FII statistics split FIIs' 1,79,780 open index futures by index, 67.1% of them Nifty, but they add long and short together, so they can't show a net."
   - "Expiries move the figures. On 23 November 2026, the day November's futures expired, FIIs' long share of index futures fell from 34.14% to 20.13%. On the 8 December expiry, index option OI fell 40.1%."
-  - "Allowed to run Python on NSE's files for 10 and 11 December, Claude matched all 17 figures we checked in under a minute. Gemini, asked on 13 December, reversed all eight put nets."
+  - "In one run, allowed to run Python on NSE's files for 10 and 11 December, Claude matched all 17 figures we checked in under a minute. In its one answer on 13 December, Gemini reversed all eight put nets."
 peopleAlsoAsk:
   - "What is participant wise open interest, and how do I read FII positions?"
   - "What do Client, DII, FII and Pro mean?"
@@ -92,7 +92,7 @@ draft: true
 
 import { facts } from "../../lib/facts";
 
-**Participant-wise open interest is NSE's daily count of open futures and options contracts held long and short by four groups, Client, DII, FII and Pro, and you read FII positions by netting their longs against their shorts and comparing the result with the day before.** It's for options traders who see FII figures on tracker sites each evening and want to check them. On 13 December 2026 we downloaded NSE's 29 participant-wise files from 2 November to 11 December, its FII statistics and trading volumes for the nine trading days from 1 to 11 December, and five of its F&O results files: 20 and 23 November and 7, 8 and 11 December. We also read the exchange and SEBI wording behind the four groups and what five AI engines told traders that morning, and gave two of the files to Claude. We build slash.markets, whose AI works out <Fact name="analytics.optionChain" /> from the option chain; the section near the end says where it fits. It's one of our [guides for traders who use AI](/guides).
+**Participant-wise open interest is NSE's daily count of open futures and options contracts held long and short by four groups, Client, DII, FII and Pro, and you read FII positions by netting their longs against their shorts and comparing the result with the day before.** It's for options traders who see FII figures on tracker sites each evening and want to check them. On 13 December 2026 we downloaded NSE's 29 participant-wise files from 2 November to 11 December, its FII statistics and trading volumes for the nine trading days from 1 to 11 December, and five of its F&O results files: 20 and 23 November and 7, 8 and 11 December. We also read the exchange and SEBI wording behind the four groups and what five AI engines told traders that morning, and gave two of the files to Claude. We build slash.markets, whose AI works out <Fact name="analytics.optionChain" /> from the option chain; the section near the end says where it fits. For the strikes behind these totals, see our [option chain guide](/guides/option-chain-analysis), one of our [guides for traders who use AI](/guides).
 
 ## What is participant wise open interest, and how do I read FII positions?
 
@@ -157,7 +157,7 @@ From 7 to 11 December, FIIs' net short shrank by 6,068 contracts. Their longs ro
 
 The option columns need one more step, because the file lists call long, put long, call short and put short in that order. Net each type separately. On 11 December FIIs were net short 45,838 index calls (6,31,601 − 6,77,439) and net long 2,59,490 index puts (10,18,460 − 7,58,970). Clients were net short both: 1,60,467 calls and 4,21,600 puts. A contract here is a contract whatever its strike or expiry, so a far out-of-the-money put counts the same as one at the money.
 
-Traders read these numbers in opposite ways. On 13 December NiftyTrader's participant page labelled the FII figure "Bearish, getting weaker", and ChatGPT's answer that morning had an FII long share "Below 40%" mean "Bearish positioning", calling its thresholds "trading conventions, not official NSE thresholds". The opposite reading came from Google AI Mode the same morning, "institutions often short index futures to hedge existing cash-market stock holdings", and Quantsapp's glossary says FII futures shorts "may simply hedge their holdings of shares". The limits section below says why the file cannot settle it.
+That FII net short drew opposite readings on 13 December. NiftyTrader's participant page labelled it "Bearish, getting weaker", and ChatGPT's answer that morning had an FII long share "Below 40%" mean "Bearish positioning", calling its thresholds "trading conventions, not official NSE thresholds". The opposite reading came from Google AI Mode the same morning, "institutions often short index futures to hedge existing cash-market stock holdings", and Quantsapp's glossary says FII futures shorts "may simply hedge their holdings of shares". The limits section below says why the file cannot settle it.
 
 To rebuild the 11 December figures yourself:
 
@@ -217,7 +217,7 @@ Sites such as NiftyTrader, Quantsapp and Moneycontrol republish NSE's figures wi
 
 ## What time does NSE publish participant wise OI?
 
-**In the evening of each trading day, at no fixed time: of the 29 files NSE posted from 2 November to 11 December 2026, the earliest went up at 6:20 pm IST, the latest at 8:24 pm, and 17 after 7 pm.** We took each time from the file's Last-Modified header, the time NSE's server gives as its last change. Pages that say the file is out by 7 pm would have sent you looking too early on most of those days.
+**In the evening of each trading day, at no fixed time: of the 29 files NSE posted from 2 November to 11 December 2026, the earliest went up at 6:20 pm IST, the latest at 8:24 pm, and the median at 7:02 pm.** We took each time from the file's Last-Modified header, the time NSE's server gives as its last change. Seventeen went up after 7 pm, 4 of those by 7:02 pm, and 8 after 7:15 pm, so the 7 pm that some pages give is the middle of the range, not a deadline. NSE's own 2013 file specification gave about 4:22 pm the next day; all 29 came the same evening.
 
 To read the header yourself, open your browser's developer tools at the Network tab, download the file, and click its row: Last-Modified is among the response headers, in GMT. For 11 December it read 12:56:03 GMT, which is 6:26 pm IST.
 
@@ -272,18 +272,18 @@ In 28 of the 29 files we checked, at least one index option column or total miss
 
 ## What did AI engines say about participant wise open interest?
 
-**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; Gemini, the only one to give figures, reversed every put net, and its 7 pm release time was wrong on 17 of the 29 days we timed.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
+**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; Gemini, the only one to give figures, reversed every put net, and its "typically by 7:00 PM IST" was late on 17 of the 29 days we timed, 8 of them by more than 15 minutes.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
 
 | Question | Where they agreed | What went wrong |
 |---|---|---|
 | What is participant wise open interest, and how do I read FII positions? | Four of the five gave the net as long minus short; Gemini gave a long-to-short ratio instead. Four said FII futures shorts can be hedges | Gemini stated a rule: "When FIIs and Pros are heavily net long while Clients are heavily net short, the market typically trends upward". Perplexity read a level as a change: "FII net long: FIIs are adding bullish exposure" |
 | participant wise open interest data | All five sent readers to NSE's file or its report name | Gemini's table for 11 December had every index futures figure right but all eight put nets reversed, index and stock: Client +4,21,600 in index puts where the file gives -4,21,600. Gemini put publication "typically by 7:00 PM IST". Google AI Mode's NSE link was the file for 12 October 2026 |
 
-Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader text it linked for the puts shows the same reversed signs (see the troubleshooting list below), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links Prefer stored with the 10 answers, 17 went to NSE or BSE addresses and none to SEBI.
+Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links Prefer stored with the 10 answers, 17 went to NSE or BSE addresses and none to SEBI.
 
 ## Can AI read participant wise open interest for me?
 
-**Yes, if you give it NSE's file and let it run code: Claude, allowed to run Python on two of the files, matched all 17 figures we checked. A web search did worse on 13 December, as the section above shows, and neither Kite MCP nor NSE's own MCP lists a tool for participant-wise data.** The routes, as we found them:
+**In the one run we tested, yes: given two of NSE's files and allowed to run Python, Claude Code on Sonnet 5.5 matched all 17 figures we checked, in 28 seconds on 13 December. Gemini's one answer from searching the web that day reversed every put net, and neither Kite MCP nor NSE's own MCP lists a tool for participant-wise data.** The routes, as we found them:
 
 <Tiles
   id="participant-oi-ai-routes"
@@ -299,7 +299,7 @@ Gemini's index futures, call and stock futures figures matched NSE's file to the
   caption="From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; Prefer's AI tracking run of 13 Dec 2026; slash.markets' product facts."
 />
 
-Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers that server's setup. To practise the first route on the same files as this guide:
+Kite MCP's address and Kite sign-in are in our [Kite MCP guide](/guides/zerodha-kite-mcp). To practise the first route on the same files as this guide:
 
 1. **Download NSE's files for [10 December](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_10122026.csv) and [11 December 2026](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv).** Done when both open and their title lines show those dates.
 2. **Upload both to your AI with a prompt that fixes the files, the units and the formulas:**
@@ -330,7 +330,7 @@ Index puts, 11 Dec: the nets sum to +1, not 0. The four groups' put longs add to
 
 An excerpt from Claude Code on Claude Sonnet 5.5, sent on 13 December 2026 at 6:49 pm IST in a fresh session that had only the two files and was allowed to run Python on them. It used tools 3 times and answered in under a minute; […] marks our cuts.
 
-All 17 figures we checked matched ours: the 12 nets, the four changes and FIIs' long share. Claude also found both one-contract gaps, on the short side of 11 December's puts and the long side of 10 December's, and called them "a rounding or reporting difference" without saying why; the rounding section has the cause. It worked the figures out in Python, so a chat AI that can't run code may not match: check its FII futures net and one put net against yours (checklist step 10).
+In that one run, all 17 figures we checked matched ours: the 12 nets, the four changes and FIIs' long share. Claude also found both one-contract gaps, on the short side of 11 December's puts and the long side of 10 December's, and called them "a rounding or reporting difference" without saying why; the rounding section has the cause. It worked the figures out in Python, so a chat AI that can't run code may not match: check its FII futures net and one put net against yours (checklist step 10).
 
 ## Ask slash.markets
 
@@ -347,7 +347,7 @@ Our first draft told you to skip the title row when you import NSE's file. When 
 - **Your spreadsheet treats the title as the header.** Keep the title in row 1 so the rebuild's cells line up. If your tool drops it on import, every row moves up one: write `=B2-C2` in P2, fill it down to P5 and sum P2:P5 in P6, and FIIs' -82750 is in P4.
 - **A column name doesn't match.** Two headers carry trailing spaces in NSE's file: "Future Stock Short" and "Total Long Contracts". Trim them before you look them up.
 - **A put net has the wrong sign.** The option columns run call long, put long, call short, put short. Put net is put long minus put short: G minus I in the spreadsheet above.
-- **A site shows your put net with the opposite sign.** Check the site's convention before you change a correct sheet. The NiftyTrader text Gemini linked on 13 December showed -82,413 and -44,824 in stock puts, where NSE's file, long minus short, gives FIIs +82,413 and Pro +44,824.
+- **A site shows your put net with the opposite sign.** Check the site's convention before you change a correct sheet. The NiftyTrader text quoted in Gemini's link on 13 December showed -82,413 and -44,824 in stock puts, where NSE's file, long minus short, gives FIIs +82,413 and Pro +44,824.
 - **The four rows miss TOTAL by one.** That's NSE's rounding, explained above. It shows up only in the index option columns and the totals.
 - **Your FII figure is far bigger than a site's.** You may be reading the FII derivatives statistics, which add long and short together (Figure 2).
 - **Your long share differs from a site's.** Check the formula: long ÷ (long + short) or long ÷ short. The FAQ on the long short ratio has both for 11 December.

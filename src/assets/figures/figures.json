@@ -232,27 +232,27 @@
     "page": "/rules/nifty-expiry-day"
   },
   "kite-dhan-two-designs": {
-    "hash": "4c1830c5feb2",
+    "hash": "1815d792431c",
     "n": 2,
     "title": "A broker's server in your AI app, or an app with its own AI",
-    "caption": "Kite MCP and Dhan MCP from their vendors' docs, read 15 Dec 2026; slash.markets from our product facts. We make slash.markets.",
-    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): One broker account per server: Zerodha or Dhan. Neither server's docs mention PCR; Kite MCP calculates no Greeks. Order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent): One agent, in its own web app. It writes and runs Python next to the data. Live data comes through your Kite login.",
+    "caption": "Kite MCP and Dhan MCP from their vendors' docs, read 16 Dec 2026; slash.markets from our product facts. We make slash.markets.",
+    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): One broker account per server: Zerodha or Dhan. Your AI works out PCR and max pain from the raw chain. Order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent): One agent, in its own web app. It writes and runs Python next to the data. Live data comes through your Kite login.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-where-alerts-run": {
-    "hash": "acc20eab7b8c",
+    "hash": "098e026ef095",
     "n": 3,
     "title": "Where an alert runs, and when it stops",
-    "caption": "Kite MCP and Dhan MCP from their docs, read 15 Dec 2026; slash.markets from our watch tests of 7 and 8 Dec 2026. We make slash.markets.",
-    "alt": "Figure 3: Where an alert runs, and when it stops. Two columns. Kite MCP and Dhan MCP (Set from a chat, kept by the broker): Kite: GTTs and price alerts; Dhan: price and indicator alerts on equities and indices. Kite's GTTs persist across trading sessions. GTTs, ATO alerts and Dhan's linked orders fire when triggered. slash.markets (we make it) (Watches set in plain words, 7 and 8 Dec 2026): A price watch checked every minute; OI and India VIX watches every 5 minutes. First check sets a baseline, then at most one email every 15 minutes. Pauses when the Zerodha session ends, until you log in again.",
+    "caption": "Kite MCP and Dhan MCP from their docs, read 16 Dec 2026; slash.markets from our watch tests of 7 and 8 Dec 2026. We make slash.markets.",
+    "alt": "Figure 3: Where an alert runs, and when it stops. Two columns. Kite MCP and Dhan MCP (Set from a chat, kept by the broker): Kite: GTTs and price alerts; Dhan: alerts set from a chat. Kite's GTTs persist across trading sessions. GTTs and ATO alerts act outside Kite's order approval. slash.markets (we make it) (Watches set in plain words, 7 and 8 Dec 2026): A price watch checked every minute; OI and India VIX watches every 5 minutes. First check sets a baseline, then at most one email every 15 minutes. Pauses when the Zerodha session ends, until you log in again. Alerts can be delayed.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-who-suits": {
-    "hash": "286f1fca6d14",
+    "hash": "e9ddc915d6c8",
     "n": 1,
-    "title": "Who each one suits, checked 15 Dec 2026",
-    "caption": "From Zerodha's and Dhan's own pages, read 15 Dec 2026, and slash.markets' product facts. We make slash.markets.",
-    "alt": "Figure 1: Who each one suits, checked 15 Dec 2026. 3 tiles. Zerodha Kite MCP: Zerodha clients who want Claude, ChatGPT or Cursor to read their account and Kite's market data, and who approve any order in a form or on a Kite page. Dhan MCP: Dhan clients who want an AI app to read their portfolio and place orders from a chat, with a preview of each order first. slash.markets (we make it): Zerodha clients who want option chain analytics worked out in code, and conditions watched for them, in a web app, with live data through Kite.",
+    "title": "Who each one suits, checked 16 Dec 2026",
+    "caption": "From Zerodha's and Dhan's own pages, read 16 Dec 2026, and slash.markets' product facts. We make slash.markets.",
+    "alt": "Figure 1: Who each one suits, checked 16 Dec 2026. 3 tiles. slash.markets (we make it): The default for Zerodha clients who want the option chain worked out and watched, with no order tools: PCR, max pain and OI walls in code, live data through Kite, alerts that can be delayed. Zerodha Kite MCP: Zerodha clients who want orders, or their account inside Claude, ChatGPT or Cursor today, and who approve each order in a form or on a Kite page. Dhan MCP: Dhan clients who want orders, or their portfolio inside an AI app today, under Dhan's per-session consent.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-one-url-six-apps": {
@@ -384,11 +384,11 @@
     "page": "/guides/option-chain-analysis"
   },
   "participant-oi-ai-routes": {
-    "hash": "28cebfcfbafa",
+    "hash": "08039a740f68",
     "n": 4,
-    "title": "Five ways to get participant positions to your AI, checked 13 Dec 2026",
+    "title": "Five ways to get participant positions to your AI, checked 13 and 16 Dec 2026",
     "caption": "From Kite MCP's FAQ and tools reference and NSE's MCP page, read 16 Dec 2026; NSE's two MCP servers' tool lists as we connected them and our AI tracking run, both 13 Dec 2026; slash.markets' product facts.",
-    "alt": "Figure 4: Five ways to get participant positions to your AI, checked 13 Dec 2026. 5 tiles. Upload NSE's file: The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns. Ask a chat AI to search: No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and another tracker site, with all eight put nets reversed. Kite MCP: Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data. NSE's own MCP: No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its page says 35+ tools (we counted 43 in Claude on 13 Dec 2026), for the cash market, not participant positions. slash.markets, ours: Free for now. It doesn't read NSE's participant-wise file today; it works out PCR, max pain and OI walls from the option chain, live with a Kite login or on NSE data delayed by 15 minutes.",
+    "alt": "Figure 4: Five ways to get participant positions to your AI, checked 13 and 16 Dec 2026. 5 tiles. Upload NSE's file: The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns. Ask a chat AI to search: No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and another tracker site, with all eight put nets reversed. Kite MCP: Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data. NSE's own MCP: No account or API key. Claude takes custom connectors on every plan (one on Free); ChatGPT on Business and Enterprise/Edu, by their own pages read 16 Dec 2026. Its page says 35+ tools (we counted 43 in Claude on 13 Dec 2026), for the cash market, not participant positions. slash.markets, ours: Free for now. It doesn't read NSE's participant-wise file today; it works out PCR, max pain and OI walls from the option chain, live with a Kite login or on NSE data delayed by 15 minutes.",
     "page": "/guides/participant-wise-open-interest"
   },
   "participant-oi-expiry": {

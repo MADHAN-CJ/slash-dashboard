@@ -42,10 +42,10 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 
 ## Content review before sign-off
 
-- **Two reviews.** Prefer reviews every article against its content-quality rubric before Sahil sees it.
+- **Two reviews.** The content team reviews every article against its content-quality rubric before Sahil sees it.
   - A first pass grades the page as a reader would.
   - A stricter pass checks every number and claim against its source, and the page's own screenshots.
-- **Where the rubric lives.** Prefer keeps it and runs the reviews; it isn't in this repo. Its harness also reports specificity, AI tells and instruction density as a cross-check.
+- **Where the rubric lives.** The content team keeps it and runs the reviews; it isn't in this repo. Its harness also reports specificity, AI tells and instruction density as a cross-check.
 - **The bar.** A guide goes to Sahil, or is frozen as a template, only with a PASS from both reviews.
 - **After a fix,** run the review again on the new version.
 - **Reference.** Article #1 (`zerodha-kite-mcp`) passed both on 4 Dec 2026 (`content-model.md`, "The guide template"). Rules page #27 (`nifty-expiry-day`) passed both on 5 Dec 2026 (`content-model.md`, "The rules template"). Explainer #21 (`option-chain-analysis`) passed both in four rounds on 5 Dec 2026 (`content-model.md`, "The explainer template"). Prompt-led guide #19 (`nifty-open-interest-chart`) passed both in two rounds on 8 Dec 2026 (`content-model.md`, "The prompt-led guide template").
@@ -67,7 +67,7 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 
 | # | Checklist item | Checked by |
 |---|---|---|
-| 1 | H1, SEO title and meta description match what Prefer supplied | `meta` gate |
+| 1 | H1, SEO title and meta description match what the content team supplied | `meta` gate |
 | 2 | The opening two lines say what the page is or does | review (articles must have an `answer`) |
 | 3 | The name written "slash.markets" in all text, never the "/markets" word mark (CLAUDE.md, hard rule 1); the one-line description used where it fits | `compliance` gate (the word mark and "slash markets") plus review (the `facts` gate checks the description in llms.txt) |
 | 4 | Real prompts and outputs, sample or past data, dated | schema (`prompts` need a `dataDate`) plus review |

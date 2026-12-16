@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. No capture yet: both prompts are placeholders until we capture them in
+# T30, 16 Dec 2026: the content team's draft. No capture yet: both prompts are placeholders until we capture them in
 # slash.markets. Levels only, with no entry, stop or target (compliance.md bans targets).
 title: "Check my study: a second look at your chart"
 seoTitle: "AI second opinion on your chart study · slash.markets"

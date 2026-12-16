@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. Claude is "coming" in facts.json (Sahil, 4 Dec), so this page stays a draft:
+# T30, 16 Dec 2026: the content team's draft. Claude is "coming" in facts.json (Sahil, 4 Dec), so this page stays a draft:
 # the schema refuses a published page for a connection that isn't live.
 integration: "claude"
 title: "slash.markets with Claude: coming"

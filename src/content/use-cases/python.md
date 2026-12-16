@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. Prompts 1 and 2 are real captures from slash.markets, from
+# T30, 16 Dec 2026: the content team's draft. Prompts 1 and 2 are real captures from slash.markets, from
 # /guides/options-trading-day-job and /guides/us-data-releases-mcx (7 Dec 2026). The brief's RSI and 20 EMA
 # prompt waits for a capture.
 title: "Python on Indian market data: indicators and scans"

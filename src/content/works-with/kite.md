@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. Kite is the one live connection (facts.json). The login steps wait for the
+# T30, 16 Dec 2026: the content team's draft. Kite is the one live connection (facts.json). The login steps wait for the
 # slash.markets team to confirm them, so the page shows a placeholder and can't go live before then.
 integration: "kite"
 title: "slash.markets with Zerodha Kite: live data, read-only"

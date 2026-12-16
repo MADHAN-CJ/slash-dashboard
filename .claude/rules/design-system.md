@@ -120,7 +120,7 @@ Core pages share one structure, in the v2 look. Sunny reviews them on the deploy
   - lazy-loaded below the fold;
   - descriptive file names and alt text.
 - **Legacy images.** Homepage images stay in `public/assets/` at their current paths until the new Home lands.
-- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as Prefer's own guides do (decided 4 Dec 2026).
+- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as the content team's reference guides do (decided 4 Dec 2026).
   - `npm run figures` (`scripts/images/figures.mjs`) captures each one at 2x in a 1280 px window and at 390 px for phones. The page shows WebP through `<picture>`, with the phone image below 560 px.
   - Every word stays on the page as alt text and a visually hidden copy, and the caption stays live text.
   - Keep each PNG under 200 KB.

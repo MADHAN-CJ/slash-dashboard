@@ -1,4 +1,6 @@
-# /faq (T30, 16 Dec 2026): Prefer's draft questions, with answers drafted from src/data/facts.json for Anil or
+# The 12 to 15 site questions for /faq (Phase 3). The content team supplies the questions; Anil and Raunaq the answers.
+# Each entry is keyed by an id: { q: "Ends with a question mark?", a: "Two to three sentences.", order: 1 }.
+# T30, 16 Dec 2026: the content team's draft questions, with answers drafted from src/data/facts.json for Anil or
 # Raunaq to confirm. {fact.names} are filled when the page builds. `needs` marks an
 # answer still missing: the page shows a placeholder, which can't go live. `home: true` marks the six for Home.
 what-is:

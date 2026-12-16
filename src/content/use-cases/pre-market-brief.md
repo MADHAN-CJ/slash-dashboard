@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. No capture yet: both prompts are placeholders until we capture the brief in
+# T30, 16 Dec 2026: the content team's draft. No capture yet: both prompts are placeholders until we capture the brief in
 # slash.markets on a market day, so this page can't go live before then.
 title: "A pre-market brief before 9:15"
 seoTitle: "AI pre-market brief for Nifty traders · slash.markets"

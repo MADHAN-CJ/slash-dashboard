@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. Prompt 1 and its screenshot are real captures from slash.markets, from
+# T30, 16 Dec 2026: the content team's draft. Prompt 1 and its screenshot are real captures from slash.markets, from
 # /guides/options-trading-day-job (7 Dec 2026). The brief's prompt waits for a capture.
 title: "Alerts on your option position, by email"
 seoTitle: "AI alerts for Nifty options · slash.markets"

@@ -17,7 +17,7 @@ import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
 
 const p = page("/markets-covered");
 if (!isBuilt(p)) return notBuilt();
-// The date Prefer last checked this page against facts.json. Change it whenever a row is re-checked.
+// The date the content team last checked this page against facts.json. Change it whenever a row is re-checked.
 const CHECKED = new Date("2026-12-16");
 const trail = [{ name: "Home", path: "/" }, crumb(p)];
 const delayed = (ex: string) => (facts.data.exchanges.includes(ex) ? `Yes, delayed by ${facts.data.delayMinutes} minutes` : "No");

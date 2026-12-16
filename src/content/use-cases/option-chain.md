@@ -1,5 +1,5 @@
 ---
-# T30, 16 Dec 2026: Prefer's draft. The prompts and outputs are real captures from slash.markets, each already
+# T30, 16 Dec 2026: the content team's draft. The prompts and outputs are real captures from slash.markets, each already
 # checked against NSE's own records in the guide it comes from (named in the comment above it).
 # {fact.names} are filled from src/data/facts.json when the page builds.
 title: "Option chain analysis with AI: OI, PCR and max pain"

@@ -1,6 +1,6 @@
 // Route registry: every page that is an .astro file. Collections own their own entries.
 // Drives header and footer links, the sitemap, llms.txt and the URL, meta and sign-off gates.
-// Prefer supplies title, description, h1 and the hub intros; copy them in exactly as given.
+// The content team supplies title, description, h1 and the hub intros; copy them in exactly as given.
 // Plain TypeScript with no Astro imports: the build gates import this file directly with Node.
 export type PageEntry = {
   path: string; // clean URL, no trailing slash
@@ -20,9 +20,9 @@ const CARRIED_OVER = { by: "carried over unchanged from the old site", on: "2026
 // The live-copy rename changed the text of /, /privacy, /terms and /404 (slash.markets in place of the old word mark).
 // Before it merges, record Sahil's sign-off here: { by: "Sahil", on: "<date>" }.
 const RENAMED = CARRIED_OVER;
-// Sahil's sign-off on /disclaimer and /guides, relayed by Prefer on 28 Nov 2026.
+// Sahil's sign-off on /disclaimer and /guides, relayed by the content team on 28 Nov 2026.
 const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
-// The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by Prefer on 10 Dec.
+// The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by the content team on 10 Dec.
 const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
 
 export const PAGES: PageEntry[] = [
@@ -85,8 +85,8 @@ export const PAGES: PageEntry[] = [
     label: "Disclaimer",
     nav: "footer",
     status: "live",
-    // Prefer's text, signed off on 28 Nov. On 4 Dec the market data sentence, this description and the lines
-    // about the AI agent changed on Prefer's call, without waiting for Sahil; he reviews them on the PR #5 preview.
+    // The content team's text, signed off on 28 Nov. On 4 Dec the market data sentence, this description and the lines
+    // about the AI agent changed on the content team's call, without waiting for Sahil; he reviews them on the PR #5 preview.
     signoff: SAHIL_28_NOV,
   },
   { path: "/privacy", title: "Privacy Policy · slash.markets", description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023.", h1: "Privacy Policy", nav: "footer", status: "live", signoff: RENAMED },
@@ -100,8 +100,8 @@ export const HUB_PATHS = ["/guides", "/best", "/rules", "/compare"];
 // Fails the build at import time, like a schema error.
 for (const p of PAGES) {
   if (p.status === "live" && !p.signoff) throw new Error(`${p.path} is live without a compliance sign-off in src/data/pages.ts`);
-  if (p.status !== "planned" && (!p.title || !p.description || !p.h1)) throw new Error(`${p.path} needs the title, description and h1 from Prefer before it can be built`);
-  if (p.status !== "planned" && HUB_PATHS.includes(p.path) && !p.intro) throw new Error(`${p.path} is a hub and needs its intro from Prefer before it can be built`);
+  if (p.status !== "planned" && (!p.title || !p.description || !p.h1)) throw new Error(`${p.path} needs the title, description and h1 from the content team before it can be built`);
+  if (p.status !== "planned" && HUB_PATHS.includes(p.path) && !p.intro) throw new Error(`${p.path} is a hub and needs its intro from the content team before it can be built`);
 }
 
 export const isPublic = (p: PageEntry, showDrafts: boolean) => p.status === "live" || (showDrafts && p.status === "draft");

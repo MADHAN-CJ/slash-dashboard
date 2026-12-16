@@ -99,6 +99,6 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 
 ## Search Console and Bing
 
-- Prefer verifies both and submits `/sitemap.xml`.
-- Prefer checks indexing as each page goes live, and requests indexing for new core pages.
-- On each release day, Prefer requests indexing in Search Console (URL inspection) for every article that went live that morning. Google's Indexing API is only for job postings and livestreams, so it isn't used.
+- The content team verifies both and submits `/sitemap.xml`.
+- The content team checks indexing as each page goes live, and requests indexing for new core pages.
+- On each release day, the content team requests indexing in Search Console (URL inspection) for every article that went live that morning. Google's Indexing API is only for job postings and livestreams, so it isn't used.

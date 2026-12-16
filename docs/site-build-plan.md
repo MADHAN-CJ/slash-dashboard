@@ -5,7 +5,7 @@
 Last updated 8 Dec 2026. Update the page tracker and the open items as work lands.
 
 **Status (8 Dec 2026), Month 1 articles:**
-- **Written (11 of 16):** guides #1 and #2 (marked live in `main` on 7 Dec with Prefer's sign-off; Sahil to review), rules pages #27 to #30, explainers #21, #23, #24 and #26, and prompt-led pilot #19 (`nifty-open-interest-chart`). #19 passed both content reviews in their second round on 8 Dec, which froze the prompt-led template (`content-model.md`).
+- **Written (11 of 16):** guides #1 and #2 (marked live in `main` on 7 Dec with the content team's sign-off; Sahil to review), rules pages #27 to #30, explainers #21, #23, #24 and #26, and prompt-led pilot #19 (`nifty-open-interest-chart`). #19 passed both content reviews in their second round on 8 Dec, which froze the prompt-led template (`content-model.md`).
 - **Draft PR #9 (`month-1-articles`):** #19, the `PromptCard` component and the prompt-led template.
 - **Still to write (5):** prompt-led guides #18 and #12; guides #8, #9 and #6 on the guide template.
 - **Production:** Netlify builds it but hasn't published it; Madhan to publish and unlock auto-publishing.
@@ -18,7 +18,7 @@ Last updated 8 Dec 2026. Update the page tracker and the open items as work land
 **Status (28 Nov 2026):**
 - **Phase 0 and Phase 1:** merged on 25 Nov in PR #1 (`569ec76`). `npm run check`, `npm run test` and `npm run build` pass locally.
 - **Production:** still serves the old static site. Checked 28 Nov: `/README.md` and `/BRAND_GUIDELINES.md` return 200, while `/sitemap.xml`, `/llms.txt` and `/og/default.jpg` return 404. Madhan to check the Netlify production deploy of `main`.
-- **Phase 2:** built on 28 Nov on branch `article-system`, in one pull request that depends on PR #2. It holds all eight collections (routes for the four article collections; `useCases`, `worksWith` and `faqs` get theirs in Phase 3), the Article and Hub templates, RSS, `<Fact>`, the commands and the second set of gates. The four hubs and Prefer's temporary `/disclaimer` are `draft`, with their SEO fields and intros from Prefer (28 Nov). Sahil's sign-off on `/guides` and `/disclaimer` was relayed by Prefer on 28 Nov; both go live with the rename PR. Before articles #1 and #2 can go live: the rename PR merges with Sahil's sign-off on the renamed copy, and production deploys `main`.
+- **Phase 2:** built on 28 Nov on branch `article-system`, in one pull request that depends on PR #2. It holds all eight collections (routes for the four article collections; `useCases`, `worksWith` and `faqs` get theirs in Phase 3), the Article and Hub templates, RSS, `<Fact>`, the commands and the second set of gates. The four hubs and the content team's temporary `/disclaimer` are `draft`, with their SEO fields and intros from the content team (28 Nov). Sahil's sign-off on `/guides` and `/disclaimer` was relayed by the content team on 28 Nov; both go live with the rename PR. Before articles #1 and #2 can go live: the rename PR merges with Sahil's sign-off on the renamed copy, and production deploys `main`.
 
 ## Decided (25 Nov 2026)
 
@@ -32,29 +32,29 @@ Last updated 8 Dec 2026. Update the page tracker and the open items as work land
 | `/brand/`, `/brand-guidelines/` | Stay live, hidden from search, out of the sitemap |
 | Analytics | Google Analytics 4 from day 1, production only |
 | Governance | `CLAUDE.md` governs; `AGENTS.md` is a symlink to it |
-| Merging | Prefer or Madhan merge pull requests after review and sign-off. Netlify deploys `main` |
+| Merging | The content team or Madhan merge pull requests after review and sign-off. Netlify deploys `main` |
 
 ## Decided (28 Nov 2026)
 
 | Topic | Decision |
 |---|---|
-| Phase 2 | Prefer builds all of Phase 2 on a branch and opens one pull request |
+| Phase 2 | The content team builds all of Phase 2 on a branch and opens one pull request |
 | Byline | Raunaq Vaisoha (Co-founder and CEO) is the named author, starting with articles #1 and #2. His `authors.json` entry carries his LinkedIn profile in `sameAs` |
-| Disclaimer | Prefer drafts a temporary `/disclaimer` from what slash.markets does today: the homepage's "Important information" block and `.claude/rules/compliance.md`. Sahil edits it and signs off before it goes live. His final text replaces it |
+| Disclaimer | The content team drafts a temporary `/disclaimer` from what slash.markets does today: the homepage's "Important information" block and `.claude/rules/compliance.md`. Sahil edits it and signs off before it goes live. His final text replaces it |
 | Competitors in articles | Kite MCP and Dhan MCP may be named. Sahil's sign-off on each page records it. Other competitors still need approval |
 
 ## Decided (4 Dec 2026)
 
-Prefer benchmarked articles #1 and #2 against its own 17 guides and made these decisions.
+The content team benchmarked articles #1 and #2 against its 17 reference guides and made these decisions.
 
 | Topic | Decision |
 |---|---|
 | Guide template | Article #1 (Zerodha Kite MCP) is the reference guide. It was frozen at `d8dc412` after both content reviews passed. `content-model.md` ("The guide template") and `/new-guide` describe it. #2 (Dhan MCP) was brought up to it and passes both reviews (`fbc5232`, last fixes `87628cd`). It is written from Dhan's pages, since nobody connected Dhan MCP. Both stay drafts until Sahil signs off |
-| Answer box | Prefer's set: a short-answer box headed by the first `peopleAlsoAsk` question, a "People also ask" list near the end, and one pull quote |
+| Answer box | The content team's set: a short-answer box headed by the first `peopleAlsoAsk` question, a "People also ask" list near the end, and one pull quote |
 | Figures | Drawn in HTML and served as images: desktop and phone PNGs, WebP on the page, full alt text, a hidden text copy and an ImageObject each. Setup guides get no data charts |
 | Share cards | Each article gets its own 1200 by 630 card from `npm run og`, ahead of Phase 4. Core pages keep the default |
-| Content review | Two reviews against Prefer's rubric before sign-off; both must pass (`quality-gates.md`) |
-| Product facts | New `facts.json` keys, seen in the app on 3 and 4 Dec: `alerts`, `kite`, `analytics` and `agent`. Prefer confirmed them for the team |
+| Content review | Two reviews against the content team's rubric before sign-off; both must pass (`quality-gates.md`) |
+| Product facts | New `facts.json` keys, seen in the app on 3 and 4 Dec: `alerts`, `kite`, `analytics` and `agent`. The content team confirmed them |
 | Look | The whole site moves to the v2 dark look (`design-system.md`) |
 
 ## Decided (5 Dec 2026)
@@ -70,7 +70,7 @@ Prefer benchmarked articles #1 and #2 against its own 17 guides and made these d
 
 | Week | Dates | By the end of the week |
 |---|---|---|
-| 1 | Mon 23 Nov to Sun 29 Nov | Prefer sends SEO titles, descriptions, H1s and FAQ questions for every page. One-line description locked. Phase 1 pull request open (target Fri 27 Nov) |
+| 1 | Mon 23 Nov to Sun 29 Nov | The content team sends SEO titles, descriptions, H1s and FAQ questions for every page. One-line description locked. Phase 1 pull request open (target Fri 27 Nov) |
 | 2 | Mon 30 Nov to Sun 6 Dec | Phase 2 merged by Wed 2 Dec, so month-one articles can go live. Template and designs signed off. Home, How it works and the 5 use cases drafted |
 | 3 | Mon 7 Dec to Sun 13 Dec | Remaining core pages and the hubs drafted, reviewed as each is ready |
 | 4 | Mon 14 Dec to Sun 20 Dec | All 19 pages live by Fri 18 Dec, submitted to Search Console and Bing |
@@ -168,7 +168,7 @@ Branch: `astro-foundation`. One pull request.
 - One draft per collection renders correctly on the preview, with valid structured data, and is absent from production.
 - An entry with `draft: false` and no `signoff` fails the build.
 - Hubs group and order their entries.
-- A Prefer article can go live by adding one Markdown file.
+- An article from the content team can go live by adding one Markdown file.
 
 **Stop.** Pull request, review, merge.
 
@@ -188,12 +188,12 @@ Branch: `astro-foundation`. One pull request.
 11. The new Home, which replaces the port at the same URL.
 
 **For each page**
-1. Prefer's SEO fields go into the registry or frontmatter.
+1. The content team's SEO fields go into the registry or frontmatter.
 2. Build it from Sunny's design, with copy and facts from Anil and Raunaq.
 3. Put it on a branch as `draft`.
-4. Prefer reviews against the sign-off checklist within 2 working days.
+4. The content team reviews against the sign-off checklist within 2 working days.
 5. Sahil signs off. Set `signoff` and `status: "live"`.
-6. Merge. Prefer submits it to Search Console and Bing.
+6. Merge. The content team submits it to Search Console and Bing.
 
 **Done when:**
 - All 19 pages are live, each with a sign-off.
@@ -218,7 +218,7 @@ Branch: `astro-foundation`. One pull request.
 
 ## Page tracker
 
-| URL | SEO fields (Prefer) | Design (Sunny) | Copy and facts | Built | Sign-off (Sahil) | Live |
+| URL | SEO fields (content team) | Design (Sunny) | Copy and facts | Built | Sign-off (Sahil) | Live |
 |---|---|---|---|---|---|---|
 | `/` (new Home) | | | | | | |
 | `/how-it-works` | | | | | | |
@@ -232,10 +232,10 @@ Branch: `astro-foundation`. One pull request.
 | `/security` | | | | | | |
 | `/about` | | | | | | |
 | `/faq` | | | | | | |
-| `/disclaimer` | 28 Nov | | Prefer's text (28 Nov) | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
-| `/guides` | 28 Nov | | intro 28 Nov | Phase 2 | 28 Nov (relayed by Prefer) | with the rename PR |
+| `/disclaimer` | 28 Nov | | The content team's text (28 Nov) | Phase 2 | 28 Nov (relayed by the content team) | with the rename PR |
+| `/guides` | 28 Nov | | intro 28 Nov | Phase 2 | 28 Nov (relayed by the content team) | with the rename PR |
 | `/best` | 28 Nov | | intro and method note 28 Nov | draft (Phase 2) | | |
-| `/rules` | 28 Nov; description and intro trimmed to the pages that exist, 10 Dec | | intro 28 Nov | Phase 2 | 10 Dec (his review of the rules pages, recorded by Prefer) | goes out with the four rules pages on 15 Dec |
+| `/rules` | 28 Nov; description and intro trimmed to the pages that exist, 10 Dec | | intro 28 Nov | Phase 2 | 10 Dec (his review of the rules pages, recorded by the content team) | goes out with the four rules pages on 15 Dec |
 | `/compare` | 28 Nov | | intro 28 Nov | draft (Phase 2) | | |
 | `/use-cases` | | | | | | |
 | `/works-with` | | | | | | |
@@ -245,9 +245,9 @@ Branch: `astro-foundation`. One pull request.
 
 | Item | Owner | Needed by |
 |---|---|---|
-| One-line description locked | Sahil with Prefer | Week 1 |
-| SEO titles, descriptions, H1s and FAQ questions for every page | Prefer | Week 1 |
-| Google Analytics 4 property and measurement ID; Search Console and Bing verification | Madhan with Prefer | Week 1 |
+| One-line description locked | Sahil with the content team | Week 1 |
+| SEO titles, descriptions, H1s and FAQ questions for every page | Content team | Week 1 |
+| Google Analytics 4 property and measurement ID; Search Console and Bing verification | Madhan with the content team | Week 1 |
 | Netlify build settings, per-context variables and deploy previews | Madhan | Week 1 |
 | Branch protection on `main` | Madhan | Week 1 |
 | Privacy page: analytics and waitlist details | Sahil | Week 1 (analytics is live from day 1) |
@@ -257,7 +257,7 @@ Branch: `astro-foundation`. One pull request.
 | Claude setup steps for `/works-with/claude` | Anil | Week 2 |
 | Rename the name in live copy to slash.markets (homepage, `site.ts`, `facts.json`, `pages.ts` titles, legal pages, `llms.txt`, `og:site_name`) and drop the inline word-mark badge (CLAUDE.md, hard rule 1). Built in the rename PR, stacked on Phase 2 | Sahil signs off the rename PR; Sunny updates `BRAND_GUIDELINES.md` | Before the first new page goes live |
 | Founders' photos, bios, LinkedIn and X links (Raunaq's LinkedIn received 28 Nov) | Anil, Raunaq | Week 3 |
-| Disclaimer: Sahil signed off Prefer's text as it stands (relayed by Prefer, 28 Nov). It goes live with the rename PR. Any later change needs his sign-off again | Sahil | Done |
+| Disclaimer: Sahil signed off the content team's text as it stands (relayed by the content team, 28 Nov). It goes live with the rename PR. Any later change needs his sign-off again | Sahil | Done |
 | The words "recommendation(s)" in the live homepage and terms copy: rephrased in the rename PR, for Sahil to approve with it | Sahil | With the rename PR |
 | Approval to name competitors other than Kite MCP and Dhan MCP on /compare and /best | Anil, Raunaq, Sahil | Before the first comparison |
 

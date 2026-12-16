@@ -152,11 +152,11 @@
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-routes": {
-    "hash": "03fc4a10d324",
+    "hash": "eddec68236f9",
     "n": 3,
     "title": "Five ways to have a position watched, checked 7 to 16 Dec 2026",
     "caption": "From Zerodha's alerts, GTT and stop-loss pages, TradingView's pricing, alerts and data coverage pages, OpenAI's scheduled tasks page and Anthropic's Claude Cowork page, read 7 and 16 Dec 2026; our own app, used 7 and 8 Dec 2026.",
-    "alt": "Figure 3: Five ways to have a position watched, checked 7 to 16 Dec 2026. 5 tiles. slash.markets, ours: Free for now. A watch set in one sentence checks each minute for a price, every 5 for OI or India VIX, and emails you; can be delayed. Places no orders. Kite alert: Free, up to 500. Watches a contract's last price, OI or volume; notifies you once in Kite with an email. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger. A GTT lasts till expiry, a stop-loss the day. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
+    "alt": "Figure 3: Five ways to have a position watched, checked 7 to 16 Dec 2026. 5 tiles. slash.markets, ours: Free for now. A watch set in one sentence checks each minute for a price, every 5 for OI or India VIX, and emails you; can be delayed. Places no orders. Kite alert: Free, up to 500. Watches a contract's price, volume or the day's OI high or low; notifies you once in Kite with an email. GTT or stop-loss order: Free to set. Places an order when the last price reaches the trigger. A GTT lasts till expiry, a stop-loss the day. TradingView alert: 3 price alerts free, run on its servers, by app or email. Its pages differ on whether free NSE data is live. ChatGPT or Claude task: Recurring tasks: hourly at most on paid plans, daily on ChatGPT's free plan. Push, email or results to review.",
     "page": "/guides/options-trading-day-job"
   },
   "day-job-watching-steps": {

@@ -23,6 +23,11 @@ const GA = {
 };
 // The waitlist posts to a Google Apps Script web app (public/waitlist.js), whose reply comes from googleusercontent.
 const WAITLIST = [new URL(SITE.waitlistEndpoint).origin, "https://script.googleusercontent.com"];
+// Netlify's review toolbar (the Drawer), which it adds to deploy previews and branch deploys only, runs in a frame
+// from app.netlify.com. Production never loads it, so its policy doesn't allow it.
+const NETLIFY_DRAWER = ["https://app.netlify.com"];
+/** Netlify sets CONTEXT on its builds: production, deploy-preview, branch-deploy or dev. */
+export const isNetlifyPreview = (context = process.env.CONTEXT) => context === "deploy-preview" || context === "branch-deploy";
 
 /** Script types a browser runs. JSON-LD and other data blocks aren't run, so CSP doesn't apply to them. */
 const RUNS = new Set(["", "text/javascript", "application/javascript", "module"]);
@@ -36,8 +41,11 @@ export function inlineScriptHashes(html: string): string[] {
     .map((el) => `'sha256-${createHash("sha256").update($(el).text(), "utf8").digest("base64")}'`);
 }
 
-/** The policy for every page: our own files, the inline scripts by hash, Google Analytics and the waitlist. */
-export function policy(hashes: Iterable<string>): string {
+/**
+ * The policy for every page: our own files, the inline scripts by hash, Google Analytics and the waitlist. A Netlify
+ * preview also allows the Drawer's frame.
+ */
+export function policy(hashes: Iterable<string>, { preview = false } = {}): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": ["'self'", ...[...new Set(hashes)].sort(), ...GA.script],
@@ -50,6 +58,7 @@ export function policy(hashes: Iterable<string>): string {
     "base-uri": ["'self'"],
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
+    ...(preview ? { "frame-src": NETLIFY_DRAWER } : {}),
   };
   return Object.entries(directives)
     .map(([name, values]) => `${name} ${values.join(" ")}`)
@@ -71,11 +80,14 @@ export function csp(): AstroIntegration {
       "astro:build:done": ({ dir, logger }) => {
         const out = fileURLToPath(dir);
         const hashes = new Set(htmlFiles(out).flatMap((f) => inlineScriptHashes(readFileSync(f, "utf8"))));
-        const rule = `/*\n  ${CSP_HEADER}: ${policy(hashes)}\n`;
+        const preview = isNetlifyPreview();
+        const rule = `/*\n  ${CSP_HEADER}: ${policy(hashes, { preview })}\n`;
         const file = join(out, "_headers");
         if (existsSync(file)) appendFileSync(file, `\n${rule}`);
         else writeFileSync(file, rule);
-        logger.info(`${CSP_HEADER} written to _headers, with ${hashes.size} inline script hash(es)`);
+        logger.info(
+          `${CSP_HEADER} written to _headers, with ${hashes.size} inline script hash(es)${preview ? " and the Netlify Drawer" : ""}`,
+        );
       },
     },
   };

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { CSP_HEADER, inlineScriptHashes, policy } from "../csp";
+import { CSP_HEADER, inlineScriptHashes, isNetlifyPreview, policy } from "../csp";
 
 const hash = (s: string) => `'sha256-${createHash("sha256").update(s, "utf8").digest("base64")}'`;
 
@@ -36,6 +36,15 @@ describe("policy", () => {
     expect(directive("connect-src")).toContain("https://script.google.com");
     expect(directive("frame-ancestors")).toBe("frame-ancestors 'none'");
     expect(directive("object-src")).toBe("object-src 'none'");
+  });
+
+  it("allows Netlify's Drawer frame on previews only", () => {
+    expect(directive("frame-src")).toBe("");
+    expect(policy([], { preview: true })).toContain("frame-src https://app.netlify.com");
+    expect(isNetlifyPreview("deploy-preview")).toBe(true);
+    expect(isNetlifyPreview("branch-deploy")).toBe(true);
+    expect(isNetlifyPreview("production")).toBe(false);
+    expect(isNetlifyPreview("dev")).toBe(false);
   });
 });
 

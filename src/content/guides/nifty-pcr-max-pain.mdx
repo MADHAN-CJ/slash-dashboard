@@ -292,6 +292,8 @@ We downloaded NSE's option chain for the same expiry as on 09:59:59 IST. Over th
   caption="Our app's answer of 8 Dec 2026 and our arithmetic on NSE's option chain download for the 15 Dec 2026 expiry as on 09:59:59 IST, read 8 Dec 2026."
 />
 
+It can also watch the inputs for you, such as a strike's open interest or a price, and email you: it <Fact name="alerts.how" />. Alerts can be delayed. We haven't set a watch on the ratio itself, so ask it for the ratio when you need it.
+
 ## Where this failed for us
 
 **Our first script for this page counted the wrong week on an expiry day.** It took the nearest expiry in each day's results file. On Tuesday 1 December, an expiry day, that was the contract that had expired that afternoon, so it reported a PCR of 0.77 for a chain nobody could trade any more. The expiry that mattered by that evening, 8 December's, stood at 0.90. **Name the expiry date in every prompt, never "this week's expiry".**

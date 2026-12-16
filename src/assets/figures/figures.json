@@ -24,11 +24,11 @@
     "page": "/guides/ai-for-trading-india"
   },
   "alerts-app-vs-nse": {
-    "hash": "54fa8fd197b5",
+    "hash": "eb31f89c63da",
     "n": 4,
     "title": "The OI watch on 8 Dec 2026: our app's figures and NSE's",
     "caption": "Our app's OI watch of 8 Dec 2026 and NSE's option chain downloads that day as on 09:59:59 and 14:34:29 IST and its F&O results file, read 8 Dec 2026.",
-    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Checks every 5 minutes. Last check, 3:16 pm: 27,36,890 units; nothing sent. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Every read after 10:14 am above the base. Close: 41,239 contracts, by the evening results file.",
+    "alt": "Figure 4: The OI watch on 8 Dec 2026: our app's figures and NSE's. Two columns. slash.markets watch (Set at about 10:14 am IST): Base: 25,12,445 units, 38,653 contracts. Trigger: 22,61,200 units, 34,787 contracts. Last check, 3:16 pm: 27,36,890 units; nothing sent. Alerts can be delayed. NSE (Option chain downloads and results file): 36,084 contracts as on 09:59:59, 14 minutes before the base. 41,299 as on 14:34:29, when the watch showed 40,803. Every read after 10:14 am above the base. Close: 41,239 contracts, by the evening results file.",
     "page": "/guides/option-position-alerts"
   },
   "alerts-put-oi-two-times": {
@@ -40,19 +40,19 @@
     "page": "/guides/option-position-alerts"
   },
   "alerts-three-watches": {
-    "hash": "f5ffb1fe1fc1",
+    "hash": "d8138a0f8c93",
     "n": 2,
     "title": "Three alerts on an open option, in the order to set them",
     "caption": "Our routine, from our watch tests on 7 and 8 Dec 2026 and NSE's timings circular NSE/FAOP/77356.",
-    "alt": "Figure 2: Three alerts on an open option, in the order to set them. 4 steps. 1. After 9:15 am. Note the option's price twice, 15 minutes apart, then set a price band wider than that move. 2. Same minute. An OI watch on the put at your strike, with its base and units. 3. Same minute. A VIX watch, from the level you see now. 4. By the close. Pause or cancel what you no longer need. Result: You'll hear when your option, the positions at your strike or market volatility move past a level you chose.",
+    "alt": "Figure 2: Three alerts on an open option, in the order to set them. 4 steps. 1. After 9:15 am. Note the option's price twice, 15 minutes apart, then set a price band wider than that move. 2. Same minute. An OI watch on the put at your strike, with its base and units. 3. Same minute. A VIX watch, from the level you see now. 4. By the close. Pause or cancel what you no longer need. Result: You'll hear when your option, the positions at your strike or market volatility move past a level you chose, though an alert can be delayed.",
     "page": "/guides/option-position-alerts"
   },
   "alerts-where-each-lives": {
-    "hash": "9b5dcdae9875",
+    "hash": "48d0680ed8b0",
     "n": 3,
-    "title": "Where each alert on an open option can live, checked 7 and 8 Dec 2026",
-    "caption": "From Zerodha's alert and GTT pages, TradingView's pricing and symbol pages, Quantsapp's and NiftyTrader's plan pages and NSE circular NSE/WEB/45032, read 7 and 8 Dec 2026, and our watch tests on those days.",
-    "alt": "Figure 3: Where each alert on an open option can live, checked 7 and 8 Dec 2026. 4 tiles. The option's price: A Kite alert, free and fired once; a TradingView alert, 3 on its free plan; or a watcher that reads the price. OI at your strike: Kite offers only the day's OI high and low. Quantsapp and NiftyTrader describe OI alerts; a watcher can read one strike's OI. India VIX: Not on Zerodha's alert pages. TradingView charts NSE:INDIAVIX; free data not confirmed. A watcher can read it. Acting on any of them: An alert places no order. The exit belongs in a stop-loss limit order or a GTT.",
+    "title": "Where each alert on an open option can live, checked 16 Dec 2026",
+    "caption": "From Zerodha's alert pages, read 16 Dec 2026, its GTT pages, read 7 Dec 2026, and our slash.markets watch tests of 7 and 8 Dec 2026, logged in with Kite.",
+    "alt": "Figure 3: Where each alert on an open option can live, checked 16 Dec 2026. 4 tiles. The option's price: slash.markets, which we make, from one sentence; it checks every minute and can be delayed. A Kite alert, free, acts on each tick and fires once. OI at your strike: slash.markets, which we make, from a base you name; it can be delayed. Kite offers only the day's OI high and low. India VIX: slash.markets, which we make, from a level you name; it can be delayed. Zerodha's alert pages don't name India VIX. Acting on any of them: An alert places no order. The exit belongs in a stop-loss limit order or a GTT.",
     "page": "/guides/option-position-alerts"
   },
   "change-in-oi-ai-routes": {

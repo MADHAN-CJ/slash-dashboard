@@ -1,0 +1,56 @@
+---
+// The frame every core page shares (T30, 16 Dec 2026): breadcrumb, kicker, H1, sub line, a date line, an optional call to action, then the page's sections.
+// The look is the v2 home page's. Pages pass their structured data in `seo.graph`.
+import Base from "./Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { SITE } from "../config/site";
+import { isoDate, showDate } from "../lib/content";
+type BaseProps = import("astro/types").ComponentProps<typeof Base>;
+interface Props {
+  seo: BaseProps["seo"];
+  draft?: boolean;
+  trail?: { name: string; path: string }[]; // breadcrumbs; omit on pages without them
+  kicker?: string;
+  h1: string;
+  accent?: string; // the part of the H1 set in the muted colour (a two-part H1); must be a substring of h1
+  sub?: string;
+  date?: { label: string; on: Date }; // "Checked on", "Updated" or "Data from"
+  signup?: boolean; // "Sign up free" in the header
+  narrow?: boolean; // legal text: a reading width
+}
+const { seo, draft = false, trail, kicker, h1, accent, sub, date, signup = false, narrow = false } = Astro.props;
+const at = accent ? h1.indexOf(accent) : -1;
+---
+<Base seo={seo} draft={draft} wide>
+  <div class:list={["page", { narrow }]}>
+    {trail && <Breadcrumbs trail={trail} />}
+    <header class="mast">
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1>{at >= 0 ? <>{h1.slice(0, at)}<span class="accent">{accent}</span>{h1.slice(at + accent!.length)}</> : h1}</h1>
+      {sub && <p class="sub">{sub}</p>}
+      {(signup || date) && (
+        <div class="row">
+          {signup && <a class="btn" href={`${SITE.appUrl}/?auth=signup`}>Sign up free</a>}
+          {date && <p class="date">{date.label} <time datetime={isoDate(date.on)}>{showDate(date.on)}</time></p>}
+        </div>
+      )}
+    </header>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .page { max-width: 1112px; margin: 0 auto; }
+  .page.narrow { max-width: 760px; }
+  .mast { padding: 8px 0 8px; }
+  .kicker { margin: 28px 0 0; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  h1 { max-width: 900px; margin: 12px 0 0; font: 500 clamp(36px, 5.4vw, 60px)/1.06 var(--font-sans); letter-spacing: -0.03em; color: var(--head); text-wrap: balance; }
+  .accent { color: var(--muted); }
+  .narrow h1 { font-size: clamp(32px, 4.6vw, 48px); }
+  .sub { max-width: 680px; margin: 18px 0 0; font-size: clamp(17px, 1.9vw, 19px); line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 4px; background: #fff; color: #0b0d10; font-weight: 500; text-decoration: none; }
+  .btn:hover { background: #e3e8ef; color: #0b0d10; }
+  .btn:focus-visible { outline: 2px solid #8cb8ff; outline-offset: 2px; }
+  .date { margin: 0; font-size: 14px; color: var(--muted); }
+</style>

@@ -126,7 +126,13 @@ const compare = defineCollection({
     .superRefine(productChecks("products")),
 });
 
-// Routes for worksWith, useCases and faqs come in Phase 3, with /works-with, /use-cases and /faq.
+// A step the page shows as a numbered list (a use case's "How to do it", a works-with setup).
+const step = z.object({ title: z.string().min(3).max(80), text: z.string().min(20).max(400) });
+// A question that still needs an answer from the slash.markets team. It renders as a visible placeholder on
+// deploy previews, and the production-only gate fails any page that still shows one (quality-gates.md).
+const needs = z.string().min(10).max(300);
+
+// /works-with/<integration>: short answer, status table, steps, FAQ.
 const worksWith = defineCollection({
   loader: folder("works-with"),
   schema: z
@@ -135,7 +141,15 @@ const worksWith = defineCollection({
       title: z.string().max(70),
       seoTitle: z.string().max(60),
       description: z.string().min(70).max(160),
+      answer: z.string().min(80).max(400), // the short answer under the H1; {fact.names} are filled from facts.json
+      points: z.array(z.string().min(10).max(200)).min(2).max(5), // its key points
+      steps: z.array(step).max(8).default([]), // setup steps, once the slash.markets team confirms them
+      stepsNeed: needs.optional(), // what's missing before the steps can be written
+      askFirst: z.array(z.string().min(10).max(300)).max(4).default([]), // prompts to try first
+      troubleshooting: z.array(z.object({ problem: z.string().min(5).max(120), fix: z.string().min(20).max(300) })).max(6).default([]),
       faqs: z.array(faq).max(8).default([]),
+      publishedAt: z.coerce.date(), // first written; with updatedAt, the page's dates in structured data
+      updatedAt: z.coerce.date().optional(), // only for real content changes
       draft: z.boolean().default(false),
       signoff: signoff.optional(),
     })
@@ -148,24 +162,50 @@ const worksWith = defineCollection({
     }),
 });
 
+// /use-cases/<slug>: hero with a real output, the problem, prompts that
+// work, what you get, limits, steps, FAQ, related guides, next use case. Text fields may hold {fact.names}.
 const useCases = defineCollection({
   loader: folder("use-cases"),
-  schema: z
-    .object({
-      title: z.string().max(70),
-      seoTitle: z.string().max(60),
-      description: z.string().min(70).max(160),
-      order: z.number().int(),
-      problem: z.string().min(40),
-      prompts: z
-        .array(z.object({ prompt: z.string(), output: z.string(), dataDate: z.coerce.date() }))
-        .min(2)
-        .max(3),
-      faqs: z.array(faq).min(3).max(5),
-      draft: z.boolean().default(false),
-      signoff: signoff.optional(),
-    })
-    .superRefine(requireSignoff),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string().max(70), // the H1
+        seoTitle: z.string().max(60),
+        description: z.string().min(70).max(160),
+        order: z.number().int(),
+        job: z.string().min(20).max(140), // one line: the job, for cards on /use-cases and elsewhere
+        sub: z.string().min(40).max(260), // the line under the H1
+        problem: z.string().min(40),
+        today: z.array(z.string().min(10).max(200)).min(2).max(4), // how traders do it today
+        withUs: z.array(z.string().min(10).max(200)).min(2).max(4), // how it goes with slash.markets
+        // Real prompts with their real outputs, from the app, dated. One with `needs` and no output is a
+        // placeholder until the capture exists.
+        prompts: z
+          .array(
+            z.object({
+              prompt: z.string().min(10),
+              output: z.string().optional(),
+              image: image().optional(),
+              imageAlt: z.string().min(20).optional(),
+              caption: z.string().min(20).optional(), // the app, date, time and whether logged in with Kite
+              dataDate: z.coerce.date().optional(), // the date of the data shown; required once there is an output
+              needs: needs.optional(),
+            }),
+          )
+          .min(2)
+          .max(3)
+          .refine((ps) => ps.every((p) => p.needs || ((p.output || p.image) && p.caption)), "each prompt needs an output or a screenshot, and a caption, unless it is marked `needs`")
+          .refine((ps) => ps.every((p) => !p.image || p.imageAlt), "a prompt's screenshot needs imageAlt")
+          .refine((ps) => ps.every((p) => p.needs || p.dataDate), "a prompt with an output needs its dataDate"),
+        limits: z.array(z.string().min(20).max(300)).min(1).max(4), // what to know before relying on it
+        faqs: z.array(faq).min(3).max(5),
+        next: z.enum(USE_CASES), // the "Next use case" card
+        publishedAt: z.coerce.date(), // first written; with updatedAt, the page's dates in structured data
+        updatedAt: z.coerce.date().optional(), // only for real content changes
+        draft: z.boolean().default(false),
+        signoff: signoff.optional(),
+      })
+      .superRefine(requireSignoff),
 });
 
 // The page's title, description and H1 come from the registry (src/data/pages.ts); the meta gate checks them there.
@@ -191,9 +231,12 @@ const authors = defineCollection({
   }),
 });
 
+// /faq: questions grouped by topic. Answers may hold {fact.names}; `link` is the page that covers it.
+// `needs` marks an answer the slash.markets team still has to confirm or supply.
+const FAQ_GROUPS = ["what-it-is", "data-and-markets", "safety-and-compliance", "price-and-access"] as const;
 const faqs = defineCollection({
   loader: file("src/content/faq.yaml"),
-  schema: faq.extend({ order: z.number().int() }),
+  schema: faq.extend({ order: z.number().int(), group: z.enum(FAQ_GROUPS), link: z.string().startsWith("/").optional(), home: z.boolean().default(false), needs: needs.optional() }),
 });
 
 export const collections = { guides, best, rules, compare, useCases, worksWith, legal, authors, faqs };

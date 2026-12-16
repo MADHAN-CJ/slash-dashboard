@@ -1,0 +1,31 @@
+---
+// Questions and answers in full, as text. The page passes the same items to faqPage()
+// in src/lib/graph.ts; the schema gate checks that every question and answer appears on the page.
+// Placeholder answers (`needs`) show the placeholder and stay out of the structured data.
+import Needs from "./Needs.astro";
+export type FaqItem = { q: string; a: string; id?: string; link?: { href: string; text: string }; needs?: string };
+interface Props {
+  faqs: FaqItem[];
+  headingLevel?: "h3" | "h2";
+}
+const { faqs, headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+---
+<div class="faqs">
+  {faqs.map((f) => (
+    <div class="qa" id={f.id}>
+      <H class="q">{f.q}</H>
+      {f.needs ? <Needs text={f.needs} /> : <p class="a">{f.a}</p>}
+      {f.link && <p class="more"><a href={f.link.href}>{f.link.text}</a></p>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .faqs { margin-top: 20px; }
+  .qa { padding: 18px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  .qa:first-child { border-top: 1px solid var(--line); }
+  .q { margin: 0; font: 500 18px/1.4 var(--font-sans); color: var(--head); text-wrap: balance; }
+  .a { max-width: 760px; margin: 8px 0 0; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+  .more { margin: 8px 0 0; font-size: 15px; }
+</style>

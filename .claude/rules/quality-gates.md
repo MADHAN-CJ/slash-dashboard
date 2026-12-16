@@ -22,9 +22,9 @@ Every rule that a machine can check is checked on every build. A rule that lives
 
 | Gate | Checks | Severity |
 |---|---|---|
-| `urls` | Every built page is in the registry or a collection route (`/guides/`, `/best/`, `/rules/`, `/compare/`), and vice versa. Slugs are lowercase with hyphens. Internal links have no trailing slash, no `.html` and no dead target. No link points at a redirected URL. Every URL segment has a page, so an article can't go live before its hub. Every `_redirects` target exists | error |
+| `urls` | Every built page is in the registry or a collection route (`/guides/`, `/best/`, `/rules/`, `/compare/`, `/use-cases/`, `/works-with/`), and vice versa. Slugs are lowercase with hyphens. Internal links have no trailing slash, no `.html` and no dead target. No link points at a redirected URL. Every URL segment has a page, so an article can't go live before its hub. Every `_redirects` target exists | error |
 | `meta` | Exactly one H1. Title and description present and within limits. The built title, description and H1 match the registry, or for articles the entry's frontmatter (`seoTitle` or `title`, `description`, `title`), which must be double-quoted. Canonical is absolute and self-referencing, with no trailing slash. `noindex` pages have no canonical. `og:url` equals the canonical. The `og:image` file exists. `<html lang="en">` | error |
-| `schema` | Exactly one `ld+json` block. It parses. Exactly one Organization, with `@id` `https://slash.markets/#organization`, and none nested anywhere else. Its logo, if any, is a file in `dist/`. A WebSite node. No `@id` reference without a matching node. The node types each page kind requires (see `seo-aeo.md`): breadcrumbs on articles and hubs, with a BreadcrumbList wherever breadcrumbs show; an Article with a Person or Organization author and the publisher; ItemList on best lists and comparisons; CollectionPage on hubs. FAQPage questions and answers appear on the page | error |
+| `schema` | Exactly one `ld+json` block. It parses. Exactly one Organization, with `@id` `https://slash.markets/#organization`, and none nested anywhere else. Its logo, if any, is a file in `dist/`. A WebSite node. No `@id` reference without a matching node. The node types each page kind requires (see `seo-aeo.md`): breadcrumbs on articles and hubs, with a BreadcrumbList wherever breadcrumbs show; an Article with a Person or Organization author and the publisher; ItemList on best lists and comparisons; CollectionPage on hubs. From T30: breadcrumbs, a HowTo and a FAQPage on use cases; breadcrumbs on works-with pages; a CollectionPage with an ItemList on /use-cases and /works-with; a FAQPage on /faq. FAQPage questions and answers appear on the page | error |
 | `sitemap` | Every indexable page is in `/sitemap.xml`. No draft (registry status, or the `data-draft` marker on an entry) or `noindex` page is. Every sitemap URL exists in `dist/` | error |
 | `compliance` | The banned phrases in `compliance.md`, unless allowed in `compliance/allow.json`. A `/disclaimer` link on every page whenever `/disclaimer` is built (so previews check it before it goes live). A "coming" integration named in the same sentence as slash.markets, without "coming" or "soon" (error on registry pages, warning in articles, so articles can discuss Kite MCP and ChatGPT freely). Placeholder text in production (`TODO`, `TBD`, `Lorem`, `[copy]`). The name (CLAUDE.md, hard rule 1): the "/markets" word mark written as text anywhere (copy, `og:site_name`, structured data, llms.txt, RSS), and "slash markets" in copy | error |
 | `compliance-words` | The single words "tips", "signals" and "recommendation(s)", unless allowed in `compliance/allow.json` | warning |
@@ -32,7 +32,7 @@ Every rule that a machine can check is checked on every build. A rule that lives
 | `style` | No em dashes in `src/` (excluding vendored or licensed text) | error |
 | `freshness` | A rules page whose "Checked on" date (`checkedOn`) is more than 60 days old, or missing | warning |
 | `budgets` | See below. Not built yet (Phase 4) | error |
-| `production-only` | In a production build (no `SHOW_DRAFTS`): no page with the draft marker, and no page whose registry status is `draft`. Draft registry pages may sit on `main`; production just doesn't build them | error |
+| `production-only` | In a production build (no `SHOW_DRAFTS`): no page with the draft marker, no page whose registry status is `draft`, and no placeholder (`data-needs`, from `src/components/site/Needs.astro`). Draft registry pages may sit on `main`; production just doesn't build them. On deploy previews it lists each page's placeholders as warnings | error |
 
 The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `src/content.config.ts` and by the checks at the top of `src/data/pages.ts`.
 
@@ -93,6 +93,8 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
    - nothing the Content Security Policy in `dist/_headers` would block;
    - the waitlist form validates an empty and a malformed email without sending anything. Not built yet: no page has the form today. Add it with the first page that does.
 7. On failure, CI keeps the Playwright results and Lighthouse reports as artifacts for 7 days. Reports are never uploaded to a public server.
+
+On a machine without Google Chrome, run `PW_BUNDLED=1 npm run test:e2e` to use Playwright's own Chromium.
 
 Both tools start `astro preview` with `--ignore-lock`: Astro 7 sends the preview server to the background when it detects an AI agent, and the test runner would lose track of it.
 

@@ -33,7 +33,9 @@ export const website = (): Node => ({
   inLanguage: SITE.lang,
 });
 
-export const webPage = (p: { path: string; name: string; description: string; type?: string; crumbs?: boolean }): Node => ({
+// speakable: CSS selectors of the lines an assistant may read aloud (the short answer, FAQ answers).
+// modified: the date the page's facts were last checked or changed.
+export const webPage = (p: { path: string; name: string; description: string; type?: string; crumbs?: boolean; speakable?: string[]; modified?: Date; published?: Date }): Node => ({
   "@type": p.type ?? "WebPage",
   "@id": `${abs(p.path)}#webpage`,
   url: abs(p.path),
@@ -42,6 +44,17 @@ export const webPage = (p: { path: string; name: string; description: string; ty
   isPartOf: { "@id": WEBSITE_ID },
   about: { "@id": ORG_ID },
   ...(p.crumbs ? { breadcrumb: { "@id": `${abs(p.path)}#breadcrumb` } } : {}),
+  ...(p.speakable?.length ? { speakable: { "@type": "SpeakableSpecification", cssSelector: p.speakable } } : {}),
+  ...(p.published ? { datePublished: p.published.toISOString().slice(0, 10) } : {}),
+  ...(p.modified ? { dateModified: p.modified.toISOString().slice(0, 10) } : {}),
+});
+
+// Numbered steps the page shows (a use case's "How to do it", a setup). Names and texts match the page.
+export const howTo = (path: string, name: string, steps: { name: string; text: string }[]): Node => ({
+  "@type": "HowTo",
+  "@id": `${abs(path)}#howto`,
+  name,
+  step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text, url: `${abs(path)}#step-${i + 1}` })),
 });
 
 export const breadcrumbs = (path: string, trail: { name: string; path: string }[]): Node => ({
@@ -71,6 +84,9 @@ export const articleNode = (p: { path: string; headline: string; description: st
 });
 
 // Best lists and comparisons: the products, in order.
+// Absolute URL for a site path, for itemList entries.
+export const absUrl = abs;
+
 export const itemList = (path: string, name: string, items: { name: string; url: string }[]): Node => ({
   "@type": "ItemList",
   "@id": `${abs(path)}#items`,

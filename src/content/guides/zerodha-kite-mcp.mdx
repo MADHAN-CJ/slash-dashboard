@@ -8,7 +8,7 @@ keyTakeaways:
   - "When we connected it in Claude on 4 Dec 2026, the hosted server offered nine tools, including orders, GTT and alerts, though Zerodha's support article still said read-only."
   - "Each regular order waits for your approval in a form or on Kite's page. GTT and alert changes skip that check, so block those tools if you only want to read."
   - "You sign in on Kite's own page, so your password and TOTP never reach the AI app. Everything the tools return does go to your AI provider."
-  - "It computes no PCR, max pain or Greeks, and between your messages only the Kite alerts and GTTs it sets keep watching. Its login ends at 6 AM each day."
+  - "It computes no PCR, max pain or Greeks. slash.markets, which we make, works out PCR, max pain and OI walls read-only from your Kite login, with no connector to add, and watches a condition."
 peopleAlsoAsk:
   - "What is Zerodha Kite MCP?"
   - "Can Kite MCP place orders?"
@@ -85,13 +85,13 @@ sources:
     note: "gave /sse on 28 Nov 2026; on 4 Dec 2026 it led with /mcp and noted that the README also lists /sse"
 faqs:
   - q: "How do I add my Zerodha MCP to Claude?"
-    a: "Add a custom connector with the URL https://mcp.kite.trade/mcp, then sign in with Kite. In Claude's apps from December 2026, connectors sit under Plugins, and on Team and Enterprise plans an Owner or Primary Owner adds the connector in Admin settings for the whole organization. Kite then shows a consent page listing what Claude can reach, followed by Zerodha's own login, where you type your password and TOTP."
+    a: "Add a custom connector with the URL https://mcp.kite.trade/mcp, then sign in with Kite. In Claude's apps from December 2026, connectors sit under Plugins, and on Team and Enterprise plans an Owner or Primary Owner adds the connector in Organization settings for the whole organization. Kite then shows a consent page listing what Claude can reach, followed by Zerodha's own login, where you type your password and TOTP."
   - q: "What is the URL for the Zerodha Kite MCP server?"
     a: "It's https://mcp.kite.trade/mcp, the same in every AI app. Older guides give https://mcp.kite.trade/sse, which returned 404 when we checked on 28 November and again on 4 December 2026, while /mcp answered 401 until we signed in, as it should. Analytics Vidhya's June 2025 guide still gave /sse on 4 December, so check the address in any guide you follow."
   - q: "How do I connect my Zerodha account to AI?"
     a: "Add Zerodha's official Kite MCP server to an AI app that supports MCP, such as Claude, ChatGPT, Cursor or VS Code, then sign in with Kite when the app asks. The hosted server needs no Kite Connect subscription, API key or API secret, only a Zerodha account with Kite. Before the login, a consent page on mcp.kite.trade lists what the app will be able to reach."
   - q: "Is Kite MCP free?"
-    a: "Yes. The hosted Kite MCP server is free and needs only a Zerodha account with Kite. Kite Connect, Zerodha's developer API, is a separate product: its Personal plan is free, and its Connect plan costs ₹500 a month per app, down from ₹2,000 before May 2025. You need a Kite Connect API key only if you run the open-source server yourself."
+    a: "Yes. The hosted Kite MCP server is free and needs only a Zerodha account with Kite. Kite Connect, Zerodha's developer API, is a separate product: its Personal plan is free, and its Connect plan costs ₹500 a month per app, down from ₹2,000 before May 2025; Zerodha's page doesn't say whether GST is extra. You need a Kite Connect API key only if you run the open-source server yourself."
   - q: "Can Kite MCP place orders on my account?"
     a: "Yes, after you approve each one. When we connected it on 4 December 2026, the hosted server offered an orders tool, and its consent page said order requests need your approval in a form or a browser, unless you allow orders without asking. GTT and alert changes skip that check. Zerodha's support article still said read-only except GTT that day, so trust your own tool list."
   - q: "How long does a Kite MCP login last?"
@@ -109,7 +109,7 @@ import consentPage from "../../assets/guides/zerodha-kite-mcp/kite-mcp-consent-p
 import toolsAnswer from "../../assets/guides/zerodha-kite-mcp/kite-mcp-tools-answer.png";
 import toolPermissions from "../../assets/guides/zerodha-kite-mcp/kite-mcp-tool-permissions.png";
 
-**Kite MCP is Zerodha's free, official MCP server: add `https://mcp.kite.trade/mcp` to your AI app, sign in on Kite's page, and your AI can read your account and Kite's market data, and place orders that you approve.** This guide is for Zerodha traders, and it covers what the server can read, how to add it in each app, how its orders work, and where it stops. We read Zerodha's pages on 28 November 2026, read the key ones again on 4 December, and that day connected the server in Claude ourselves. We build slash.markets, a web app where an AI agent answers market questions using your Kite login for live data; the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
+**Kite MCP is Zerodha's free, official MCP server: add `https://mcp.kite.trade/mcp` to your AI app, sign in on Kite's page, and your AI can read your account and Kite's market data, and place orders that you approve.** This guide is for Zerodha traders, and it covers what the server can read, how to add it in each app, how its orders work, and where it stops. We read Zerodha's pages on 28 November 2026, read the key ones again on 4 December, and that day connected the server in Claude ourselves. We build slash.markets, a web app where an AI agent answers market questions using your Kite login for live data. For working out the option chain and watching a condition, it's our pick: it does both with no connector to add, and places no orders; the section near the end compares the two. It's one of our [guides to connecting your AI](/guides).
 
 ## What is Zerodha Kite MCP?
 
@@ -152,7 +152,7 @@ NIFTY 50's last traded price is 25,698.90.
 The market closed at 3:30 PM, so this should be today's closing level. Kite didn't send a timestamp with the price.
 ```
 
-Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the market closed.
+Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the market closed. It matches NSE's option chain page, which showed NIFTY at 25,698.90 as on 4 Dec 2026, 15:40:14 IST.
 
 ## How do I add Kite MCP to Claude?
 
@@ -162,7 +162,7 @@ Claude with Kite MCP's market tool, 4 Dec 2026 at about 19:38 IST, after the mar
 
 What we clicked on 4 December 2026, in a Claude Team workspace on the web:
 
-1. **Open Admin settings, then Connectors, then Add custom connector.** On Team plans only Owners and Primary Owners can do this; Enterprise plans can also allow a custom role. The connector then appears for everyone in the organization.
+1. **Open Organization settings, then Connectors, then add a custom connector.** The menu was called Admin settings when we did this; Anthropic's help article calls it Organization settings on 16 December 2026. On Team plans only Owners and Primary Owners can do this; Enterprise plans can also allow a custom role. The connector then appears for everyone in the organization.
 2. **Enter the server URL** `https://mcp.kite.trade/mcp` and click Continue. Claude filled in the name Kite MCP and detected OAuth as the sign-in method.
 3. **Add the connector,** then open its Tool permissions tab and click Connect. Each member connects their own Kite account this way.
 4. **Allow access on Kite MCP's consent page,** then approve on Zerodha's page.
@@ -172,7 +172,7 @@ On Free, Pro and Max plans you add the connector yourself, in Claude's settings 
 <Screenshot
   src={addConnector}
   alt="Claude's Add custom connector dialog with the server URL https://mcp.kite.trade/mcp, the name Kite MCP filled in automatically, the sign-in method set to OAuth (Detected) and the OAuth client set to Automatic registration (DCR)."
-  caption="Adding Kite MCP in a Claude Team workspace's Admin settings, 4 Dec 2026. Claude filled in the name and detected the sign-in method from the server."
+  caption="Adding Kite MCP in a Claude Team workspace's Admin settings (now Organization settings), 4 Dec 2026. Claude filled in the name and detected the sign-in method from the server."
 />
 
 ### Claude on your phone
@@ -235,14 +235,14 @@ Anthropic's help article (updated 24 November 2026) says custom connectors work 
   n={1}
   title="One address, six apps: where https://mcp.kite.trade/mcp goes"
   tiles={[
-    { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Admin settings." },
+    { title: "Claude (web, desktop, phone)", text: "A custom connector in settings. On Team plans, an Owner adds it in Organization settings." },
     { title: "Claude Code", text: "claude mcp add ‑‑transport http kite, then the address." },
     { title: "ChatGPT", text: "A custom connector, where your account or workspace allows custom connections." },
     { title: "Cursor", text: "The url field in .cursor/mcp.json, or Cursor's MCP settings." },
     { title: "VS Code", text: "The url field in .vscode/mcp.json, with type set to http." },
     { title: "Windsurf", text: "The serverUrl field in mcp_config.json, not url." },
   ]}
-  caption="From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026."
+  caption="From Zerodha's client setup pages, read 28 Nov 2026, Claude's own screens on 4 Dec 2026, and Anthropic's connector help, read 16 Dec 2026."
 />
 
 **ChatGPT on the web.** We haven't connected Kite MCP in ChatGPT; these steps are from Zerodha's ChatGPT page, read 28 November 2026. It says ChatGPT connects "when the feature is enabled for your account", and that custom connections must be enabled for your account or workspace. It names no single menu: open ChatGPT's settings and go to "connectors, integrations, or developer tools depending on the current UI". Create a custom connector or MCP server with the URL, choose OAuth, then complete the Zerodha login in your browser.
@@ -396,12 +396,11 @@ Check any number your AI works out from raw quotes: ask it to show the quotes an
 
 We build slash.markets, so this section is about our own product.
 
-Zerodha's server does better at what it's for. It's official and free, it works inside the AI app you already use, it places orders once you approve them, and it sets GTTs and price alerts. slash.markets places no orders, so it can't replace any of that.
-
 [slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from Kite MCP:
 
-- **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, as in the answer below, rather than leaving the maths to a chat.
-- **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out, in the answer's Chart tab; the answer below drew its OI levels there.
+- **No connector to set up.** Sign up at [app.slash.markets](https://app.slash.markets) and log in with Kite; there's no server address, config file or tool permission to manage.
+- **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, rather than leaving the maths to a chat.
+- **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out, in the answer's Chart tab.
 - **Watching a condition you describe.** Kite MCP can set Kite price alerts and GTTs. In slash.markets, the AI writes the check in Python from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 
 What to know before you sign up:
@@ -409,32 +408,10 @@ What to know before you sign up:
 - **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
 - **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
-- **Price.** <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
+- **Price.** <Fact name="access.price" />. For a part-time Nifty options trader on Zerodha, both routes cost ₹0 a month (our arithmetic): slash.markets for now, or Kite MCP on Claude's free plan, which Anthropic says can add one custom connector.
 - **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app.
 
-```prompt
-For NIFTY's weekly expiry, show the top 3 call and put strikes by OI, change in OI since the open, PCR and max pain.
-```
-
-```output
-NIFTY weekly expiry 8 Dec 2026
-
-Spot is 25,730.8. […] PCR is 0.97 and max pain is 25,700. OI change is measured from the 09:15 candle of the last session to the last candle. […]
-
-Top 3 calls by OI (OI, change since open)
-26,000 CE  1,69,63,115  +13,87,945
-25,800 CE  1,27,42,730  +40,80,765
-26,500 CE  1,11,24,945  +22,26,510
-
-Top 3 puts by OI (OI, change since open)
-25,700 PE  1,49,93,420  +66,87,915
-25,500 PE  1,44,98,055  +52,41,210
-25,000 PE  1,29,63,860  +11,46,145
-
-[…]
-```
-
-An excerpt from the answer in slash.markets, on live data through Kite, 4 Dec 2026 at 14:05 IST; […] marks our cuts. OI is in units, 65 to a lot, where NSE's option chain counts contracts. The change counts from the day's first candle, as its headings say, while NSE's change in OI counts from the previous close. The answer's Chart tab drew the same levels.
+Kite MCP is the route for what slash.markets doesn't do. It places orders once you approve them, and sets GTTs and Kite alerts that can place an order; slash.markets places no orders. It works inside the AI app you already use, where slash.markets' connectors are still coming. And a Kite alert acts on each tick, while a slash.markets watch checks every 1 or 5 minutes.
 
 ## If Kite MCP isn't working
 

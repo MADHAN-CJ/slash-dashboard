@@ -1,18 +1,18 @@
 {
   "ai-trading-five-jobs": {
-    "hash": "27d5174a6e2e",
+    "hash": "ffdaeeee96d8",
     "n": 1,
     "title": "Five trading jobs, and how AI does at each",
-    "caption": "From our tests from 5 to 9 Dec 2026, checked against NSE's pages and files.",
-    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: Works, given NSE's file or a broker's server. Check the units and which strikes it read. Check a live figure: Works through a connector. Web search returns whatever page it finds, with that page's time. Test a method on past data: Works on NSE's daily results files. Check its arithmetic on one day by hand. Watch for a condition: Needs a watcher: a broker alert, an app, or a task on a timetable. A chat looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
+    "caption": "From our tests from 5 to 9 Dec 2026, checked against NSE's pages and files; slash.markets' features as of 16 Dec 2026.",
+    "alt": "Figure 1: Five trading jobs, and how AI does at each. 5 tiles. Read the option chain: slash.markets, which we make, works it out in code you can open. A chat AI needs NSE's file or a broker's server. Check the units and strikes. Check a live figure: Works through a connector. Web search returns whatever page it finds, with that page's time. Test a method on past data: Works on NSE's daily results files. Check its arithmetic on one day by hand. Watch for a condition: slash.markets, which we make, emails you when your condition is true; alerts can be delayed. A chat AI looks only when asked. Forecast the market: No. We publish no forecasts, and an AI that offers one is guessing.",
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-free-routes": {
-    "hash": "e9a0a21573b5",
+    "hash": "af2312496a8a",
     "n": 3,
-    "title": "What the free plans can connect, by the vendors' own pages",
-    "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
-    "alt": "Figure 3: What the free plans can connect, by the vendors' own pages. 5 tiles. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's help pages. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
+    "title": "Free routes, by the vendors' own pages",
+    "caption": "From OpenAI's, Anthropic's, Google's, Perplexity's and NSE's own pages, read 9 Dec 2026 (all but Perplexity's re-read 16 Dec 2026), and slash.markets' facts on 16 Dec 2026. We tested ChatGPT's free plan; our Claude test ran on a Team plan.",
+    "alt": "Figure 3: Free routes, by the vendors' own pages. 6 tiles. slash.markets (ours): Free for now. Its own AI agent, NSE data delayed 15 minutes, live with a free Zerodha login. ChatGPT and Claude connectors coming. ChatGPT Free: Web search and 3 file uploads a day. OpenAI lists custom MCP servers for Business, Enterprise and Edu; NSE's page says paid plans. Claude Free: Web search and one custom connector, by Anthropic's help pages. NSE's page lists Claude's paid plans. Gemini: Custom MCP apps in the Gemini web app, for users 18 or over in the US, by Google's page. Perplexity: Its Finance pages show NSE and BSE stock prices for all users. Custom MCP connectors are for Pro and above. NSE's MCP servers: Free, no account. Cash market only, delayed 1 to 3 minutes, no options.",
     "page": "/guides/ai-for-trading-india"
   },
   "ai-trading-search-vs-connector": {
@@ -168,19 +168,19 @@
     "page": "/guides/options-trading-day-job"
   },
   "dhan-free-vs-data-api": {
-    "hash": "5fc360268445",
+    "hash": "5cf5a236ef16",
     "n": 1,
-    "title": "What's free in Dhan MCP, and what needs the Data API",
-    "caption": "From Dhan's feature matrix, MCP pages and support pages, read 28 Nov 2026. Data APIs Pro costs ₹999 plus GST a month.",
-    "alt": "Figure 1: What's free in Dhan MCP, and what needs the Data API. Two columns. Free: the Trading APIs tier (No subscription needed): The Dhan MCP server itself. Portfolio, order book, tradebook, margins, alerts and search. Placing orders. Data API: ₹499 plus GST a month (Renews every 30 days): Live prices and full quotes with depth. Option chains with Greeks, IV and OI. Historical candles: Dhan's docs disagree.",
+    "title": "What's free with Dhan MCP, and what needs the Data API",
+    "caption": "From Dhan's support pages on API plans and on Dhan MCP orders, read 16 Dec 2026. The Pro Traders API costs ₹999 plus GST a month.",
+    "alt": "Figure 1: What's free with Dhan MCP, and what needs the Data API. Two columns. Free: the Trading API (No subscription needed): Placing orders, including through Dhan MCP. Position management, statements and reports. Portfolio and funds. Data API: ₹499 plus GST a month (Renews every 30 days): Real-time market prices. 20-level market depth. Option chain data.",
     "page": "/guides/dhan-mcp-explained"
   },
-  "dhan-order-paths": {
-    "hash": "2eaaea055377",
+  "dhan-two-routes": {
+    "hash": "0e58a479949b",
     "n": 2,
-    "title": "Two ways an order leaves Dhan MCP",
-    "caption": "From Dhan's orders and alerts pages, read 28 Nov 2026.",
-    "alt": "Figure 2: Two ways an order leaves Dhan MCP. Two columns. An order you ask for (Dhan's orders page): The assistant shows the full order details. It runs a pre-trade margin check by default. You confirm, and the order goes to your live account. An alert with a linked order (Dhan's alerts page): You set an alert and attach an order to it. The alert's condition is met. The order goes out then, not when you next open the chat.",
+    "title": "Option chain analysis for a trader on Dhan: two routes",
+    "caption": "Dhan's API plans and Dhan MCP orders pages, read 16 Dec 2026, and slash.markets' facts file on 16 Dec 2026.",
+    "alt": "Figure 2: Option chain analysis for a trader on Dhan: two routes. Two columns. Dhan MCP with the Data API (Dhan's support pages, read 16 Dec 2026): ₹499 plus GST a month for live quotes and option chains. Works inside Claude, Cursor and other MCP apps. Reads your Dhan account and places real orders. Your AI works out PCR and max pain itself. slash.markets, which we make (Its product facts, 16 Dec 2026): Free for now; NSE delayed 15 minutes, or live with a free Zerodha login. Its own web app; Claude and ChatGPT connectors are coming. Places no orders and doesn't read Dhan accounts. Works out PCR, max pain and OI walls in code you can open.",
     "page": "/guides/dhan-mcp-explained"
   },
   "expiry-2026-holiday-shifts": {
@@ -208,11 +208,11 @@
     "page": "/rules/nifty-expiry-day"
   },
   "kite-one-url-six-apps": {
-    "hash": "942c91e8cd35",
+    "hash": "6783e68a2337",
     "n": 1,
     "title": "One address, six apps: where https://mcp.kite.trade/mcp goes",
-    "caption": "From Zerodha's client setup pages, read 28 Nov 2026, and Claude's own screens on 4 Dec 2026.",
-    "alt": "Figure 1: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Admin settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
+    "caption": "From Zerodha's client setup pages, read 28 Nov 2026, Claude's own screens on 4 Dec 2026, and Anthropic's connector help, read 16 Dec 2026.",
+    "alt": "Figure 1: One address, six apps: where https://mcp.kite.trade/mcp goes. 6 tiles. Claude (web, desktop, phone): A custom connector in settings. On Team plans, an Owner adds it in Organization settings. Claude Code: claude mcp add ‑‑transport http kite, then the address. ChatGPT: A custom connector, where your account or workspace allows custom connections. Cursor: The url field in .cursor/mcp.json, or Cursor's MCP settings. VS Code: The url field in .vscode/mcp.json, with type set to http. Windsurf: The serverUrl field in mcp_config.json, not url.",
     "page": "/guides/zerodha-kite-mcp"
   },
   "kite-order-answers": {

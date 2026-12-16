@@ -272,14 +272,14 @@ NSE doesn't publish its method, but the pattern fits: in 28 of the 29 files we c
 
 ## What did AI engines say about participant wise open interest?
 
-**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; on the data question, Gemini, the only one to give figures for a real day, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** Prefer, which tracks AI answers for us, puts traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and stores the answers with their links. Its run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
+**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; on the data question, Gemini, the only one to give figures for a real day, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and store the answers with their links. Our run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
 
 | Question | Where they agreed | What went wrong |
 |---|---|---|
 | What is participant wise open interest, and how do I read FII positions? | Four of the five gave the net as long minus short; Gemini gave a long-to-short ratio instead. Four said FII futures shorts can be hedges | Gemini stated a rule: "When FIIs and Pros are heavily net long while Clients are heavily net short, the market typically trends upward". Perplexity read a level as a change: "FII net long: FIIs are adding bullish exposure" |
 | participant wise open interest data | All five sent readers to NSE's file or its report name | Gemini's table for 11 December had every index futures figure right but all eight put nets reversed, index and stock: Client +4,21,600 in index puts where the file gives -4,21,600. Gemini put publication "typically by 7:00 PM IST". Google AI Mode's NSE link was the file for 12 October 2026 |
 
-Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links Prefer stored with the 10 answers, 17 went to nseindia.com, nseindia.in or bseindia.com addresses, not counting one ChatGPT link to www.nse.in, and none to SEBI.
+Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links we stored with the 10 answers, 17 went to nseindia.com, nseindia.in or bseindia.com addresses, not counting one ChatGPT link to www.nse.in, and none to SEBI.
 
 ## Can AI read participant wise open interest for me?
 
@@ -296,7 +296,7 @@ Gemini's index futures, call and stock futures figures matched NSE's file to the
     { title: "NSE's own MCP", text: "No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its 43 tools cover the cash market, not participant positions." },
     { title: "slash.markets, ours", text: `${facts.access.price}. Its AI works out ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)} from the option chain, live with a Kite login or on ${facts.data.exchanges.join(' and ')} data delayed by ${facts.data.delayMinutes} minutes. We didn't ask it for participant positions.` },
   ]}
-  caption="From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; Prefer's AI tracking run of 13 Dec 2026; slash.markets' product facts."
+  caption="From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; our AI tracking run of 13 Dec 2026; slash.markets' product facts."
 />
 
 Kite MCP's address and Kite sign-in are in our [Kite MCP guide](/guides/zerodha-kite-mcp). To practise the first route on the same files as this guide:

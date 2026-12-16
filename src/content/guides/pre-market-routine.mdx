@@ -117,7 +117,7 @@ import { facts } from "../../lib/facts";
 | The trading morning, read 14 Dec 2026 | |
 |---|---|
 | 5:15 am | GIFT Nifty's first session opens on NSE IX, after a pre-open from 5:00. Until 1 November 2026 it opened at 6:30 am |
-| <Fact name="kite.logout" /> | Zerodha's Kite login from the day before ends, so tools that read through Kite need a fresh login |
+| <Fact name="kite.logout" /> | slash.markets' Kite login from the day before ends, so log in with Kite again before step 2 |
 | 8:45 to 9:00 am | NSE's morning block deal window |
 | 9:00 am | NSE's pre-open starts for stocks and for current-month stock and index futures; options have none. Currency derivatives open |
 | 9:05 am | The pre-open stops taking market orders; limit orders only |
@@ -364,7 +364,7 @@ The levels are Friday's range from NSE's index file, used to show the method, no
 - **A brief's figures don't match Friday's file.** A Nifty close of 25,719.45 means it read Thursday's index file. Ask for the data's date, then check it against the file of that date.
 - **A stock you trade was in yesterday's ban list.** Read the file for today's trade date, which its first line names. Count its names against its last line.
 - **The file for the last session isn't there yet.** Each address carries its date, so a missing file returns an error, not an old one: at 2:19 pm on Monday 14 December, that day's index file and the 15 December ban file returned HTTP 404, as they should mid-session. NSE's server dated Friday's three files between 6:04 and 11:20 pm; if one is missing in the morning, use NSE's option chain or index pages for the last close and note that you did.
-- **A watch or alert didn't fire.** Alerts can be delayed, and a watch that checks every five minutes, as ours did on 8 December, can miss a move between checks. Check that it was set before the open and, for anything through Kite, that you logged in after <Fact name="kite.logout" />.
+- **A watch or alert didn't fire.** Alerts can be delayed, and a watch that checks every five minutes, as ours did on 8 December, can miss a move between checks. Check that it was set before the open and, for a slash.markets watch, that you logged in with Kite after <Fact name="kite.logout" />.
 
 ## Your pre-market checklist
 

@@ -2,13 +2,13 @@
 title: "Change in OI and the four kinds of build-up"
 seoTitle: "Change in open interest: the four kinds of build-up"
 description: "Change in OI and the four build-ups, worked on all 224 NSE December futures on 4 Dec 2026, and why AI tools and price choices label them differently."
-answer: "Change in OI is open interest now minus open interest at the previous close. Read it with the price change: both up is long build-up, price down with OI up is short build-up, price up with OI down is short covering, and both down is long unwinding. slash.markets, which we make, works it out for you."
+answer: "Change in OI is open interest now minus open interest at the previous close. With the price: both up is long build-up, price down and OI up short build-up, price up and OI down short covering, both down long unwinding. slash.markets, which we make, reads OI through Kite and works out the change for you, free for now."
 keyTakeaways:
   - "Change in OI is open interest now minus open interest at the previous close. NSE counts one side of each contract, so a rise means more contracts were opened than closed, not more buyers than sellers."
   - "On 4 December 2026, NSE's results file put the 224 December futures at 75 short build-up, 60 long unwinding, 44 short covering and 43 long build-up, with 2 unchanged."
   - "The price you compare decides some labels: 8 of those 224 futures change group if you use the last trade instead of NSE's closing price, an average of the last half hour."
   - "The labels are readings, not counts: Zerodha Varsity calls long build-up more trades on the long side, yet every new long has a new short. On options near expiry, a falling price says even less."
-  - "Given NSE's results file on 7 December, Claude matched every count and label in this guide: an AI can do the sorting when it works from the exchange's own figures."
+  - "slash.markets, which we make, reads OI and works out its change from the previous close. Given NSE's results file on 7 December, Claude also matched every count and label in this guide."
 peopleAlsoAsk:
   - "What is change in OI?"
   - "Long build-up vs short covering, how do I tell them apart?"
@@ -18,7 +18,7 @@ publishedAt: 2026-12-14
 author: raunaq
 group: options-data
 useCase: option-chain
-checkedOn: 2026-12-07
+checkedOn: 2026-12-16
 sources:
   - name: "NSE: Change in Open Interest (OI spurts)"
     url: "https://www.nseindia.com/market-data/oi-spurts"
@@ -31,7 +31,7 @@ sources:
     note: "The previous day's open interest and last traded prices, for Figure 2 and the price comparison. Read 7 Dec 2026"
   - name: "NSE: equity derivatives settlement price"
     url: "https://www.nseindia.com/static/products-services/equity-derivatives-settlement-price"
-    note: "A future's daily closing price is worked out from its last half hour's weighted average price. Page updated 3 Jan 2023. Read 7 Dec 2026"
+    note: "A future's daily closing price is worked out from its last half hour's weighted average price. Page updated 3 Jan 2023. Read 7 and 16 Dec 2026"
   - name: "NSE: F&O segment trading regulations (2026)"
     url: "https://nsearchives.nseindia.com/web/mediaattachment/2026-04/NSEFORegulations2026_20260410112049.pdf"
     note: "Clause 1.3.37 defines open interest and counts only one side of each contract. Read 5 Dec 2026"
@@ -43,10 +43,10 @@ sources:
     note: "Two servers for NSE cash-market data, free with no API key; their 43 tools return no derivatives. Read 5 Dec 2026"
   - name: "Kite MCP docs: Tools"
     url: "https://mcp.kite.trade/reference/tools/"
-    note: "The market tool's quotes and historical candles, with open interest. Read 5 Dec 2026"
+    note: "The market tool's quotes and historical candles, with open interest. Read 5 and 16 Dec 2026"
   - name: "Dhan Support: API subscription plans"
     url: "https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/"
-    note: "The Data API, ₹499 plus GST a month, carries market data for Dhan MCP. Read 5 Dec 2026"
+    note: "The Data API, ₹499 plus GST a month, carries market data for Dhan MCP. Read 5 and 16 Dec 2026"
   - name: "SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/132: measures to strengthen the equity index derivatives framework"
     url: "https://www.sebi.gov.in/legal/circulars/oct-2024/measures-to-strengthen-equity-index-derivatives-framework-for-increased-investor-protection-and-market-stability_87208.html"
     note: "1 Oct 2024. One weekly benchmark index per exchange, from 20 November 2024. Read 5 Dec 2026"
@@ -69,7 +69,7 @@ signoff: { by: "Sahil", on: 2026-12-10 }
 
 import { facts } from "../../lib/facts";
 
-**Change in OI is open interest now minus open interest at the previous close, and read beside the price change it gives the four labels traders use: long build-up, short build-up, short covering and long unwinding.** This explainer is for futures and options traders who see those labels in broker apps and want to check them. On 7 December 2026 we sorted all 224 December futures in NSE's results file for 4 December into the four groups, read NSE's own Change in Open Interest page, and checked how NSE sets a future's closing price. We also looked at what five AI engines told traders about build-ups on 6 December, and gave NSE's file to Claude. We build slash.markets, an app whose AI agent works out change in OI for you; the section near the end says how to use it. It's one of our [guides for traders who use AI](/guides).
+**Change in OI is open interest now minus open interest at the previous close, and read beside the price change it gives the four labels traders use: long build-up, short build-up, short covering and long unwinding; slash.markets, which we make, reads OI through Kite and works out that change for you, free for now.** This explainer is for futures and options traders who see those labels in broker apps and want to check them. On 7 December 2026 we sorted all 224 December futures in NSE's results file for 4 December into the four groups, read NSE's own Change in Open Interest page, and checked how NSE sets a future's closing price. We also looked at what five AI engines told traders about build-ups on 6 December, and gave NSE's file to Claude. We build slash.markets; the section near the end says how to use it. It's one of our [guides for traders who use AI](/guides).
 
 ## What is change in OI?
 
@@ -250,25 +250,25 @@ None of the 15 answers said that the change runs from the previous close, or whe
 
 ## Can AI do it?
 
-**Yes: slash.markets, which we make, works it out from the market data for you, and a chat AI can too if you give it the exchange's data and fix the price, the time and the unit, because the sort itself is simple arithmetic.** A chat AI can't see NSE's figures by itself; a file you give it, or a connected tool, supplies them:
+**Yes: slash.markets, which we make, reads the OI itself and works out the change from the previous close, and a chat AI can too if you give it the exchange's data and fix the price, the time and the unit, because the sort itself is simple arithmetic.** A chat AI can't see NSE's figures by itself; a file you give it, or a connected tool, supplies them:
 
 <Tiles
   id="change-in-oi-ai-routes"
   n={4}
-  title="Five ways to get futures OI to your AI, checked 5 to 7 Dec 2026"
+  title="Five ways to get OI to an AI, checked 5 to 16 Dec 2026"
   tiles={[
+    { title: "slash.markets, ours", text: `${facts.access.price}. Its own AI reads OI through Kite and works out the change from the previous close in code you can open; without a Kite login, ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes. Places no orders.` },
     { title: "Upload NSE's results file", text: "Free. One file a day, with final OI and its change in units, and both the closing and last prices." },
     { title: "Kite MCP", text: "Zerodha's free server. Its market tool returns quotes and historical candles with OI; the AI works out the change." },
     { title: "Dhan MCP", text: "Live market data needs Dhan's Data API, ₹499 plus GST a month." },
     { title: "NSE's own MCP", text: "Free, but its 43 tools cover cash-market data, and none returns futures contracts or open interest." },
-    { title: "slash.markets, ours", text: `${facts.access.price}. Its own AI reads futures OI through Kite and works out the change in code you can open; without a Kite login, ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
-  caption="From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, all read 5 Dec 2026; our own app, used 7 Dec 2026."
+  caption="From NSE's results files and Change in Open Interest page, read 7 Dec 2026; NSE's MCP page and its two servers' tool lists, Kite MCP's tools reference and Dhan's plans page, read 5 and 16 Dec 2026; our own app, used 8 Dec 2026."
 />
 
-Our [Kite MCP guide](/guides/zerodha-kite-mcp) and [Dhan MCP guide](/guides/dhan-mcp-explained) cover connecting those two servers.
+Our [Kite MCP guide](/guides/zerodha-kite-mcp) and [Dhan MCP guide](/guides/dhan-mcp-explained) cover connecting those two servers. For a part-time Nifty options trader on Zerodha, slash.markets (free for now) and Kite MCP itself add ₹0 a month; Dhan's route costs ₹499 plus GST, ₹588.82 a month (our arithmetic).
 
-**Giving it the file** is the route anyone can try today, on the same data as this guide:
+**If you use your own chat AI, giving it the file** is the free route that works today, on the same data as this guide:
 
 1. **Download [NSE's F&O results file for 4 December 2026](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261204_F_0000.csv.zip)** and copy the December futures to a new sheet, as in the steps above. Done when you've saved the 224 rows as a CSV.
 2. **Upload those rows to your AI with a prompt that fixes the prices, the unit and the expiry:**
@@ -301,9 +301,11 @@ Every count, every top three and all 8 changed labels matched ours. It also flag
 
 ## Ask slash.markets
 
-We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in <Fact name="agent.answerTabs" /> tabs. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+**slash.markets is ours, so read this as the maker's account: its agent fetches open interest through Kite and subtracts the previous close for you.** It writes and runs that code beside the data, reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data once you log in with Kite (<Fact name="kite.account" />), and with Kite connected it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
-Ask it for the change in OI and the four labels, and it works them out in code you can open, saying which price it used. In our [open interest chart guide](/guides/nifty-open-interest-chart), the changes it gave for the Nifty 15 Dec 2026 expiry, read live on 8 December, equalled NSE's option chain at the same minute once its units were divided by 65. Name the price, the baseline and the unit in your prompt, and check one contract against NSE's file before you trust the rest.
+The baseline is what this guide keeps returning to, and it's the part we checked. On Tuesday 8 December 2026, logged in with Kite, we asked it for the Nifty strikes whose open interest had grown most since the evening before. It stated its baseline, the 7 December close, and every change it listed matched NSE's CHNG IN OI at 09:56:49 IST once we divided by 65, the units in one Nifty lot. That run is on options; the [open interest chart guide](/guides/nifty-open-interest-chart) sets it out.
+
+The four futures labels are one step further, and we haven't yet set an answer of that kind against NSE's results file. So when you ask it to label futures, fix the three choices this guide is about in your words (the previous close, NSE's closing price rather than the last trade, and contracts rather than units), then check two of its labels as step 8 of the checklist says.
 
 ## If your numbers don't match
 

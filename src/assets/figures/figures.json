@@ -56,11 +56,11 @@
     "page": "/guides/option-position-alerts"
   },
   "best-ai-by-broker": {
-    "hash": "071ac7891e5b",
+    "hash": "185d1d263a92",
     "n": 3,
     "title": "Which tool to start with, by your situation",
     "caption": "From the scores above and the vendors' pages, read 16 Dec 2026.",
-    "alt": "Figure 3: Which tool to start with, by your situation. 5 tiles. You trade with Zerodha: slash.markets, which we make, for the chain worked out and watched, live with your Kite login. Or Kite MCP, if you want it inside Claude or want orders. You trade with Dhan: Dhan MCP with the Data API, at ₹499 plus GST a month, if you want your Dhan account in your AI. Groww, Angel One, or no broker: slash.markets, which we make, on delayed NSE data. A free Zerodha account and a Kite login make it live. You want orders from a chat: Kite MCP or Dhan MCP. Kite's approval form lists the instrument, quantity, price and validity: check each before you confirm. You want it inside a phone chat app: Kite MCP in Claude: Anthropic says connectors work in Claude's phone apps, with installing there in beta. ChatGPT's custom servers are web only.",
+    "alt": "Figure 3: Which tool to start with, by your situation. 6 tiles. You trade with Zerodha: slash.markets, which we make, for the chain worked out and watched, live with your Kite login. Or Kite MCP, if you want it inside Claude or want orders. You trade with Dhan: slash.markets, which we make, on delayed NSE data; a free Zerodha account and a Kite login make it live. Dhan MCP with its paid Data API, if you want your Dhan account in your AI. You trade with FYERS or Upstox: slash.markets, which we make, on delayed NSE data; a free Zerodha account and a Kite login make it live. FYERS's or Upstox's own server, if you want that account in your AI. Groww, Angel One, or no broker: slash.markets, which we make, on delayed NSE data. A free Zerodha account and a Kite login make it live. You want orders from a chat: Kite MCP or Dhan MCP. Kite's approval form lists the instrument, quantity, price and validity: check each before you confirm. You want it inside a phone chat app: Kite MCP in Claude: Anthropic says connectors work in Claude's phone apps, with installing there in beta. ChatGPT's custom servers are web only.",
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "best-ai-criteria": {
@@ -72,11 +72,11 @@
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "best-ai-top-two": {
-    "hash": "2fba91a375fc",
+    "hash": "0808c4857770",
     "n": 2,
     "title": "The top two: an app with the maths built in, or a connector for your AI",
     "caption": "Our own product facts and Zerodha's Kite MCP docs, read 16 Dec 2026; our tests against NSE's option chain on 8 and 9 Dec 2026.",
-    "alt": "Figure 2: The top two: an app with the maths built in, or a connector for your AI. Two columns. slash.markets, which we make (Its own web app, with an AI agent): Live data through your Kite login; delayed NSE data without one. Works out the option chain in code you can open. Watches a condition you describe and emails you; alerts can be delayed. Never places orders. 8 Dec test: PCR and max pain matched NSE over the 41 strikes it named. Zerodha Kite MCP, in Claude (Free with a Zerodha account): Live quotes for F&O and MCX contracts; option chains for NSE and BSE only. Your AI works out PCR or max pain from raw quotes. Kite price alerts on F&O and MCX contracts, untested by us. Places orders you approve; GTT and alert changes skip approval. 9 Dec test in Claude: open interest within 0.43% of NSE's page.",
+    "alt": "Figure 2: The top two: an app with the maths built in, or a connector for your AI. Two columns. slash.markets, which we make (Its own web app, with an AI agent): Live data through your Kite login; delayed NSE data without one. Works out the option chain in code you can open. Watches a condition you describe and emails you; alerts can be delayed. Never places orders. 8 Dec test: PCR matched NSE over its 41 strikes, max pain over all 118. Zerodha Kite MCP, in Claude (Free with a Zerodha account): Live quotes for F&O and MCX contracts; option chains for NSE and BSE only. Your AI works out PCR or max pain from raw quotes. Kite price alerts on F&O and MCX contracts, untested by us. Places orders you approve; see the warning on GTT and alerts below. 9 Dec test in Claude: open interest within 0.43% of NSE's page.",
     "page": "/best/best-ai-tools-indian-stock-market"
   },
   "change-in-oi-ai-routes": {

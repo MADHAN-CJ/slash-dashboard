@@ -19,11 +19,11 @@ peopleAlsoAsk:
 publishedAt: 2026-12-17
 author: raunaq
 group: options-data
-checkedOn: 2026-12-13
+checkedOn: 2026-12-16
 sources:
   - name: "NSE: participant-wise open interest, 11 December 2026"
     url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv"
-    note: "The worked example: long and short contracts for Client, DII, FII, Pro and TOTAL, titled \"(no. of contracts)\". Server time 6:26 pm IST. Read 13 Dec 2026"
+    note: "The worked example: long and short contracts for Client, DII, FII, Pro and TOTAL, titled \"(no. of contracts)\". Server time 6:26 pm IST. Read 13 Dec 2026, unchanged on 16 Dec 2026"
   - name: "NSE: participant-wise open interest, 10 December 2026"
     url: "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_10122026.csv"
     note: "The previous day's positions, for the changes and the practice run. Read 13 Dec 2026"
@@ -65,19 +65,19 @@ sources:
     note: "Regulation 2(1)(j) defines a foreign portfolio investor as a person registered under Chapter II. Read 13 Dec 2026"
   - name: "NSE: NSE MCP, market data for AI assistants"
     url: "https://www.nseindia.in/nse-mcp"
-    note: "No account or API key; custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its two servers' 43 tools listed in our Claude session. Read 13 Dec 2026"
+    note: "No account or API key; custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT; the page says 35+ tools, and its two servers listed 43 in our Claude session on 13 Dec 2026. Read 16 Dec 2026"
   - name: "Kite MCP docs: Tools"
     url: "https://mcp.kite.trade/reference/tools/"
-    note: "Nine tools for account, orders, alerts and market data; none for participant-wise positions. Read 13 Dec 2026"
+    note: "Nine tools for account, orders, alerts and market data; none for participant-wise positions. Read 16 Dec 2026"
   - name: "Kite MCP docs: FAQ"
     url: "https://mcp.kite.trade/reference/faq/"
-    note: "The hosted Kite MCP connection is free and needs a Zerodha account with Kite; the AI client may have its own subscription. Read 13 Dec 2026"
+    note: "The hosted Kite MCP connection is free and needs a Zerodha account with Kite; the AI client may have its own subscription. Read 16 Dec 2026"
   - name: "Quantsapp: Participant-wise Open Interest (glossary)"
     url: "https://www.quantsapp.com/learn/glossary/participant-wise-oi"
     note: "Describes DII and Pro, and the reading that FII futures shorts may hedge shares. Undated page showing 11 Dec 2026 data. Read 13 Dec 2026"
   - name: "NiftyTrader: Participant Wise OI"
     url: "https://www.niftytrader.in/participant-wise-oi"
-    note: "Labels each group's index futures net; says NSE publishes typically by 7:00 PM IST; free view showed the latest 2 sessions; stock put nets as quoted in the link in Gemini's answer. Read 13 Dec 2026"
+    note: "Labels each group's index futures net; says NSE publishes typically by 7:00 PM IST; free view showed the latest 2 sessions; stock put nets as quoted in the link in Gemini's answer. Read 13 Dec 2026; the 7:00 PM and 2-session lines unchanged on 16 Dec 2026"
 faqs:
   - q: "What is the FII long short ratio?"
     a: "Sites use the name for two formulas. On 11 December 2026 FIIs held 48,515 long and 1,31,265 short index futures in NSE's participant-wise file. Long ÷ (long + short) gives their long share, 26.99%; long ÷ short gives 0.37. Some sites call the first the long short ratio, some the second, and some show both. Before you compare two sites' figures, check which formula each uses and which day's file it read."
@@ -92,7 +92,7 @@ draft: true
 
 import { facts } from "../../lib/facts";
 
-**Participant-wise open interest is NSE's daily count of open futures and options contracts held long and short by four groups, Client, DII, FII and Pro, and you read FII positions by netting their longs against their shorts and comparing the result with the day before.** It's for options traders who see FII figures on tracker sites each evening and want to check them. On 13 December 2026 we downloaded NSE's 29 participant-wise files from 2 November to 11 December, its FII statistics and trading volumes for the nine trading days from 1 to 11 December, and five of its F&O results files: 20 and 23 November and 7, 8 and 11 December. We also read the exchange and SEBI wording behind the four groups and what five AI engines told traders that morning, and gave two of the files to Claude. We build slash.markets, whose AI works out <Fact name="analytics.optionChain" /> from the option chain; the section near the end says where it fits. For the strikes behind these totals, see our [option chain guide](/guides/option-chain-analysis), one of our [guides for traders who use AI](/guides).
+**Participant-wise open interest is NSE's daily count of open futures and options contracts held long and short by four groups, Client, DII, FII and Pro, and you read FII positions by netting their longs against their shorts and comparing the result with the day before.** It's for options traders who see FII figures on tracker sites each evening and want to check them. On 13 December 2026 we downloaded NSE's 29 participant-wise files from 2 November to 11 December, its FII statistics and trading volumes for the nine trading days from 1 to 11 December, and five of its F&O results files: 20 and 23 November and 7, 8 and 11 December. We also read the exchange and SEBI wording behind the four groups and what five AI engines told traders that morning, and gave two of the files to Claude. We build slash.markets. It doesn't read this file, but for the strikes behind these totals it's our pick: you ask in plain words, and its AI works out <Fact name="analytics.optionChain" /> from the option chain, live once you log in with Kite. The section near the end says where it fits, and our [option chain guide](/guides/option-chain-analysis), one of our [guides for traders who use AI](/guides), reads the chain by hand.
 
 ## What is participant wise open interest, and how do I read FII positions?
 
@@ -243,7 +243,7 @@ Weekly expiries do the same to index options. On Tuesday 8 December, when Nifty'
 **It can't tell you which index, expiry or strike a position is in, what it's worth, why it was opened, or anything about contracts traded on BSE.**
 
 - **Which index or expiry.** Index futures and index options add up Nifty, Bank Nifty, Midcap Nifty and the rest, across every expiry. Only the FII statistics split by index (Figure 2), for FIIs alone and with no net.
-- **Which strike.** There's no strike column. Where positions sit by strike is in the option chain, which our [option chain guide](/guides/option-chain-analysis) reads.
+- **Which strike.** There's no strike column. Where positions sit by strike is in the option chain: ask slash.markets, which we make (see Ask slash.markets below), or read it by hand with our [option chain guide](/guides/option-chain-analysis).
 - **What it's worth.** A contract is one lot at its current size: 65 units of Nifty, 30 of Bank Nifty, 120 of Midcap Nifty in NSE's F&O results file for 11 December 2026. A Nifty contract and a Bank Nifty contract count the same. Our [lot size page](/rules/nifty-lot-size) has the sizes.
 - **BSE.** Sensex and Bankex contracts are in BSE's own participant-wise table, not NSE's.
 - **During the day.** The file is a snapshot of the close.
@@ -291,12 +291,12 @@ Gemini's index futures, call and stock futures figures matched NSE's file to the
   title="Five ways to get participant positions to your AI, checked 13 Dec 2026"
   tiles={[
     { title: "Upload NSE's file", text: "The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns." },
-    { title: "Ask a chat AI to search", text: "No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and JustTicks, with all eight put nets reversed." },
+    { title: "Ask a chat AI to search", text: "No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and another tracker site, with all eight put nets reversed." },
     { title: "Kite MCP", text: "Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data." },
-    { title: "NSE's own MCP", text: "No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its 43 tools cover the cash market, not participant positions." },
-    { title: "slash.markets, ours", text: `${facts.access.price}. Its AI works out ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)} from the option chain, live with a Kite login or on ${facts.data.exchanges.join(' and ')} data delayed by ${facts.data.delayMinutes} minutes. We didn't ask it for participant positions.` },
+    { title: "NSE's own MCP", text: "No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its page says 35+ tools (we counted 43 in Claude on 13 Dec 2026), for the cash market, not participant positions." },
+    { title: "slash.markets, ours", text: `${facts.access.price}. It doesn't read NSE's participant-wise file today; it works out ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)} from the option chain, live with a Kite login or on ${facts.data.exchanges.join(' and ')} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
-  caption="From Kite MCP's FAQ and tools reference, NSE's MCP page and its two servers' tool lists, all read 13 Dec 2026; our AI tracking run of 13 Dec 2026; slash.markets' product facts."
+  caption="From Kite MCP's FAQ and tools reference and NSE's MCP page, read 16 Dec 2026; NSE's two MCP servers' tool lists as we connected them and our AI tracking run, both 13 Dec 2026; slash.markets' product facts."
 />
 
 Kite MCP's address and Kite sign-in are in our [Kite MCP guide](/guides/zerodha-kite-mcp). To practise the first route on the same files as this guide:
@@ -336,7 +336,7 @@ In that one run, all 17 figures we checked matched ours: the 12 nets, the four c
 
 We build [slash.markets](/), so this section is about our own product. On an expiry's option chain, its AI agent works out <Fact name="analytics.optionChain" /> and shows each answer in <Fact name="agent.answerTabs" /> tabs. Without a login it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes; log in with Kite and the data is live, and the app <Fact name="kite.access" />. <Fact name="access.price" />, and sign-up is open at [app.slash.markets](https://app.slash.markets).
 
-The chain is the view the participant file lacks: the file tells you FIIs held 10,18,460 long index puts on 11 December across every index and expiry, while the chain shows at which strikes puts are open for the expiry you trade. We didn't ask slash.markets for participant-wise positions, so there's no app output here.
+The chain is the view the participant file lacks: the file tells you FIIs held 10,18,460 long index puts on 11 December across every index and expiry, while the chain shows at which strikes puts are open for the expiry you trade. slash.markets, which we make, doesn't read NSE's participant-wise file today: it works from the option chain, so there's no app output here.
 
 ## Where this failed for us
 

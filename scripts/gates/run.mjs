@@ -15,7 +15,18 @@ import facts from "./facts.mjs";
 import freshness from "./freshness.mjs";
 import productionOnly from "./production-only.mjs";
 
-const GATES = { urls, meta, schema, sitemap, style, compliance, "compliance-words": complianceWords, facts, freshness, "production-only": productionOnly };
+const GATES = {
+  urls,
+  meta,
+  schema,
+  sitemap,
+  style,
+  compliance,
+  "compliance-words": complianceWords,
+  facts,
+  freshness,
+  "production-only": productionOnly,
+};
 const TEXT = /\.(astro|ts|mts|js|mjs|md|mdx|json|ya?ml|css|html|txt)$/;
 
 const dist = process.argv[2] ?? "dist";
@@ -40,7 +51,10 @@ const entries = new Map();
 for (const c of ARTICLE_HUBS) {
   for (const f of listFiles(`src/content/${c}`).filter((f) => /\.mdx?$/.test(f))) {
     const file = `src/content/${c}/${f}`;
-    entries.set(`/${c}/${f.replace(/\.mdx?$/, "")}`, { file, ...frontmatter(readFileSync(file, "utf8"), ["title", "seoTitle", "description", "answer"]) });
+    entries.set(`/${c}/${f.replace(/\.mdx?$/, "")}`, {
+      file,
+      ...frontmatter(readFileSync(file, "utf8"), ["title", "seoTitle", "description", "answer"]),
+    });
   }
 }
 

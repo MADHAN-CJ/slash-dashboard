@@ -1,6 +1,6 @@
 # CI (.claude/rules/quality-gates.md, "CI"): type check, unit tests, the production and deploy-preview builds with
 # the gates, Lighthouse budgets on the production build, then the browser checks (Playwright and axe) on the
-# deploy-preview build. Prettier and ESLint come later.
+# deploy-preview build. Prettier and ESLint run straight after the type check.
 name: CI
 
 on:
@@ -28,6 +28,10 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run check
+      - name: Formatting (Prettier)
+        run: npm run format:check
+      - name: Lint (ESLint)
+        run: npm run lint
       - name: Unit and gate tests
         run: npm run test
       - name: Production build and gates

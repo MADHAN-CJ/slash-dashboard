@@ -50,7 +50,11 @@ const articleChecks = (d: Article, ctx: z.RefinementCtx) => {
   requireSignoff(d, ctx);
   // The <title> allows 60 characters and the H1 allows 70, so a long H1 needs its own seoTitle.
   if (d.title.length > 60 && !d.seoTitle) {
-    ctx.addIssue({ code: "custom", path: ["seoTitle"], message: `seoTitle is required when the title is over 60 characters (this one has ${d.title.length})` });
+    ctx.addIssue({
+      code: "custom",
+      path: ["seoTitle"],
+      message: `seoTitle is required when the title is over 60 characters (this one has ${d.title.length})`,
+    });
   }
   if (d.updatedAt && d.updatedAt < d.publishedAt) {
     ctx.addIssue({ code: "custom", path: ["updatedAt"], message: "updatedAt is earlier than publishedAt" });
@@ -60,7 +64,8 @@ const articleChecks = (d: Article, ctx: z.RefinementCtx) => {
 const productChecks = (key: "items" | "products") => (d: Article & Record<string, unknown>, ctx: z.RefinementCtx) => {
   articleChecks(d, ctx);
   (d[key] as { url?: string; ours: boolean }[]).forEach((p, i) => {
-    if (!p.ours && !p.url) ctx.addIssue({ code: "custom", path: [key, i, "url"], message: "url is required for products that are not ours" });
+    if (!p.ours && !p.url)
+      ctx.addIssue({ code: "custom", path: [key, i, "url"], message: "url is required for products that are not ours" });
   });
 };
 
@@ -143,7 +148,11 @@ const worksWith = defineCollection({
       requireSignoff(d, ctx);
       const status = facts.integrations.find((i) => i.id === d.integration)?.status;
       if (!d.draft && status !== "live") {
-        ctx.addIssue({ code: "custom", path: ["integration"], message: `${d.integration} is "${status}" in src/data/facts.json; only live integrations get a published page` });
+        ctx.addIssue({
+          code: "custom",
+          path: ["integration"],
+          message: `${d.integration} is "${status}" in src/data/facts.json; only live integrations get a published page`,
+        });
       }
     }),
 });

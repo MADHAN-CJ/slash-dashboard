@@ -26,7 +26,8 @@ describe("sitemap gate", () => {
 });
 
 describe("sitemap gate: collection pages", () => {
-  const urlset = (...paths) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>https://slash.markets${p}</loc></url>`).join("\n")}\n</urlset>\n`;
+  const urlset = (...paths) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>https://slash.markets${p}</loc></url>`).join("\n")}\n</urlset>\n`;
   const pages = [page("/guides/draft-guide", fixture("draft-page.html")), page("/guides/live-guide", HOME_HTML)];
 
   it("lists signed-off entries and leaves drafts out", () => {

@@ -5,7 +5,9 @@ export default function sitemap(ctx) {
   const errors = [];
   if (!ctx.sitemap) return { errors: ["dist/sitemap.xml is missing"], warnings: [] };
   const $ = loadXml(ctx.sitemap);
-  const locs = $("url > loc").map((_, e) => $(e).text().trim()).get();
+  const locs = $("url > loc")
+    .map((_, e) => $(e).text().trim())
+    .get();
   const listed = new Set(locs);
   if (listed.size !== locs.length) errors.push("sitemap.xml lists a URL more than once");
 
@@ -19,7 +21,8 @@ export default function sitemap(ctx) {
     const draft = entry ? entry.status !== "live" : isDraftPage(page.$);
     const indexable = !draft && !entry?.noindex;
     if (indexable && !listed.has(url)) errors.push(`${page.path} is indexable, but is not in sitemap.xml`);
-    if (!indexable && listed.has(url)) errors.push(`${page.path} is ${entry?.noindex ? "noindex" : draft ? "a draft" : "not indexable"}, but is in sitemap.xml`);
+    if (!indexable && listed.has(url))
+      errors.push(`${page.path} is ${entry?.noindex ? "noindex" : draft ? "a draft" : "not indexable"}, but is in sitemap.xml`);
   }
   for (const loc of listed) if (!built.has(loc)) errors.push(`sitemap.xml lists ${loc}, which is not a built page`);
   return { errors, warnings: [] };

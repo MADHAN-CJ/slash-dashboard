@@ -1,0 +1,29 @@
+# Prettier (npm run format; .claude/rules/quality-gates.md, "CI", step 2) formats the code: src/ (but not its content),
+# scripts/, tests/ and the config files. It leaves alone what isn't ours to reformat or is written as prose.
+
+# Built output, generated files and reports
+dist/
+.astro/
+.lighthouseci/
+test-results/
+playwright-report/
+package-lock.json
+
+# Served or kept as-is: the homepage port's legacy files and the brand pages (public/), the old homepage
+# (design/legacy-v1/, not deployed), the waitlist's Apps Script backend, and licence texts.
+public/
+design/
+ops/
+licenses/
+
+# Prose. Articles and legal text are signed off as written (compliance.md), and the docs and rules are edited by hand.
+src/content/
+*.md
+*.mdx
+
+# Astro components and pages: Prettier moves whitespace in their templates, which changes the HTML of every page
+# (the nav, the layouts and the ported homepage). Format them only with a visual check and Sunny's OK.
+*.astro
+
+# Test inputs, kept exactly as written
+scripts/gates/__tests__/fixtures/

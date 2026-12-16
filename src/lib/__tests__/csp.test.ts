@@ -22,7 +22,11 @@ describe("policy", () => {
 
   it("allows inline scripts only by hash, once each", () => {
     expect(directive("script-src")).not.toContain("'unsafe-inline'");
-    expect(directive("script-src").split(" ").filter((v) => v === hash("a"))).toHaveLength(1);
+    expect(
+      directive("script-src")
+        .split(" ")
+        .filter((v) => v === hash("a")),
+    ).toHaveLength(1);
     expect(directive("script-src")).toContain(hash("b"));
   });
 

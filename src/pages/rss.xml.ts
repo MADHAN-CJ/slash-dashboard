@@ -20,5 +20,12 @@ export const GET: APIRoute = async ({ site }) => {
   )
     .flat()
     .sort((a, b) => +b.pubDate - +a.pubDate);
-  return rss({ title: SITE.name, description: facts.description, site: site!, items, trailingSlash: false, customData: `<language>${SITE.ogLocale.replace("_", "-")}</language>` });
+  return rss({
+    title: SITE.name,
+    description: facts.description,
+    site: site!,
+    items,
+    trailingSlash: false,
+    customData: `<language>${SITE.ogLocale.replace("_", "-")}</language>`,
+  });
 };

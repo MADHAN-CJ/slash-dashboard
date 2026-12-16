@@ -23,7 +23,8 @@ export default function facts(ctx) {
     for (const s of list) {
       for (const re of DELAY_PATTERNS) {
         for (const m of s.matchAll(re)) {
-          if (Number(m[1]) !== delay) errors.push(`${where}: says a ${m[1]}-minute data delay, but facts.json says ${delay}: "${s.slice(0, 140)}"`);
+          if (Number(m[1]) !== delay)
+            errors.push(`${where}: says a ${m[1]}-minute data delay, but facts.json says ${delay}: "${s.slice(0, 140)}"`);
         }
       }
     }

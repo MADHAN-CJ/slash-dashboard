@@ -27,7 +27,13 @@ const DENSITY = 2; // the PNGs are captured at 2x, so they display at half their
 
 const webp = async (src: ImageMetadata) => {
   const img = await getImage({ src, format: "webp", quality: 88 });
-  return { src: img.src, width: Math.round(src.width / DENSITY), height: Math.round(src.height / DENSITY), pxWidth: src.width, pxHeight: src.height };
+  return {
+    src: img.src,
+    width: Math.round(src.width / DENSITY),
+    height: Math.round(src.height / DENSITY),
+    pxWidth: src.width,
+    pxHeight: src.height,
+  };
 };
 
 /**

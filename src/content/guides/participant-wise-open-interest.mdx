@@ -65,7 +65,13 @@ sources:
     note: "Regulation 2(1)(j) defines a foreign portfolio investor as a person registered under Chapter II. Read 13 Dec 2026"
   - name: "NSE: NSE MCP, market data for AI assistants"
     url: "https://www.nseindia.in/nse-mcp"
-    note: "No account or API key; custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT; the page says 35+ tools, and its two servers listed 43 in our Claude session on 13 Dec 2026. Read 16 Dec 2026"
+    note: "No account or API key; the page says 35+ tools, and its two servers listed 43 in our Claude session on 13 Dec 2026. Read 16 Dec 2026"
+  - name: "Claude Help Center: Get started with custom connectors using remote MCP"
+    url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+    note: "Custom connectors on Free, Pro, Max, Ultra, Team and Enterprise plans; Free users are limited to one. Read 16 Dec 2026"
+  - name: "OpenAI Help Center: Connecting custom MCP servers in ChatGPT"
+    url: "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+    note: "Custom MCP server connections for ChatGPT Business and Enterprise/Edu customers on ChatGPT web. Read 16 Dec 2026"
   - name: "Kite MCP docs: Tools"
     url: "https://mcp.kite.trade/reference/tools/"
     note: "Nine tools for account, orders, alerts and market data; none for participant-wise positions. Read 16 Dec 2026"
@@ -288,18 +294,18 @@ Gemini's index futures, call and stock futures figures matched NSE's file to the
 <Tiles
   id="participant-oi-ai-routes"
   n={4}
-  title="Five ways to get participant positions to your AI, checked 13 Dec 2026"
+  title="Five ways to get participant positions to your AI, checked 13 and 16 Dec 2026"
   tiles={[
     { title: "Upload NSE's file", text: "The file is free; any cost is your AI plan's. Give the evening CSV to an AI that can run code, with a prompt that names the columns." },
     { title: "Ask a chat AI to search", text: "No download. On the 13 Dec data question only Gemini gave figures for a real day, citing NiftyTrader and another tracker site, with all eight put nets reversed." },
     { title: "Kite MCP", text: "Free, but needs a Zerodha account with Kite, and your AI app may charge. Its tools list quotes, candles and option chains, no participant data." },
-    { title: "NSE's own MCP", text: "No account or API key, but custom connectors need Claude Pro, Max, Team or Enterprise, or paid ChatGPT. Its page says 35+ tools (we counted 43 in Claude on 13 Dec 2026), for the cash market, not participant positions." },
+    { title: "NSE's own MCP", text: "No account or API key. Claude takes custom connectors on every plan (one on Free); ChatGPT on Business and Enterprise/Edu, by their own pages read 16 Dec 2026. Its page says 35+ tools (we counted 43 in Claude on 13 Dec 2026), for the cash market, not participant positions." },
     { title: "slash.markets, ours", text: `${facts.access.price}. It doesn't read NSE's participant-wise file today; it works out ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)} from the option chain, live with a Kite login or on ${facts.data.exchanges.join(' and ')} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
   caption="From Kite MCP's FAQ and tools reference and NSE's MCP page, read 16 Dec 2026; NSE's two MCP servers' tool lists as we connected them and our AI tracking run, both 13 Dec 2026; slash.markets' product facts."
 />
 
-Kite MCP's address and Kite sign-in are in our [Kite MCP guide](/guides/zerodha-kite-mcp). To practise the first route on the same files as this guide:
+To practise the first route on the same files as this guide:
 
 1. **Download NSE's files for [10 December](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_10122026.csv) and [11 December 2026](https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv).** Done when both open and their title lines show those dates.
 2. **Upload both to your AI with a prompt that fixes the files, the units and the formulas:**
@@ -330,7 +336,7 @@ Index puts, 11 Dec: the nets sum to +1, not 0. The four groups' put longs add to
 
 An excerpt from Claude Code on Claude Sonnet 5.5, sent on 13 December 2026 at 6:49 pm IST in a fresh session that had only the two files and was allowed to run Python on them. It used tools 3 times and answered in under a minute; […] marks our cuts.
 
-In that one run, all 17 figures we checked matched ours: the 12 nets, the four changes and FIIs' long share. Claude also found both one-contract gaps, on the short side of 11 December's puts and the long side of 10 December's, and called them "a rounding or reporting difference" without saying why; the rounding section has the cause. It worked the figures out in Python, so a chat AI that can't run code may not match: check its FII futures net and one put net against yours (checklist step 10).
+In that one run, all 17 figures we checked matched ours: the 12 nets, the four changes and FIIs' long share. Claude also found both one-contract gaps, on the short side of 11 December's puts and the long side of 10 December's, and called them "a rounding or reporting difference" without saying why; the rounding section has the cause. It was allowed to run Python and used its tools three times, so a chat AI that can't run code may not match: check its FII futures net and one put net against yours (checklist step 10).
 
 ## Ask slash.markets
 

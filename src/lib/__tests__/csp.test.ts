@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { inlineScriptHashes, policy } from "../csp";
+import { CSP_HEADER, inlineScriptHashes, policy } from "../csp";
 
 const hash = (s: string) => `'sha256-${createHash("sha256").update(s, "utf8").digest("base64")}'`;
 
@@ -36,5 +36,11 @@ describe("policy", () => {
     expect(directive("connect-src")).toContain("https://script.google.com");
     expect(directive("frame-ancestors")).toBe("frame-ancestors 'none'");
     expect(directive("object-src")).toBe("object-src 'none'");
+  });
+});
+
+describe("CSP_HEADER", () => {
+  it("enforces the policy, not report-only", () => {
+    expect(CSP_HEADER).toBe("Content-Security-Policy");
   });
 });

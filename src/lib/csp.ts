@@ -1,9 +1,10 @@
-// Content Security Policy, report-only for now (docs/site-build-plan.md, Phase 4): browsers report what it would
-// block, in the console, and block nothing. The build writes it to dist/_headers (the csp() integration in
-// astro.config.mjs) with a sha256 hash for every inline script it wrote, so scripts never need 'unsafe-inline'
-// and the policy can't go stale. The browser checks (tests/e2e) fail on any violation.
+// Content Security Policy, enforced (docs/site-build-plan.md, Phase 4). The build writes it to dist/_headers (the
+// csp() integration in astro.config.mjs) with a sha256 hash for every inline script it wrote, so scripts never
+// need 'unsafe-inline' and the policy can't go stale. The browser checks (tests/e2e) fail on any violation.
 //
-// To enforce it later: change CSP_HEADER to "Content-Security-Policy", once production has run clean.
+// It ran report-only from 14 to 16 Dec 2026. On 16 Dec every live page (the sitemap, the 404 page, /brand/ and
+// /brand-guidelines/, at 1440 and 390 px, with Google Analytics loading and sending hits) reported nothing, so it
+// now blocks. To loosen it for a new third party, add its origins below and to the privacy page (compliance.md).
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +13,7 @@ import type { AstroIntegration } from "astro";
 import { load } from "cheerio";
 import { SITE } from "../config/site";
 
-export const CSP_HEADER = "Content-Security-Policy-Report-Only";
+export const CSP_HEADER = "Content-Security-Policy";
 
 // Google Analytics 4 (Seo.astro, production only), as Google documents it for a CSP.
 const GA = {

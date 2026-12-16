@@ -27,3 +27,16 @@ src/content/
 
 # Test inputs, kept exactly as written
 scripts/gates/__tests__/fixtures/
+
+# Changed by the open core-pages pull request (#14). Left unformatted so the two don't conflict: format them in a
+# follow-up once it merges, then delete this block.
+scripts/gates/__tests__/production-only.test.mjs
+scripts/gates/__tests__/schema.test.mjs
+scripts/gates/lib.mjs
+scripts/gates/production-only.mjs
+scripts/gates/schema.mjs
+src/content.config.ts
+src/data/facts.json
+src/data/pages.ts
+src/lib/content.ts
+src/lib/graph.ts

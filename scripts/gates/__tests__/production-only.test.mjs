@@ -8,22 +8,12 @@ describe("production-only gate", () => {
   });
 
   it("fails a draft entry or a draft registry page in a production build", () => {
-    const r = productionOnly(
-      ctx({
-        registry: [{ ...EXAMPLE, status: "draft" }],
-        pages: [page("/example", fixture("page-pass.html")), page("/guides/example-guide", fixture("draft-page.html"))],
-      }),
-    );
-    expect(r.errors).toEqual([
-      '/example: the registry says "draft", but the page is in the production build',
-      "/guides/example-guide: a draft is in the production build",
-    ]);
+    const r = productionOnly(ctx({ registry: [{ ...EXAMPLE, status: "draft" }], pages: [page("/example", fixture("page-pass.html")), page("/guides/example-guide", fixture("draft-page.html"))] }));
+    expect(r.errors).toEqual(['/example: the registry says "draft", but the page is in the production build', "/guides/example-guide: a draft is in the production build"]);
   });
 
   it("skips deploy previews, which show drafts on purpose", () => {
-    const r = productionOnly(
-      ctx({ showDrafts: true, registry: [{ ...EXAMPLE, status: "draft" }], pages: [page("/example", fixture("draft-page.html"))] }),
-    );
+    const r = productionOnly(ctx({ showDrafts: true, registry: [{ ...EXAMPLE, status: "draft" }], pages: [page("/example", fixture("draft-page.html"))] }));
     expect(r.errors).toEqual([]);
   });
 });

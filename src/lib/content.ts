@@ -59,12 +59,7 @@ export const articlePath = (c: ArticleCollection, id: string) => `/${c}/${id}`;
 export const newestFirst = <T extends ArticleEntry>(entries: T[]) =>
   [...entries].sort((a, b) => +b.data.publishedAt - +a.data.publishedAt || a.data.title.localeCompare(b.data.title));
 
-export const GUIDE_GROUPS = {
-  "connect-your-ai": "Connect your AI",
-  "options-data": "Options data",
-  mcx: "MCX",
-  methods: "Methods",
-} as const;
+export const GUIDE_GROUPS = { "connect-your-ai": "Connect your AI", "options-data": "Options data", mcx: "MCX", methods: "Methods" } as const;
 
 // Related articles: guides in the same use case or group first, then the newest in the same collection.
 export async function related(entry: ArticleEntry, limit = 3) {

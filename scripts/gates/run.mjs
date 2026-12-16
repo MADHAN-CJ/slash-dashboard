@@ -1,6 +1,6 @@
 // Runs every build gate on dist/ after `astro build` (npm run build). Any error fails the build.
 // See .claude/rules/quality-gates.md. Node 24 imports the TypeScript registry and site config directly.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { PAGES } from "../../src/data/pages.ts";
 import { SITE } from "../../src/config/site.ts";
 import { ARTICLE_HUBS, fileToPath, frontmatter, listFiles, load, parseRedirects } from "./lib.mjs";
@@ -14,6 +14,8 @@ import complianceWords from "./compliance-words.mjs";
 import facts from "./facts.mjs";
 import freshness from "./freshness.mjs";
 import productionOnly from "./production-only.mjs";
+import budgets from "./budgets.mjs";
+import { baselineFile, compare } from "./ratchet.mjs";
 
 const GATES = {
   urls,
@@ -25,6 +27,7 @@ const GATES = {
   "compliance-words": complianceWords,
   facts,
   freshness,
+  budgets,
   "production-only": productionOnly,
 };
 const TEXT = /\.(astro|ts|mts|js|mjs|md|mdx|json|ya?ml|css|html|txt)$/;
@@ -69,6 +72,7 @@ const ctx = {
   now: new Date(),
   pages,
   files: new Set(files),
+  readDist: (f) => (existsSync(`${dist}/${f}`) ? readFileSync(`${dist}/${f}`) : null),
   redirects: parseRedirects(read(`${dist}/_redirects`) ?? ""),
   sitemap: read(`${dist}/sitemap.xml`),
   llms: read(`${dist}/llms.txt`),
@@ -82,13 +86,36 @@ const ctx = {
 
 console.log(`\ngates: ${pages.length} pages in ${dist}/ (${ctx.showDrafts ? "deploy preview: drafts shown" : "production"})`);
 let failed = 0;
+const counts = {};
 for (const [name, gate] of Object.entries(GATES)) {
   const { errors, warnings } = gate(ctx);
   console.log(`  ${errors.length ? "✗" : "✓"} ${name.padEnd(16)} ${errors.length} errors, ${warnings.length} warnings`);
   for (const e of errors) console.log(`      error: ${e}`);
   for (const w of warnings) console.log(`      warning: ${w}`);
   failed += errors.length;
+  counts[name] = warnings.length;
 }
+
+// The warning ratchet (ratchet.mjs): on in CI's production build only.
+const BASELINE = "quality/baseline.json";
+const mode = process.env.GATES_RATCHET;
+if (mode === "update") {
+  mkdirSync("quality", { recursive: true });
+  writeFileSync(BASELINE, baselineFile(counts));
+  console.log(`ratchet: wrote ${BASELINE}.`);
+} else if (mode === "true") {
+  const baseline = JSON.parse(read(BASELINE) ?? "{}").warnings ?? {};
+  const { rises, drops } = compare(counts, baseline);
+  for (const r of rises)
+    console.log(`  ✗ ratchet: ${r.gate} has ${r.count} warning(s), up from ${r.base} in ${BASELINE}. Fix the new one(s) above.`);
+  for (const d of drops)
+    console.log(
+      `  ratchet: ${d.gate} is down to ${d.count} from ${d.base}. Lower ${BASELINE} in this pull request (GATES_RATCHET=update npm run build).`,
+    );
+  if (!rises.length) console.log("  ✓ ratchet: no gate has more warnings than the baseline.");
+  failed += rises.length;
+}
+
 if (failed) {
   console.error(`\ngates: ${failed} errors. The build fails.`);
   process.exit(1);

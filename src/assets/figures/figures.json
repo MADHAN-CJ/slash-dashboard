@@ -128,11 +128,11 @@
     "page": "/guides/connect-claude-market-data"
   },
   "connect-claude-what-to-block": {
-    "hash": "43f1cf06a06b",
+    "hash": "7acd9e5fd21e",
     "n": 3,
     "title": "What to block on each server before your first question",
     "caption": "From Claude's tool lists for NSE's servers (9 Dec 2026) and Kite MCP (4 Dec 2026), and the brokers' own pages, read 9 Dec 2026.",
-    "alt": "Figure 3: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: trading_agent_tool, which places real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
+    "alt": "Figure 3: What to block on each server before your first question. 6 tiles. NSE cm-market: Nothing: all 18 tools only read. NSE nse-bhavcopy: Force gc, the one tool Claude files under write and delete; NSE's page doesn't explain it. The other 24 only read. Kite MCP: orders, gtt and alerts. GTT and alert changes skip Kite's approval step. Dhan MCP: Its order tools, which place real orders, unless you mean to trade from a chat. Upstox: Nothing in the server: it reads your account only. Its separate skill can place orders. FYERS: The watchlist and alert tools, if you don't want Claude to change them.",
     "page": "/guides/connect-claude-market-data"
   },
   "day-job-alert-vs-gtt": {

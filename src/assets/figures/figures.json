@@ -67,7 +67,7 @@
     "hash": "b56831727a35",
     "n": 1,
     "title": "Six criteria, and what a yes means",
-    "caption": "Our criteria for this list. Each tool is marked from its own pages, read 15 Dec 2026 and re-checked 16 Dec 2026. A yes we haven't seen work scores as a part.",
+    "caption": "Our criteria for this list. Each tool is marked from its own pages, read 15 Dec 2026 and re-checked 16 Dec 2026, except Perplexity, read 9 Dec 2026 and not re-checked. Marks for Claude, Kite MCP and NSE's servers rest on our Team-plan run in Claude. A yes we haven't seen work scores as a part.",
     "alt": "Figure 1: Six criteria, and what a yes means. 6 tiles. Live F&O data: Yes: option chains with open interest from a live feed. Part: share or index prices, no options. No: web search or files only. MCX data: Yes: quotes MCX contracts. Part: the vendor's API has them, but its AI connector's page doesn't say so. Option maths you can check: Yes: works out PCR, max pain or OI change and shows its code, from a feed or NSE's file. Part: has the data, runs no code. Watching: Yes: alerts in market hours, more than once a day, on F&O or MCX. Part: once a day, stale prices, or shares only. Cost: Yes: free for what we scored. Part: needs a paid plan or add-on, priced in the cost section below. Works in your chat AI: Yes: runs in Claude's free plan, or is a chat AI whose free plan takes a server. Part: on paid plans only.",
     "page": "/best/best-ai-tools-indian-stock-market"
   },

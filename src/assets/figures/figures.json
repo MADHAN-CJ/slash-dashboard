@@ -232,19 +232,19 @@
     "page": "/rules/nifty-expiry-day"
   },
   "kite-dhan-two-designs": {
-    "hash": "1815d792431c",
+    "hash": "15f8af32c139",
     "n": 2,
     "title": "A broker's server in your AI app, or an app with its own AI",
     "caption": "Kite MCP and Dhan MCP from their vendors' docs, read 16 Dec 2026; slash.markets from our product facts. We make slash.markets.",
-    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): One broker account per server: Zerodha or Dhan. Your AI works out PCR and max pain from the raw chain. Order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent): One agent, in its own web app. It writes and runs Python next to the data. Live data comes through your Kite login.",
+    "alt": "Figure 2: A broker's server in your AI app, or an app with its own AI. Two columns. Kite MCP or Dhan MCP (A server added to Claude, ChatGPT, Cursor and other AI apps): One broker account per server: Zerodha or Dhan. Your AI works out PCR and max pain from the raw chain. Order tools can send real orders to the broker. slash.markets (we make it) (A web app with its own AI agent): One agent, in its own web app. Works out PCR, max pain and OI walls in code. Live data comes through your Kite login. Places no orders.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-where-alerts-run": {
-    "hash": "098e026ef095",
+    "hash": "61afe07585e1",
     "n": 3,
     "title": "Where an alert runs, and when it stops",
     "caption": "Kite MCP and Dhan MCP from their docs, read 16 Dec 2026; slash.markets from our watch tests of 7 and 8 Dec 2026. We make slash.markets.",
-    "alt": "Figure 3: Where an alert runs, and when it stops. Two columns. Kite MCP and Dhan MCP (Set from a chat, kept by the broker): Kite: GTTs and price alerts; Dhan: alerts set from a chat. Kite's GTTs persist across trading sessions. GTTs and ATO alerts act outside Kite's order approval. slash.markets (we make it) (Watches set in plain words, 7 and 8 Dec 2026): A price watch checked every minute; OI and India VIX watches every 5 minutes. First check sets a baseline, then at most one email every 15 minutes. Pauses when the Zerodha session ends, until you log in again. Alerts can be delayed.",
+    "alt": "Figure 3: Where an alert runs, and when it stops. Two columns. Kite MCP and Dhan MCP (Set from a chat, kept by the broker): Kite: GTTs and price alerts; Dhan: alerts set from a chat. Kite's GTTs persist across trading sessions. GTTs and ATO alerts act outside Kite's order approval. slash.markets (we make it) (Watches set in plain words, 7 and 8 Dec 2026): A price watch checked every minute; OI and India VIX watches every 5 minutes. First check sets a baseline, then at most one email every 15 minutes. Pauses when the Zerodha session ends, until you log in again. Only emails you and never places an order; alerts can be delayed.",
     "page": "/compare/kite-mcp-vs-dhan-mcp"
   },
   "kite-dhan-who-suits": {

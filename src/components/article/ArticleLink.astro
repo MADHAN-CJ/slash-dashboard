@@ -1,0 +1,15 @@
+---
+// Every link in an .mdx article's body: Article.astro passes this to <Content /> as `a`.
+// A link to another article that this build doesn't publish yet (a draft, or one whose release date is ahead)
+// shows as plain text, so a live page never links to a page that isn't there. It becomes a link on the day the
+// target goes live. Every other link renders as written. A link to an unknown article path stays a link, so the
+// URL gate still catches a typo. Links in .md entries don't pass through here: `npm run build:calendar` checks them.
+import { SITE } from "../../config/site";
+import { ARTICLE_COLLECTIONS, articleLinkSets } from "../../lib/content";
+import { shouldUnlink } from "../../lib/release";
+
+const { href, ...rest } = Astro.props;
+const { known, built } = await articleLinkSets();
+const unlink = shouldUnlink(String(href ?? ""), { base: new URL(Astro.url.pathname, SITE.url).href, site: SITE.url, collections: ARTICLE_COLLECTIONS, known, built });
+---
+{unlink ? <span data-unreleased-link={href}><slot /></span> : <a href={href} {...rest}><slot /></a>}

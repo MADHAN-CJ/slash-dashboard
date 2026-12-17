@@ -7,8 +7,9 @@
   SHOW_DRAFTS = "true"
 
 # Analytics and verification IDs: production only. They are public values.
-# [context.production.environment]
-#   PUBLIC_GA4_ID = "G-XXXXXXXXXX"
+# GA4: the slash.markets web stream (https://slash.markets), read in Google Analytics on 7 Dec 2026.
+[context.production.environment]
+  PUBLIC_GA4_ID = "G-1RQG5NBYPR"
 #   PUBLIC_GSC_VERIFICATION = ""
 #   PUBLIC_BING_VERIFICATION = ""
 

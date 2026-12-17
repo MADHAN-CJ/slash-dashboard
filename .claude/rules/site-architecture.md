@@ -9,7 +9,7 @@ paths:
 
 # Site architecture: URLs, pages and links
 
-The page list comes from the site pages brief in the /markets 90-day plan (Claude Doc "/markets 90-day plan", tab "Site pages brief"), plus three additions agreed on 25 Nov 2026. This file is the single list of URLs. Change a URL here first.
+The page list comes from the site pages brief in the 90-day plan (the Claude Doc's "Site pages brief" tab), plus three additions agreed on 25 Nov 2026. This file is the single list of URLs. Change a URL here first.
 
 ## URL rules
 
@@ -61,7 +61,7 @@ The page list comes from the site pages brief in the /markets 90-day plan (Claud
 - They never appear in the sitemap or in navigation.
 
 **Reserved for later**
-- `/tools/<slug>`: calculators, if the /markets team builds them. Interactive code is allowed there, within budget.
+- `/tools/<slug>`: calculators, if the slash.markets team builds them. Interactive code is allowed there, within budget.
 - Live-data pages: these wait until the data licence allows public display.
 
 **Not on this site**
@@ -70,24 +70,26 @@ The page list comes from the site pages brief in the /markets 90-day plan (Claud
 ## Hubs and links
 
 - **Hubs fill themselves.** A hub lists its published articles automatically. Nobody edits a hub to add an article.
-- **Hub content.** Every hub opens with a 2 to 3 line intro (from the registry), even before its first article.
+- **Hub content.** Every hub opens with a 2 to 3 line intro (the registry's `intro`), even before its first article. One template builds all four: `src/layouts/Hub.astro`.
   - `/guides` groups articles by `group`: connect your AI, options data, MCX, methods. Newest first within each group.
-  - `/best` opens with a short note on how lists are put together and kept current.
-  - `/rules` shows each page's "checked on" date.
+  - `/best` opens with a short note on how lists are put together and kept current (the registry's `note`).
+  - `/rules` shows each page's "checked on" date; `/best` and `/compare` show "reviewed on".
+  - Each entry shows its title, its `answer` and its date.
 - **Article links.** Every article links:
   - up to its hub, through the breadcrumb;
   - to at least one core page (its matching use case, or /how-it-works);
   - to related articles where they exist.
 - **No dead-end URLs.** Every URL segment has a page. No URL may point at a parent path that returns 404.
-- **Header and footer links** come from the registry's `nav` field, so every live core page can be reached from the menu or the footer. The footer always links /disclaimer, /privacy and /terms.
+- **Header and footer links** come from the registry's `nav` field, so every live core page can be reached from the menu or the footer. The link text is the registry's `label` (or the H1 when there is none). The footer always links /disclaimer, /privacy and /terms; the homepage's legacy footer links /disclaimer as soon as that page is built.
 
 ## The route registry (`src/data/pages.ts`)
 
 - Every `.astro` page has one entry: `path`, `title`, `description`, `h1`, `nav`, `status` (planned, draft or live), `signoff` and an optional `noindex`.
-- Prefer supplies `title`, `description` and `h1`. Copy them in exactly as given.
+  - Optional: `label` (the short name in nav links and breadcrumbs), `intro` (a hub's 2 to 3 line intro; required for hubs that aren't planned) and `note` (the `/best` method note).
+- Prefer supplies `title`, `description`, `h1` and the hub intros. Copy them in exactly as given. New page titles put the page first, then " · slash.markets".
 - **What each status does**
   - A `planned` page has no file yet.
-  - A `draft` page exists only on pull-request branches. It renders on deploy previews and never ships to production.
+  - A `draft` page renders on deploy previews, with a "Draft" banner, and never ships to production. Its file starts with `if (!isBuilt(p)) return notBuilt();` (from `src/lib/content.ts`): the empty response tells Astro not to write the page. Drafts can merge to `main` this way, waiting for sign-off.
   - A `live` page needs a `signoff`. The build fails if one is missing.
 - Pages that were live before 25 Nov and were ported unchanged carry `signoff: { by: "carried over unchanged from the old site", on: "2026-11-25" }` until their next content change.
 
@@ -98,9 +100,10 @@ The page list comes from the site pages brief in the /markets 90-day plan (Claud
   - `/privacy.html` to `/privacy` (301)
   - `/terms.html` to `/terms` (301)
   - `/index.html` to `/` (301)
-- **Check on the first deploy preview, then record the results here:**
-  - What `/how-it-works/` (trailing slash) returns.
-  - What `/privacy.html` returns. With `build.format: "file"`, the new page is itself built as `privacy.html`, so make sure the old URL ends on the clean one.
+- **Checked on production, 14 Dec 2026:**
+  - `/privacy.html`, `/terms.html` and `/index.html` return a 301 to the clean URL.
+  - A trailing slash on a page that exists (`/guides/`, `/guides/<slug>/`) returned a 200 with the same page, so the canonical tag was the only fix. A missing page with a slash (`/how-it-works/`) returns 404, as it should while the page is planned.
+- **Trailing slashes** get a 301 to the clean URL from `netlify/edge-functions/trailing-slash.ts` (from 14 Dec 2026). `_redirects` can't do it: Netlify ignores trailing slashes when it matches rules, so a rule would loop. The function runs only on paths ending in `/`, and leaves `/brand/` and `/brand-guidelines/` alone (folders served as-is).
 - **Acceptable results:** a 301 to the clean URL, or a 200 whose canonical tag points to the clean URL. Never a 404 for a URL that used to work.
 
 ## Renaming or removing a page

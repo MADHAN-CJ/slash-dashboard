@@ -1,0 +1,6 @@
+---
+// Every Markdown table in an article (Article.astro maps `table` here, as it maps `a` to ArticleLink). On phones
+// a table scrolls sideways inside itself, and a scrolling region must take keyboard focus so a keyboard user can
+// scroll it (axe: scrollable-region-focusable). Shiki already does the same for code blocks. Styles: Article.astro.
+---
+<table tabindex="0" {...Astro.props}><slot /></table>

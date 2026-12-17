@@ -1,0 +1,14 @@
+---
+// One line that states the article's main point in its own words, set large between two sections.
+// One per article. It carries no attribution, because it isn't a quote from anyone: it restates the page.
+// Keep it to a sentence or two, true on its own, and never a heading or an FAQ answer repeated word for word.
+// Usage in .mdx: <PullQuote>Zerodha's hosted server can place orders, but only after you approve each one.</PullQuote>
+---
+<aside class="pull" aria-label="Key point">
+  <p><slot /></p>
+</aside>
+
+<style>
+  .pull { margin: 40px 0; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pull p { margin: 0; max-width: 34ch; font: 500 clamp(22px, 2.6vw, 28px)/1.3 var(--font-serif); letter-spacing: -0.01em; color: var(--head); text-wrap: balance; }
+</style>

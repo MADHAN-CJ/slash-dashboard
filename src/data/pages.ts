@@ -57,7 +57,7 @@ export const PAGES: PageEntry[] = [
     h1: "Best tools for Indian traders",
     label: "Best lists",
     intro: "Ranked lists of tools for Indian options and MCX traders: AI assistants, MCP servers, option chain tools and trading apps. Each list judges tools on one job and gives prices, limits and who each one suits. We rank products, never stocks.",
-    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and say where other tools do better.",
+    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
     status: "live",
     signoff: HUBS_GO_LIVE,

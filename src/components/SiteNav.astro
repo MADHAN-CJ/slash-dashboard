@@ -1,10 +1,12 @@
 ---
 // The site's one nav bar: on the homepage and on every page built from Base.astro (the user's decision,
-// 7 Dec 2026: a Resources menu like Prefer's, on every page). The homepage's own stylesheet
+// 7 Dec 2026: a Resources menu like the content team's reference site, on every page). The homepage's own stylesheet
 // (public/home/home.css) styles the bar there as before; on Base pages the rules under
-// html[data-theme="v2"] below repeat its values. The Resources menu reads the page registry and the
-// guides collection, so a hub or guide shows only once it's built: live pages in production, drafts
-// too on deploy previews.
+// html[data-theme="v2"] below repeat its values.
+// Three menus (T30, 16 Dec 2026): Product, Resources and Company. Each reads the
+// page registry and the collections, so a page shows only once it's built: live pages in production, drafts
+// too on deploy previews. A menu with nothing built is left out; until a Product page is live, "Product" links
+// the homepage's sections as before. The links that led nowhere (Markets, Gallery, Docs, Pricing) are gone.
 import { SITE } from "../config/site";
 import { navLabel, page } from "../data/pages";
 import { articlePath, getPublished, isBuilt, newestFirst } from "../lib/content";
@@ -15,38 +17,73 @@ interface Props {
 const { home = false } = Astro.props;
 
 type Item = { t: string; d?: string; href: string };
-const hub = (path: string, d: string): Item | undefined => {
+type Group = { label: string; items: Item[] };
+type Menu = { label: string; groups: Group[]; feature?: { t: string; href: string } };
+const reg = (path: string, d: string): Item | undefined => {
   const p = page(path);
   return isBuilt(p) ? { t: navLabel(p), d, href: p.path } : undefined;
 };
+const clean = (groups: { label: string; items: (Item | undefined)[] }[]): Group[] =>
+  groups.map((g) => ({ label: g.label, items: g.items.filter((i): i is Item => i !== undefined) })).filter((g) => g.items.length > 0);
+
 // A guide's title up to its colon: "Zerodha Kite MCP explained", not the whole H1.
 const short = (title: string) => title.split(":")[0].trim();
 const guides = newestFirst(await getPublished("guides"));
 const featured = guides[0];
 const latest: Item[] = guides.slice(1, 4).map((g) => ({ t: short(g.data.title), href: articlePath("guides", g.id) }));
-const groups = [
-  { label: "Learn", items: [hub("/guides", "Use AI with Indian market data"), ...latest] },
-  { label: "Market facts", items: [hub("/rules", "Expiry days, lot sizes and hours, checked against the exchanges")] },
-  { label: "Compare", items: [hub("/best", "Tools ranked for one job each"), hub("/compare", "Trading tools side by side")] },
-]
-  .map((g) => ({ label: g.label, items: g.items.filter((i): i is Item => i !== undefined) }))
-  .filter((g) => g.items.length > 0);
-const feature = featured && { t: short(featured.data.title), href: articlePath("guides", featured.id) };
-const hasResources = groups.length > 0;
+
+// Use cases show under Product once /use-cases is built, in their order.
+const useCases = isBuilt(page("/use-cases")) ? (await getPublished("useCases")).sort((x, y) => x.data.order - y.data.order) : [];
+
+const menus: Menu[] = [
+  {
+    label: "Product",
+    groups: clean([
+      {
+        label: "Product",
+        items: [
+          reg("/how-it-works", "From your question to an answer, a chart and the code"),
+          reg("/use-cases", "Five jobs traders give slash.markets"),
+          reg("/markets-covered", "Exchanges, instruments and data delay"),
+          reg("/works-with", "Connections, live and coming"),
+        ],
+      },
+      { label: "Use cases", items: useCases.map((u) => ({ t: u.data.title.split(":")[0], href: `/use-cases/${u.id}` })) },
+    ]),
+  },
+  {
+    label: "Resources",
+    groups: clean([
+      { label: "Learn", items: [reg("/guides", "Use AI with Indian market data"), ...latest] },
+      { label: "Market facts", items: [reg("/rules", "Expiry days, lot sizes and hours, checked against the exchanges")] },
+      { label: "Compare", items: [reg("/best", "Tools ranked for one job each"), reg("/compare", "Trading tools side by side")] },
+    ]),
+    feature: featured && { t: short(featured.data.title), href: articlePath("guides", featured.id) },
+  },
+  {
+    label: "Company",
+    groups: clean([
+      {
+        label: "Company",
+        items: [reg("/about", "Who builds slash.markets"), reg("/security", "Read-only access, and what is stored"), reg("/faq", "Short answers to common questions")],
+      },
+    ]),
+  },
+].filter((m) => m.groups.length > 0);
+const hasProduct = menus.some((m) => m.label === "Product");
 const CONNECT =
   "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=%2Fmarkets&connectorUrl=https%3A%2F%2Fmcp.slash.markets%2F";
+const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>';
 ---
 <nav class="site-nav" aria-label="Main">
   <a href="/" aria-label="slash.markets home"><img class="logo" src="/home/img/wordmark.svg" alt="slash.markets" width="623" height="119" /></a>
   <div class="links">
-    <a href={home ? "#secs" : "/#secs"}>Product <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></a>
-    <a class="ph" href="#">Markets <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></a>
-    <a class="ph" href="#">Gallery</a>
-    {hasResources && (
+    {!hasProduct && <a href={home ? "#secs" : "/#secs"}>Product <Fragment set:html={chevron} /></a>}
+    {menus.map((m) => (
       <details class="sn-res" data-menu>
-        <summary>Resources <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
-        <div class="sn-panel" style={`--cols:${groups.length}`}>
-          {groups.map((g) => (
+        <summary>{m.label} <Fragment set:html={chevron} /></summary>
+        <div class:list={["sn-panel", { nofeat: !m.feature }]} style={`--cols:${m.groups.length}`}>
+          {m.groups.map((g) => (
             <div class="sn-col">
               <p class="sn-lab">{g.label}</p>
               {g.items.map((it) => (
@@ -57,42 +94,46 @@ const CONNECT =
               ))}
             </div>
           ))}
-          {feature && (
-            <a class="sn-feat" href={feature.href}>
+          {m.feature && (
+            <a class="sn-feat" href={m.feature.href}>
               <span class="sn-fk">New guide</span>
-              <span class="sn-ft">{feature.t}</span>
+              <span class="sn-ft">{m.feature.t}</span>
               <span class="sn-fr">Read <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg></span>
             </a>
           )}
         </div>
       </details>
-    )}
+    ))}
     <a href={CONNECT} target="_blank" rel="noopener noreferrer">Connect your AI</a>
-    <a class="ph" href="#">Docs</a>
-    <a class="ph" href="#">Pricing</a>
   </div>
   <div class="r" id="navr">
-    {hasResources && (
+    {menus.length > 0 && (
       <details class="sn-menu" data-menu>
-        <summary aria-label="Resources"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
+        <summary aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></summary>
         <div class="sn-sheet">
-          {groups.map((g) => (
-            <div class="sn-col">
-              <p class="sn-lab">{g.label}</p>
-              {g.items.map((it) => (
-                <a class="sn-it" href={it.href}>
-                  <span class="sn-t">{it.t}</span>
-                  {it.d && <span class="sn-d">{it.d}</span>}
-                </a>
-              ))}
-            </div>
-          ))}
-          {feature && (
+          {menus.flatMap((m) =>
+            m.groups.map((g) => (
+              <div class="sn-col">
+                <p class="sn-lab">{g.label}</p>
+                {g.items.map((it) => (
+                  <a class="sn-it" href={it.href}>
+                    <span class="sn-t">{it.t}</span>
+                    {it.d && <span class="sn-d">{it.d}</span>}
+                  </a>
+                ))}
+              </div>
+            )),
+          )}
+          {menus.map((m) => m.feature && (
             <div class="sn-col">
               <p class="sn-lab">New guide</p>
-              <a class="sn-it" href={feature.href}><span class="sn-t">{feature.t}</span></a>
+              <a class="sn-it" href={m.feature.href}><span class="sn-t">{m.feature.t}</span></a>
             </div>
-          )}
+          ))}
+          <div class="sn-col">
+            <p class="sn-lab">Connect</p>
+            <a class="sn-it" href={CONNECT} target="_blank" rel="noopener noreferrer"><span class="sn-t">Connect your AI</span></a>
+          </div>
         </div>
       </details>
     )}
@@ -239,6 +280,9 @@ const CONNECT =
     z-index: 20;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(180px, 232px)) 240px;
+  }
+  .sn-panel.nofeat {
+    grid-template-columns: repeat(var(--cols), minmax(200px, 260px));
     gap: 8px 16px;
     width: max-content;
     max-width: calc(100vw - 48px);
@@ -368,13 +412,6 @@ const CONNECT =
      and lt820 on <html> (public/home/hero.js); other pages use the same widths as media queries. */
   :global(html.lt980) .sn-menu {
     display: block;
-  }
-  /* The full bar needs about 1,140 px. Below 1,240 px the homepage scales itself down (hero.js); other
-     pages drop the links that lead nowhere yet (class ph) instead. */
-  @media (max-width: 1239px) {
-    :global(html[data-theme="v2"]) .site-nav .links > a.ph {
-      display: none;
-    }
   }
   @media (max-width: 979px) {
     :global(html[data-theme="v2"]) .site-nav .links {

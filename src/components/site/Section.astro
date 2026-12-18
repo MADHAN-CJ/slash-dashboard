@@ -1,0 +1,28 @@
+---
+// One section of a core page: an optional eyebrow, the H2, an optional lede, then the content.
+// The look is the v2 home page's (.sec).
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  band?: boolean; // a raised band, for the one section a page wants set apart (limits, the problem)
+}
+const { id, eyebrow, title, lede, band = false } = Astro.props;
+const hid = id ? `${id}-title` : undefined;
+---
+<section class:list={["sec", { band }]} id={id} aria-labelledby={hid}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={hid}>{title}</h2>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</section>
+
+<style>
+  .sec { padding: 56px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  .sec.band { margin-top: 40px; padding: 32px clamp(18px, 3vw, 36px) 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel, var(--soft)); }
+  .eyebrow { margin: 0 0 10px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky, var(--muted)); }
+  h2 { margin: 0; font: 500 clamp(26px, 3.2vw, 36px)/1.15 var(--font-sans); letter-spacing: -0.02em; color: var(--head); text-wrap: balance; }
+  .lede { max-width: 640px; margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  @media (max-width: 680px) { .sec { padding-top: 40px; } }
+</style>

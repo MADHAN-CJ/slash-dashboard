@@ -14,6 +14,11 @@ export const GET: APIRoute = async ({ site }) => {
       rows.push({ loc: url(articlePath(c, e.id)), lastmod });
     }
   }
+  // Use cases and works-with pages (T30): signed-off entries, once their index page is live.
+  for (const [c, base] of [["useCases", "/use-cases"], ["worksWith", "/works-with"]] as const) {
+    if (PAGES.find((p) => p.path === base)?.status !== "live") continue;
+    for (const e of releasedOnly(await getPublished(c))) rows.push({ loc: url(`${base}/${e.id}`) });
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows
     .map((r) => `  <url><loc>${r.loc}</loc>${r.lastmod ? `<lastmod>${r.lastmod.toISOString().slice(0, 10)}</lastmod>` : ""}</url>`)
     .join("\n")}\n</urlset>\n`;

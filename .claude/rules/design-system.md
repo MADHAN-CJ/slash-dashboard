@@ -67,6 +67,16 @@ New pages read these from `src/styles/tokens.css`, lifted unchanged from the hom
 - **Breakpoints:** reuse the existing 680, 900 and 980px. No new breakpoint system.
 - **Section gaps:** 80 to 112px on desktop, 48 to 64px on mobile.
 
+## The core-page frame and sections (T30, 16 Dec 2026)
+
+Core pages share one structure, in the v2 look. Sunny reviews them on the deploy preview; her shared template, when it arrives, replaces these values.
+
+- **Frame.** `src/layouts/Page.astro`: breadcrumb, kicker, a two-part H1 (`accent` sets the part after the colon in the muted colour), sub line, an optional date line ("Checked on", "Updated", "Data shown from") and "Sign up free". It sits in Base's wide `main` (1160 px). Hubs (`Hub.astro`) and legal pages (`Legal.astro`, reading width 760 px) use it too. Base adds a "Skip to content" link.
+- **Menu** (`SiteNav.astro`): Product, Resources and Company menus, each listing only built pages, plus "Connect your AI", Sign in and Sign up. A menu with nothing built is left out. On phones every menu folds into one sheet.
+- **Footer** (`src/components/site/Footer.astro`): the logo and the one-line description, columns for Product, Use cases, Resources and Company (built pages only), a short "Important information" text and the legal links. The copyright line shows once `company.legalName` is set in `facts.json`. Home keeps its own footer until its rebuild.
+- **Sections** (`src/components/site/`): `Section` (eyebrow, H2, lede), `AnswerPlate` (the short answer and key points; its paragraph is the page's speakable text), `CardGrid` (with an optional `StatusChip`), `LinkRows` ("Go deeper"; leaves out pages that aren't built), `Steps` (numbered text steps with `step-<n>` anchors for HowTo), `DataTable` (scrolls inside itself on phones), `FaqList`, `PromptOutput` (a real prompt and output with its dated caption), `FactsStrip`, `CtaBand` (the closing "Sign up free") and `Needs`.
+- **`Needs`** is the placeholder for a fact or capture the slash.markets team still has to give. It shows on previews, dashed in peach, and the production-only gate fails any production page that still has one.
+
 ## Components to reuse
 
 - **Primary button.** `.button`: a pill (`border-radius: 999px`), dark fill, Onest 16px/400, with the Tabler arrow-up-right icon. One main action per section.
@@ -110,7 +120,7 @@ New pages read these from `src/styles/tokens.css`, lifted unchanged from the hom
   - lazy-loaded below the fold;
   - descriptive file names and alt text.
 - **Legacy images.** Homepage images stay in `public/assets/` at their current paths until the new Home lands.
-- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as Prefer's own guides do (decided 4 Dec 2026).
+- **Article figures** (`StepPath`, `Compare`, `Tiles`) are drawn in HTML and served as images, as the content team's reference guides do (decided 4 Dec 2026).
   - `npm run figures` (`scripts/images/figures.mjs`) captures each one at 2x in a 1280 px window and at 390 px for phones. The page shows WebP through `<picture>`, with the phone image below 560 px.
   - Every word stays on the page as alt text and a visually hidden copy, and the caption stays live text.
   - Keep each PNG under 200 KB.

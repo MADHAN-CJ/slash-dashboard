@@ -77,4 +77,28 @@ describe("schema gate: articles and hubs", () => {
     expectErrors(schema(ctx({ pages: [page("/guides", hub)] })).errors, ["/guides: a hub's page node must be a CollectionPage"]);
     expect(schema(ctx({ pages: [page("/guides", hub.replace('"@type":"WebPage"', '"@type":"CollectionPage"'))] })).errors).toEqual([]);
   });
+
+  it("needs a HowTo, a FAQPage and breadcrumbs on a use case, and a CollectionPage with an ItemList on an index", () => {
+    const graphFor = (path, nodes) =>
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "https://slash.markets/#organization", name: "slash.markets" },
+          { "@type": "WebSite", "@id": "https://slash.markets/#website", url: "https://slash.markets" },
+          { "@type": "WebPage", "@id": `https://slash.markets${path}#webpage` },
+          ...nodes,
+        ],
+      });
+    expectErrors(schema(ctx({ pages: [page("/use-cases/alerts", withGraph(graphFor("/use-cases/alerts", [])))] })).errors, [
+      "/use-cases/alerts: use-case and works-with pages show breadcrumbs",
+      "/use-cases/alerts: a use case needs a HowTo node for its steps",
+      "/use-cases/alerts: a use case needs a FAQPage node",
+    ]);
+    expectErrors(schema(ctx({ pages: [page("/use-cases", withGraph(graphFor("/use-cases", [])))] })).errors, [
+      "/use-cases: an index page's node must be a CollectionPage",
+      "/use-cases: an index page needs an ItemList node",
+      "/use-cases: index pages show breadcrumbs",
+    ]);
+    expectErrors(schema(ctx({ pages: [page("/faq", withGraph(graphFor("/faq", [])))] })).errors, ["/faq: /faq needs a FAQPage node"]);
+  });
 });

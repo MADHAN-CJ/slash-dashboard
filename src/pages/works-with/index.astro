@@ -1,0 +1,49 @@
+---
+// /works-with: one card per connection in facts.json, labelled Live or Coming
+// (T30, 16 Dec 2026). Only a live connection with
+// a built page links to it.
+import Page from "../../layouts/Page.astro";
+import Section from "../../components/site/Section.astro";
+import CardGrid from "../../components/site/CardGrid.astro";
+import LinkRows from "../../components/site/LinkRows.astro";
+import CtaBand from "../../components/site/CtaBand.astro";
+import { page } from "../../data/pages";
+import { crumb, getPublished, isBuilt, notBuilt } from "../../lib/content";
+import { facts, fillFacts as f } from "../../lib/facts";
+import { absUrl, breadcrumbs, graph, itemList, webPage } from "../../lib/graph";
+
+const p = page("/works-with");
+if (!isBuilt(p)) return notBuilt();
+const pages = new Map<string, Awaited<ReturnType<typeof getPublished<"worksWith">>>[number]>((await getPublished("worksWith")).map((e) => [e.data.integration, e]));
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const WHAT: Record<string, string> = {
+  kite: "Log in with {kite.account} for live data, {kite.data}. It {kite.access}.",
+};
+const cards = facts.integrations.map((i) => {
+  const entry = pages.get(i.id);
+  const linked = i.status === "live" && entry;
+  return {
+    href: linked ? `/works-with/${entry.id}` : undefined,
+    cat: i.status === "live" ? "Connection" : "Coming",
+    chip: i.status,
+    title: i.name,
+    desc: i.status === "live" ? f(WHAT[i.id] ?? "") : `${i.name}: coming. This page will link its setup once it is live.`,
+  } as const;
+});
+const items = cards.filter((c) => c.href).map((c) => ({ name: c.title, url: absUrl(c.href!) }));
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, type: "CollectionPage", crumbs: true }), breadcrumbs(p.path, trail), itemList(p.path, p.h1, items));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Works with" h1={p.h1} sub={f("Each connection, marked live or coming. Today you ask the slash.markets agent in its web app; a Kite login makes the data live. Connections to {integrations.coming} are coming.")}>
+  <Section id="connections" title="Connections">
+    <CardGrid cols={2} cards={cards} />
+  </Section>
+  <LinkRows
+    rows={[
+      { href: "/markets-covered", title: "Markets covered", desc: "What a Kite login adds." },
+      { href: "/security", title: "Security and data", desc: "Read-only access, and what is stored." },
+      { href: "/use-cases", title: "Use cases", desc: "Five jobs traders give slash.markets." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Start in the web app" />
+</Page>

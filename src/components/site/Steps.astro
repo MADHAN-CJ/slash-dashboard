@@ -1,0 +1,27 @@
+---
+// Numbered steps as text, never a figure (content-model.md): each step has an anchor, step-<n>, which the
+// page's HowTo structured data points to.
+interface Props {
+  steps: { title: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="steps">
+  {steps.map((s, i) => (
+    <li id={`step-${i + 1}`}>
+      <span class="n" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: none; }
+  li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel, var(--soft)); scroll-margin-top: 16px; }
+  .n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(61, 107, 255, 0.18); color: var(--sky, var(--head)); font: 500 14px/1 var(--font-sans); }
+  h3 { margin: 3px 0 4px; font: 500 17px/1.35 var(--font-sans); color: var(--head); }
+  p { margin: 0; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+</style>

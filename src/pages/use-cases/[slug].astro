@@ -1,0 +1,128 @@
+---
+// /use-cases/<slug>: one template for the five use cases (T30, 16 Dec 2026):
+// hero, the main prompt with its real output, the problem, prompts that work, what you get, limits, steps, FAQ,
+// related guides, the next use case and the closing call to action. Copy lives in src/content/use-cases/.
+// Builds when the entry is signed off, or as a draft on a deploy preview (getPublished).
+import type { CollectionEntry } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import Section from "../../components/site/Section.astro";
+import PromptOutput from "../../components/site/PromptOutput.astro";
+import CardGrid from "../../components/site/CardGrid.astro";
+import Steps from "../../components/site/Steps.astro";
+import FaqList from "../../components/site/FaqList.astro";
+import LinkRows from "../../components/site/LinkRows.astro";
+import CtaBand from "../../components/site/CtaBand.astro";
+import { page } from "../../data/pages";
+import { articlePath, crumb, getPublished, newestFirst } from "../../lib/content";
+import { facts, fillFacts } from "../../lib/facts";
+import { accentOf, list, useCaseSteps } from "../../lib/core-pages";
+import { breadcrumbs, faqPage, graph, howTo, webPage } from "../../lib/graph";
+
+export async function getStaticPaths() {
+  const entries = (await getPublished("useCases")).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries } }));
+}
+interface Props {
+  entry: CollectionEntry<"useCases">;
+  all: CollectionEntry<"useCases">[];
+}
+const { entry, all } = Astro.props;
+const d = entry.data;
+const path = `/use-cases/${entry.id}`;
+const f = fillFacts;
+const index = page("/use-cases");
+const trail = [{ name: "Home", path: "/" }, crumb(index), { name: d.title.split(":")[0], path }];
+
+const [lead, ...rest] = d.prompts;
+const steps = useCaseSteps(lead.prompt);
+const faqs = d.faqs.map((q) => ({ q: q.q, a: f(q.a) }));
+const guides = newestFirst((await getPublished("guides")).filter((g) => g.data.useCase === entry.id)).slice(0, 4);
+const next = all.find((u) => u.id === d.next && u.id !== entry.id);
+const dates = d.prompts.flatMap((p) => (p.dataDate ? [p.dataDate] : []));
+const latest = dates.length ? new Date(Math.max(...dates.map(Number))) : undefined;
+
+const g = graph(
+  webPage({ path, name: d.seoTitle, description: d.description, crumbs: true, published: d.publishedAt, modified: d.updatedAt ?? d.publishedAt, speakable: [".mast .sub", ".faqs .a"] }),
+  breadcrumbs(path, trail),
+  howTo(path, `How to use slash.markets for ${d.title.split(":")[0].toLowerCase()}`, steps.map((s) => ({ name: s.title, text: s.text }))),
+  faqPage(path, faqs),
+);
+---
+<Page
+  seo={{ title: d.seoTitle, description: d.description, path, graph: g }}
+  draft={d.draft}
+  trail={trail}
+  kicker="Use case"
+  h1={d.title}
+  accent={accentOf(d.title)}
+  sub={f(d.sub)}
+  signup
+  date={latest && { label: "Data shown from", on: latest }}
+>
+  <PromptOutput id="example" {...lead} output={lead.output} caption={lead.caption} />
+
+  <Section id="problem" eyebrow="The problem" title="Why traders ask for this" lede={f(d.problem)}>
+    <div class="two">
+      <div class="col">
+        <h3>Today</h3>
+        <ul>{d.today.map((t) => <li>{f(t)}</li>)}</ul>
+      </div>
+      <div class="col us">
+        <h3>With slash.markets</h3>
+        <ul>{d.withUs.map((t) => <li>{f(t)}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  {rest.length > 0 && (
+    <Section id="prompts" eyebrow="Prompts that work" title="More prompts, with what came back" lede="Real prompts and the answers slash.markets gave, each with the date of its data. Copy one and change the contract or the date.">
+      {rest.map((p, i) => <PromptOutput id={`prompt-${i + 2}`} {...p} />)}
+    </Section>
+  )}
+
+  <Section id="what-you-get" eyebrow="What you get" title={`Every answer comes in ${facts.agent.answerTabs.length} tabs`}>
+    <CardGrid
+      cards={[
+        { cat: facts.agent.answerTabs[0], title: "The answer in words", desc: "The figures you asked for, with the time of the data and what it counted." },
+        { cat: facts.agent.answerTabs[1], title: "A chart of the same numbers", desc: "Drawn from the data behind the answer, with the levels marked." },
+        { cat: facts.agent.answerTabs[2], title: "The code it ran", desc: "The Python behind every number, so you can check how it got there." },
+      ]}
+    />
+  </Section>
+
+  <Section id="limits" band eyebrow="Before you rely on it" title="What to know">
+    <ul class="limits">{d.limits.map((l) => <li>{f(l)}</li>)}</ul>
+  </Section>
+
+  <Section id="how" eyebrow="How to do it" title="Four steps">
+    <Steps steps={steps} />
+  </Section>
+
+  <Section id="faq" eyebrow="FAQ" title="Questions">
+    <FaqList faqs={faqs} />
+  </Section>
+
+  {guides.length > 0 && (
+    <Section id="guides" eyebrow="Related guides" title="Learn the method">
+      <CardGrid cols={2} cards={guides.map((x) => ({ href: articlePath("guides", x.id), cat: "Guide", title: x.data.title, desc: x.data.answer }))} />
+    </Section>
+  )}
+
+  {next && (
+    <LinkRows label="Next use case" rows={[{ href: `/use-cases/${next.id}`, title: next.data.title, desc: f(next.data.job) }]} />
+  )}
+
+  <CtaBand title="Ask your first question" line={`Without a login, data is delayed by ${facts.data.delayMinutes} minutes; log in with Kite for live data. Analysis, not advice.`} />
+</Page>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .col { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; }
+  .col.us { border-color: rgba(140, 184, 255, 0.4); background: rgba(61, 107, 255, 0.06); }
+  .col h3 { margin: 0 0 10px; font: 500 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .col.us h3 { color: var(--sky, var(--head)); }
+  .col ul, .limits { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.6; }
+  .limits { margin-top: 18px; }
+  .limits li, .col li { color: var(--ink); }
+  @media (max-width: 680px) { .two { grid-template-columns: 1fr; } }
+</style>

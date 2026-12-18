@@ -30,7 +30,7 @@ Last updated 8 Dec 2026. Update the page tracker and the open items as work land
 | Pages | 19: the 16 in the site pages brief, plus the `/compare` hub and the `/use-cases` and `/works-with` index pages |
 | Homepage | Ported unchanged first (Phase 1). The new Home from Sunny's design replaces it later (Phase 3) |
 | `/brand/`, `/brand-guidelines/` | Stay live, hidden from search, out of the sitemap |
-| Analytics | Google Analytics 4 from day 1, production only. PostHog (US Cloud) added beside it on 18 Dec 2026, production only, through the first-party `/ingest` proxy (`seo-aeo.md`, "Analytics") |
+| Analytics | Google Analytics 4 from day 1, production only. PostHog (US Cloud) added beside it on 18 Dec 2026, production only, through the first-party `/ingest` proxy (`seo-aeo.md`, "Analytics"). Its own dashboard "slash.markets" (9 tiles, beside the app's) https://us.posthog.com/project/693413/dashboard/2526116, built by `ops/posthog-dashboard.mjs` |
 | Governance | `CLAUDE.md` governs; `AGENTS.md` is a symlink to it |
 | Merging | Prefer or Madhan merge pull requests after review and sign-off. Netlify deploys `main` |
 

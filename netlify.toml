@@ -10,8 +10,9 @@
 # GA4: the slash.markets web stream (https://slash.markets), read in Google Analytics on 7 Dec 2026.
 [context.production.environment]
   PUBLIC_GA4_ID = "G-1RQG5NBYPR"
-# PostHog (US Cloud): the project API key, phc_… . Set it to turn PostHog on; unset, Seo.astro adds nothing.
-#   PUBLIC_POSTHOG_KEY = ""
+# PostHog (US Cloud): project 693413 "Slash Markets Dhan", shared with app.slash.markets and the Dhan MCP, so
+# insights filter on $host or $lib. A public value, like the GA4 id. Unset, Seo.astro adds nothing.
+  PUBLIC_POSTHOG_KEY = "phc_zrwHiEyg2suAAzgu3P3KaW5sVV2yS87tJgtnkt5ENiVp"
 #   PUBLIC_GSC_VERIFICATION = ""
 #   PUBLIC_BING_VERIFICATION = ""
 

@@ -204,11 +204,11 @@ Branch: `astro-foundation`. One pull request.
 
 ## Phase 4: hardening (week 4 onward)
 
-- **CI.** Playwright, axe and Lighthouse CI: done 14 Dec 2026 (`site-technicals` PR), with the CSP checked in the browser too. Still to do: the warning baseline ratchet, the `budgets` gate, Prettier and ESLint in CI, and the waitlist-form check once a page has the form.
+- **CI.** Playwright, axe and Lighthouse CI: done 14 Dec 2026 (`site-technicals` PR), with the CSP checked in the browser too. The warning ratchet (`quality/baseline.json`), the `budgets` gate, Prettier and ESLint in CI: done 16 Dec 2026. Still to do: the waitlist-form check once a page has the form, and Prettier on `.astro` files (it changes their HTML whitespace, so it needs a visual check and Sunny's OK).
 - **Images and icons.**
   - Per-page social images. Articles have had their own since 4 Dec (`npm run og` draws them in Chrome; the files are committed). Core pages still need theirs. Either extend that script, or generate them at build time with satori and @resvg/resvg-js, which needs TTF or WOFF copies of the fonts (OFL; keep the licences).
   - PNG favicons, an apple-touch icon, and a 512 px PNG logo for the Organization schema: done 14 Dec 2026 (`npm run icons`), from the existing logo mark. Sunny to confirm the white background and padding.
-- **Content Security Policy.** Start in report-only mode and allow Google Analytics: done 14 Dec 2026 (`src/lib/csp.ts`). Enforce it once production runs clean.
+- **Content Security Policy.** Report-only, allowing Google Analytics: done 14 Dec 2026 (`src/lib/csp.ts`). Enforced from 16 Dec 2026, after every live page ran clean with GA loading.
 - **Trailing slashes.** 301 to the clean URL: done 14 Dec 2026 (`netlify/edge-functions/trailing-slash.ts`).
 - **Legacy files.**
   - When the new Home lands, move the homepage onto the shared tokens and components, and remove unused `public/assets` files.

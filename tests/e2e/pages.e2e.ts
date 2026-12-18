@@ -3,9 +3,14 @@
 // dist/_headers would block (src/lib/csp.ts). .claude/rules/quality-gates.md, "CI", step 5.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { builtPages, reportOnlyPolicy } from "./site";
+import { builtPages, builtPolicy } from "./site";
 
-const CSP = reportOnlyPolicy();
+const CSP = builtPolicy();
+
+// The build must write the enforced policy: without it, every page below would skip the CSP check.
+test("dist/_headers enforces the Content Security Policy", () => {
+  expect(CSP?.header, "no Content-Security-Policy in dist/_headers (src/lib/csp.ts)").toBe("content-security-policy");
+});
 
 /**
  * axe rules switched off on a page, each with its reason (.claude/rules/quality-gates.md, "Exceptions").
@@ -48,20 +53,20 @@ for (const path of builtPages()) {
     page.on("pageerror", (e) => errors.push(e.message));
 
     // Serve each page with the policy Netlify will send (astro preview doesn't read _headers), and record what it
-    // reports. Report-only blocks nothing, so the rest of the checks see the page as visitors do.
+    // blocks. The policy is enforced, so the rest of the checks see the page exactly as visitors do.
     if (CSP) {
       await page.route(
         (url) => url.origin === new URL(baseURL!).origin,
         async (route) => {
           if (route.request().resourceType() !== "document") return route.continue();
           const res = await route.fetch();
-          await route.fulfill({ response: res, headers: { ...res.headers(), "content-security-policy-report-only": CSP } });
+          await route.fulfill({ response: res, headers: { ...res.headers(), [CSP.header]: CSP.value } });
         },
       );
       await page.addInitScript(() => {
         const seen: string[] = ((window as unknown as { __csp: string[] }).__csp = []);
         document.addEventListener("securitypolicyviolation", (e) =>
-          seen.push(`${e.effectiveDirective} would block ${e.blockedURI || "inline code"} (${e.sourceFile || "page"}:${e.lineNumber})`),
+          seen.push(`${e.effectiveDirective} blocks ${e.blockedURI || "inline code"} (${e.sourceFile || "page"}:${e.lineNumber})`),
         );
       });
     }

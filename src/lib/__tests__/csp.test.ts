@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { inlineScriptHashes, policy } from "../csp";
+import { CSP_HEADER, inlineScriptHashes, isNetlifyPreview, policy } from "../csp";
 
 const hash = (s: string) => `'sha256-${createHash("sha256").update(s, "utf8").digest("base64")}'`;
 
@@ -22,7 +22,11 @@ describe("policy", () => {
 
   it("allows inline scripts only by hash, once each", () => {
     expect(directive("script-src")).not.toContain("'unsafe-inline'");
-    expect(directive("script-src").split(" ").filter((v) => v === hash("a"))).toHaveLength(1);
+    expect(
+      directive("script-src")
+        .split(" ")
+        .filter((v) => v === hash("a")),
+    ).toHaveLength(1);
     expect(directive("script-src")).toContain(hash("b"));
   });
 
@@ -32,5 +36,20 @@ describe("policy", () => {
     expect(directive("connect-src")).toContain("https://script.google.com");
     expect(directive("frame-ancestors")).toBe("frame-ancestors 'none'");
     expect(directive("object-src")).toBe("object-src 'none'");
+  });
+
+  it("allows Netlify's Drawer frame on previews only", () => {
+    expect(directive("frame-src")).toBe("");
+    expect(policy([], { preview: true })).toContain("frame-src https://app.netlify.com");
+    expect(isNetlifyPreview("deploy-preview")).toBe(true);
+    expect(isNetlifyPreview("branch-deploy")).toBe(true);
+    expect(isNetlifyPreview("production")).toBe(false);
+    expect(isNetlifyPreview("dev")).toBe(false);
+  });
+});
+
+describe("CSP_HEADER", () => {
+  it("enforces the policy, not report-only", () => {
+    expect(CSP_HEADER).toBe("Content-Security-Policy");
   });
 });

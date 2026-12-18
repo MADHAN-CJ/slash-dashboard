@@ -11,7 +11,9 @@ export default function complianceWords(ctx) {
   const allowed = (path, word) => (ctx.allow ?? []).some((a) => a.path === path && a.phrase.toLowerCase() === word);
   const scan = (path, text) => {
     const found = new Set([...text.matchAll(RE)].map((m) => m[1].toLowerCase()));
-    for (const w of found) if (!allowed(path, w)) warnings.push(`${path}: "${w}" (write "analysis", "briefs" or "alerts" instead, or ask Sahil for an allow.json entry)`);
+    for (const w of found)
+      if (!allowed(path, w))
+        warnings.push(`${path}: "${w}" (write "analysis", "briefs" or "alerts" instead, or ask Sahil for an allow.json entry)`);
   };
   for (const page of ctx.pages) scan(page.path, copyText(page.$));
   if (ctx.llms) scan("/llms.txt", ctx.llms);

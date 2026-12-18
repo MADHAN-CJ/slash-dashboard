@@ -4,7 +4,9 @@ import { ctx, fixture, page } from "./helpers.mjs";
 
 describe("compliance-words gate", () => {
   it("passes copy without the single words, including options vocabulary", () => {
-    const r = complianceWords(ctx({ pages: [page("/example", fixture("page-pass.html"))], llms: "# slash.markets\n\nResearch and analysis software." }));
+    const r = complianceWords(
+      ctx({ pages: [page("/example", fixture("page-pass.html"))], llms: "# slash.markets\n\nResearch and analysis software." }),
+    );
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([]);
   });
@@ -12,7 +14,12 @@ describe("compliance-words gate", () => {
   it("warns on tips, signals and recommendation in the copy and in llms.txt, without failing the build", () => {
     const r = complianceWords(ctx({ pages: [page("/example", fixture("compliance-words-fail.html"))], llms: "Our recommendations." }));
     expect(r.errors).toEqual([]);
-    expect(r.warnings.map((w) => w.split(" (")[0])).toEqual(['/example: "tips"', '/example: "signals"', '/example: "recommendation"', '/llms.txt: "recommendations"']);
+    expect(r.warnings.map((w) => w.split(" (")[0])).toEqual([
+      '/example: "tips"',
+      '/example: "signals"',
+      '/example: "recommendation"',
+      '/llms.txt: "recommendations"',
+    ]);
   });
 
   it("skips a word that compliance/allow.json approves for that page", () => {

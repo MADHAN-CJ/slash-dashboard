@@ -61,5 +61,9 @@ export const ctx = (over = {}) => ({
 
 // Each expected message must appear in at least one error.
 export function expectErrors(errors, expected) {
-  for (const m of expected) expect(errors.some((e) => e.includes(m)), `expected an error containing: ${m}\ngot:\n${errors.join("\n")}`).toBe(true);
+  for (const m of expected)
+    expect(
+      errors.some((e) => e.includes(m)),
+      `expected an error containing: ${m}\ngot:\n${errors.join("\n")}`,
+    ).toBe(true);
 }

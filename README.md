@@ -17,6 +17,8 @@ You need Node 24 (`.nvmrc`). Then:
 | `npm run preview` | Serve the built `dist/` |
 | `npm run check` | Type check (`astro check`) |
 | `npm run test` | Unit tests, including the gate tests |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Prettier, as CI runs it (`npm run format` fixes) |
 | `npm run test:e2e` | Browser checks on the build in `dist/`, at 1440, 390 and 320 px: overflow, console errors, axe and the CSP. Build first |
 | `npm run test:lighthouse` | Lighthouse CI's mobile budgets on a production build in `dist/`. Run `npm run build` first |
 | `npm run icons` | Draw `favicon.ico`, `apple-touch-icon.png` and `logo-512.png` from the logo mark; commit what it writes |

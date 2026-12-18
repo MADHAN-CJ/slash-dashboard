@@ -16,7 +16,9 @@ describe("freshness gate", () => {
   });
 
   it("warns on a rules page with no checked-on date, and ignores pages outside /rules", () => {
-    const r = freshness(ctx({ pages: [page("/rules/no-date", fixture("page-pass.html")), page("/guides/example-guide", fixture("freshness-fail.html"))] }));
+    const r = freshness(
+      ctx({ pages: [page("/rules/no-date", fixture("page-pass.html")), page("/guides/example-guide", fixture("freshness-fail.html"))] }),
+    );
     expect(r.warnings).toEqual(['/rules/no-date: no "Checked on" date']);
   });
 });

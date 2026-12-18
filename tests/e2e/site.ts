@@ -25,12 +25,14 @@ export function builtPages(): string[] {
     .sort();
 }
 
-/** The report-only CSP the build wrote to dist/_headers for every page (src/lib/csp.ts), or null if none. */
-export function reportOnlyPolicy(): string | null {
+/** The Content Security Policy the build wrote to dist/_headers for every page (src/lib/csp.ts), or null if none. */
+export function builtPolicy(): { header: string; value: string } | null {
   const file = join(DIST, "_headers");
   if (!existsSync(file)) return null;
   const line = readFileSync(file, "utf8")
     .split("\n")
-    .find((l) => /^\s+Content-Security-Policy-Report-Only:/i.test(l));
-  return line ? line.slice(line.indexOf(":") + 1).trim() : null;
+    .find((l) => /^\s+Content-Security-Policy(-Report-Only)?:/i.test(l));
+  if (!line) return null;
+  const at = line.indexOf(":");
+  return { header: line.slice(0, at).trim().toLowerCase(), value: line.slice(at + 1).trim() };
 }

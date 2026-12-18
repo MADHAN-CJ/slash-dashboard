@@ -36,7 +36,11 @@ const walk = (dir) => {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
     else if (p.endsWith(".html") && readFileSync(p, "utf8").includes("data-figure-shot")) {
-      pages.push(`/${relative(dist, p).replace(/\.html$/, "").replace(/(^|\/)index$/, "")}`);
+      pages.push(
+        `/${relative(dist, p)
+          .replace(/\.html$/, "")
+          .replace(/(^|\/)index$/, "")}`,
+      );
     }
   }
 };
@@ -49,7 +53,12 @@ const { server, origin } = await serve(dist);
 const chrome = await browser();
 try {
   for (const view of VIEWS) {
-    const context = await chrome.newContext({ viewport: view.viewport, deviceScaleFactor: 2, reducedMotion: "reduce", colorScheme: "dark" });
+    const context = await chrome.newContext({
+      viewport: view.viewport,
+      deviceScaleFactor: 2,
+      reducedMotion: "reduce",
+      colorScheme: "dark",
+    });
     const page = await context.newPage();
     for (const path of pages) {
       await page.goto(origin + path, { waitUntil: "networkidle" });
@@ -63,7 +72,8 @@ try {
           alt: n.dataset.figureAlt ?? "",
         }));
         if (!f.alt) throw new Error(`${path}: figure "${f.id}" has no alt text`);
-        if (records[f.id] && records[f.id].page !== path) throw new Error(`Figure id "${f.id}" is used on ${records[f.id].page} and ${path}`);
+        if (records[f.id] && records[f.id].page !== path)
+          throw new Error(`Figure id "${f.id}" is used on ${records[f.id].page} and ${path}`);
         records[f.id] = { hash: hash(f.alt), n: f.n, title: f.title, caption: f.caption, alt: f.alt, page: path };
         const shot = await el.screenshot({ animations: "disabled" });
         const png = await sharp(shot).png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 }).toBuffer();
@@ -89,6 +99,10 @@ for (const file of readdirSync(OUT).filter((f) => f.endsWith(".png"))) {
   }
 }
 
-const sorted = Object.fromEntries(Object.keys(records).sort().map((k) => [k, records[k]]));
+const sorted = Object.fromEntries(
+  Object.keys(records)
+    .sort()
+    .map((k) => [k, records[k]]),
+);
 writeFileSync(join(OUT, "figures.json"), `${JSON.stringify(sorted, null, 2)}\n`);
 console.log(`\n${Object.keys(records).length} figures on ${pages.length} pages. Now run: npm run build`);

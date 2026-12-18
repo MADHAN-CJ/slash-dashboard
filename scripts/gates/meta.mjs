@@ -31,14 +31,19 @@ export default function meta(ctx) {
     if (fm) {
       for (const e of fm.errors) err(`${fm.file}: ${e}`);
       const v = fm.values;
-      if (v.title !== undefined && title !== (v.seoTitle ?? v.title)) err(`<title> "${title}" is not the frontmatter's "${v.seoTitle ?? v.title}"`);
+      if (v.title !== undefined && title !== (v.seoTitle ?? v.title))
+        err(`<title> "${title}" is not the frontmatter's "${v.seoTitle ?? v.title}"`);
       if (v.description !== undefined && description !== v.description) err("meta description is not the frontmatter's");
-      if (v.title !== undefined && h1.length === 1 && clean(h1.text()) !== v.title) err(`H1 "${clean(h1.text())}" is not the frontmatter's title "${v.title}"`);
+      if (v.title !== undefined && h1.length === 1 && clean(h1.text()) !== v.title)
+        err(`H1 "${clean(h1.text())}" is not the frontmatter's title "${v.title}"`);
     }
 
     // Robots: previews send noindex everywhere; production only where the registry says so.
     const robots = $('meta[name="robots"]').attr("content") ?? "";
-    const sendsNoindex = robots.split(",").map((s) => s.trim()).includes("noindex");
+    const sendsNoindex = robots
+      .split(",")
+      .map((s) => s.trim())
+      .includes("noindex");
     const noindex = Boolean(entry?.noindex);
     if (ctx.showDrafts && !sendsNoindex) err("deploy previews must send noindex");
     if (!ctx.showDrafts && sendsNoindex !== noindex) err(`robots is "${robots}", but the registry's noindex is ${noindex}`);
@@ -53,7 +58,8 @@ export default function meta(ctx) {
     const ogUrl = $('meta[property="og:url"]').attr("content");
     if (ogUrl !== self) err(`og:url ${ogUrl} is not ${self}`);
     const ogImage = $('meta[property="og:image"]').attr("content") ?? "";
-    if (!ogImage.startsWith(`${ctx.site}/`) || !ctx.files.has(new URL(ogImage).pathname.slice(1))) err(`og:image "${ogImage}" is not a file in dist/`);
+    if (!ogImage.startsWith(`${ctx.site}/`) || !ctx.files.has(new URL(ogImage).pathname.slice(1)))
+      err(`og:image "${ogImage}" is not a file in dist/`);
     if ($("html").attr("lang") !== "en") err('<html lang="en"> is missing');
   }
   return { errors, warnings: [] };

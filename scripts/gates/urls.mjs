@@ -15,7 +15,8 @@ export default function urls(ctx) {
   for (const path of built.keys()) {
     const entry = registry.get(path);
     if (entry && !isPublicEntry(entry, ctx.showDrafts)) errors.push(`${path} is built, but the registry says "${entry.status}"`);
-    if (!entry && !collectionRoutes.some((r) => path.startsWith(r))) errors.push(`${path} is built, but is not in src/data/pages.ts or a collection`);
+    if (!entry && !collectionRoutes.some((r) => path.startsWith(r)))
+      errors.push(`${path} is built, but is not in src/data/pages.ts or a collection`);
     const segments = path.split("/").filter(Boolean);
     for (const s of segments) if (!SLUG.test(s)) errors.push(`${path}: "${s}" is not lowercase words joined by hyphens`);
     for (let i = 1; i < segments.length; i++) {
@@ -42,7 +43,8 @@ export default function urls(ctx) {
       if (t.path.endsWith(".html")) errors.push(`${page.path}: link ${href} uses .html`);
       if (redirected.has(t.path)) errors.push(`${page.path}: link ${href} points at a redirected URL`);
       else if (!exists(t.path)) errors.push(`${page.path}: link ${href} has no target`);
-      else if (t.hash && built.has(t.path) && !hasId(built.get(t.path).$, t.hash)) errors.push(`${page.path}: link ${href} points at a missing id`);
+      else if (t.hash && built.has(t.path) && !hasId(built.get(t.path).$, t.hash))
+        errors.push(`${page.path}: link ${href} points at a missing id`);
     });
     // Files the page loads.
     $("img[src], script[src], link[href]").each((_, el) => {

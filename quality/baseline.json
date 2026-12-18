@@ -1,0 +1,16 @@
+{
+  "about": "Warnings per gate in the production build. CI fails if a count rises (scripts/gates/ratchet.mjs). After fixing warnings, run GATES_RATCHET=update npm run build and commit the lower counts.",
+  "warnings": {
+    "urls": 0,
+    "meta": 0,
+    "schema": 0,
+    "sitemap": 0,
+    "style": 0,
+    "compliance": 0,
+    "compliance-words": 1,
+    "facts": 0,
+    "freshness": 0,
+    "budgets": 0,
+    "production-only": 0
+  }
+}

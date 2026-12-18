@@ -79,7 +79,7 @@ export const PAGES: PageEntry[] = [
     description: "Side-by-side comparisons, reviews and alternatives for trading tools Indian traders use. Every price and feature links its source and shows the date checked.",
     h1: "Trading tools compared",
     label: "Compare",
-    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and say where other tools do better.",
+    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
     status: "live",
     signoff: HUBS_GO_LIVE,

@@ -1,11 +1,11 @@
 ---
 description: Start a comparison, review, pricing or alternatives page as a draft in src/content/compare/
-argument-hint: <slug> <the products and the question, plus Prefer's title, description and FAQ questions if you have them>
+argument-hint: <slug> <the products and the question, plus the content team's title, description and FAQ questions if you have them>
 ---
 
 Start a new comparison for slash.markets from: $ARGUMENTS
 
-Read `CLAUDE.md`, `.claude/rules/content-model.md` and `.claude/rules/compliance.md` first. Prefer supplies the title, description, H1 and FAQ questions; ask for any that are missing.
+Read `CLAUDE.md`, `.claude/rules/content-model.md` and `.claude/rules/compliance.md` first. The content team supplies the title, description, H1 and FAQ questions; ask for any that are missing.
 
 **Approval first.** Name only competitors the slash.markets team approved (Kite MCP and Dhan MCP so far). Sahil's sign-off on the page records the approval.
 

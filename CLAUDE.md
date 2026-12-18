@@ -18,7 +18,7 @@ The marketing website for slash.markets, served at https://slash.markets. It is 
 
 1. **Name: always "slash.markets" in text.** We want people to search for us the way they type the website.
    - Write it exactly `slash.markets`: lowercase, with the dot, even at the start of a sentence.
-   - It applies to every word we write: page copy, titles, meta descriptions, H1s, FAQs, alt text, `og:site_name`, structured data, llms.txt, articles, docs, commit messages, pull requests, client documents and the prompts we track in Prefer.
+   - It applies to every word we write: page copy, titles, meta descriptions, H1s, FAQs, alt text, `og:site_name`, structured data, llms.txt, articles, docs, commit messages, pull requests, client documents and the prompts we track for AI visibility.
    - "/markets" is the visual word mark only. It appears in the logo and in images, never as typed text. The logo's alt text is "slash.markets".
    - Never "Slash" or "Slash Markets": those are other companies.
    - This rule overrides the inline-badge guidance in `BRAND_GUIDELINES.md`. The live copy is renamed in one pull request (the rename PR, 28 Nov 2026), which merges only with Sahil's sign-off. The `compliance` gate fails any "/markets" written as text, and "slash markets" in copy. Structured data may keep "slash markets" as an `alternateName`.
@@ -27,7 +27,7 @@ The marketing website for slash.markets, served at https://slash.markets. It is 
 4. **Sign-off.** Nothing goes live without Sahil's compliance sign-off, recorded in the entry's `signoff` field (articles) or in `src/data/pages.ts` (pages). The build fails without it.
 5. **Facts.** Never type a product fact (data delay, markets, integrations, price, company details) into a page or article. Read it from `src/data/facts.json`. Facts change only when Anil or Raunaq confirm them.
 6. **Server-rendered text.** Every word a reader or an AI crawler needs is in the HTML the server sends. No JavaScript by default. Never `client:only`. Add interactive code only where a page needs interaction, within the budget in `.claude/rules/quality-gates.md`.
-7. **SEO fields.** The titles, meta descriptions, H1s and FAQ questions Prefer supplies go in exactly as given. One H1 per page.
+7. **SEO fields.** The titles, meta descriptions, H1s and FAQ questions the content team supplies go in exactly as given. One H1 per page.
 8. **One home per fact.** The domain and brand strings live in `src/config/site.ts`, routes in `src/data/pages.ts`, product facts in `src/data/facts.json`, and structured data in `src/lib/graph.ts`. Never hardcode `https://slash.markets` anywhere else.
 9. **Design.** Preserve the slash.markets brand (`BRAND_GUIDELINES.md` and `.claude/rules/design-system.md`). Three typefaces only. Check 1440, 390 and 320 px wide: no sideways scrolling, no clipped text.
 10. **Voice.** Speak to a trader. Short, concrete, plain sentences. Show real prompts and outputs rather than describing them. No em dashes. No jargon or inflated promises.
@@ -78,13 +78,13 @@ ops/                      the waitlist's Google Apps Script backend
 
 | Who | Owns |
 |---|---|
-| Prefer | SEO titles, descriptions, H1s and FAQ questions; the articles in /guides, /best, /rules and /compare; review of every page; Search Console and Bing |
+| Content team (SEO/content partner) | SEO titles, descriptions, H1s and FAQ questions; the articles in /guides, /best, /rules and /compare; review of every page; Search Console and Bing |
 | Sunny | Page designs and the shared template; `BRAND_GUIDELINES.md` |
 | Anil, Raunaq | Product facts and page copy |
 | Sahil | Compliance sign-off on every page and article |
 | Madhan | Build and deploy; Netlify and GitHub settings |
 
-Prefer or Madhan merge pull requests after review and sign-off.
+The content team or Madhan merge pull requests after review and sign-off.
 
 ## Read before you work
 

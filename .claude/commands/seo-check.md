@@ -10,7 +10,7 @@ Read `.claude/rules/seo-aeo.md` and the sign-off checklist in `.claude/rules/qua
 1. **Build it.** Run `npm run check`, then `SHOW_DRAFTS=true npm run build` (drafts show) and `npm run build` (production). Note every gate error and warning that mentions this page. A draft should be absent from the production build.
 2. **Read the built HTML** in `dist/` (`dist/<path>.html`), not the source, because that's what engines read.
 3. **Check each item and mark it pass or fail, with the fix:**
-   1. `<title>` up to 60 characters, meta description 70 to 160, exactly one H1. They match what Prefer supplied (the registry in `src/data/pages.ts`, or the entry's frontmatter).
+   1. `<title>` up to 60 characters, meta description 70 to 160, exactly one H1. They match what the content team supplied (the registry in `src/data/pages.ts`, or the entry's frontmatter).
    2. The first two lines under the H1 answer the page's question (the `answer` field for articles).
    3. The name is written `slash.markets` everywhere: title, description, H1, body, alt text, structured data. Note any "/markets" coming from `SITE.name` (fixed by the rename pull request).
    4. Prompts and outputs are real, use sample or past data, and carry a date caption.

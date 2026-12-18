@@ -1,11 +1,11 @@
 ---
 description: Start a best list (ranked products, never securities) as a draft in src/content/best/
-argument-hint: <slug> <the job the list ranks tools for, plus Prefer's title, description and FAQ questions if you have them>
+argument-hint: <slug> <the job the list ranks tools for, plus the content team's title, description and FAQ questions if you have them>
 ---
 
 Start a new best list for slash.markets from: $ARGUMENTS
 
-Read `CLAUDE.md`, `.claude/rules/content-model.md` and `.claude/rules/compliance.md` first. Prefer supplies the title, description, H1 and FAQ questions; ask for any that are missing.
+Read `CLAUDE.md`, `.claude/rules/content-model.md` and `.claude/rules/compliance.md` first. The content team supplies the title, description, H1 and FAQ questions; ask for any that are missing.
 
 **Products only.** Best lists rank products by how well they do one job, never stocks or other securities. Name only competitors the slash.markets team approved (Kite MCP and Dhan MCP so far); anything else waits for their approval.
 

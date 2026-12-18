@@ -1,4 +1,4 @@
-// PNG twins for article figures (the user's decision, 4 Dec 2026: figures as images, the way Prefer's site does it).
+// PNG twins for article figures (the user's decision, 4 Dec 2026: figures as images, the way the content team's reference guides do it).
 //
 // `npm run figures` (scripts/images/figures.mjs) builds the site with FIGURE_RASTER=1, so every figure draws as HTML,
 // screenshots each one at 2x in a desktop window and at 390 px, and writes src/assets/figures/<id>.png,

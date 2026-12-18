@@ -113,14 +113,15 @@ Each one names the page, the rule and the reason, and goes when the page is fixe
 - **Build:** command `npm run build`, publish directory `dist`. Node comes from `.nvmrc` (24).
 - **Per-context environment variables:**
   - `[context.deploy-preview.environment]` sets `SHOW_DRAFTS = "true"`.
-  - Only `[context.production.environment]` sets `PUBLIC_GA4_ID` and the verification IDs.
+  - Only `[context.production.environment]` sets `PUBLIC_GA4_ID`, `PUBLIC_POSTHOG_KEY` and the verification IDs.
+- **Redirects (proxy):** `/ingest/static/*` and `/ingest/*` are 200-proxied to PostHog US Cloud (`us-assets.i.posthog.com` and `us.i.posthog.com`), in that order and with `force = true`. The static rule must stay first. The edge function below excludes `/ingest/`.
 - **Headers:**
   - `/_astro/*`: `Cache-Control: public, max-age=31536000, immutable`.
   - `/assets/*`: one day (legacy files without hashes in their names).
   - `/brand/*` and `/brand-guidelines/*`: `X-Robots-Tag: noindex`.
   - Every path: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()` and `X-Frame-Options: DENY`.
   - Netlify already sends HSTS.
-  - **Content Security Policy, report-only** (from 14 Dec 2026): the build writes it to `dist/_headers` (`src/lib/csp.ts`), with a hash for every inline script it wrote. It allows Google Analytics and the waitlist endpoint. Netlify reads `_headers` beside `netlify.toml`. Enforce it by renaming the header in `csp.ts` once production runs clean: GA only loads in production, so watch the console there first.
+  - **Content Security Policy, report-only** (from 14 Dec 2026): the build writes it to `dist/_headers` (`src/lib/csp.ts`), with a hash for every inline script it wrote. It allows Google Analytics and the waitlist endpoint; PostHog needs no entry because it goes through `/ingest` on our own origin. Netlify reads `_headers` beside `netlify.toml`. Enforce it by renaming the header in `csp.ts` once production runs clean: GA only loads in production, so watch the console there first.
 - **Edge function:** `netlify/edge-functions/trailing-slash.ts` 301s trailing-slash URLs to the clean ones (`site-architecture.md`, "Redirects").
 - **Delete `[build.processing] skip_processing`** when moving to Astro.
 - **Deploy previews** must send `X-Robots-Tag: noindex` (Netlify's default). Check it on the first preview.

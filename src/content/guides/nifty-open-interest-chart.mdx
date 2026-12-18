@@ -2,12 +2,12 @@
 title: "Nifty open interest chart: find where positions are building today"
 seoTitle: "Nifty open interest chart: where positions build today"
 description: "Read a Nifty open interest chart and find today's build-ups with four prompts, worked on 7 Dec 2026, when a noon build-up was gone by the close."
-answer: "NSE's option chain lists every strike's open interest as a table; broker apps, analytics sites and AI tools such as slash.markets, which we make, draw it as bars. To find where positions are building today, rank the change in OI since the previous close, then look again later: a noon build-up can be gone by the close."
+answer: "slash.markets, which we make, draws the OI and change-in-OI chart from one question and names its baseline, free for now; NSE's option chain gives a table. To find where positions are building today, rank the change since the previous close, then look again later: a noon build-up can be gone by the close."
 keyTakeaways:
   - "NSE's option chain gives open interest by strike as a table, in contracts, and draws no OI chart. Kite's option chain shows it as bars, counted in units, 65 to a Nifty contract."
   - "Where positions are building means the change in OI since the previous close. On 7 Dec 2026, Nifty's 8 Dec expiry added 7,27,572 put contracts and shed 2,95,238 call contracts."
   - "A build-up can unwind the same day. At 12:06, NSE showed 3,87,860 contracts open in the 25,800 call; at the close, 1,33,260, after Nifty rose to 25,921.20."
-  - "Four prompts do the job: draw the chart, rank the day's additions from the previous close, follow two strikes through the day, and check the evening's NSE file."
+  - "Four prompts do the job. In slash.markets, which we make, prompt 2 ran live on 8 Dec 2026, and every change it gave equalled NSE's option chain at the same minute, divided by 65."
   - "Name the unit, the baseline and the strikes in every prompt: OI comes in contracts or units, its change counts from the previous close or the first candle, and PCR covers some strikes or all."
 peopleAlsoAsk:
   - "Where can I see a Nifty open interest chart by strike?"
@@ -18,7 +18,7 @@ publishedAt: 2026-12-14
 author: raunaq
 group: options-data
 useCase: option-chain
-checkedOn: 2026-12-07
+checkedOn: 2026-12-16
 sources:
   - name: "NSE: F&O results file (bhavcopy), 7 December 2026"
     url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261207_F_0000.csv.zip"
@@ -52,10 +52,10 @@ sources:
     note: "An oi parameter adds open interest to each candle, at intervals from one minute to a day. Read 7 Dec 2026"
   - name: "Kite MCP docs: Tools"
     url: "https://mcp.kite.trade/reference/tools/"
-    note: "The market tool's quote mode returns OI and its historical mode has an option to include it; option_chain makes no live quote calls. Read 7 Dec 2026"
-  - name: "DhanHQ docs: option chain, intraday historical data and feature matrix"
-    url: "https://docs.dhanhq.co/api/v2/option-chain"
-    note: "The option chain returns each strike's OI and previous OI; intraday candles can carry OI; both are in the Data APIs at ₹499 a month. Read 7 Dec 2026"
+    note: "The market tool's quote mode returns OI and its historical mode has an option to include it; option_chain makes no live quote calls. Read 7 and 16 Dec 2026"
+  - name: "Dhan Support: API subscription plans"
+    url: "https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/"
+    note: "The Data API, ₹499 plus GST a month, includes option chain data and intraday historical data. Read 16 Dec 2026"
   - name: "NSE: NSE MCP, market data for AI assistants"
     url: "https://www.nseindia.in/nse-mcp"
     note: "Free, cash-market data only, with no option contracts or open interest. Read 7 Dec 2026"
@@ -67,34 +67,34 @@ sources:
     note: "8 Mar 2024. OI, OI change, multi-strike OI and OI-versus-time views. Read 7 Dec 2026"
   - name: "Sensibull: plans"
     url: "https://sensibull.com/"
-    note: "The plan table marks Open Interest Charts and Multistrike Open Interest Charts as Pro, not Free; Pro shows ₹0 a month on the Zerodha tab and ₹800 on the other tab. Read 7 Dec 2026"
+    note: "The plan table marks Open Interest Charts and Multistrike Open Interest Charts as Pro, not Free; Pro shows ₹0 a month on the Zerodha tab and ₹800 on the other tab. Read 7 and 16 Dec 2026"
   - name: "NiftyTrader: plans"
     url: "https://www.niftytrader.in/primeplans"
-    note: "NT Prime at ₹5,990 a year with GST on this page, and ₹5,390 on the home page; the menu marks OI Chart, OI Timeflow and Trending OI as Prime. Read 8 Dec 2026"
+    note: "NT Prime at ₹5,990 a year, ₹499 a month, including GST; the menu marks OI Chart, OI Timeflow and Trending OI as Prime. Read 8 and 16 Dec 2026"
   - name: "Kite MCP docs: FAQ"
     url: "https://mcp.kite.trade/reference/faq/"
-    note: "The hosted Kite MCP connection is free and needs a Zerodha account with Kite. Read 7 Dec 2026"
+    note: "The hosted Kite MCP connection is free and needs a Zerodha account with Kite. Read 7 and 16 Dec 2026"
   - name: "Zerodha: Kite Connect API plans"
     url: "https://zerodha.com/products/api/"
-    note: "Connect, with real-time streaming and historical candle data, costs ₹500 a month; the Personal plan is free. Read 7 Dec 2026"
+    note: "Connect, with real-time streaming and historical candle data, costs ₹500 a month; the Personal plan is free. Read 7 and 16 Dec 2026"
   - name: "Dhan Support: is open interest data real-time?"
     url: "https://dhan.co/support/platforms/options-trader/is-open-interest-oi-data-provided-in-real-time/"
     note: "The exchange updates OI every 1 to 3 minutes, depending on the contract, and doesn't provide live OI. Read 7 Dec 2026"
   - name: "Quantsapp: pricing"
     url: "https://www.quantsapp.com/pricing"
-    note: "OI analytics in the Pro plan, ₹1,667 a month billed yearly or ₹4,000 monthly; the multi-strike OI chart under Pro+. Read 7 Dec 2026"
+    note: "OI analytics in the Pro plan, ₹1,667 a month billed yearly or ₹4,000 monthly; the multi-strike OI chart under Pro+. Read 7 and 16 Dec 2026"
   - name: "Zerodha Varsity: Open Interest (Futures Trading, chapter 12)"
     url: "https://zerodha.com/varsity/chapter/open-interest/"
     note: "In a reply of 8 Feb 2026 its author prefers end-of-day OI to intraday OI. Read 7 Dec 2026"
 faqs:
   - q: "Does NSE show an open interest chart?"
-    a: "Not across strikes. NSE's option chain lists each strike's OI and change in OI as a table, with an \"As on\" time and a CSV download. Each row's chart icon draws a line for that strike's call and put through the day, and it isn't OI: on 8 December 2026 the 25,900 put's line fell all morning while its OI rose. For OI bars across strikes, use your broker's option chain, an analytics site, or an AI given NSE's CSV."
+    a: "Not across strikes. NSE's option chain lists each strike's OI and change in OI as a table, with an \"As on\" time and a CSV download. Each row's chart icon draws a line for that strike through the day, and it isn't OI: on 8 December 2026 the 25,900 put's line fell all morning while its OI rose. For OI bars across strikes, ask slash.markets, which we make, or use your broker's option chain."
   - q: "Which Nifty strikes added the most OI on 7 December 2026?"
     a: "For the 8 December 2026 expiry, the 25,750, 25,800 and 25,700 puts added the most from the 4 December close: 1,18,231, 1,14,250 and 1,12,574 contracts, by NSE's results file. On the call side, 26,200 added 41,771 and 25,900 added 26,282, while 27,000 shed 98,239. Puts added 7,27,572 contracts in all and calls shed 2,95,238, as Nifty rose 222 points to 25,921.20."
   - q: "What does a big put OI build-up mean?"
     a: "That more put contracts were opened than closed at that strike since the previous close. It doesn't say who opened them: NSE counts one side of each contract, so every new put has a buyer and a writer. Some read heavy put writing as support; others read it as open positions that can be closed within the day. Read it as where positions sit, and check whether they're still there at the close."
   - q: "Can I get intraday OI history for a Nifty option?"
-    a: "Not from NSE's website, which shows the latest figures with an \"As on\" time. Kite Connect's historical data adds OI to each candle when asked, at intervals from one minute to a day, and Kite MCP's historical mode has the same option. Dhan's Data APIs, at ₹499 a month, return intraday candles with OI. On 7 December 2026 our app read the day's 30-minute OI for two strikes through Kite."
+    a: "Not from NSE's website, which shows the latest figures with an \"As on\" time. slash.markets, which we make, reads it from Kite's candles: on 7 December 2026 it gave the day's 30-minute OI for two strikes. Underneath, Kite Connect's historical data adds OI to each candle when asked, at intervals from one minute to a day, and Kite MCP's historical mode has the same option."
   - q: "Why does change in OI differ between apps?"
     a: "Because they measure from different points. NSE's option chain and results file count from the previous day's close. Some tools count from the day's first candle, from a past hourly candle, or from their own last reading, and the gap can turn a fall into a rise. Ask any tool for its baseline, and check one strike against the CHNG IN OI column on NSE's option chain before you trust the rest."
 draft: false
@@ -105,7 +105,7 @@ import { facts } from "../../lib/facts";
 import keyLevels from "../../assets/guides/nifty-open-interest-chart/slash-markets-oi-key-levels.png";
 import claudeChart from "../../assets/guides/nifty-open-interest-chart/claude-oi-chart-07dec.png";
 
-**A Nifty open interest chart plots the open contracts at each strike of one expiry, calls against puts, and where positions are building today is the change in that open interest since the previous close, which can turn around before the day ends.** This guide is for Nifty option traders who check the chain during the session and want an AI to do the counting. It's built on Monday 7 December 2026, the day before a weekly expiry: we took NSE's results files for that day and 4 December, its index closing values, its option chain page and a read of its Change in Open Interest page at 12:06 pm, and checked every market figure below against them. That evening we ran three of the four prompts in our own app and in Claude, ran the fourth live the next day, and read what five AI engines told traders on 6 December. We build slash.markets, an app whose AI agent reads the chain for you; the section near the end checks its answers against NSE's figures. By the end you'll have four prompts to run through a trading day, with the figure on NSE's page that each one should match. It's one of our [guides for traders who use AI](/guides).
+**A Nifty open interest chart plots the open contracts at each strike of one expiry, calls against puts, and where positions are building today is the change in that open interest since the previous close, which can turn around before the day ends; slash.markets, which we make, draws that chart and ranks the change for you from one question, free for now.** This guide is for Nifty option traders who check the chain during the session and want an AI to do the counting. It's built on Monday 7 December 2026, the day before a weekly expiry: we took NSE's results files for that day and 4 December, its index closing values, its option chain page and a read of its Change in Open Interest page at 12:06 pm, and checked every market figure below against them. That evening we ran three of the four prompts in our own app and in Claude, ran the fourth live the next day, and read what five AI engines told traders on 6 December. We build slash.markets; the section near the end checks its answers against NSE's figures. By the end you'll have four prompts to run through a trading day, with the figure on NSE's page that each one should match. It's one of our [guides for traders who use AI](/guides).
 
 ## Where can I see a Nifty open interest chart by strike?
 
@@ -115,14 +115,14 @@ import claudeChart from "../../assets/guides/nifty-open-interest-chart/claude-oi
 |---|---|---|
 | NSE's option chain | A table of OI and change in OI at every strike, with an "As on" time and a CSV download. Each row's chart icon draws a line for that strike's call and put through the day, and it isn't OI | Free; contracts |
 | NSE's Change in Open Interest page | The 25 contracts in each of four mixes of rising or falling OI and price, across all F&O | Free; contracts |
+| slash.markets, which we make | A chart of OI and its change by strike, drawn by its AI from your question, with its baseline named and the code behind it | <Fact name="access.price" />; with a Kite login, units, 65 to a Nifty contract |
 | Kite's option chain | OI as red and green bars beside the strikes | With a Zerodha account; units, 65 to a Nifty contract |
-| NiftyTrader | OI and change-in-OI charts by strike for one expiry, refreshed every minute by its FAQ | Its menu marks OI Chart, OI Timeflow and Trending OI as Prime; its own pages gave Prime at ₹5,390 and ₹5,990 a year with GST |
-| Sensibull | OI, OI change, multi-strike and OI-over-time charts | Its plan table puts OI charts in Pro, shown at ₹0 a month on its Zerodha tab and ₹800 on its other tab |
-| Quantsapp | OI analytics, and a multi-strike OI chart | Pro, ₹1,667 a month billed yearly; the multi-strike chart is in Pro+ |
-| slash.markets, which we make | A chart of OI and its change by strike, drawn by its AI from your question, with the code behind it | <Fact name="access.price" />; with a Kite login, units, 65 to a Nifty contract |
+| NiftyTrader | OI and change-in-OI charts by strike for one expiry, refreshed every minute by its FAQ | Its menu marks OI Chart, OI Timeflow and Trending OI as Prime; Prime is ₹499 a month, billed ₹5,990 a year, including GST |
+| Sensibull | OI, OI change, multi-strike and OI-over-time charts | Its plan table puts OI charts in Pro, shown at ₹0 a month on its Zerodha tab and ₹800 a month on its other tab; the page doesn't state the tax basis |
+| Quantsapp | OI analytics, and a multi-strike OI chart | Pro, ₹1,667 a month billed yearly at ₹19,999, or ₹4,000 billed monthly; the multi-strike chart is in Pro+; the page doesn't state the tax basis |
 | A chat AI | A chart drawn from a file you give it, or from data a connected tool fetches | Depends on the route; see the AI section below |
 
-Facts for NiftyTrader, Sensibull and Quantsapp come from their own pages, read on 7 and 8 December; we didn't sign up for any of them.
+Facts for NiftyTrader, Sensibull and Quantsapp come from their own pages, read on 7 and 8 December and again on 16 December; we didn't sign up for any of them. A part-time Nifty trader on Zerodha can see OI bars for ₹0 a month: in slash.markets (free for now), on Kite's option chain, or with Sensibull Pro on its Zerodha tab.
 
 Check the unit before you compare charts: NSE's page counts contracts, while Kite and NSE's own results file count units, so the 25,800 call's 1,33,260 contracts at the close on 7 December were 86,61,900 units in the file. Then check the time: every figure is "as on" a moment, and NSE's page carries that stamp next to the index value. Nor is any of it tick by tick: Dhan's help page says the exchange updates open interest every 1 to 3 minutes, depending on the contract, so no platform can show it live. Our [option chain guide](/guides/option-chain-analysis) covers the rest of the chain's columns.
 
@@ -253,18 +253,18 @@ Across the 20 answers the engines cited 123 links. Seven were NSE pages, and non
 <Tiles
   id="oi-chart-intraday-routes"
   n={3}
-  title="Five ways to get Nifty OI through the day, checked 7 Dec 2026"
+  title="Five ways to get Nifty OI through the day, checked 7 to 16 Dec 2026"
   tiles={[
+    { title: "slash.markets, ours", text: `${facts.access.price}. With a Kite login, its AI reads OI through the day from Kite's candles, charts it and names its baseline; without one, ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes.` },
     { title: "NSE's option chain", text: "Free. The latest figures with an 'As on' time; reading it again later is the only history it keeps." },
     { title: "Kite", text: "OI on each historical candle, from one minute to a day: in Kite Connect at ₹500 a month, or Kite MCP's historical mode, free with a Zerodha account." },
-    { title: "Dhan's Data APIs", text: "Intraday candles with OI, and each strike's OI beside its previous OI, at ₹499 a month." },
+    { title: "Dhan's Data API", text: "Option chain data and intraday historical data, at ₹499 plus GST a month." },
     { title: "NSE's own MCP", text: "Free, but cash market only: no option contracts and no open interest." },
-    { title: "slash.markets, ours", text: `${facts.access.price}. With a Kite login, its AI reads OI through the day from Kite's candles and charts it; without one, ${facts.data.exchanges.join(" and ")} data delayed by ${facts.data.delayMinutes} minutes.` },
   ]}
-  caption="From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, and DhanHQ's docs, all read 7 Dec 2026, and our own app, used 7 Dec 2026."
+  caption="From NSE's option chain, its 2020 website circular and its MCP page, Kite Connect's historical data docs and plans, Kite MCP's tools reference and FAQ, read 7 and 16 Dec 2026, Dhan's plans page, read 16 Dec 2026, and our own app, used 7 and 8 Dec 2026."
 />
 
-The routes also differ in how they get the previous close that prompts 1 and 2 measure from. Dhan's option chain returns each strike's previous OI beside its current OI. Through Kite, the AI has to pick a past candle as the previous close, and that candle's OI may not be NSE's closing figure. NSE's own results file for the previous day settles it. Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers adding that server to Claude.
+The routes also differ in how they get the previous close that prompts 1 and 2 measure from. Through Kite, the AI has to pick a past candle as the previous close, and that candle's OI may not be NSE's closing figure, so ask any tool to name its baseline; slash.markets, which we make, names it in its answer, and on 8 December it was NSE's previous close. NSE's own results file for the previous day settles it. Our [Kite MCP guide](/guides/zerodha-kite-mcp) covers adding that server to Claude.
 
 Anyone can practise prompt 4 on the same data as this guide, because NSE keeps its results files:
 
@@ -336,7 +336,6 @@ STRIKE | OI NOW | CHANGE
 25900 | 2,132,260 | +553,995
 26400 | 2,229,955 | +528,190
 […]
-Coverage: I only checked the nine highest-OI strikes on each side, within 20 strikes of the money. […]
 ```
 
 An excerpt from the answer in slash.markets on 8 December 2026 at about 9:57 am IST, logged in with Kite; […] marks our cuts, among them its five puts. The figures are units, 65 to a contract.
@@ -351,6 +350,8 @@ We downloaded NSE's option chain for the same expiry, as on 09:56:49 IST. Divide
   right={{ title: "NSE's option chain", note: "As on 09:56:49 IST, 8 Dec 2026", items: ["26,000 call: +18,816 contracts × 65 = 12,23,040", "25,900 call: +8,523 × 65 = 5,53,995", "26,400 call: +8,126 × 65 = 5,28,190", "CHNG IN OI, from the previous close"] }}
   caption="Our app's answer of 8 Dec 2026 and NSE's option chain download for the 15 Dec 2026 expiry as on 09:56:49 IST, read 8 Dec 2026; the multiplication is ours."
 />
+
+To be told when open interest at a strike crosses a level, set a watch in one sentence: it <Fact name="alerts.how" />. Alerts can be delayed, and on 8 Dec 2026 we set one on a Nifty put's open interest.
 
 ## Where this failed for us
 

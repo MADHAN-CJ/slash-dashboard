@@ -13,8 +13,8 @@ describe("withoutTrailingSlash (netlify/edge-functions/trailing-slash.ts)", () =
     );
   });
 
-  it("leaves the home page, clean URLs, files and the two brand folders alone", () => {
-    for (const path of ["/", "/guides", "/guides/zerodha-kite-mcp", "/og/default.jpg", "/brand/", "/brand-guidelines/"]) {
+  it("leaves the home page, clean URLs, files, the two brand folders and the PostHog proxy alone", () => {
+    for (const path of ["/", "/guides", "/guides/zerodha-kite-mcp", "/og/default.jpg", "/brand/", "/brand-guidelines/", "/ingest/e/", "/ingest/flags/?v=2"]) {
       expect(withoutTrailingSlash(`${S}${path}`)).toBeNull();
     }
   });
@@ -22,6 +22,6 @@ describe("withoutTrailingSlash (netlify/edge-functions/trailing-slash.ts)", () =
   it("runs only where it can act", () => {
     const runs = (path: string) => new RegExp(config.pattern).test(path) && !new RegExp(config.excludedPattern).test(path);
     expect(["/guides/", "/a/b/"].every(runs)).toBe(true);
-    expect(["/", "/guides", "/brand/", "/brand-guidelines/", "/og/default.jpg"].some(runs)).toBe(false);
+    expect(["/", "/guides", "/brand/", "/brand-guidelines/", "/og/default.jpg", "/ingest/e/", "/ingest/static/array.js"].some(runs)).toBe(false);
   });
 });

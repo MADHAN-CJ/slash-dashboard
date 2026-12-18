@@ -95,6 +95,12 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 - **Events:**
   - `ai_referral`, with the source host, when a visit comes from an AI engine (chatgpt.com, perplexity.ai, claude.ai, gemini.google.com, copilot.microsoft.com).
   - `sign_up` (`method: "waitlist"`) when the waitlist form succeeds. Mark it as a key event in GA4.
+- **PostHog (US Cloud), production only, from 18 Dec 2026**, beside GA4.
+  - `PUBLIC_POSTHOG_KEY` (the project API key, a public value) is set only for Netlify's production context, in `netlify.toml`. Unset, `Seo.astro` adds nothing, so deploy previews, local builds and the browser checks never load it.
+  - PostHog's loader stub is inline in `Seo.astro` (hashed by the CSP like every inline script). The script and every event go to our own `/ingest` path, which `netlify.toml` proxies to PostHog, so the CSP needs no PostHog hosts and ad-blockers see first-party requests. The trailing-slash edge function leaves `/ingest/` alone.
+  - What it records: pageviews and page leaves, clicks (autocapture; it never records what is typed into a field), the referrer, device and browser, and the approximate location PostHog works out from the IP address. Session recording, heatmaps, dead clicks and surveys are off. Visitors stay anonymous (`person_profiles: "identified_only"`; nothing on this site identifies anyone).
+  - Events: `ai_referral` (same rule as GA4) and `waitlist_joined` (`source`, `duplicate`) when the waitlist form succeeds.
+  - The project (693413) is shared with app.slash.markets and the Dhan MCP. The website's tiles on the shared dashboard (`Website · …`) filter on `$host = slash.markets`; `ops/posthog-dashboard.mjs` creates or refreshes them with a personal API key that is never committed.
 - **No other trackers** without Sahil's OK. The privacy page lists everything collected.
 
 ## Search Console and Bing

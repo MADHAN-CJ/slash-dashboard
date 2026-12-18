@@ -24,6 +24,11 @@ const RENAMED = CARRIED_OVER;
 const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
 // The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by Prefer on 10 Dec.
 const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
+// /compare and /best go live with their first articles: /compare with kite-mcp-vs-dhan-mcp (19 Dec 2026), /best with
+// best-ai-tools-indian-stock-market (21 Dec). Prefer's go-live call of 18 Dec 2026, from the client's yes to comparison
+// pages. Registry pages have no release date, so each hub is live from the merge. Before it merges, record Sahil's
+// sign-off here: { by: "Sahil", on: "<date>" }.
+const HUBS_GO_LIVE = { by: "Prefer, with the client's yes to comparison pages; Sahil signs off on PR #12", on: "2026-12-18" };
 
 export const PAGES: PageEntry[] = [
   { path: "/", title: "slash.markets · Search the market like the web", description: "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like the web", nav: "none", status: "live", signoff: RENAMED },
@@ -52,9 +57,10 @@ export const PAGES: PageEntry[] = [
     h1: "Best tools for Indian traders",
     label: "Best lists",
     intro: "Ranked lists of tools for Indian options and MCX traders: AI assistants, MCP servers, option chain tools and trading apps. Each list judges tools on one job and gives prices, limits and who each one suits. We rank products, never stocks.",
-    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and say where other tools do better.",
+    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
-    status: "draft",
+    status: "live",
+    signoff: HUBS_GO_LIVE,
   },
   {
     path: "/rules",
@@ -73,9 +79,10 @@ export const PAGES: PageEntry[] = [
     description: "Side-by-side comparisons, reviews and alternatives for trading tools Indian traders use. Every price and feature links its source and shows the date checked.",
     h1: "Trading tools compared",
     label: "Compare",
-    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and say where other tools do better.",
+    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
-    status: "draft",
+    status: "live",
+    signoff: HUBS_GO_LIVE,
   },
   {
     path: "/disclaimer",

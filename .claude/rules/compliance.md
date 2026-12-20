@@ -89,10 +89,10 @@ Never show or quote an error of our own product on the site (decided 10 Dec 2026
 
 ## Sign-off flow
 
-1. Prefer or the slash.markets team opens a pull request with the entry as `draft: true` (or a registry page as `draft`).
-2. Prefer reviews the deploy preview against the sign-off checklist.
+1. The content team or the slash.markets team opens a pull request with the entry as `draft: true` (or a registry page as `draft`).
+2. The content team reviews the deploy preview against the sign-off checklist.
 3. Sahil reviews the preview and approves.
 4. Record it: `signoff: { by: "Sahil", on: <date> }`, plus `draft: false` or `status: "live"`.
-5. Prefer or Madhan merge.
+5. The content team or Madhan merge.
 
 The build fails if anything goes live without a sign-off.

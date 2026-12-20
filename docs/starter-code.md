@@ -191,12 +191,12 @@ export const liveIntegrations = facts.integrations.filter((i) => i.status === "l
 
 ## 6. `src/data/pages.ts` (route registry)
 
-The build fails if a live page has no sign-off, or a built page lacks Prefer's title, description or H1. Fill each page's fields from Prefer's week-one list. The `/use-cases` and `/guides` values below are placeholders from the dry run: replace them.
+The build fails if a live page has no sign-off, or a built page lacks the content team's title, description or H1. Fill each page's fields from the content team's week-one list. The `/use-cases` and `/guides` values below are placeholders from the dry run: replace them.
 
 ```ts
 // Route registry: every page that is an .astro file. Collections own their own entries.
 // Drives header and footer links, the sitemap, llms.txt and the URL, meta and sign-off gates.
-// Prefer supplies title, description and h1 (week 1); copy them in exactly as given.
+// The content team supplies title, description and h1 (week 1); copy them in exactly as given.
 export type PageEntry = {
   path: string; // clean URL, no trailing slash
   title: string; // <title>, max 60 characters
@@ -232,7 +232,7 @@ export const PAGES: PageEntry[] = [
 // Fails the build at import time, like a schema error.
 for (const p of PAGES) {
   if (p.status === "live" && !p.signoff) throw new Error(`${p.path} is live without a compliance sign-off in src/data/pages.ts`);
-  if (p.status !== "planned" && (!p.title || !p.description || !p.h1)) throw new Error(`${p.path} needs the title, description and h1 from Prefer before it can be built`);
+  if (p.status !== "planned" && (!p.title || !p.description || !p.h1)) throw new Error(`${p.path} needs the title, description and h1 from the content team before it can be built`);
 }
 
 export const isPublic = (p: PageEntry, showDrafts: boolean) => p.status === "live" || (showDrafts && p.status === "draft");

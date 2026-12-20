@@ -25,10 +25,10 @@ const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
 // The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by the content team on 10 Dec.
 const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
 // /compare and /best go live with their first articles: /compare with kite-mcp-vs-dhan-mcp (19 Dec 2026), /best with
-// best-ai-tools-indian-stock-market (21 Dec). Prefer's go-live call of 18 Dec 2026, from the client's yes to comparison
+// best-ai-tools-indian-stock-market (21 Dec). The content team's go-live call of 18 Dec 2026, from the team's yes to comparison
 // pages. Registry pages have no release date, so each hub is live from the merge. Before it merges, record Sahil's
 // sign-off here: { by: "Sahil", on: "<date>" }.
-const HUBS_GO_LIVE = { by: "Prefer, with the client's yes to comparison pages; Sahil signs off on PR #12", on: "2026-12-18" };
+const HUBS_GO_LIVE = { by: "the content team, with the team's yes to comparison pages; Sahil signs off on PR #12", on: "2026-12-18" };
 
 // T30 (16 Dec 2026): the content team's drafted titles, descriptions and H1s for the new core pages, built as drafts.
 // They wait for a yes in the plan's "Site pages: structure" tab, then Sahil's sign-off before going live.

@@ -101,7 +101,7 @@ faqs:
   - q: "Is NSE's MCP free?"
     a: "Yes. NSE's page says the data is free and there is nothing to register for, so you add the two server addresses and ask. Its terms limit the use: NSE says the data is for information and learning, and not meant for real-time trading, investment advice or commercial products. Intraday figures are delayed by 1 to 3 minutes, and there's no tick-by-tick or order book data."
   - q: "Does NSE's MCP have option chain data?"
-    a: "No. None of the 43 tools across NSE's two servers returns options, open interest or an option chain; they cover the cash market. Asked for the 26,000 call's open interest on 9 December 2026, Claude said both NSE connectors cover the cash market and indices only. Inside Claude, connect a broker's server, such as Kite MCP, Dhan MCP or FYERS's. Outside Claude for now, slash.markets, which we make, works out the chain, live with a Kite login."
+    a: "No. None of the 43 tools across NSE's two servers returns options, open interest or an option chain; they cover the cash market. Asked for the 26,000 call's open interest on 9 December 2026, Claude said both NSE connectors cover the cash market and indices only. Inside Claude, connect a broker's server, such as Kite MCP, Dhan MCP or FYERS's. Outside Claude for now, slash.markets, which we make, works out the chain, live with a Kite login; its Claude connector is coming."
   - q: "Can I use NSE's MCP with Claude's free plan?"
     a: "Probably, but the two vendors disagree. Anthropic's help page says free accounts can add one custom connector, while NSE's page lists Claude's Pro, Max, Team and Enterprise plans. On a free account, add the live server, https://mcp.nseindia.in/cmmkt/mcp, as your one connector; the history server would be a second connector, which needs a paid plan. We tested only a Team workspace, where an Owner added both servers for everyone."
   - q: "Does NSE's MCP work with ChatGPT?"
@@ -141,7 +141,7 @@ On Free, Pro, Max and Ultra plans you add connectors yourself. NSE's steps say t
 
 The two vendors disagree on plans. Anthropic's help page says custom connectors work on "Free, Pro, Max, Ultra, Team, and Enterprise", with one custom connector on Free. NSE's page says Claude Pro, Max, Team or Enterprise. On a free account, the live server is the one to add.
 
-For a part-time Nifty options trader on Zerodha, the cheapest setup that works the option chain out costs ₹0 a month: slash.markets, which we make, in its own app with a Kite login (<Fact name="access.price" />; it needs no Claude plan). Inside Claude today, Kite MCP is the better single connector, also ₹0 a month: Claude's free plan, plus Kite MCP, which Zerodha doesn't charge for. Adding NSE's servers as well takes a paid plan, such as Claude Pro at US$20 a month billed monthly, before tax.
+For a part-time Nifty options trader on Zerodha, the cheapest setup that works the option chain out costs ₹0 a month: slash.markets, which we make, in its own app with a Kite login (<Fact name="access.price" />; it needs no Claude plan, and its Claude connector is coming). Inside Claude today, Kite MCP is the better single connector, also ₹0 a month: Claude's free plan, plus Kite MCP, which Zerodha doesn't charge for. Adding NSE's servers as well takes a paid plan, such as Claude Pro at US$20 a month billed monthly, before tax.
 
 Then we asked:
 
@@ -324,7 +324,7 @@ Across the seven questions, ten answers named NSE's MCP, thirteen named Kite MCP
 
 We build slash.markets, so this section is about our own product.
 
-A connector hands Claude raw quotes; [slash.markets](/) hands back the finished option chain reading, and today it does that outside Claude, in its own web app. Its agent writes code against the market data, runs it, and returns <Fact name="agent.answerTabs" /> tabs, so you can read the working rather than trust a column heading like the one Claude got wrong above. What it adds to the setups in this guide:
+A connector hands Claude raw quotes; [slash.markets](/) hands back the finished option chain reading, and today it does that outside Claude, in its own web app; its Claude connector is coming. Its agent writes code against the market data, runs it, and returns <Fact name="agent.answerTabs" /> tabs, so you can read the working rather than trust a column heading like the one Claude got wrong above. What it adds to the setups in this guide:
 
 - **The chain's figures without the arithmetic.** It computes <Fact name="analytics.optionChain" /> from the option chain itself, in code you can read.
 - **NSE without a login, everything else with Kite.** Its free feed is <Fact name="data.exchanges" />, delayed by <Fact name="data.delayMinutes" /> minutes; log in with Kite, which takes <Fact name="kite.account" />, and it reads <Fact name="kite.data" />, live.

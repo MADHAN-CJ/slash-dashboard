@@ -236,7 +236,7 @@ Articles go live on their `publishedAt` date, not on the day they merge. That le
 ## Authors
 
 - Articles are bylined to Raunaq Vaisoha (`author: raunaq`), starting with articles #1 and #2 (decided 28 Nov 2026). `markets-team` is the slash.markets team, for anything without a named author.
-- Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline shows the name, role and bio.
+- Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline under the title shows the name and role; the bio shows once, in an "About the author" box after the sources.
   - Exception for #1 and #2 (decided 4 Dec 2026, because Raunaq is unavailable): Sahil reviewed Raunaq's bio on PR #5, and Sahil's sign-off is enough to publish. Raunaq reads both articles when available.
 - A Person author's structured data uses the `@id` `https://slash.markets/about#<id>`, the same node as the founder in the Organization. The team author refers to the one Organization.
 

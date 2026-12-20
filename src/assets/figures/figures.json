@@ -544,19 +544,19 @@
     "page": "/guides/us-economic-calendar-ist"
   },
   "us-eco-calendar-routes": {
-    "hash": "e17a5aa06670",
+    "hash": "903b9d3189a5",
     "n": 3,
-    "title": "Five ways to build the 2027 calendar in IST, checked 7 Dec 2026",
-    "caption": "From BLS's and EIA's schedule pages, EIA's calendar file, the Fed's FOMC calendar, all read 7 Dec 2026, and our own run in Claude the same day.",
-    "alt": "Figure 3: Five ways to build the 2027 calendar in IST, checked 7 Dec 2026. 5 tiles. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release. A chat AI with the file: Your chat plan. Give it the file and the US clock-change dates; our run matched every row. slash.markets, ours: Free for now. Not the calendar: it reads what a release did to MCX gold and crude, on 5-minute candles through Kite.",
+    "title": "Routes to the 2027 dates in IST and to what moved on the night, checked 7 Dec 2026",
+    "caption": "From BLS's and EIA's schedule pages, EIA's calendar file and the Fed's FOMC calendar, all read 7 Dec 2026, our chat AI run that day, and our slash.markets capture that day, logged in with Kite.",
+    "alt": "Figure 3: Routes to the 2027 dates in IST and to what moved on the night, checked 7 Dec 2026. 5 tiles. slash.markets, ours: the night: Free for now. Logged in with Kite, it reads MCX's 5-minute candles: what a release did to gold and crude. We didn't test it on building the calendar. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release. A chat AI with the file: Your chat plan; our run used Claude on a Team plan. Give it the file and the US clock-change dates; our run matched every row.",
     "page": "/guides/us-economic-calendar-ist"
   },
   "us-eco-calendar-routine": {
-    "hash": "7cef494583d0",
+    "hash": "ef2f6c7020f4",
     "n": 2,
     "title": "Four prompts around the 2027 calendar, in the order we run them",
     "caption": "Our routine, built on BLS's and EIA's schedules, the Fed's calendar and MCX's Bhav Copy, read 7 Dec 2026.",
-    "alt": "Figure 2: Four prompts around the 2027 calendar, in the order we run them. 4 steps. 1. Pull the year. The agencies' files into one IST list, placed against MCX's session. 2. Flag the holiday weeks. EIA's six Thursdays, and the weeks that don't move. 3. Recheck every Sunday. The agencies' own pages, because dates can move. 4. Check the night. Two fixed minutes around the release, against the Bhav Copy. Result: A dated, checked calendar for the year, and a record of what each release did to the contracts you trade.",
+    "alt": "Figure 2: Four prompts around the 2027 calendar, in the order we run them. 4 steps. 1. Pull the year. The agencies' files into one IST list, placed against MCX's session. 2. Flag the holiday weeks. EIA's six Thursdays, and the weeks that don't move. 3. Recheck every Sunday. The agencies' own pages, because dates can move. 4. Check the night in slash.markets. Logged in with Kite, prompt 4 reads the 5-minute candles; check them against the Bhav Copy. Result: A dated, checked calendar for the year, and a record of what each release did to the contracts you trade.",
     "page": "/guides/us-economic-calendar-ist"
   },
   "us-eco-cpi-two-seasons": {

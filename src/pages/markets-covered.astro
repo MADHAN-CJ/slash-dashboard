@@ -1,0 +1,81 @@
+---
+// /markets-covered: a dated facts page with a coverage table (T30, 16 Dec 2026). Every row comes from facts.json: what the delayed feed covers (data.exchanges)
+// and what a Kite login adds (kite.data). MCX on the free feed waits for the slash.markets team to confirm it; facts.json wins until then.
+import Page from "../layouts/Page.astro";
+import AnswerPlate from "../components/site/AnswerPlate.astro";
+import Section from "../components/site/Section.astro";
+import DataTable from "../components/site/DataTable.astro";
+import CardGrid from "../components/site/CardGrid.astro";
+import FaqList from "../components/site/FaqList.astro";
+import LinkRows from "../components/site/LinkRows.astro";
+import CtaBand from "../components/site/CtaBand.astro";
+import { page } from "../data/pages";
+import { crumb, isBuilt, notBuilt } from "../lib/content";
+import { facts, fillFacts as f } from "../lib/facts";
+import { list } from "../lib/core-pages";
+import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
+
+const p = page("/markets-covered");
+if (!isBuilt(p)) return notBuilt();
+// The date the content team last checked this page against facts.json. Change it whenever a row is re-checked.
+const CHECKED = new Date("2026-12-16");
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const delayed = (ex: string) => (facts.data.exchanges.includes(ex) ? `Yes, delayed by ${facts.data.delayMinutes} minutes` : "No");
+const live = facts.data.liveWithKite ? "Yes, live" : "No";
+const rows = [
+  ["NSE stocks and indices (NIFTY, BANKNIFTY, India VIX)", delayed("NSE"), live],
+  ["NSE index and stock F&O", delayed("NSE"), live],
+  ["BSE stocks and SENSEX", delayed("BSE"), live],
+  ["MCX commodities (crude oil, gold, silver)", delayed("MCX"), live],
+];
+const coming = facts.integrations.filter((i) => i.status === "coming");
+const faqs = [
+  { q: "How delayed is slash.markets data?", a: f("Without a login, data is delayed by {data.delayMinutes} minutes. With {kite.account} and a Kite login, the data is live.") },
+  { q: "Does slash.markets cover MCX?", a: f("Yes, with a Kite login: it then reads {kite.data}. Without a login, slash.markets reads {data.exchanges} data only.") },
+  { q: "Does slash.markets cover BSE and SENSEX?", a: f("Yes, with a Kite login, which gives it {kite.data}. The delayed feed without a login covers {data.exchanges} only.") },
+  { q: "Which indicators does slash.markets support?", a: f("Built in: {analytics.indicators}, and from the option chain, {analytics.optionChain}. Anything else can be written in Python and computed on the same data.") },
+];
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, crumbs: true, speakable: [".short-answer p"], modified: CHECKED }), breadcrumbs(p.path, trail), faqPage(p.path, faqs));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Markets covered" h1={p.h1} sub="What slash.markets covers, what needs a Kite login, and how fresh the data is, in one table." date={{ label: "Checked on", on: CHECKED }}>
+  <AnswerPlate heading="What does slash.markets cover?">
+    <p>{f(`Without a login, slash.markets reads ${list(facts.data.exchanges)} data, cash and F&O, delayed by {data.delayMinutes} minutes. With {kite.account} and a Kite login, the data is live and it reads {kite.data}.`)}</p>
+  </AnswerPlate>
+
+  <Section id="coverage" eyebrow="Coverage" title="Markets, with and without a Kite login">
+    <DataTable label="Markets slash.markets covers, without and with a Kite login" head={["Market", "Without a login", "With a Kite login"]} rows={rows} note={`From slash.markets' product facts, checked on ${CHECKED.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}. A Kite login needs ${facts.kite.account}; the session ends at ${facts.kite.logout} each day.`} />
+  </Section>
+
+  <Section id="analytics" eyebrow="Analytics" title="What it works out for you">
+    <CardGrid
+      cards={[
+        { cat: "Option chain", title: list(facts.analytics.optionChain), desc: "From the option chain for an expiry, with the strikes it counted and the time of its data." },
+        { cat: "Indicators", title: "Built in", desc: `${list(facts.analytics.indicators)}.` },
+        { cat: "Charts", title: "Drawn with each answer", desc: `${list(facts.analytics.charts).replace(/^./, (c) => c.toUpperCase())}.` },
+      ]}
+    />
+    <p class="more">Anything else is computed in Python, in the sandbox next to the data, and shown in the Code tab.</p>
+  </Section>
+
+  {coming.length > 0 && (
+    <Section id="coming" eyebrow="Coming" title="Coming, not live yet" lede={`${list(coming.map((c) => c.name))}: coming. Each gets a page once it is live.`} />
+  )}
+
+  <Section id="faq" eyebrow="FAQ" title="Questions">
+    <FaqList faqs={faqs} />
+  </Section>
+
+  <LinkRows
+    rows={[
+      { href: "/use-cases", title: "Use cases", desc: "Five jobs traders give slash.markets." },
+      { href: "/works-with", title: "Works with", desc: "Connections, live and coming." },
+      { href: "/rules", title: "Rules", desc: "Expiry days, lot sizes and hours, checked against the exchanges." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Ask about any market it covers" />
+</Page>
+
+<style>
+  .more { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+</style>

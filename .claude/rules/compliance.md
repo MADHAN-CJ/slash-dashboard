@@ -83,7 +83,8 @@ Never show or quote an error of our own product on the site (decided 10 Dec 2026
 - **The privacy page lists everything the site collects:**
   - the waitlist email;
   - the page, referrer and browser details stored with it;
-  - Google Analytics.
+  - Google Analytics;
+  - PostHog (from 18 Dec 2026).
 - **Any new form, tracker or third-party script** updates the privacy page in the same pull request, with Sahil's OK.
 
 ## Sign-off flow

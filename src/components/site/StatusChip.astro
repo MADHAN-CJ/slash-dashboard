@@ -1,0 +1,14 @@
+---
+// "Live" or "Coming" beside an integration, from facts.json (CLAUDE.md, hard rule 3).
+interface Props {
+  status: "live" | "coming";
+}
+const { status } = Astro.props;
+---
+<span class:list={["chip", status]}>{status === "live" ? "Live" : "Coming"}</span>
+
+<style>
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font: 500 12px/1.6 var(--font-sans); letter-spacing: 0.02em; text-transform: none; }
+  .live { background: rgba(126, 226, 168, 0.14); color: #7ee2a8; border: 1px solid rgba(126, 226, 168, 0.35); }
+  .coming { background: rgba(242, 195, 139, 0.12); color: #f2c38b; border: 1px solid rgba(242, 195, 139, 0.35); }
+</style>

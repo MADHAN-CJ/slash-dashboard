@@ -24,16 +24,24 @@ const RENAMED = CARRIED_OVER;
 const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
 // The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by the content team on 10 Dec.
 const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
+// /compare and /best go live with their first articles: /compare with kite-mcp-vs-dhan-mcp (19 Dec 2026), /best with
+// best-ai-tools-indian-stock-market (21 Dec). The content team's go-live call of 18 Dec 2026, from the team's yes to comparison
+// pages. Registry pages have no release date, so each hub is live from the merge. Before it merges, record Sahil's
+// sign-off here: { by: "Sahil", on: "<date>" }.
+const HUBS_GO_LIVE = { by: "the content team, with the team's yes to comparison pages; Sahil signs off on PR #12", on: "2026-12-18" };
 
+// T30 (16 Dec 2026): the content team's drafted titles, descriptions and H1s for the new core pages, built as drafts.
+// They wait for a yes in the plan's "Site pages: structure" tab, then Sahil's sign-off before going live.
+// /how-it-works and /about stay planned: the slash.markets team builds them.
 export const PAGES: PageEntry[] = [
   { path: "/", title: "slash.markets · Search the market like the web", description: "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like the web", nav: "none", status: "live", signoff: RENAMED },
   { path: "/how-it-works", title: "", description: "", h1: "", nav: "header", status: "planned" },
-  { path: "/use-cases", title: "", description: "", h1: "", nav: "header", status: "planned" },
-  { path: "/markets-covered", title: "", description: "", h1: "", nav: "footer", status: "planned" },
-  { path: "/works-with", title: "", description: "", h1: "", nav: "footer", status: "planned" },
-  { path: "/security", title: "", description: "", h1: "", nav: "both", status: "planned" },
+  { path: "/use-cases", title: "Use cases: option chain, alerts, briefs \u00b7 slash.markets", description: "Five jobs Indian traders give slash.markets: option chain analysis, alerts on a position, a pre-market brief, Python on market data and a chart check.", h1: "What traders use slash.markets for", label: "Use cases", nav: "header", status: "draft" },
+  { path: "/markets-covered", title: "Markets covered: NSE, BSE and MCX \u00b7 slash.markets", description: "The Indian markets slash.markets covers, what needs a Kite login, how delayed the data is without one, and the analytics, indicators and charts it supports.", h1: "Markets covered", label: "Markets covered", nav: "footer", status: "draft" },
+  { path: "/works-with", title: "Works with: connections, live and coming \u00b7 slash.markets", description: "The apps and accounts slash.markets connects to, each marked live or coming, with what each connection does and a setup page for those that are live.", h1: "What slash.markets works with", label: "Works with", nav: "footer", status: "draft" },
+  { path: "/security", title: "Security and data: read-only access \u00b7 slash.markets", description: "How slash.markets treats your account and data: read-only access through Kite, no orders, a sandbox with no internet, and no AI training on market data.", h1: "Security and data", label: "Security", nav: "both", status: "draft" },
   { path: "/about", title: "", description: "", h1: "", nav: "footer", status: "planned" },
-  { path: "/faq", title: "", description: "", h1: "", nav: "both", status: "planned" },
+  { path: "/faq", title: "FAQ: data, markets, safety and price \u00b7 slash.markets", description: "Short answers about slash.markets: what it is, which markets and data it uses, whether it is SEBI registered, whether it can place trades and what it costs.", h1: "Questions traders ask about slash.markets", label: "FAQ", nav: "both", status: "draft" },
   {
     path: "/guides",
     title: "Guides for Indian traders who use AI · slash.markets",
@@ -52,9 +60,10 @@ export const PAGES: PageEntry[] = [
     h1: "Best tools for Indian traders",
     label: "Best lists",
     intro: "Ranked lists of tools for Indian options and MCX traders: AI assistants, MCP servers, option chain tools and trading apps. Each list judges tools on one job and gives prices, limits and who each one suits. We rank products, never stocks.",
-    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and say where other tools do better.",
+    note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
-    status: "draft",
+    status: "live",
+    signoff: HUBS_GO_LIVE,
   },
   {
     path: "/rules",
@@ -73,9 +82,10 @@ export const PAGES: PageEntry[] = [
     description: "Side-by-side comparisons, reviews and alternatives for trading tools Indian traders use. Every price and feature links its source and shows the date checked.",
     h1: "Trading tools compared",
     label: "Compare",
-    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and say where other tools do better.",
+    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
-    status: "draft",
+    status: "live",
+    signoff: HUBS_GO_LIVE,
   },
   {
     path: "/disclaimer",

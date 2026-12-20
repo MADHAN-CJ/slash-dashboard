@@ -1,0 +1,83 @@
+---
+// /security: plain headed blocks, with a short answer and FAQ (T30, 16 Dec 2026). Facts from facts.json; the sandbox and training lines are the ones already
+// live in the home page's "Important information" and /disclaimer. What is stored waits for the slash.markets team.
+import Page from "../layouts/Page.astro";
+import AnswerPlate from "../components/site/AnswerPlate.astro";
+import Section from "../components/site/Section.astro";
+import FaqList from "../components/site/FaqList.astro";
+import Needs from "../components/site/Needs.astro";
+import LinkRows from "../components/site/LinkRows.astro";
+import CtaBand from "../components/site/CtaBand.astro";
+import { page } from "../data/pages";
+import { crumb, isBuilt, notBuilt } from "../lib/content";
+import { facts, fillFacts as f } from "../lib/facts";
+import { list } from "../lib/core-pages";
+import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
+
+const p = page("/security");
+if (!isBuilt(p)) return notBuilt();
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const SANDBOX = "The slash.markets agent answers by writing Python code, which runs in a sandbox on slash.markets' own servers. The code can read market data and draw on charts. It cannot place orders or reach the internet.";
+const faqs = [
+  { q: "Can slash.markets place trades from my account?", a: f("No. With a Kite login, slash.markets {kite.access}. Any order is yours to place with your broker.") },
+  { q: "Is my Zerodha account safe with slash.markets?", a: f("slash.markets has read-only access: with a Kite login it {kite.access}. Your Kite session ends at {kite.logout} each day, and you log in again to keep live data.") },
+  { q: "Can the code slash.markets writes reach the internet?", a: "No. The code runs in a sandbox on slash.markets' own servers. It can read market data and draw on charts, and it cannot place orders or reach the internet." },
+  { q: "Does slash.markets train AI models on market data?", a: "No. slash.markets does not train AI models on market data. Its agent writes code to answer each question from the data." },
+  { q: "What does slash.markets store about me?", a: "", needs: "What the app stores about a user, for how long, and whether you can export or delete it." },
+];
+const shown = faqs.filter((x) => !x.needs);
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, crumbs: true, speakable: [".short-answer p"] }), breadcrumbs(p.path, trail), faqPage(p.path, shown));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Security and data" h1={p.h1} sub={f("What slash.markets can see, what it can do, and what it never does. It reads market data and, with a Kite login, your holdings and positions. It never places orders.")}>
+  <AnswerPlate heading="Can slash.markets trade from my account?" points={[f("Read-only: it {kite.access}."), f("Your Kite session ends at {kite.logout} each day."), "Its code runs in a sandbox with no internet.", "It does not train AI models on market data."]}>
+    <p>{f("No. With a Kite login, slash.markets {kite.access}.")} Its agent's code runs in a sandbox that can read market data and draw on charts, and cannot place orders or reach the internet.</p>
+  </AnswerPlate>
+
+  <Section id="read-only" eyebrow="Your account" title="Read-only access">
+    <div class="prose">
+      <p>{f("Without a login, slash.markets reads delayed market data and nothing about you. Log in with {kite.account} through Kite and the data is live, and slash.markets {kite.access}.")}</p>
+      <p>{f("Your Kite session ends at {kite.logout} each day. Log in again to keep live data; a watch pauses until you do.")}</p>
+    </div>
+  </Section>
+
+  <Section id="sandbox" eyebrow="The sandbox" title="Where the code runs">
+    <div class="prose">
+      <p>{SANDBOX}</p>
+      <p>{`Every answer shows that code in its ${facts.agent.answerTabs.at(-1)} tab, so you can read what ran.`}</p>
+    </div>
+  </Section>
+
+  <Section id="stored" eyebrow="Your data" title="What is stored, and for how long">
+    <Needs text="What the app stores about a user (account details, questions, watches, the Kite session), for how long, where, and whether a user can export or delete it. The brief says the sandbox has no export; the slash.markets team to confirm." />
+  </Section>
+
+  <Section id="training" eyebrow="AI training" title="No training on market data">
+    <div class="prose"><p>slash.markets does not train AI models on market data. Its agent writes code to answer each question from the data.</p></div>
+  </Section>
+
+  <Section id="data" eyebrow="Market data" title="Where the data comes from">
+    <div class="prose">
+      <p>{f(`Without a login: ${list(facts.data.exchanges)} market data, cash and F&O, delayed by {data.delayMinutes} minutes. With a Kite login: live data from your Zerodha account, {kite.data}.`)}</p>
+      <p>Data, calculations and alerts may contain errors, and alerts can be delayed. Check any figure you act on against the exchange's own page.</p>
+    </div>
+  </Section>
+
+  <Section id="faq" eyebrow="FAQ" title="Questions">
+    <FaqList faqs={faqs} />
+  </Section>
+
+  <LinkRows
+    rows={[
+      { href: "/disclaimer", title: "Disclaimer", desc: "What slash.markets is and isn't, in full." },
+      { href: "/privacy", title: "Privacy Policy", desc: "What this website collects, and why." },
+      { href: "/how-it-works", title: "How it works", desc: "From your question to an answer, a chart and the code." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Read-only. No orders. Ask your first question." />
+</Page>
+
+<style>
+  .prose { max-width: 760px; margin-top: 16px; }
+  .prose p { margin: 12px 0 0; line-height: 1.65; color: var(--ink); }
+</style>

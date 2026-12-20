@@ -10,8 +10,26 @@
 # GA4: the slash.markets web stream (https://slash.markets), read in Google Analytics on 7 Dec 2026.
 [context.production.environment]
   PUBLIC_GA4_ID = "G-1RQG5NBYPR"
+# PostHog (US Cloud): project 693413 "Slash Markets Dhan", shared with app.slash.markets and the Dhan MCP, so
+# insights filter on $host or $lib. A public value, like the GA4 id. Unset, Seo.astro adds nothing.
+  PUBLIC_POSTHOG_KEY = "phc_zrwHiEyg2suAAzgu3P3KaW5sVV2yS87tJgtnkt5ENiVp"
 #   PUBLIC_GSC_VERIFICATION = ""
 #   PUBLIC_BING_VERIFICATION = ""
+
+# PostHog goes through our own /ingest path (Seo.astro's api_host), proxied here to PostHog US Cloud, so the
+# CSP needs no PostHog hosts and ad-blockers see first-party requests. The static rule must come first.
+# force = true: no file lives under /ingest, but a proxy must win over the 404 page either way.
+[[redirects]]
+  from = "/ingest/static/*"
+  to = "https://us-assets.i.posthog.com/static/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ingest/*"
+  to = "https://us.i.posthog.com/:splat"
+  status = 200
+  force = true
 
 [[headers]]
   for = "/*"

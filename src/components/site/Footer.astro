@@ -1,0 +1,81 @@
+---
+// One footer on every page built from Base.astro (Home keeps its own until /markets rebuilds it): the logo and
+// the one-line description, columns for Product, Use cases, Resources and Company, the short "Important
+// information" text, and the legal links (T30, 16 Dec 2026).
+// Columns list only built pages (live, or drafts on deploy previews). Any other registry page marked
+// nav "footer" or "both" joins the Company column, so every live core page stays reachable (site-architecture.md).
+// The copyright line waits for company.legalName in facts.json.
+import { navLabel, page, PAGES } from "../../data/pages";
+import { getPublished, isBuilt } from "../../lib/content";
+import { facts } from "../../lib/facts";
+
+type L = { href: string; text: string };
+const reg = (path: string): L | undefined => {
+  const p = page(path);
+  return isBuilt(p) ? { href: p.path, text: navLabel(p) } : undefined;
+};
+const useCases = isBuilt(page("/use-cases")) ? (await getPublished("useCases")).sort((a, b) => a.data.order - b.data.order) : [];
+const LEGAL = ["/disclaimer", "/privacy", "/terms"];
+const cols = [
+  { label: "Product", paths: ["/how-it-works", "/use-cases", "/markets-covered", "/works-with"] },
+  { label: "Resources", paths: ["/guides", "/rules", "/best", "/compare"] },
+  { label: "Company", paths: ["/about", "/security", "/faq"] },
+];
+const placed = new Set([...cols.flatMap((c) => c.paths), ...LEGAL, "/"]);
+const extra = PAGES.filter((p) => !placed.has(p.path) && (p.nav === "footer" || p.nav === "both")).map((p) => p.path);
+const columns = [
+  { label: "Product", links: cols[0].paths.map(reg) },
+  { label: "Use cases", links: useCases.map((u) => ({ href: `/use-cases/${u.id}`, text: u.data.title.split(":")[0] })) },
+  { label: "Resources", links: cols[1].paths.map(reg) },
+  { label: "Company", links: [...cols[2].paths, ...extra].map(reg) },
+]
+  .map((c) => ({ label: c.label, links: c.links.filter((l): l is L => l !== undefined) }))
+  .filter((c) => c.links.length > 0);
+const legal = LEGAL.map(reg).filter((l): l is L => l !== undefined);
+const year = new Date().getUTCFullYear();
+---
+<footer class="site-footer">
+  <div class="top">
+    <div class="brand">
+      <a href="/" aria-label="slash.markets home"><img class="logo" src="/home/img/wordmark.svg" alt="slash.markets" width="623" height="119" loading="lazy" /></a>
+      <p>{facts.description}</p>
+    </div>
+    {columns.length > 0 && (
+      <nav class="cols" aria-label="Footer">
+        {columns.map((c) => (
+          <div>
+            <p class="lab">{c.label}</p>
+            <ul>{c.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+    )}
+  </div>
+  <div class="info">
+    <p class="lab">Important information</p>
+    <p>
+      slash.markets is a charting and analytics application, for research and education. It is not registered with SEBI as an investment adviser or research analyst, gives no investment advice and places no orders. Market data is live when you log in with your Zerodha account through Kite; without that login, it is delayed by {facts.data.delayMinutes} minutes. Data, calculations and alerts may contain errors, and alerts can be delayed. Trading involves risk, including loss of capital.
+    </p>
+  </div>
+  <div class="legal">
+    {facts.company.legalName && <span>© {year} {facts.company.legalName}</span>}
+    {legal.map((l) => <a href={l.href}>{l.text}</a>)}
+  </div>
+</footer>
+
+<style>
+  .site-footer { max-width: 1160px; margin: 0 auto; padding: 56px 24px 40px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .top { display: grid; grid-template-columns: minmax(220px, 1fr) 2.4fr; gap: 40px; }
+  .logo { display: block; height: 20px; width: auto; filter: invert(1); }
+  .brand p { max-width: 320px; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .lab { margin: 0 0 10px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--head); text-decoration: underline; }
+  a:focus-visible { outline: 2px solid #8cb8ff; outline-offset: 2px; border-radius: 4px; }
+  .info { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .info p:not(.lab) { max-width: 900px; margin: 0; font-size: 13.5px; color: var(--muted); }
+  .legal { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr; } .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -22,6 +22,13 @@ function track() {
   if (typeof window !== "undefined" && Array.isArray(window.dataLayer)) window.dataLayer.push(arguments);
 }
 
+// PostHog events. window.posthog exists only where Seo.astro loads PostHog (production); before array.js
+// arrives it is PostHog's stub, which queues the call.
+function trackPosthog(event, properties) {
+  const ph = typeof window !== "undefined" ? window.posthog : undefined;
+  if (ph && typeof ph.capture === "function") ph.capture(event, properties);
+}
+
 export async function submitWaitlist(email, { endpoint, source = "website", honeypot = "" } = {}) {
   if (!endpoint) throw new Error("waitlist endpoint not configured");
   const payload = {
@@ -84,6 +91,7 @@ export function bindWaitlistForm(form, opts = {}) {
       say(r.duplicate ? "You’re already on the list — we’ll be in touch." : "You’re on the list. We’ll write when it’s your turn.", "ok");
       form.reset();
       track("event", "sign_up", { method: "waitlist" });
+      trackPosthog("waitlist_joined", { source, duplicate: Boolean(r.duplicate) });
     } catch (err) {
       form.classList.remove("is-busy");
       say("Something went wrong. Please try again, or email hello@slash.markets.", "error");

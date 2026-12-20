@@ -20,6 +20,8 @@ const GA = {
   img: ["https://*.google-analytics.com", "https://*.googletagmanager.com"],
   connect: ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"],
 };
+// PostHog (Seo.astro, production only) needs no entry: its script and events go to our own /ingest path, which
+// Netlify proxies to PostHog (netlify.toml), so 'self' covers them. The init snippet is inline and hashed like the rest.
 // The waitlist posts to a Google Apps Script web app (public/waitlist.js), whose reply comes from googleusercontent.
 const WAITLIST = [new URL(SITE.waitlistEndpoint).origin, "https://script.googleusercontent.com"];
 

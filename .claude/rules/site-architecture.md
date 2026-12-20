@@ -67,6 +67,13 @@ The page list comes from the site pages brief in the 90-day plan (the Claude Doc
 **Not on this site**
 - No `/blog`, `/glossary` or `/learn`. The plan dropped the glossary; explainers in /guides carry the definitions.
 
+## Build status (T30, 16 Dec 2026)
+
+- Built as drafts, waiting for a yes on their titles and Sahil's sign-off: /use-cases and its five use cases, /markets-covered, /works-with with /works-with/kite, /security and /faq. /works-with/claude stays a draft while Claude is "coming".
+- Rebuilt on the shared page frame, text unchanged: /guides, /rules, /best and /compare (from `Hub.astro`), and /disclaimer, /privacy and /terms (from `Legal.astro`, with breadcrumbs and a BreadcrumbList).
+- Still planned, built by the slash.markets team: /how-it-works and /about. Pages leave out links to them until they are built (`LinkRows` checks the registry).
+- Use cases and works-with pages are collection routes like the article hubs: the URL gate accepts `/use-cases/<slug>` and `/works-with/<slug>`, and the sitemap lists signed-off entries once their index page is live.
+
 ## Hubs and links
 
 - **Hubs fill themselves.** A hub lists its published articles automatically. Nobody edits a hub to add an article.

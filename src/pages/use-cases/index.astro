@@ -1,0 +1,33 @@
+---
+// /use-cases: the index of the five use cases (T30, 16 Dec 2026).
+import Page from "../../layouts/Page.astro";
+import Section from "../../components/site/Section.astro";
+import CardGrid from "../../components/site/CardGrid.astro";
+import LinkRows from "../../components/site/LinkRows.astro";
+import CtaBand from "../../components/site/CtaBand.astro";
+import { page } from "../../data/pages";
+import { crumb, getPublished, isBuilt, notBuilt } from "../../lib/content";
+import { fillFacts } from "../../lib/facts";
+import { absUrl, breadcrumbs, graph, itemList, webPage } from "../../lib/graph";
+
+const p = page("/use-cases");
+if (!isBuilt(p)) return notBuilt();
+const useCases = (await getPublished("useCases")).sort((a, b) => a.data.order - b.data.order);
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const items = useCases.map((u) => ({ name: u.data.title, url: absUrl(`/use-cases/${u.id}`) }));
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, type: "CollectionPage", crumbs: true }), breadcrumbs(p.path, trail), itemList(p.path, p.h1, items));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Use cases" h1={p.h1} sub="Five jobs traders give slash.markets. Each page shows real prompts, the answers that came back with their dates, and what to know before you rely on them." signup>
+  <Section id="all" title="Pick a job">
+    <CardGrid cards={useCases.map((u, i) => ({ href: `/use-cases/${u.id}`, cat: `Use case ${i + 1}`, title: u.data.title, desc: fillFacts(u.data.job), meta: `“${u.data.prompts[0].prompt.length > 110 ? u.data.prompts[0].prompt.slice(0, u.data.prompts[0].prompt.lastIndexOf(" ", 110)) + " …" : u.data.prompts[0].prompt}”` }))} />
+  </Section>
+  <LinkRows
+    rows={[
+      { href: "/how-it-works", title: "How it works", desc: "From your question to an answer, a chart and the code." },
+      { href: "/markets-covered", title: "Markets covered", desc: "Exchanges, instruments and the data delay." },
+      { href: "/guides", title: "Guides", desc: "Use AI with Indian market data, step by step." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Ask your first question" />
+</Page>

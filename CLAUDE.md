@@ -71,7 +71,7 @@ scripts/gates/            build gates run after every build
 tests/e2e/                browser checks (Playwright, axe, the CSP); lighthouserc.cjs holds the budgets
 netlify/edge-functions/   trailing-slash.ts: 301s /x/ to /x
 design/legacy-v1/         the previous homepage's files, not deployed
-ops/                      the waitlist's Google Apps Script backend
+ops/                      the waitlist's Google Apps Script backend; posthog-dashboard.mjs (the website's PostHog dashboard)
 ```
 
 ## Who does what

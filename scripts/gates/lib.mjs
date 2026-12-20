@@ -95,6 +95,10 @@ export const isDraftPage = ($) => $("html").attr("data-draft") === "true";
 export const ARTICLE_HUBS = ["guides", "best", "rules", "compare"];
 export const collectionOf = (path) => ARTICLE_HUBS.find((c) => path.startsWith(`/${c}/`)) ?? null;
 export const isHub = (path) => ARTICLE_HUBS.some((c) => path === `/${c}`);
+// Core-page collections (T30): use cases and works-with pages, each under an index page that lists them.
+export const PAGE_COLLECTIONS = ["use-cases", "works-with"];
+export const pageCollectionOf = (path) => PAGE_COLLECTIONS.find((c) => path.startsWith(`/${c}/`)) ?? null;
+export const isIndex = (path) => PAGE_COLLECTIONS.some((c) => path === `/${c}`);
 
 // Escapes a phrase for use inside a regular expression.
 export const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

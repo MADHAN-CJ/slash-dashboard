@@ -17,10 +17,10 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `best` | `src/content/best/` | `/best/<slug>` | Best lists of products (never securities) | `reviewedOn`, `items` (at least 3: `name`, `url`, `summary` up to 200 characters, `ours`). An `ours: true` item needs no `url`: the template links slash.markets itself |
 | `rules` | `src/content/rules/` | `/rules/<slug>` | Market rules and facts | `checkedOn`, `sources` (at least 1 official source on nseindia.com, nseindia.in, bseindia.com, mcxindia.com or sebi.gov.in; the schema checks) |
 | `compare` | `src/content/compare/` | `/compare/<slug>` | Comparisons, reviews, pricing and alternatives pages | `reviewedOn`, `products` (`name`, `url`, `ours`; an `ours: true` product needs no `url`) |
-| `useCases` | `src/content/use-cases/` | `/use-cases/<slug>` | The 5 day-one use cases | `seoTitle`, `order`, `problem` (the trader's words), `prompts` (2 to 3, each with `dataDate`), `faqs` (3 to 5) |
-| `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for live integrations | `integration` (its status in `facts.json` must be `live`) |
+| `useCases` | `src/content/use-cases/` | `/use-cases/<slug>` | The 5 day-one use cases | `seoTitle`, `order`, `job` (one line for cards), `sub`, `problem` (the trader's words), `today` and `withUs` (2 to 4 points each), `prompts` (2 to 3: a real `output` or `image` with `caption` and `dataDate`, or `needs` until captured), `limits`, `faqs` (3 to 5), `next` |
+| `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for integrations | `integration` (a published page needs its status in `facts.json` to be `live`), `seoTitle`, `answer`, `points`; `steps` or `stepsNeed`; optional `askFirst`, `troubleshooting`, `faqs` |
 | `legal` | `src/content/legal/` | `/privacy`, `/terms`, `/disclaimer` | Legal text, `.md` or `.mdx` (for `<Fact>`) | `lastUpdated`. The page's title, description, H1 and status come from the registry |
-| `faqs` | `src/content/faq.yaml` | `/faq` | The 12 to 15 site questions | `q` ends with "?"; `a` is 2 to 3 sentences |
+| `faqs` | `src/content/faq.yaml` | `/faq` | The 12 to 15 site questions | `q` ends with "?"; `a` is 2 to 3 sentences; `order`, `group` (`what-it-is`, `data-and-markets`, `safety-and-compliance`, `price-and-access`), optional `link`, `home` and `needs` |
 | `authors` | `src/content/authors.json` | bylines | Authors, keyed by id | `name`, `type` (Person or Organization), `role`; optional `sameAs` and a one-line `bio` |
 
 **Where the 90-article list maps**
@@ -239,6 +239,12 @@ Articles go live on their `publishedAt` date, not on the day they merge. That le
 - Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline shows the name, role and bio.
   - Exception for #1 and #2 (decided 4 Dec 2026, because Raunaq is unavailable): Sahil reviewed Raunaq's bio on PR #5, and Sahil's sign-off is enough to publish. Raunaq reads both articles when available.
 - A Person author's structured data uses the `@id` `https://slash.markets/about#<id>`, the same node as the founder in the Organization. The team author refers to the one Organization.
+
+## Core-page copy (use cases, works-with, FAQ)
+
+- **Facts in braces.** Text fields in `use-cases`, `works-with` and `faq.yaml` write product facts as `{data.delayMinutes}` or `{kite.access}`; `fillFacts()` in `src/lib/facts.ts` fills them when the page builds, and an unknown name fails the build. `{integrations.coming}` and `{integrations.live}` list the integrations by status.
+- **Real outputs only.** A prompt's `output` or `image` is a capture from the app, checked against the exchange's record, with a caption giving the date, the time and whether it was logged in with Kite (`compliance.md`). Until one exists, `needs` says what's missing: the page shows a placeholder, and production refuses it.
+- **Placeholders in pages.** Use `<Needs text="..." />` (`src/components/site/Needs.astro`) for anything the slash.markets team still has to give. Never write a guess in its place.
 
 ## Adding a collection
 

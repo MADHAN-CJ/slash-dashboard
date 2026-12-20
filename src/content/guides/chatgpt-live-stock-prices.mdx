@@ -103,7 +103,7 @@ signoff: { by: "Sahil", on: 2026-12-10 }
 import nifty from "../../assets/guides/chatgpt-live-stock-prices/chatgpt-nifty-answer-09dec.png";
 import optionOi from "../../assets/guides/chatgpt-live-stock-prices/chatgpt-option-oi-answer-09dec.png";
 
-**ChatGPT can't see live NSE prices by itself: it searches the web, and on 9 December 2026 its free plan gave us a Nifty 50 level 51 minutes old and option open interest from the previous day's close, so for market figures with their time on them we use slash.markets, which we make.** This guide is for Indian traders who ask ChatGPT about the market. It shows what ChatGPT returned, what NSE's own pages said in the same minute, and how to give ChatGPT data you can check. We asked three questions in ChatGPT's free plan between 11:09 and 11:11 am IST that Wednesday, in one chat, and read NSE's pages as each answer came in. We build slash.markets, a web app where an AI agent answers market questions from NSE data delayed by <Fact name="data.delayMinutes" /> minutes, or live with a Kite login; its ChatGPT connector is coming, and the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
+**ChatGPT can't see live NSE prices by itself: it searches the web, and on 9 December 2026 its free plan gave us a Nifty 50 level 51 minutes old and option open interest from the previous day's close, so for market figures with their time on them we use slash.markets, which we make (its ChatGPT connector is coming).** This guide is for Indian traders who ask ChatGPT about the market. It shows what ChatGPT returned, what NSE's own pages said in the same minute, and how to give ChatGPT data you can check. We asked three questions in ChatGPT's free plan between 11:09 and 11:11 am IST that Wednesday, in one chat, and read NSE's pages as each answer came in. We build slash.markets, a web app where an AI agent answers market questions from NSE data delayed by <Fact name="data.delayMinutes" /> minutes, or live with a Kite login; its ChatGPT connector is coming, and the section near the end says where it fits. It's one of our [guides to connecting your AI](/guides).
 
 ## Can ChatGPT see live NSE stock prices?
 
@@ -227,7 +227,7 @@ ChatGPT on the web, free plan, 9 Dec 2026 at about 11:11 am IST, in the same cha
 
 ChatGPT's scheduled tasks can check something on a timetable, but OpenAI's help page limits the free plan to one-time tasks or one run a day, in windows such as "morning, afternoon, or night", and no task fires on a price. Our [day-job guide](/guides/options-trading-day-job) covers the hourly tasks on paid plans and what an hourly look missed on a real trading day.
 
-slash.markets, which we make, can set the watch ChatGPT couldn't. Ask for it in a sentence, such as Nifty 50 above 26,050, and the watch <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed, and with a Kite login the watch pauses when Kite's session ends at <Fact name="kite.logout" /> until you log in again.
+slash.markets, which we make, can set the watch ChatGPT couldn't, in its own app (its ChatGPT connector is coming). Ask for it in a sentence, such as Nifty 50 above 26,050, and the watch <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed, and with a Kite login the watch pauses when Kite's session ends at <Fact name="kite.logout" /> until you log in again.
 
 ## How do I integrate ChatGPT with trading data?
 
@@ -255,7 +255,7 @@ MCP, the Model Context Protocol, is the standard ChatGPT and Claude use to call 
 
 FYERS takes a different route: an official GPT inside ChatGPT that signs you in through FYERS. Its page doesn't say which ChatGPT plans can open it, and we didn't try it.
 
-Which plan you need: OpenAI's help page, read 16 December 2026, lists custom MCP servers for "Business and Enterprise/Edu customers on ChatGPT web", and NSE's page says ChatGPT's "paid plans". Business is the cheapest plan OpenAI lists: ₹1,800 a seat a month billed yearly, or ₹2,250 billed monthly, and its pricing page doesn't say whether GST is included. A Business workspace can have a single seat. For a part-time Nifty options trader on Zerodha who wants Kite data inside ChatGPT, that comes to ₹2,250 a month on monthly billing, plus ₹0 for Kite MCP, which Zerodha doesn't charge for. slash.markets, which we make, needs no ChatGPT plan: it reads the same Kite data in its own app. <Fact name="access.price" />.
+Which plan you need: OpenAI's help page, read 16 December 2026, lists custom MCP servers for "Business and Enterprise/Edu customers on ChatGPT web", and NSE's page says ChatGPT's "paid plans". Business is the cheapest plan OpenAI lists: ₹1,800 a seat a month billed yearly, or ₹2,250 billed monthly, and its pricing page doesn't say whether GST is included. A Business workspace can have a single seat. For a part-time Nifty options trader on Zerodha who wants Kite data inside ChatGPT, that comes to ₹2,250 a month on monthly billing, plus ₹0 for Kite MCP, which Zerodha doesn't charge for. slash.markets, which we make, needs no ChatGPT plan: it reads the same Kite data in its own app, and its ChatGPT connector is coming. <Fact name="access.price" />.
 
 These steps come from OpenAI's help page and Zerodha's Kite MCP page for ChatGPT, both read 16 Dec 2026, when OpenAI said Developer Mode is no longer needed first. We didn't run them: our ChatGPT account was on the free plan.
 
@@ -289,7 +289,7 @@ Never paste a Kite password, TOTP, API key or API secret into ChatGPT. A connect
 
 ## Which AI can look at live Nifty data instead of guessing?
 
-**One that reads market data instead of searching for it: slash.markets, which we make, does that in its own app, and so did Claude with connectors on 9 December, when NSE's free server gave Nifty 50 within 1.20 points of NSE's page and Kite MCP gave the 26,000 call's open interest within 0.3% of it.** We ran the Claude checks on a Team plan, minutes after the ChatGPT test, on the same strike, and the slash.markets answer the day before, logged in with Kite. Anthropic says a free Claude account can add one custom connector, enough for NSE's live server.
+**One that reads market data instead of searching for it: slash.markets, which we make, does that in its own app (its Claude and ChatGPT connectors are coming), and so did Claude with connectors on 9 December, when NSE's free server gave Nifty 50 within 1.20 points of NSE's page and Kite MCP gave the 26,000 call's open interest within 0.3% of it.** We ran the Claude checks on a Team plan, minutes after the ChatGPT test, on the same strike. We got the slash.markets answer the day before, logged in with Kite. Anthropic says a free Claude account can add one custom connector, enough for NSE's live server.
 
 | Route | How it gets data | What we saw |
 |---|---|---|
@@ -318,10 +318,10 @@ The answers to "chatgpt trading" and "integrate ChatGPT with trading data and an
 
 We build slash.markets, so this section is about our own product.
 
-Each of the three questions we put to ChatGPT, the Nifty level, the strike's open interest and the 26,050 alert, is one [slash.markets](/) answers from market data rather than a web search. You type it into the slash.markets web app; its AI agent writes code, runs it on the data and returns the result in <Fact name="agent.answerTabs" /> tabs. Set against ChatGPT's free plan as we tested it:
+Each of the three questions we put to ChatGPT, the Nifty level, the strike's open interest and the 26,050 alert, is one [slash.markets](/) answers from market data rather than a web search (its ChatGPT connector is coming). You type it into the slash.markets web app; its AI agent writes code, runs it on the data and returns the result in <Fact name="agent.answerTabs" /> tabs. Set against ChatGPT's free plan as we tested it:
 
 - **The level, read from a feed.** With no broker login it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes. Log in with Kite, which takes <Fact name="kite.account" />, and the data is live: <Fact name="kite.data" />.
-- **The strike's figures, from the chain itself.** ChatGPT quoted a third-party site; slash.markets computes <Fact name="analytics.optionChain" /> from the option chain, and the Code tab shows the working.
+- **The strike's figures, from the chain itself.** ChatGPT quoted a third-party site. slash.markets computes <Fact name="analytics.optionChain" /> from the option chain, and the Code tab shows the working.
 - **The alert, set.** It sets the watch described in the alert section above; alerts can be delayed.
 - **The limits.** With Kite connected it <Fact name="kite.access" />. It runs in its own app: the slash.markets connector for ChatGPT is coming. <Fact name="access.price" />.
 

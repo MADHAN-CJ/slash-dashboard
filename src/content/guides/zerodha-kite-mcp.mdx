@@ -408,7 +408,7 @@ What to know before you sign up:
 - **Live data needs a Kite login,** and <Fact name="kite.account" /> is enough. Without it, slash.markets uses data delayed by <Fact name="data.delayMinutes" /> minutes, covering <Fact name="data.exchanges" />.
 - **Read-only.** With Kite connected, slash.markets <Fact name="kite.access" />.
 - **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
-- **Price.** <Fact name="access.price" />. For a part-time Nifty options trader on Zerodha, both routes cost ₹0 a month (our arithmetic): slash.markets for now, or Kite MCP on Claude's free plan, which Anthropic says can add one custom connector.
+- **Price.** <Fact name="access.price" />. For a part-time Nifty options trader on Zerodha, both routes cost ₹0 a month (our arithmetic): slash.markets for now, in its own app (its Claude connector is coming), or Kite MCP on Claude's free plan, which Anthropic says can add one custom connector.
 - **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app.
 
 Kite MCP is the route for what slash.markets doesn't do. It places orders once you approve them, and sets GTTs and Kite alerts that can place an order; slash.markets places no orders. It works inside the AI app you already use, where slash.markets' connectors are still coming. And a Kite alert acts on each tick, while a slash.markets watch checks every 1 or 5 minutes.

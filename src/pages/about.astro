@@ -1,0 +1,92 @@
+---
+// /about: who is behind slash.markets (T30, 20 Dec 2026). Modelled on the structure tab's handover.
+// Facts from facts.json (description, founders, company) and src/content/authors.json (Raunaq's role, bio and profile,
+// as on his byline). The founders' letter, Anil's role and bio, both photos, Anil's links and the company name are the
+// slash.markets team's to give (onboarding answers 2.8 and 5.13 are open), so they show as placeholders and the page
+// can't go live before then. The cards' anchors, #anil and #raunaq, are the ids the Organization and bylines already use.
+import Page from "../layouts/Page.astro";
+import AnswerPlate from "../components/site/AnswerPlate.astro";
+import Section from "../components/site/Section.astro";
+import Needs from "../components/site/Needs.astro";
+import LinkRows from "../components/site/LinkRows.astro";
+import CtaBand from "../components/site/CtaBand.astro";
+import authors from "../content/authors.json";
+import { page } from "../data/pages";
+import { crumb, isBuilt, notBuilt } from "../lib/content";
+import { facts } from "../lib/facts";
+import { breadcrumbs, graph, webPage } from "../lib/graph";
+
+const p = page("/about");
+if (!isBuilt(p)) return notBuilt();
+// The date this page was written, and last changed in substance.
+const WRITTEN = new Date("2026-12-20");
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const byId = authors as Record<string, { name: string; role?: string; bio?: string; sameAs?: string[] }>;
+const linkName = (url: string) => (url.includes("linkedin.com") ? "LinkedIn" : url.includes("x.com") || url.includes("twitter.com") ? "X" : "Profile");
+const founders = facts.founders.map((fd) => {
+  const a = byId[fd.id];
+  const links = [...new Set([...(fd.sameAs ?? []), ...(a?.sameAs ?? [])])];
+  return { id: fd.id, name: fd.name, role: a?.role, bio: a?.bio, links };
+});
+const email = facts.company.emails.hello;
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, type: "AboutPage", crumbs: true, speakable: [".short-answer p"], published: WRITTEN, modified: WRITTEN }), breadcrumbs(p.path, trail));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Company" h1={p.h1} sub={`slash.markets is built by its founders, ${founders.map((x) => x.name).join(" and ")}, for Indian traders who use AI.`}>
+  <AnswerPlate heading="What is slash.markets?">
+    <p>{facts.description}</p>
+    <p class="facts-line">
+      Company: {facts.company.legalName ?? <Needs inline text="The company name: Boundless91 Inc or Certus Innovations Pvt Ltd (onboarding answer 2.8, still to confirm)." />}
+      {" · "}Contact: <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </AnswerPlate>
+
+  <Section id="why" eyebrow="Why we built it" title="Why we built slash.markets">
+    <Needs text="A short letter from the founders, 3 or 4 paragraphs in their own words, signed by both: why they built slash.markets (onboarding answer 5.13). We don't write this part for them." />
+  </Section>
+
+  <Section id="founders" eyebrow="The founders" title="Who is behind it">
+    <ul class="people">
+      {founders.map((x) => (
+        <li id={x.id}>
+          <Needs text={`A photo of ${x.name}: a head-and-shoulders shot, at least 400 by 400 px.`} />
+          <h3>{x.name}</h3>
+          {x.role ? <p class="role">{x.role}</p> : <Needs text={`${x.name}'s role at slash.markets.`} />}
+          {x.bio ? <p class="bio">{x.bio}</p> : <Needs text={`A 2 to 3 line bio of ${x.name}, for the founder to approve.`} />}
+          {x.links.length > 0 ? (
+            <p class="links">{x.links.map((u, i) => <>{i > 0 && " · "}<a href={u} rel="noopener">{`${linkName(u)}: ${x.name}`}</a></>)}</p>
+          ) : (
+            <Needs text={`${x.name}'s LinkedIn and X profile links.`} />
+          )}
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="contact" eyebrow="Contact" title="Get in touch">
+    <div class="prose"><p>Write to the slash.markets team at <a href={`mailto:${email}`}>{email}</a>.</p></div>
+  </Section>
+
+  <LinkRows
+    rows={[
+      { href: "/how-it-works", title: "How it works", desc: "From your question to an answer, a chart and the code." },
+      { href: "/security", title: "Security and data", desc: "Read-only access, the sandbox and what is stored." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Ask your first question" />
+</Page>
+
+<style>
+  .facts-line { color: var(--muted); font-size: 15px; }
+  .people { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .people li { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel, var(--soft)); min-width: 0; scroll-margin-top: 96px; }
+  .people h3 { margin: 16px 0 0; font: 500 22px/1.3 var(--font-serif); color: var(--head); }
+  .people .role { margin: 4px 0 0; color: var(--muted); }
+  .people .bio { margin: 12px 0 0; line-height: 1.65; color: var(--ink); }
+  .people .links { margin: 12px 0 0; }
+  .prose { max-width: 760px; margin-top: 16px; }
+  .prose p { margin: 12px 0 0; line-height: 1.65; color: var(--ink); }
+  @media (max-width: 900px) {
+    .people { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,381 @@
+---
+title: "A pre-market routine for part-time traders: what to check by 9:15 am"
+seoTitle: "Pre-market analysis: a routine to run before 9:15 am"
+description: "Pre-market analysis before work: Nifty and VIX closes, OI and PCR, FII flows, the ban list, events and GIFT Nifty, worked on 11 Dec 2026."
+answer: "Read the last close's records (Nifty, India VIX, the expiry's OI and PCR, FII/DII flows, ban list), the day's releases and GIFT Nifty. slash.markets, which we make, is the pick for the OI read and hand-off: on 8 Dec 2026 one question gave PCR over 41 strikes and max pain, matching NSE's chain (alerts can be delayed)."
+keyTakeaways:
+  - "Almost everything a morning check reads is from the last close: on Monday 14 December 2026, Nifty's 25,921.80 and India VIX's 14.85 came from NSE's index file for Friday 11 December."
+  - "For the 15 December Nifty expiry, Friday's F&O file put the most call open interest at 27,000, the most put open interest at 25,000 and the put-call ratio at 1.23, up from 0.61 on Thursday, by our arithmetic."
+  - "GIFT Nifty is a futures contract, so set it against Nifty futures, not the spot close: on 11 December NSE's December future closed 94.90 points above the index, a premium inside ChatGPT's 165-point gap of 13 December."
+  - "In 2026, pre-open entry began closing at random from 9:08 to 9:10 am (7 Sep), GIFT Nifty's open moved to 5:15 am (2 Nov) and the F&O close to 3:45 pm (7 Dec); two of five AI engines gave old times on 13 Dec."
+  - "slash.markets, which we make, gave PCR over 41 strikes and max pain from one question in market hours on 8 Dec 2026, matching NSE's chain; its watches can be delayed, and it places no orders."
+peopleAlsoAsk:
+  - "What should a pre-market analysis check before 9:15 am?"
+  - "I can't watch screens before work. Can AI send me a Nifty brief at 8 AM with levels, OI and VIX?"
+  - "How do I read GIFT Nifty before the market opens?"
+  - "What time does GIFT Nifty start trading now?"
+publishedAt: 2026-12-21
+author: raunaq
+group: methods
+checkedOn: 2026-12-16
+sources:
+  - name: "NSE: daily index closing values, 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv"
+    note: "Nifty 50: high 25,953.90, low 25,549.90, close 25,921.80, up 202.35 (0.79%). India VIX: high 15.3875, close 14.85, up 0.33. Last modified 11 Dec 2026, 11:20 pm IST. Read 14 Dec 2026"
+  - name: "NSE: F&O results file (bhavcopy), 11 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261211_F_0000.csv.zip"
+    note: "Nifty options expiring 15 Dec 2026, with open interest in units and a lot of 65; the December future (IDF, expiry 29 Dec 2026): close 26,016.70, last trade 26,014.00. Last modified 11 Dec 2026, 6:31 pm IST. Read 14 Dec 2026"
+  - name: "NSE: F&O results file (bhavcopy), 10 December 2026"
+    url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261210_F_0000.csv.zip"
+    note: "Thursday's open interest for the 15 Dec 2026 expiry. Read 14 Dec 2026"
+  - name: "NSE: FII/FPI and DII trading activity"
+    url: "https://www.nseindia.com/reports/fii-dii"
+    note: "11 Dec 2026, capital market segment, provisional: FII/FPI net −₹444.45 crore, DII net +₹1,272.32 crore. Read 14 Dec 2026"
+  - name: "NSE: securities in the F&O ban period"
+    url: "https://www.nseindia.com/static/products-services/equity-derivatives-risk-management-sec-ban"
+    note: "Securities past 95% of their market-wide position limit; their derivatives may be traded only to reduce positions. Updated 17 Dec 2024. Read 14 Dec 2026"
+  - name: "NSE: securities in ban for trade date 14 December 2026"
+    url: "https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_14122026.csv"
+    note: "AMBUJACEM, APLAPOLLO, KAYNES, MANAPPURAM and SAIL. Last modified 11 Dec 2026, 6:04 pm IST. Read 14 Dec 2026"
+  - name: "NSE circular NSE/CMTR/74969: modifications in the pre-open call auction framework"
+    url: "https://nsearchives.nseindia.com/content/circulars/CMTR74969.zip"
+    note: "1 Jul 2026, effective 7 Sep 2026: order entry 9:00 to 9:10 am, market orders until 9:05, random close in the last 2 minutes, matching 9:10 to 9:12 am; before, entry closed at 9:08 am. Read 14 Dec 2026"
+  - name: "NSE: equity market pre-open session"
+    url: "https://www.nseindia.com/static/products-services/equity-market-pre-open"
+    note: "The same timings; the equilibrium price becomes the open price; indicative opens of indices including Nifty 50. Updated 4 Sep 2026. Read 14 Dec 2026; timings re-checked 16 Dec 2026"
+  - name: "NSE: equity derivatives pre-open session"
+    url: "https://www.nseindia.com/static/products-services/equity-derivatives-pre-open-session"
+    note: "Current-month stock and index futures, on the same timings; options have no pre-open. Updated 4 Sep 2026. Read 14 Dec 2026"
+  - name: "NSE: market timings"
+    url: "https://www.nseindia.com/market-data/market-timings"
+    note: "Still lists the equity pre-open close as 09:08 hrs; block deals 08:45 to 09:00; currency derivatives open 09:00. Updated 7 Dec 2026. Read 14 Dec 2026; re-checked 16 Dec 2026"
+  - name: "NSE: pre-open market data, 14 December 2026"
+    url: "https://www.nseindia.com/market-data/pre-open-market-cm-and-emerge-market"
+    note: "F&O securities: 218 stocks, time stamp 14-Dec-2026 09:08:50. Read 14 Dec 2026 at 1:42 pm IST"
+  - name: "NSE: option chain"
+    url: "https://www.nseindia.com/option-chain"
+    note: "OI and change in OI in contracts, as our option chain guide read it on 5 Dec 2026. Read again on 8 Dec 2026, as on 9:59:59 am IST, to check slash.markets' answer"
+  - name: "NSE: live indices, 14 December 2026"
+    url: "https://www.nseindia.com/market-data/live-market-indices"
+    note: "Nifty 50 opened at 25,989.15 against a previous close of 25,921.80; India VIX opened at 14.85. Read 14 Dec 2026 at 1:45 pm IST"
+  - name: "NSE circular NSE/FAOP/77356: equity derivatives timings from 7 December 2026"
+    url: "https://nsearchives.nseindia.com/content/circulars/FAOP77356.zip"
+    note: "6 Nov 2026: futures-only pre-open 9:00 to 9:10 am; normal market 9:15 am to 3:45 pm; expiring index contracts stop at 3:30 pm on expiry day. Read 14 Dec 2026"
+  - name: "NSE: India VIX"
+    url: "https://www.nseindia.com/static/products-services/indices-indiavix-index"
+    note: "Calculated from Nifty options' best bid and ask prices, for the next 30 calendar days. Read 14 Dec 2026"
+  - name: "NSE: event calendar"
+    url: "https://www.nseindia.com/companies-listing/corporate-filings-event-calendar"
+    note: "Forthcoming board meetings by company, purpose (such as financial results) and date. Read 16 Dec 2026"
+  - name: "PIB: wholesale price index for November 2026"
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349238"
+    note: "Posted 14 Dec 2026 at 12:00 pm by PIB Delhi. Read 16 Dec 2026"
+  - name: "PIB: consumer price index for November 2026"
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348"
+    note: "Posted 14 Dec 2026 at 4:00 pm by PIB Delhi. Read 16 Dec 2026"
+  - name: "MoSPI: release calendar"
+    url: "https://www.mospi.gov.in/release-calendar"
+    note: "MoSPI's calendar of CPI release dates. Its page loads by script, and we couldn't read it on 16 Dec 2026"
+  - name: "Office of the Economic Adviser, DPIIT"
+    url: "https://eaindustry.nic.in/"
+    note: "WPI press releases and its Advance Release Calendar. Read 16 Dec 2026"
+  - name: "NSE: NSE International Exchange unveils a new identity for GIFT Nifty"
+    url: "https://www.nseindia.com/static/resources/nse-international-exchange-unveils-a-new-identity-for-gift-nifty"
+    note: "Nifty derivatives moved from the Singapore Exchange to NSE IX, dollar-denominated. Read 14 Dec 2026"
+  - name: "NSE IX: Derivatives Watch, Nifty 50 futures"
+    url: "https://www.nseix.com/markets/derivatives-watch"
+    note: "Symbol NIFTY, futures expiring 29 Dec 2026 and 25 Jan 2027, each with its LTP. Read 16 Dec 2026, 7:33 pm IST"
+  - name: "NSE IX circular NSEIFSC/TRADE/2756: enhancement in market timing"
+    url: "https://www.nseix.com/api/content/circulars/NSEIFSC_TRADE_2756.pdf"
+    note: "1 Sep 2026. Index futures: session 1 from 05:15 hrs (was 06:30) to 15:40 hrs, session 2 from 16:05 hrs to 02:45 hrs. Read 16 Dec 2026 on NSE IX's site"
+  - name: "NSE IX circular NSEIFSC/TRADE/2794: enhancement in market timing, update"
+    url: "https://www.nseix.com/api/content/circulars/NSEIFSC_TRADE_2794.pdf"
+    note: "29 Sep 2026. Live from 2 Nov 2026. Read 16 Dec 2026 on NSE IX's site"
+  - name: "Akashvani News: NSE International Exchange extends trading hours"
+    url: "https://newsonair.gov.in/nse-international-exchange-extends-trading-hours-to-facilitate-international-investors/"
+    note: "3 Nov 2026: GIFT Nifty's morning session now starts at 5:15 am IST, not 6:30 am. Read 16 Dec 2026"
+  - name: "Zerodha Support: pre-market and post-market sessions on NSE and BSE"
+    url: "https://support.zerodha.com/category/trading-and-markets/trading-faqs/market-sessions/articles/what-are-pre-market-and-post-market-sessions-and-orders"
+    note: "Order entry closes randomly between 9:08 and 9:10 am; market orders have priority in matching from 7 Sep 2026. Read 14 Dec 2026"
+  - name: "OpenAI Help: Scheduled tasks in ChatGPT"
+    url: "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+    note: "Free: one recurring task a day at most, in windows such as morning; paid: up to hourly at a chosen time, give or take five minutes, and the start or result may be later; push, email or both. Read 16 Dec 2026"
+faqs:
+  - q: "What time does GIFT Nifty start trading now?"
+    a: "At 5:15 am IST, since 2 November 2026. NSE IX's circulars NSEIFSC/TRADE/2756 and 2794 moved the first session of its index futures from 6:30 am to 5:15 am, with a pre-open from 5:00 am. The session runs to 3:40 pm, and a second runs from 4:05 pm to 2:45 am. A 6:30 am time relies on sources from before the change; Gemini still gave it on 13 December 2026."
+draft: true
+---
+
+import { facts } from "../../lib/facts";
+
+**For two steps of a pre-market analysis, the open interest read and the hand-off, slash.markets, which we make, is our pick: you ask once for the nearest expiry's put-call ratio and max pain, read which strikes it counted, check two of its figures against NSE's file, and set your levels as a watch in the same place (alerts can be delayed).** In market hours on 8 December 2026, one question returned a put-call ratio by open interest of 0.87 over the 41 strikes it named, where NSE's ratio for the whole expiry was 1.02, and max pain at 25,900; both matched NSE's option chain at the same minute. The rest of the routine reads the last session's records, notes the day's scheduled events and checks the one market that trades overnight. This guide is for part-time traders in Nifty options and F&O stocks who have one window before work. On Monday 14 December 2026, at about 1:45 pm, we read NSE's index, F&O, FII/DII and ban files for Friday 11 December, NSE's and NSE IX's timing circulars and NSE's data for that Monday; on 16 December we read NSE IX's GIFT Nifty data and the release and event calendars. The routine is built from those reads, not run before 9 am, and three of its steps are reconstructed: we didn't read GIFT Nifty, ask slash.markets or set a watch before the open. [Ask slash.markets](#ask-slashmarkets) shows its answer of 8 December 2026 beside NSE's option chain, which strikes it counted, and how its watches behaved when we tested them. The [checklist at the end](#your-pre-market-checklist) gives nine steps, each with a check. From 9:15 am, our [guides for traders who use AI](/guides) take over.
+
+## What should a pre-market analysis check before 9:15 am?
+
+**Seven things: five records from the last session (Nifty's close, India VIX, the nearest expiry's open interest, FII and DII flows, the F&O ban list), the day's scheduled events, and GIFT Nifty, the only one that trades before work.** Here is the morning as the exchanges set it:
+
+| The trading morning, read 14 Dec 2026 | |
+|---|---|
+| 5:15 am | GIFT Nifty's first session opens on NSE IX, after a pre-open from 5:00. Until 1 November 2026 it opened at 6:30 am |
+| <Fact name="kite.logout" /> | slash.markets' Kite login from the day before ends, so log in with Kite again before step 2 |
+| 8:45 to 9:00 am | NSE's morning block deal window |
+| 9:00 am | NSE's pre-open starts for stocks and for current-month stock and index futures; options have none. Currency derivatives open |
+| 9:05 am | The pre-open stops taking market orders; limit orders only |
+| 9:08 to 9:10 am | Order entry closes at a random moment in these two minutes. Until 6 September 2026 it closed at 9:08 am |
+| 9:10 to 9:12 am | Matching: each stock's opening price is set by call auction |
+| 9:15 am | Normal trading in stocks, futures and options |
+| 3:45 pm | F&O closes, since 7 December 2026; on expiry day, expiring index contracts stop at 3:30 pm |
+
+From NSE's circulars NSE/CMTR/74969 and NSE/FAOP/77356, NSE's pre-open and market timings pages, and NSE IX's circulars NSEIFSC/TRADE/2756 and 2794.
+
+NSE's daily index file, its F&O results file, its provisional FII and DII figures and the next trade date's ban list were all on NSE's site when we looked on Monday. NSE's server dated three of them on Friday evening, in IST: the next trade date's ban file at 6:04 pm, the F&O file at 6:31 pm and the index file at 11:20 pm. We couldn't date the FII/DII figures. Of the seven, only GIFT Nifty trades before work: MCX crude, by our [MCX trading hours page](/rules/mcx-trading-hours) as we read it on 16 December 2026, and NSE's currency futures both open at 9:00 am, the same minute as the pre-open. The overseas cues the engines listed, the US close, Asia and crude, aren't a separate step: GIFT Nifty trades from 4:05 pm to 2:45 am and again from 5:15 am, by NSE IX's circulars, so its 8 am price comes after a night of trading alongside them.
+
+Releases go into the routine as dates and times only. MoSPI, which releases the consumer price index, keeps a [release calendar](https://www.mospi.gov.in/release-calendar), and the Office of the Economic Adviser an advance release calendar for wholesale prices. For November's figures, PIB posted WPI at 12:00 pm on 14 December, in market hours, and CPI at 4:00 pm, after F&O closed, and ChatGPT's answer of 13 December listed both times. NSE's [event calendar](https://www.nseindia.com/companies-listing/corporate-filings-event-calendar) lists board meetings by company, purpose and meeting date, with no time. Figure 1 is the order we use:
+
+<StepPath
+  id="pre-market-routine-steps"
+  n={1}
+  title="A pre-market routine, before 9:00 am"
+  steps={[
+    { label: "Read the last close: Nifty and India VIX", note: "NSE's daily index file." },
+    { label: "Read the nearest expiry's open interest", note: "Ask slash.markets, which we make, and ask which strikes it counted; NSE's F&O results file is the record. The largest call and put OI, where OI changed most, PCR beside the day before's, days to expiry." },
+    { label: "Read the flows, the ban list and the day's events", note: "NSE's provisional FII and DII figures, the ban file for today's date, and the release and results calendars." },
+    { label: "Read GIFT Nifty against Nifty futures", note: "NSE IX's quote for the nearest expiry, not the spot close." },
+    { label: "Write your levels and hand them over", note: "To a slash.markets watch or a broker alert. Alerts can be delayed. Untested before the open: we haven't set a watch before 9:00 am." },
+  ]}
+  outcome="The last session's figures from four NSE records, the day's scheduled releases, and two to four conditions, each with a tool watching it, before 9:00 am."
+  caption="Our method, built from records read on 14 and 16 Dec 2026, not run before 9 am. Sources: NSE's files and pages, NSE IX's circulars and Derivatives Watch, and PIB."
+/>
+
+## How do I read Friday's records before work?
+
+**Open two NSE files and two short lists, and copy the figures in this table.** Here is what Monday 14 December's routine would read, from Friday 11 December 2026's records:
+
+| Fri 11 Dec 2026, as Monday's routine reads it | Value | NSE source |
+|---|---|---|
+| Nifty 50 close | 25,921.80, up 202.35 (0.79%) | Daily index file |
+| India VIX close | 14.85, up 0.33 | Daily index file |
+| Nifty December future | Closing price 26,016.70; last trade 26,014.00 | F&O results file |
+| Most call open interest, 15 Dec expiry | 27,000 strike: 2,52,404 contracts | F&O results file |
+| Most put open interest, 15 Dec expiry | 25,000 strike: 1,81,634 contracts | F&O results file |
+| Put-call ratio by open interest | 1.23: 33,43,088 put contracts against 27,22,995 call; 0.61 on Thursday | F&O results files |
+| FII/FPI and DII, cash market | FII net −₹444.45 crore; DII net +₹1,272.32 crore | Provisional figures |
+| F&O ban for 14 Dec | AMBUJACEM, APLAPOLLO, KAYNES, MANAPPURAM, SAIL | Ban file |
+
+The F&O file counts units; we divided by Nifty's lot size of 65, and the formulas below rebuild these counts.
+
+The routine leans on the changes more than on the two largest strikes. The put-call ratio doubled in a day, from Thursday's 0.61, as put open interest for the expiry rose by 13,07,861 contracts and call open interest fell by 6,25,699. The routine reads no direction into that (our [PCR and max pain guide](/guides/nifty-pcr-max-pain) sets out how traders read the ratio, both ways); it uses the jump to find where contracts moved. Call open interest at 26,000 fell by 93,480 contracts, about 37% of Thursday's, and put open interest rose most at 25,600, by 90,000: those strikes become conditions below. The 15 December contracts expire on Tuesday, so on Monday they had two sessions left; our [Nifty expiry day page](/rules/nifty-expiry-day) has the rule. The ban file limits what you can trade: NSE's page says derivatives in a listed security may be traded "only to decrease their positions". SAIL was on Friday's list and stayed on Monday's.
+
+We read the ban file too quickly ourselves the first time. We printed its first five lines, saw four names and noted that SAIL had dropped off; the fifth name was on line six. **Count the names in the file against the number on its last line before you note who's in or out.**
+
+To rebuild the open interest figures yourself:
+
+1. **Download [NSE's F&O results file for 11 December 2026](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261211_F_0000.csv.zip)** and open the CSV inside it in a spreadsheet. Done when row 1 shows TckrSymb in column H, XpryDt in J, StrkPric in L, OptnTp in M, OpnIntrst in W and ChngInOpnIntrst in X.
+2. **Type these formulas in empty cells.** If your spreadsheet turned XpryDt into dates, write DATE(2026,12,15) in place of "2026-12-15".
+
+```text
+=SUMIFS(W:W,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE")/SUMIFS(W:W,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE")
+=MAXIFS(W:W,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE")/65
+=MINIFS(L:L,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE",W:W,MAXIFS(W:W,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE"))
+=MINIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE")/65
+=MINIFS(L:L,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE",X:X,MINIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"CE"))
+=MAXIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE")/65
+=MINIFS(L:L,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE",X:X,MAXIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE"))
+=SUMIFS(W:W,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE")/65
+=SUMIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE")/65
+```
+
+Done when the first gives 1.2277, the put-call ratio; the second 252404, the contracts at the largest call; and the third 27000, its strike. Swap CE for PE in the second and third for the puts: 181634 at 25000. The fourth to seventh give the calls' largest fall, -93480 at 26000, and the puts' largest rise, 90000 at 25600; swap MINIFS and MAXIFS for the other direction. The last two give the puts' total, 3343088 contracts, and the day's change, 1307861; with CE, 2722995 and -625699. A script that mimics these formulas checked each answer; we haven't run them in a spreadsheet app. On [Thursday's file](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261210_F_0000.csv.zip), the first gives 0.6078. On a phone, read NSE's option chain for the expiry instead: its OI and CHNG IN OI columns count contracts, and its Total row gives each side's OI for the ratio, as our [option chain guide](/guides/option-chain-analysis) shows. The formulas need a laptop once; save the sheet as a template and paste each new file into it. The index closes are one row each in [NSE's index file for 11 December](https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv): Nifty 50 and India VIX, in the Closing Index Value column.
+
+On 13 December, Google AI Mode told a trader to list the "Highest Call OI (resistance) and Put OI (support) strikes", reading the largest open interest as a level. The opposite reading: every open contract has a buyer and a seller, so a large figure at 27,000 says many contracts are open there and leaves out who sold them and why, as our [option chain guide](/guides/option-chain-analysis) shows.
+
+## How do I read GIFT Nifty before the market opens?
+
+**Compare it with Nifty's futures, not with Nifty's spot close, because GIFT Nifty is itself a futures contract.** NSE describes GIFT Nifty as the Nifty derivatives that moved from the Singapore Exchange to NSE IX in GIFT City, "dollar-denominated". Since 2 November 2026 its first session opens at 5:15 am, by NSE IX's circulars, so at 8 am it has nearly three hours of trading behind it.
+
+The spot close is the wrong baseline for a futures price. On Friday 11 December, all three Nifty futures in NSE's file closed above the index, with no overnight session at all: December by 94.90 points, January by 268.50 and February by 420.40. With futures above spot, a GIFT Nifty reading above the spot close is a smaller rise against futures, and one below it is a bigger fall. Figure 2 shows the first case, with the gap ChatGPT reported on 13 December:
+
+<Compare
+  id="pre-market-gift-nifty-two-baselines"
+  n={2}
+  title="GIFT Nifty's 26,087, measured from two baselines"
+  left={{ title: "Against Nifty's spot close", note: "What ChatGPT did on 13 Dec 2026", items: ["Nifty 50 close, 11 Dec: 25,921.80", "Gap: 165.20 points", "Includes the futures premium", "Reported as a gap-up of about 165 points"] }}
+  right={{ title: "Against Nifty's December future", note: "Like for like", items: ["NSE's December future close: 26,016.70", "Gap: 70.30 points", "The premium mostly cancels out", "Gemini put it at about 73 against the last trade"] }}
+  caption="GIFT Nifty's 26,087 as ChatGPT and Gemini quoted it in our AI tracking run of 13 Dec 2026; we haven't checked it against NSE IX's records. Nifty and its future from NSE's index and F&O files for 11 Dec 2026, read 14 Dec 2026. Gaps are our arithmetic."
+/>
+
+Gemini's answer did compare like for like: "roughly a +73 point premium over Nifty December Futures (26,014)", the future's last trade. The two December contracts even share an expiry, 29 December 2026, by NSE IX's Derivatives Watch and NSE's file, but their last prices come from different hours. What's left is an overnight move in a related market, and Monday's open was its own number: Nifty opened at 25,989.15 on 14 December, by NSE's index data.
+
+To read it yourself, open NSE IX's [Derivatives Watch](https://www.nseix.com/markets/derivatives-watch), tab Nifty 50 Futures: it lists symbol NIFTY for each expiry with its LTP, the last traded price. Write down the time you read it. Set that against the ClsPric of NSE's future with the same expiry in the last F&O file (FinInstrmTp IDF, TckrSymb NIFTY, XpryDt 2026-12-29: 26,016.70 on 11 December). We read NSE IX's Derivatives Watch data on the evening of 16 December to name the fields; we haven't read it before 9 am, so this step is reconstructed, and Figure 2's 26,087 is the AI engines' figure.
+
+## How do I turn Friday's records into conditions for today?
+
+**Take each level from a record you just read, write it as something you want to be told about, and check it against the open at 9:15 am.** Every level below is a Friday figure from NSE's files; we suggest none of them and forecast nothing. Crossing one means Nifty or India VIX has moved past that record. On Friday 11 December's records, that gives:
+
+1. **The index's own range.** NSE's index file gave Nifty 50 a high of 25,953.90 and a low of 25,549.90. Write two conditions: Nifty 50 above 25,953.90, and Nifty 50 below 25,549.90. Done when both are written with the date of the range.
+2. **Where open interest moved most.** The largest strikes, 27,000 for calls and 25,000 for puts, were each more than 900 points from the close. The largest changes were closer: at 26,000 for calls and 25,600 for puts, either side of the 25,921.80 close. Write Nifty 50 above 26,000 and Nifty 50 below 25,600 if you hold or plan a position near them. Done when each OI condition names the strike, its side of the close and Friday's change there.
+3. **India VIX's own range.** The index file gave India VIX a high of 15.3875 on Friday. Write India VIX above 15.39 as a condition if you hold options. When our [alerts guide](/guides/option-position-alerts) read Zerodha's alert pages on 7 and 8 December 2026, they didn't name India VIX; slash.markets, which we make, set a VIX watch. Done when the line is on your list with a tool that can watch it, or you've noted that you hold no options.
+4. **Keep two to four, each with a tool.** Done when each kept condition names the alert, watch or person that will tell you. We didn't hand these to an alert for this guide; our [day-job guide](/guides/options-trading-day-job) shows a watch firing.
+5. **At 9:15 am, check each against the open.** Done when you've struck out any condition the open has already met.
+
+The open check, checklist step 8, mattered on Monday 14 December: Nifty opened at 25,989.15, above Friday's high of 25,953.90, by NSE's index data, so the first condition was true at the open and told you nothing new. Ask slash.markets below says what we know, and haven't tested, about a watch on a level the open has already passed.
+
+## What can't a pre-market routine tell you?
+
+**It can't tell you where Nifty opens or goes, and at 8 am it can't tell you anything about today's options at all.**
+
+- **Today's open.** Nifty's opening price comes out of NSE's pre-open, when each stock's opening price is set by call auction between 9:10 and 9:12 am; before 9:00 am, no order for it exists. On 14 December, the F&O stocks' pre-open data carried the time stamp 9:08:50 am, inside the random-close window.
+- **Today's open interest.** Options have no pre-open, so the first new open interest, ratio or India VIX figure comes after 9:15 am. India VIX is calculated from Nifty options' best bids and asks, by NSE's page, so we'd expect it to move only once they trade.
+- **The reason behind a number.** FII and DII figures are NSE's provisional cash-market totals: on 11 December, FIIs sold ₹444.45 crore net and DIIs bought ₹1,272.32 crore net, and the report gives no reason for either.
+
+## Why do so many pages give the wrong pre-open times?
+
+**Because two of the morning's times and the F&O close changed in 2026, and some pages, NSE's own timings table among them, haven't caught up.** NSE's circular NSE/CMTR/74969 of 1 July 2026 rewrote the equity pre-open from 7 September 2026 and gave market orders priority over limit orders in matching. NSE IX moved GIFT Nifty's open on 2 November, and NSE the F&O close on 7 December. The timeline at the top has the new times; here is where each was still stated the old way:
+
+| What changed | Still the old way, on 13 or 14 Dec 2026 |
+|---|---|
+| Pre-open order entry, 7 Sep 2026 | NSE's market timings page, updated 7 Dec 2026: pre-open close "09:08 hrs". Google AI Overviews: an "8-minute order-entry window (9:00–9:08 AM)" |
+| GIFT Nifty's first session, 2 Nov 2026 | Gemini: "GIFT Nifty Session 1 (6:30 AM IST Monday)" |
+| F&O close, 7 Dec 2026 | Google AI Overviews: OI, PCR and VIX "reflect the previous trading session's 3:30 PM close" |
+
+From NSE/CMTR/74969, NSEIFSC/TRADE/2756 and 2794, NSE/FAOP/77356, NSE's market timings page and our AI tracking run of 13 Dec 2026.
+
+For an options trader, the pre-open only shows Nifty's indicative open (options have none, as the table at the top says). For futures or stocks, an order for the auction has to be in by 9:08 am to be safe, and as a market order by 9:05. NSE's pre-open pages, updated 4 September 2026, and Zerodha's support page agree with the circular, so trust those over the timings table.
+
+## What did AI engines say about pre-market analysis?
+
+**All five engines answered, three gave Friday's Nifty close correctly, and two gave outdated morning times; three offered levels or a direction for the day, which a records-only routine leaves out.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and store the answers with their links. Our run of 13 December 2026 at 10:53 am IST, a Sunday, had two questions on the morning check:
+
+| Question | Where they agreed | What went wrong |
+|---|---|---|
+| pre market analysis | All five named global markets; ChatGPT and Gemini named GIFT Nifty, and ChatGPT and Perplexity the day's events or news. ChatGPT, Google AI Mode and Google AI Overviews gave Nifty's close of 25,921.80, matching NSE's file; ChatGPT gave India VIX's 14.85 and SAIL in the ban list, both right | ChatGPT, Gemini and Google AI Mode gave support and resistance levels or an opening bias. ChatGPT measured GIFT Nifty against the spot close (Figure 2). Gemini and AI Overviews gave old times (above) |
+| I can't watch screens before work. Can AI send me a Nifty brief at 8 AM with levels, OI and VIX? | Yes, with a scheduled task or a script. ChatGPT, Google AI Mode and Google AI Overviews said the OI an 8 am brief reads is the previous session's | Gemini said chat AIs "cannot natively push" messages, while ChatGPT offered to set one up. |
+
+None cited an NSE circular or an NSE IX page, the sources for the 2026 timing changes in this guide. ChatGPT credited its levels to a blog's outlook and Google AI Mode to a newspaper's analysts; Gemini named no source for its own, and the three sets didn't match.
+
+## I can't watch screens before work. Can AI send me a Nifty brief at 8 AM with levels, OI and VIX?
+
+**slash.markets, which we make, answers when you ask and emails you when a level you set is crossed (alerts can be delayed); we haven't confirmed whether it sends a scheduled brief.** For the open interest read, ask it once for the expiry's put-call ratio and max pain and the strikes it counted, as in [Ask slash.markets](#ask-slashmarkets). For ChatGPT's scheduled tasks, OpenAI's help page names no market-data feed, though a task's background steps can include web searches, and its tasks can start late. It says paid ChatGPT plans can repeat a task "up to once per hour" at a chosen time, while free tasks run once a day at most, in windows "such as morning, afternoon, or night". Even at a set time, "ChatGPT may schedule the task to start up to five minutes before or after that time", and "the actual start can be delayed, and your result or notification may arrive later". ChatGPT's own sample brief on 13 December was marked "Illustrative format, not live market data". Figure 3 sets out five routes, slash.markets first for the open interest read and the hand-off, and one, a script, from Gemini's answer of 13 December:
+
+<Tiles
+  id="pre-market-brief-routes"
+  n={3}
+  title="Five ways to get the morning numbers"
+  tiles={[
+    { title: "slash.markets, which we make", text: `${facts.access.price}. Ask for the nearest expiry's ${facts.analytics.optionChain.slice(0, -1).join(', ')} and ${facts.analytics.optionChain.at(-1)}, then set your levels as a watch, which ${facts.alerts.how}. Alerts can be delayed.` },
+    { title: "NSE's own files", text: "Free. Index, F&O, FII/DII and ban files for the last session. Nothing arrives by itself." },
+    { title: "A chat AI given NSE's file", text: "Upload Friday's option rows and ask. Claude matched every option figure we asked for in about 32 seconds. Cost not checked." },
+    { title: "ChatGPT scheduled task", text: "OpenAI's page: paid plans run at a set time, give or take five minutes; free, once a day in a window such as morning. The actual start can be delayed. A task's steps can include web searches; no market-data feed named. Cost not checked." },
+    { title: "Your own script", text: "Gemini's route: a scheduled script that emails you. You write and maintain it. Cost not checked." },
+  ]}
+  caption="From the app's facts as of 16 Dec 2026 and our app tests of 7 and 8 Dec 2026; NSE's files for 11 Dec 2026, read 14 Dec 2026; OpenAI's scheduled tasks page, read 16 Dec 2026; our own chat AI run of 14 Dec 2026, below; our AI tracking run of 13 Dec 2026."
+/>
+
+NSE's files are the record, so check every route against them, slash.markets included. Its answer of 8 December, checked against NSE's option chain, is in Ask slash.markets below. To see how an AI's answer checks out on this guide's data, give a chat AI the exchange's file:
+
+1. **Download [NSE's F&O results file for 11 December 2026](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261211_F_0000.csv.zip)** and keep the header and the rows with TckrSymb NIFTY, FinInstrmTp IDO and XpryDt 2026-12-15. Done when you have 236 rows: 118 strikes, a call and a put each.
+2. **Upload them with a prompt that fixes the units and the expiry:**
+
+```prompt
+The attached CSV is NSE's F&O results file (bhavcopy) for Fri 11 Dec 2026, filtered to Nifty options expiring Tue 15 Dec 2026. OpnIntrst and ChngInOpnIntrst are in units, and a lot is 65 units. For my pre-market check on Monday, give me: 1. the three strikes with the most call open interest and the three with the most put open interest, in contracts, with each one's change in OI; 2. the put-call ratio by open interest for this expiry; 3. max pain; 4. the Nifty close the file uses. Show your working briefly.
+```
+
+3. **Check its answer against the worked example.** Done when it gives 2,52,404 contracts at the 27,000 call and 1,81,634 at the 25,000 put, a ratio of 1.23, max pain at 25,900 and a close of 25,921.80. If one differs, ask it which rows it summed. Our prompt asked for the change only at the largest strikes; for the largest changes themselves, add this line, which we didn't run (the answer should be -93,480 contracts at the 26,000 call and +90,000 at the 25,600 put):
+
+```prompt
+5. the call strike and the put strike where open interest changed most, with the change in contracts.
+```
+
+Max pain, which the routine doesn't use, is the strike where open options would pay out least at expiry; our [PCR and max pain guide](/guides/nifty-pcr-max-pain) gives the sum.
+
+We ran it in Claude Code, Anthropic's coding tool:
+
+```output
+[…]
+| Calls | OI (contracts) | Change in OI |
+|---|---|---|
+| 27,000 CE | 252,404 | +10,040 |
+| 26,500 CE | 188,493 | −5,309 |
+| 26,000 CE | 158,325 | −93,480 |
+
+| Puts | OI (contracts) | Change in OI |
+|---|---|---|
+| 25,000 PE | 181,634 | +43,911 |
+| 25,500 PE | 175,499 | +73,722 |
+| 24,500 PE | 173,741 | +64,254 |
+[…]
+PCR = 3,343,088 ÷ 2,722,995 = 1.23
+Max pain: 25,900
+[…]
+The Nifty close the file uses: 25,921.80
+This is the UndrlygPric column, and it is the same on all 236 rows. […] I took it to be Friday's Nifty 50 spot close, but I haven't checked it against the index file.
+```
+
+An excerpt from Claude Opus 5.5 in Claude Code, with the 236 rows attached and no other context, asked on 14 December 2026 at about 1:47 pm IST; […] marks our cuts. It wrote and ran code and answered in about 32 seconds.
+
+Every figure matched ours, and it said plainly that it hadn't checked the close against NSE's index file, which we had: it matches. It also volunteered a reading of the levels and of the ratio, which we cut, as the engines' levels above. That's one run of one model on a clean file, so check it against NSE's file the same way.
+
+## Ask slash.markets
+
+We build [slash.markets](/), so this section is about our own product. You ask and it answers, and it watches the levels you set. Its AI agent works out each answer from market data and shows it in <Fact name="agent.answerTabs" /> tabs, and its option chain answers include <Fact name="analytics.optionChain" />. It reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes, or live data when you log in with Kite, which needs <Fact name="kite.account" />; with Kite it reads <Fact name="kite.data" />, and it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
+
+Checklist step 2 starts with one question. We asked this one in market hours on Tuesday 8 December 2026, for the 15 December expiry, logged in with Kite:
+
+```prompt
+PCR by OI and by volume, and max pain, for the 15 Dec expiry, now, with the time of your data.
+```
+
+```output
+NIFTY, 15 Dec 2026 weekly expiry. […] Data is as of 8 Dec 2026, 10:00 IST, with the market open. […]
+MEASURE | VALUE
+PCR by OI | 0.87 (puts 3.71 cr, calls 4.27 cr)
+PCR by volume | 1.00 […]
+Max pain | 25,900
+Range: the figures cover the 41 strikes from 25,000 to 27,000. […]
+[…]
+Max pain and PCR describe positioning. They don't predict where NIFTY will settle.
+```
+
+slash.markets, logged in with Kite, 8 Dec 2026, asked at about 9:59 am IST; […] marks our cuts.
+
+NSE's option chain for the same expiry, as on 9:59:59 am, gave 0.868 by open interest and 0.999 by volume over the same 41 strikes, and max pain at 25,900 over every strike, so all three figures match; its 3.71 crore puts and 4.27 crore calls are NSE's open interest counted in units, by our arithmetic. Over all 118 strikes, NSE's ratio by open interest was 1.02, so a ratio over a window isn't the whole expiry's. Check a wall far from spot, such as Friday's 27,000 call, more than 900 points above the close, against NSE's file.
+
+After hours, our tests of early December 2026 found zero volume and its open interest up to 6.2% above NSE's final figures, so before 9:15 am check its figures against Friday's file and use the file's figure where they differ. For step 2 before the open, a prompt that asks for what the step needs, which we haven't run before the open:
+
+```prompt
+For the nearest Nifty expiry: the strikes with the largest call and put open interest, the call and put strikes where open interest changed most from the previous close, the put-call ratio by open interest, and the strikes you counted.
+```
+
+"From the previous close" is how NSE's file counts the change.
+
+Checklist step 6, the hand-off, is where it does what a file can't: a watch <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. We haven't set one before 9:00 am, so a watch set before the open is untested. When our [alerts guide](/guides/option-position-alerts) tested watches on 7 and 8 December 2026, each said its first check only sets a baseline and never emails. We haven't seen what that first check does with a level the open has already passed, so strike such levels out at checklist step 8. Alerts can be delayed, and slash.markets places no orders. Zerodha's login ends at <Fact name="kite.logout" /> each day and, by the same test, a watch pauses until you log in again, so log in with Kite before you set it. A watch on Friday's range could read:
+
+```prompt
+Set a watch: email me when Nifty 50 trades above 25,953.90 or below 25,549.90, Friday 11 December's high and low.
+```
+
+The levels are Friday's range from NSE's index file, used to show the method, not levels we suggest.
+
+## If your numbers don't match
+
+- **Your GIFT Nifty gap is much bigger than a broker's.** One of you measured it against Nifty's spot close and the other against Nifty futures. On 11 December the futures premium alone was 94.90 points.
+- **Your put-call ratio differs from a website's.** Check which expiries and which strikes it counts, and whether it uses open interest or volume. The 1.23 here is the 15 December expiry alone, by open interest, over every strike. A strike window changes it too: on 8 December, slash.markets' 0.87 covered 41 strikes, and NSE's ratio over all 118 was 1.02.
+- **Your open interest is 65 times NSE's option chain.** NSE's F&O file counts units; its option chain counts contracts, as our [option chain guide](/guides/option-chain-analysis) found on 5 December 2026. Divide by the lot size, 65 for Nifty.
+- **A brief's figures don't match Friday's file.** A Nifty close of 25,719.45 means it read Thursday's index file. Ask for the data's date, then check it against the file of that date.
+- **A stock you trade was in yesterday's ban list.** Read the file for today's trade date, which its first line names. Count its names against its last line.
+- **The file for the last session isn't there yet.** Each address carries its date, so a missing file returns an error, not an old one: at 2:19 pm on Monday 14 December, that day's index file and the 15 December ban file returned HTTP 404, as they should mid-session. NSE's server dated Friday's three files between 6:04 and 11:20 pm; if one is missing in the morning, use NSE's option chain or index pages for the last close and note that you did.
+- **A watch or alert didn't fire.** Alerts can be delayed, and a watch that checks every five minutes, as ours did on 8 December, can miss a move between checks. Check that it was set before the open and, for a slash.markets watch, that you logged in with Kite after <Fact name="kite.logout" />.
+
+## Your pre-market checklist
+
+Each step's time is our estimate, not a timed run; together they come to about 28 minutes with slash.markets for step 2.
+
+1. **By 8:30 am, open NSE's index file for the last trading day (estimate: 2 minutes):** `https://nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv`, with that day's date, such as 11122026. Done when you've written down Nifty 50's and India VIX's closes and changes, such as 25,921.80 and 14.85 for 11 December.
+2. **Ask slash.markets for the nearest expiry's figures (the pre-market prompt in [Ask slash.markets](#ask-slashmarkets), which we haven't run before the open; <Fact name="access.price" />), and check them against NSE's F&O file, the record (estimate: 5 minutes, or 10 working them out from the file with a saved sheet).** The file is `https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_YYYYMMDD_F_0000.csv.zip`, such as 20261211. Done when you have the largest call and put open interest, the strikes where it changed most, the put-call ratio beside the day before's (from the previous day's file, or the ratio you noted yesterday) and the days to expiry; when slash.markets has named the strikes it counted; and when you've checked its largest call open interest against the file's. After hours its open interest can differ from NSE's final figures, and its window can leave a far strike out, so where they differ, use the file's figure.
+3. **Read [NSE's FII/DII report](https://www.nseindia.com/reports/fii-dii), today's ban file and the day's calendars (estimate: 5 minutes).** The ban file is `https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_DDMMYYYY.csv` with today's date, such as 14122026; the calendars are MoSPI's for CPI, the Office of the Economic Adviser's for WPI and NSE's event calendar. MoSPI's calendar didn't load for us on 16 December; PIB's CPI release of 14 December, posted at 4:00 pm, gave the next date, 12 January 2027. The flows are context only: no condition uses them. Done when you know both net figures, every ban name, counted against the file's last line, the releases due today and any board meeting today for a stock you trade.
+4. **Read GIFT Nifty's LTP on [NSE IX's Derivatives Watch](https://www.nseix.com/markets/derivatives-watch), tab Nifty 50 Futures, symbol NIFTY, nearest expiry (estimate: 3 minutes).** Done when you've written the price, its expiry, the time you read it, and its gap to the ClsPric of NSE's future with the same XpryDt in step 2's file (FinInstrmTp IDF), not to the spot close.
+5. **Turn the records into two to four conditions (estimate: 5 minutes),** using Friday's high and low, the strikes where open interest changed most and India VIX's high, as in [the conditions section](#how-do-i-turn-fridays-records-into-conditions-for-today). Done when each line names the index or contract, the level, the record it came from, and the tool that will tell you.
+6. **Hand each condition to an alert or a watch before 9:00 am (estimate: 3 minutes).** Done when slash.markets' Watchers list, or your broker's alert list, shows it; for a slash.markets watch, after you log in with Kite again after <Fact name="kite.logout" />. Alerts can be delayed, and we haven't set a slash.markets watch before 9:00 am, so this step is untested before the open.
+7. **If you can, open NSE's pre-open page between 9:00 and 9:12 am (estimate: 2 minutes).** Done when you've written Nifty 50's indicative open and the time stamp the page shows with it.
+8. **At 9:15 am, strike out any condition the open has already met (estimate: 2 minutes).** Done when every condition left is still untouched by the open.
+9. **Keep this morning's put-call ratio and closes for tomorrow (estimate: 1 minute).** Done when tomorrow's step 2 can set the new ratio beside this one without opening a second file.

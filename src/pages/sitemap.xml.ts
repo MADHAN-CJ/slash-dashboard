@@ -15,7 +15,10 @@ export const GET: APIRoute = async ({ site }) => {
     }
   }
   // Use cases and works-with pages (T30): signed-off entries, once their index page is live.
-  for (const [c, base] of [["useCases", "/use-cases"], ["worksWith", "/works-with"]] as const) {
+  for (const [c, base] of [
+    ["useCases", "/use-cases"],
+    ["worksWith", "/works-with"],
+  ] as const) {
     if (PAGES.find((p) => p.path === base)?.status !== "live") continue;
     for (const e of releasedOnly(await getPublished(c))) rows.push({ loc: url(`${base}/${e.id}`) });
   }

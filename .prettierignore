@@ -40,3 +40,7 @@ src/data/facts.json
 src/data/pages.ts
 src/lib/content.ts
 src/lib/graph.ts
+
+# Changed by the open neutral-wording pull request (#16) next to the lines Prettier would rewrap. Format it in a
+# follow-up once #16 merges, then delete this block.
+src/lib/facts.ts

@@ -280,22 +280,21 @@ const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
     z-index: 20;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(180px, 232px)) 240px;
-  }
-  .sn-panel.nofeat {
-    grid-template-columns: repeat(var(--cols), minmax(200px, 260px));
     gap: 8px 16px;
     width: max-content;
     max-width: calc(100vw - 48px);
     padding: 20px;
     border-radius: 16px;
-    background: rgba(23, 25, 28, 0.92);
-    -webkit-backdrop-filter: blur(8px) saturate(1.1);
-    backdrop-filter: blur(8px) saturate(1.1);
+    /* Every open menu gets the solid dark surface, so the page behind never shows through. */
+    background: var(--panel, #17191c);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     font-size: 15px;
     font-weight: 400;
     text-align: left;
+  }
+  .sn-panel.nofeat {
+    grid-template-columns: repeat(var(--cols), minmax(200px, 260px));
   }
   .sn-col {
     display: flex;
@@ -402,7 +401,7 @@ const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
     overflow: auto;
     padding: 16px 12px;
     border-radius: 16px;
-    background: rgba(23, 25, 28, 0.96);
+    background: var(--panel, #17191c);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     font-size: 15px;

@@ -11,7 +11,10 @@ export const useCaseSteps = (firstPrompt: string) => [
     text: `Without a login, slash.markets reads ${list(facts.data.exchanges)} data delayed by ${facts.data.delayMinutes} minutes. With ${facts.kite.account} and a Kite login, the data is live and it reads ${facts.kite.data}. It ${facts.kite.access}.`,
   },
   { title: "Ask in plain words", text: `Type your question as you would ask a person, for example: "${clip(firstPrompt)}"` },
-  { title: "Read the answer", text: `Each answer shows its ${list(facts.agent.answerTabs)} tabs and the time of its data. Check any figure you act on against the exchange's own page.` },
+  {
+    title: "Read the answer",
+    text: `Each answer shows its ${list(facts.agent.answerTabs)} tabs and the time of its data. Check any figure you act on against the exchange's own page.`,
+  },
 ];
 
 export const list = (v: readonly string[]) => (v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} and ${v.at(-1)}`);

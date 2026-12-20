@@ -11,11 +11,21 @@
 import { collectionOf, copyText, escapeRe, pageSentences } from "./lib.mjs";
 
 export const BANNED = [
-  "stock tips", "trading tips",
-  "buy call", "sell call", "buy or sell calls",
-  "trading signals", "buy signal", "sell signal",
-  "stock recommendations", "target price", "best stocks",
-  "guaranteed returns", "guaranteed", "win rate", "backtest returns",
+  "stock tips",
+  "trading tips",
+  "buy call",
+  "sell call",
+  "buy or sell calls",
+  "trading signals",
+  "buy signal",
+  "sell signal",
+  "stock recommendations",
+  "target price",
+  "best stocks",
+  "guaranteed returns",
+  "guaranteed",
+  "win rate",
+  "backtest returns",
   "never miss a move",
 ];
 
@@ -49,7 +59,9 @@ export default function compliance(ctx) {
 
   // Coming integrations: only sentences that name slash.markets claim anything about them.
   const coming = (ctx.facts?.integrations ?? []).filter((i) => i.status === "coming");
-  const brands = [...new Set(["slash.markets", ...(ctx.brandNames ?? [])])].map((b) => new RegExp(`(?:^|[^a-z0-9./])${escapeRe(b.toLowerCase())}(?![a-z0-9])`));
+  const brands = [...new Set(["slash.markets", ...(ctx.brandNames ?? [])])].map(
+    (b) => new RegExp(`(?:^|[^a-z0-9./])${escapeRe(b.toLowerCase())}(?![a-z0-9])`),
+  );
   if (coming.length) {
     for (const page of ctx.pages) {
       const inArticle = Boolean(collectionOf(page.path));

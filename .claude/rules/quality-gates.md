@@ -15,7 +15,7 @@ Every rule that a machine can check is checked on every build. A rule that lives
 
 - **The build runs the gates.** `npm run build` runs `astro build`, then `node scripts/gates/run.mjs` on `dist/`. Netlify runs the same command, so a deploy fails exactly where a local build fails.
 - **Real HTML parsing.** Gates parse HTML with `cheerio`, never with regular expressions.
-- **Errors and warnings.** Errors fail the build. Warnings print. From Phase 4, their count is compared with `quality/baseline.json` (the ratchet below).
+- **Errors and warnings.** Errors fail the build. Warnings print. In CI's production build, their count per gate is compared with `quality/baseline.json` (the ratchet below).
 - **Every gate has tests.** Each has a passing and a failing HTML fixture under `scripts/gates/__tests__/`, run by `npm run test`.
 
 ## Gates
@@ -31,7 +31,7 @@ Every rule that a machine can check is checked on every build. A rule that lives
 | `facts` | The data delay matches `facts.json` wherever a page states it ("delayed by at least N minutes" and similar): everywhere on registry pages and in llms.txt, and in article sentences that name slash.markets. `llms.txt` uses the current description | error |
 | `style` | No em dashes in `src/` (excluding vendored or licensed text) | error |
 | `freshness` | A rules page whose "Checked on" date (`checkedOn`) is more than 60 days old, or missing | warning |
-| `budgets` | See below. Not built yet (Phase 4) | error |
+| `budgets` | The per-page budgets below: first-party JavaScript and CSS gzipped (a page's own script files plus every module they import), raw HTML, and every image file in `dist/` | error |
 | `production-only` | In a production build (no `SHOW_DRAFTS`): no page with the draft marker, no page whose registry status is `draft`, and no placeholder (`data-needs`, from `src/components/site/Needs.astro`). Draft registry pages may sit on `main`; production just doesn't build them. On deploy previews it lists each page's placeholders as warnings | error |
 
 The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `src/content.config.ts` and by the checks at the top of `src/data/pages.ts`.
@@ -83,14 +83,14 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 ## CI: `.github/workflows/ci.yml`, on every pull request and on `main`
 
 1. `npm ci`
-2. `npm run check`, then `prettier --check .` and `eslint .` (with `eslint-plugin-astro`)
+2. `npm run check`, then `npm run format:check` (`prettier --check .`) and `npm run lint` (`eslint .`, with `eslint-plugin-astro`). Prettier formats the code at 140 columns. `.prettierignore` leaves out `.astro` files (Prettier moves whitespace in their templates, which changes every page's HTML; format them only with a visual check), content and docs (prose), `public/`, `design/`, `ops/` and the gate fixtures
 3. `npm run test`: unit tests for `src/lib/` and the gate fixtures
-4. `npm run build`: the production build plus every gate. Then `npm run build:calendar`, the same as of every release date ahead, and `SHOW_DRAFTS=true npm run build` to check that drafts build too
+4. `npm run build` with `GATES_RATCHET=true`: the production build plus every gate, budgets included, and the warning ratchet. Then `npm run build:calendar`, the same as of every release date ahead, and `SHOW_DRAFTS=true npm run build` to check that drafts build too
 5. `npm run test:lighthouse`: Lighthouse CI on the pages above, using the budgets, right after the production build (a drafts build is `noindex`, which fails SEO).
 6. `npm run test:e2e`: Playwright against `astro preview`, at 1440, 390 and 320 px, on every page of the deploy-preview build (so drafts are checked too), in the runner's Google Chrome. It checks:
    - no horizontal overflow and no console errors;
    - no serious or critical axe violations;
-   - nothing the Content Security Policy in `dist/_headers` would block;
+   - nothing the Content Security Policy in `dist/_headers` blocks (the page is served with the enforced header), and that the build wrote it;
    - the waitlist form validates an empty and a malformed email without sending anything. Not built yet: no page has the form today. Add it with the first page that does.
 7. On failure, CI keeps the Playwright results and Lighthouse reports as artifacts for 7 days. Reports are never uploaded to a public server.
 
@@ -106,7 +106,7 @@ Each one names the page, the rule and the reason, and goes when the page is fixe
 |---|---|---|---|
 | `/` | axe `color-contrast` | `tests/e2e/pages.e2e.ts` | The ported homepage's faint labels and inactive tabs (12 elements, such as `#bidbrk`, `.opt`, `.lab2`) are below 4.5:1. Sunny's design; the new Home replaces the page |
 | `/` | Lighthouse CLS and accessibility warn instead of failing | `lighthouserc.cjs` | The hero script resizes the hero after load (CLS about 0.82 on mobile, 14 Dec 2026), plus the contrast above. Speed and SEO still fail the build |
-| `/` | JavaScript budget | (budgets gate, not built) | The homepage's legacy scripts, until the new Home |
+| `/` | JavaScript budget | `JS_EXEMPT` in `scripts/gates/budgets.mjs` | The homepage's legacy scripts, until the new Home |
 
 **Branch protection on `main`** (Madhan sets it): pull requests only, the CI checks above must pass, and one approving review.
 
@@ -123,7 +123,7 @@ Each one names the page, the rule and the reason, and goes when the page is fixe
   - `/brand/*` and `/brand-guidelines/*`: `X-Robots-Tag: noindex`.
   - Every path: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()` and `X-Frame-Options: DENY`.
   - Netlify already sends HSTS.
-  - **Content Security Policy, report-only** (from 14 Dec 2026): the build writes it to `dist/_headers` (`src/lib/csp.ts`), with a hash for every inline script it wrote. It allows Google Analytics and the waitlist endpoint; PostHog needs no entry because it goes through `/ingest` on our own origin. Netlify reads `_headers` beside `netlify.toml`. Enforce it by renaming the header in `csp.ts` once production runs clean: GA only loads in production, so watch the console there first.
+  - **Content Security Policy, enforced:** the build writes it to `dist/_headers` (`src/lib/csp.ts`), with a hash for every inline script it wrote. It allows Google Analytics and the waitlist endpoint, and nothing else from other sites; PostHog needs no entry because it goes through `/ingest` on our own origin. Netlify reads `_headers` beside `netlify.toml`. It ran report-only from 14 Dec 2026; on 16 Dec every live page reported nothing, with GA loading, so it now blocks. A new third-party script, font, image or embed needs its origins in `csp.ts` (and the privacy page, `compliance.md`), or the browser blocks it and the browser checks fail.
 - **Edge function:** `netlify/edge-functions/trailing-slash.ts` 301s trailing-slash URLs to the clean ones (`site-architecture.md`, "Redirects").
 - **Delete `[build.processing] skip_processing`** when moving to Astro.
 - **Deploy previews** must send `X-Robots-Tag: noindex` (Netlify's default). Check it on the first preview.
@@ -131,6 +131,6 @@ Each one names the page, the rule and the reason, and goes when the page is fixe
 
 ## Warning ratchet
 
-- `quality/baseline.json` stores the warning count per gate.
-- CI fails if any count rises.
-- When you fix warnings, lower the baseline in the same pull request.
+- `quality/baseline.json` stores the warning count per gate in the production build (`scripts/gates/ratchet.mjs`).
+- CI fails if any count rises: its production build sets `GATES_RATCHET=true`. Netlify's builds and the morning build don't, so a page that ages past the `freshness` limit can't stop a deploy.
+- When you fix warnings, lower the baseline in the same pull request: `GATES_RATCHET=update npm run build` rewrites it from the build.

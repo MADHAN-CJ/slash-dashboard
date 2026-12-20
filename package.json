@@ -16,6 +16,8 @@
     "figures": "node scripts/images/figures.mjs",
     "og": "node scripts/images/og.mjs",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
     "test:lighthouse": "lhci autorun",
     "icons": "node scripts/images/icons.mjs"
   },
@@ -27,11 +29,13 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.1",
     "cheerio": "1.2.0",
     "eslint": "10.15.0",
     "eslint-plugin-astro": "3.2.1",
+    "globals": "17.14.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",

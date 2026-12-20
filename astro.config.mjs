@@ -10,7 +10,7 @@ export default defineConfig({
   build: { format: "file" },
   compressHTML: true,
 
-  integrations: [mdx(), csp()], // csp(): the report-only policy in dist/_headers (src/lib/csp.ts)
+  integrations: [mdx(), csp()], // csp(): the Content Security Policy in dist/_headers (src/lib/csp.ts)
   markdown: {
     // Light colours inline, as before; the dark set rides along as --shiki-dark for v2 pages (src/styles/theme-v2.css).
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, langAlias: { prompt: "text", output: "text" } },

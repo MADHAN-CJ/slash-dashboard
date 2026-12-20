@@ -15,7 +15,7 @@ describe("meta gate", () => {
     expectErrors(r.errors, [
       "/example: 2 H1 elements (exactly one required)",
       "(60 at most)",
-      "/example: <title> \"An example page title",
+      '/example: <title> "An example page title',
       "/example: meta description is 10 characters (70 to 160)",
       "/example: meta description is not the registry's",
       "/example: canonical https://slash.markets/example/ is not https://slash.markets/example",
@@ -27,18 +27,24 @@ describe("meta gate", () => {
 
   it("needs noindex and no canonical where the registry says noindex", () => {
     const r = meta(ctx({ registry: [{ ...EXAMPLE, noindex: true }], pages: good(), files }));
-    expectErrors(r.errors, ["/example: robots is \"index, follow, max-image-preview:large\", but the registry's noindex is true", "/example: noindex pages have no canonical"]);
+    expectErrors(r.errors, [
+      '/example: robots is "index, follow, max-image-preview:large", but the registry\'s noindex is true',
+      "/example: noindex pages have no canonical",
+    ]);
   });
 
   it("needs noindex on every page of a deploy preview", () => {
-    expect(meta(ctx({ registry: [EXAMPLE], pages: good(), files, showDrafts: true })).errors).toEqual(["/example: deploy previews must send noindex"]);
+    expect(meta(ctx({ registry: [EXAMPLE], pages: good(), files, showDrafts: true })).errors).toEqual([
+      "/example: deploy previews must send noindex",
+    ]);
   });
 });
 
 describe("meta gate: collection pages", () => {
   const description = "An example guide used by the gate tests. It has breadcrumbs, an Article, questions and a link to the disclaimer.";
   const article = () => [page("/guides/example-guide", fixture("article-pass.html"))];
-  const entry = (values, errors = []) => new Map([["/guides/example-guide", { file: "src/content/guides/example-guide.md", values, errors }]]);
+  const entry = (values, errors = []) =>
+    new Map([["/guides/example-guide", { file: "src/content/guides/example-guide.md", values, errors }]]);
 
   it("passes a page that matches its entry's frontmatter (the <title> is the seoTitle when there is one)", () => {
     const entries = entry({ title: "Example guide", seoTitle: "Example guide · slash.markets", description });

@@ -23,7 +23,9 @@ for (const tag of ['src="tool-studio.js?v=8"', 'src="waitlist.js?v=1"']) {
   if (!tail.includes(tag)) throw new Error(`Expected ${tag} after the inline script: stop and check by hand`);
 }
 
-writeFileSync(out, `---
+writeFileSync(
+  out,
+  `---
 // The homepage, ported unchanged from index.html (Phase 1). Only <head> metadata and the
 // legal links changed. Legacy CSS and JS stay inline (is:inline) so Astro neither scopes nor bundles them.
 // Sunny's new Home replaces this file in Phase 3.
@@ -50,5 +52,6 @@ ${body}
 <script is:inline type="module" src="/waitlist.js?v=1"></script>
 </body>
 </html>
-`);
+`,
+);
 console.log(`Wrote ${out}`);

@@ -46,6 +46,8 @@ The marketing website for slash.markets, served at https://slash.markets. It is 
 | `npm run build:calendar` | Production build and gates as of today and every scheduled release date ahead. Run it before merging articles with future dates |
 | `npm run check` | Type check (`astro check`) |
 | `npm run test` | Unit tests, including gate tests |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Prettier, as CI runs it (`npm run format` fixes) |
 | `npm run test:e2e` | Browser checks at 1440, 390 and 320 px: overflow, console errors, axe and the CSP. Build first (`SHOW_DRAFTS=true npm run build` to include drafts) |
 | `npm run test:lighthouse` | Lighthouse CI's mobile budgets. Run after `npm run build` (a drafts build is `noindex`) |
 

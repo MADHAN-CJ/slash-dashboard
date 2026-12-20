@@ -24,7 +24,11 @@ for (const c of COLLECTIONS) {
 
 const ahead = [...new Set(signed.map((s) => s.date).filter((d) => d > today))].sort();
 const dates = [today, ...ahead];
-console.log(ahead.length ? `Release calendar: today (${today}) and ${ahead.length} release date(s) ahead.` : `Release calendar: today (${today}). No release dates ahead.`);
+console.log(
+  ahead.length
+    ? `Release calendar: today (${today}) and ${ahead.length} release date(s) ahead.`
+    : `Release calendar: today (${today}). No release dates ahead.`,
+);
 
 let failed = 0;
 for (const date of dates) {

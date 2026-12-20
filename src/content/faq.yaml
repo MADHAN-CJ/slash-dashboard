@@ -1,4 +1,95 @@
-# The 12 to 15 site questions for /faq (Phase 3). Prefer supplies the questions; Anil and Raunaq the answers.
+# The 12 to 15 site questions for /faq (Phase 3). The content team supplies the questions; Anil and Raunaq the answers.
 # Each entry is keyed by an id: { q: "Ends with a question mark?", a: "Two to three sentences.", order: 1 }.
-# Empty until then. Keep the {} so the file stays a valid, empty collection.
-{}
+# T30, 16 Dec 2026: the content team's draft questions, with answers drafted from src/data/facts.json for Anil or
+# Raunaq to confirm. {fact.names} are filled when the page builds. `needs` marks an
+# answer still missing: the page shows a placeholder, which can't go live. `home: true` marks the six for Home.
+what-is:
+  order: 1
+  group: what-it-is
+  home: true
+  q: "What is slash.markets?"
+  a: "slash.markets is a charting and analytics app for Indian markets. You ask a market question in plain words, and its agent writes and runs Python next to the market data, then answers in {agent.answerTabs} tabs. It is for research and education, and gives no investment advice."
+  link: /how-it-works
+code:
+  order: 2
+  group: what-it-is
+  q: "Can I see how slash.markets got a number?"
+  a: "Yes. Every answer has a Code tab with the Python the agent ran, next to the Answer and Chart tabs. Each answer also gives the time of its data, so you can check a figure against the exchange's own page."
+  link: /use-cases/python
+alerts:
+  order: 3
+  group: what-it-is
+  home: true
+  q: "How do slash.markets alerts work?"
+  a: "You describe a watch in plain words, and slash.markets confirms the base and the trigger levels, checks in market hours and emails you when your condition is met. A watch lasts up to {alerts.lasts}. Alerts can be delayed."
+  link: /use-cases/alerts
+ai-apps:
+  order: 4
+  group: what-it-is
+  q: "Which AI apps work with slash.markets?"
+  a: "Today you ask the slash.markets agent in its own web app. Connections to {integrations.coming} are coming, and each will get a setup page when it is live."
+  link: /works-with
+delay:
+  order: 5
+  group: data-and-markets
+  home: true
+  q: "How delayed is slash.markets data?"
+  a: "Without a login, data is delayed by {data.delayMinutes} minutes. With {kite.account} and a Kite login, the data is live. Each answer gives the time of its data."
+  link: /markets-covered
+markets:
+  order: 6
+  group: data-and-markets
+  q: "Which markets does slash.markets cover?"
+  a: "Without a login, slash.markets reads {data.exchanges} data, cash and F&O. With a Kite login it reads {kite.data}, so BSE stocks, SENSEX and MCX commodities need that login."
+  link: /markets-covered
+brokers:
+  order: 7
+  group: data-and-markets
+  q: "Which brokers work with slash.markets?"
+  a: "Zerodha, through a Kite login with {kite.account}. With it, the data is live and slash.markets {kite.access}. No other broker is connected today."
+  link: /works-with
+indicators:
+  order: 8
+  group: data-and-markets
+  q: "Which indicators does slash.markets support?"
+  a: "Built in: {analytics.indicators}, and from the option chain, {analytics.optionChain}. Anything else can be written in Python and computed on the same data."
+  link: /markets-covered
+sebi:
+  order: 9
+  group: safety-and-compliance
+  home: true
+  q: "Is slash.markets SEBI registered?"
+  a: "No. slash.markets is not registered with SEBI as an investment adviser or research analyst. It is a charting and analytics app for research and education, and never tells you what to buy or sell."
+  link: /disclaimer
+trades:
+  order: 10
+  group: safety-and-compliance
+  home: true
+  q: "Can slash.markets place trades?"
+  a: "No. slash.markets {kite.access}. Its agent's code runs in a sandbox that can read market data and draw on charts, and cannot place orders or reach the internet."
+  link: /security
+account:
+  order: 11
+  group: safety-and-compliance
+  q: "Is my Zerodha account safe with slash.markets?"
+  a: "slash.markets has read-only access: with a Kite login it {kite.access}. Your Kite session ends at {kite.logout} each day, and you log in again to keep live data."
+  link: /security
+stored:
+  order: 12
+  group: safety-and-compliance
+  q: "What does slash.markets store about me, and for how long?"
+  a: "Waiting for the slash.markets team: what the app stores about a user, and for how long."
+  needs: "What the app stores about a user, for how long, and whether you can export or delete it."
+  link: /security
+free:
+  order: 13
+  group: price-and-access
+  home: true
+  q: "Is slash.markets free?"
+  a: "{access.price}. Sign-up is open: create an account in the slash.markets app and ask your first question."
+need:
+  order: 14
+  group: price-and-access
+  q: "What do I need to start?"
+  a: "Only an account in the slash.markets app. For live data, and for BSE and MCX, you also need {kite.account} and a Kite login."
+  link: /works-with

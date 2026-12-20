@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { RELEASE_DATE, SHOW_DRAFTS } from "astro:env/server";
-import { isPublic, navLabel, page, type PageEntry } from "../data/pages";
+import { isPublic, navLabel, page, PAGES, type PageEntry } from "../data/pages";
 import { isBuiltEntry, isReleased, isScheduled, releaseDate } from "./release";
 
 export type ArticleCollection = "guides" | "best" | "rules" | "compare";
@@ -51,6 +51,16 @@ export const scheduledFor = (data: Releasable["data"]) => (isScheduled(data, REL
 export const isBuilt = (p: PageEntry) => isPublic(p, SHOW_DRAFTS);
 // A page that answers with an empty response is not written to dist/ (Astro skips it without a warning).
 export const notBuilt = () => new Response(null, { status: 204 });
+
+// Whether a link target is built in this build: a registry page that is built, or any other path (articles
+// and collection entries are checked by the caller, and by the URL gate). Used to leave out links to pages
+// that are still planned, so a draft never links a missing page.
+export const builtPath = (href: string) => {
+  if (!href.startsWith("/")) return true;
+  const path = href.split("#")[0];
+  const entry = PAGES.find((p) => p.path === path);
+  return entry ? isBuilt(entry) : true;
+};
 
 export const hubPage = (c: ArticleCollection) => page(`/${c}`);
 export const articlePath = (c: ArticleCollection, id: string) => `/${c}/${id}`;

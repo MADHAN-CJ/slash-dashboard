@@ -1,0 +1,39 @@
+---
+// "Go deeper" links at the end of a page: soft tiles with an arrow. Rows whose target
+// page isn't built yet are left out, so a draft or planned page never gets a dead link.
+import { builtPath } from "../../lib/content";
+interface Props {
+  label?: string;
+  rows: { href: string; title: string; desc: string }[];
+}
+const { label = "Go deeper", rows } = Astro.props;
+const shown = rows.filter((r) => builtPath(r.href));
+---
+{shown.length > 0 && (
+  <nav class="rows" aria-label={label}>
+    <p class="label">{label}</p>
+    <ul>
+      {shown.map((r) => (
+        <li>
+          <a href={r.href}>
+            <span class="t">{r.title}</span>
+            <span class="d">{r.desc}</span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .rows { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .label { margin: 0 0 14px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  a { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 48px 16px 18px; border-radius: 14px; background: var(--panel, var(--soft)); border: 1px solid var(--line); text-decoration: none; }
+  a:hover { border-color: rgba(140, 184, 255, 0.45); }
+  .t { font-weight: 500; color: var(--head); }
+  .d { font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .i { position: absolute; right: 18px; top: 50%; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: var(--sky, currentColor); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 680px) { ul { grid-template-columns: 1fr; } }
+</style>

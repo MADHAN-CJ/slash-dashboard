@@ -67,6 +67,13 @@ The page list comes from the site pages brief in the 90-day plan (the Claude Doc
 **Not on this site**
 - No `/blog`, `/glossary` or `/learn`. The plan dropped the glossary; explainers in /guides carry the definitions.
 
+## Build status (T30, 16 Dec 2026)
+
+- Built as drafts, waiting for a yes on their titles and Sahil's sign-off: /use-cases and its five use cases, /markets-covered, /works-with with /works-with/kite, /security and /faq. /works-with/claude stays a draft while Claude is "coming".
+- Rebuilt on the shared page frame, text unchanged: /guides, /rules, /best and /compare (from `Hub.astro`), and /disclaimer, /privacy and /terms (from `Legal.astro`, with breadcrumbs and a BreadcrumbList).
+- Still planned, built by the slash.markets team: /how-it-works and /about. Pages leave out links to them until they are built (`LinkRows` checks the registry).
+- Use cases and works-with pages are collection routes like the article hubs: the URL gate accepts `/use-cases/<slug>` and `/works-with/<slug>`, and the sitemap lists signed-off entries once their index page is live.
+
 ## Hubs and links
 
 - **Hubs fill themselves.** A hub lists its published articles automatically. Nobody edits a hub to add an article.
@@ -86,7 +93,7 @@ The page list comes from the site pages brief in the 90-day plan (the Claude Doc
 
 - Every `.astro` page has one entry: `path`, `title`, `description`, `h1`, `nav`, `status` (planned, draft or live), `signoff` and an optional `noindex`.
   - Optional: `label` (the short name in nav links and breadcrumbs), `intro` (a hub's 2 to 3 line intro; required for hubs that aren't planned) and `note` (the `/best` method note).
-- Prefer supplies `title`, `description`, `h1` and the hub intros. Copy them in exactly as given. New page titles put the page first, then " · slash.markets".
+- The content team supplies `title`, `description`, `h1` and the hub intros. Copy them in exactly as given. New page titles put the page first, then " · slash.markets".
 - **What each status does**
   - A `planned` page has no file yet.
   - A `draft` page renders on deploy previews, with a "Draft" banner, and never ships to production. Its file starts with `if (!isBuilt(p)) return notBuilt();` (from `src/lib/content.ts`): the empty response tells Astro not to write the page. Drafts can merge to `main` this way, waiting for sign-off.
@@ -111,10 +118,10 @@ The page list comes from the site pages brief in the 90-day plan (the Claude Doc
 1. Add a 301 from the old URL to the new one in `public/_redirects`, with the date and the reason.
 2. Update every internal link. The URL gate fails on links that point at redirected URLs.
 3. Update the registry or the file name.
-4. Tell Prefer, so Search Console gets the change.
+4. Tell the content team, so Search Console gets the change.
 
 ## Adding a page
 
-1. Add the registry entry with `status: "planned"`. Ask Prefer for its title, description and H1.
+1. Add the registry entry with `status: "planned"`. Ask the content team for its title, description and H1.
 2. Build it on a branch as `draft` and review it on the deploy preview.
 3. Get Sahil's sign-off, set `signoff` and `status: "live"`, then merge.

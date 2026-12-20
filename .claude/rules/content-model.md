@@ -17,10 +17,10 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `best` | `src/content/best/` | `/best/<slug>` | Best lists of products (never securities) | `reviewedOn`, `items` (at least 3: `name`, `url`, `summary` up to 200 characters, `ours`). An `ours: true` item needs no `url`: the template links slash.markets itself |
 | `rules` | `src/content/rules/` | `/rules/<slug>` | Market rules and facts | `checkedOn`, `sources` (at least 1 official source on nseindia.com, nseindia.in, bseindia.com, mcxindia.com or sebi.gov.in; the schema checks) |
 | `compare` | `src/content/compare/` | `/compare/<slug>` | Comparisons, reviews, pricing and alternatives pages | `reviewedOn`, `products` (`name`, `url`, `ours`; an `ours: true` product needs no `url`) |
-| `useCases` | `src/content/use-cases/` | `/use-cases/<slug>` | The 5 day-one use cases | `seoTitle`, `order`, `problem` (the trader's words), `prompts` (2 to 3, each with `dataDate`), `faqs` (3 to 5) |
-| `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for live integrations | `integration` (its status in `facts.json` must be `live`) |
+| `useCases` | `src/content/use-cases/` | `/use-cases/<slug>` | The 5 day-one use cases | `seoTitle`, `order`, `job` (one line for cards), `sub`, `problem` (the trader's words), `today` and `withUs` (2 to 4 points each), `prompts` (2 to 3: a real `output` or `image` with `caption` and `dataDate`, or `needs` until captured), `limits`, `faqs` (3 to 5), `next` |
+| `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for integrations | `integration` (a published page needs its status in `facts.json` to be `live`), `seoTitle`, `answer`, `points`; `steps` or `stepsNeed`; optional `askFirst`, `troubleshooting`, `faqs` |
 | `legal` | `src/content/legal/` | `/privacy`, `/terms`, `/disclaimer` | Legal text, `.md` or `.mdx` (for `<Fact>`) | `lastUpdated`. The page's title, description, H1 and status come from the registry |
-| `faqs` | `src/content/faq.yaml` | `/faq` | The 12 to 15 site questions | `q` ends with "?"; `a` is 2 to 3 sentences |
+| `faqs` | `src/content/faq.yaml` | `/faq` | The 12 to 15 site questions | `q` ends with "?"; `a` is 2 to 3 sentences; `order`, `group` (`what-it-is`, `data-and-markets`, `safety-and-compliance`, `price-and-access`), optional `link`, `home` and `needs` |
 | `authors` | `src/content/authors.json` | bylines | Authors, keyed by id | `name`, `type` (Person or Organization), `role`; optional `sameAs` and a one-line `bio` |
 
 **Where the 90-article list maps**
@@ -67,7 +67,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
   Sample data, 12 Nov 2026.
   ````
 
-- **Figures and callouts** (`src/components/article/`, available in `.mdx` without an import, like `<Fact>`). Prefer's guides set the bar: 3 or more figures and 1 or 2 callouts per article, except that setup steps are never a figure (below).
+- **Figures and callouts** (`src/components/article/`, available in `.mdx` without an import, like `<Fact>`). The content team's reference guides set the bar: 3 or more figures and 1 or 2 callouts per article, except that setup steps are never a figure (below).
   - `<StepPath>` (a sequence such as a method, a routine or a timeline: `steps` of `{ label, note? }`, optional `outcome`), `<Compare>` (two sides: `left` and `right`, each `{ title, note?, items }`) and `<Tiles>` (`tiles` of `{ title, text }`). Each takes `id` (written first: a kebab-case anchor prefixed by the guide, such as `kite-order-answers`), `n` (number figures in reading order), `title` and `caption`.
   - Every caption names its source and the date it was read.
   - **Setup steps are text, never a figure** (decided 10 Dec 2026). Write them as a numbered list: readers copy URLs and settings from them, and engines quote them. Keep figures for comparisons and data, and screenshots for evidence (what an AI answered, dated) or for a screen the reader must act on.
@@ -108,7 +108,7 @@ Article #1, `src/content/guides/zerodha-kite-mcp.mdx`, is the reference guide. I
 - **Sources.**
   - Every fact from someone else's page gets a `sources` entry, with the date you read it in the note. Name and date third-party guides too.
   - Quote fewer than 15 words at a time. Never copy another site's steps: write what you clicked, in your own words.
-- **Product claims** come from `facts.json` through `<Fact>`, including how the app answers and what it never does. A claim that isn't there goes to Prefer to confirm first.
+- **Product claims** come from `facts.json` through `<Fact>`, including how the app answers and what it never does. A claim that isn't there goes to the content team to confirm first.
 - **Where slash.markets fits.**
   - Disclose first: "We build slash.markets".
   - Lead with what slash.markets does that the other routes don't. Never open by saying the reader can do without it (Sahil, 9 Dec 2026).
@@ -135,7 +135,7 @@ Rules page #27, `src/content/rules/nifty-expiry-day.mdx`, is the reference rules
   3. Exceptions, such as holidays, with every case from the last full year (Figure 2).
   4. The dates ahead, with a column saying whether the exchange lists each one yet. Until the exchange publishes that year's holidays, say so in a warning `Callout`.
   5. The timing rule, with a worked example on a named date (Figure 3: before and after a change).
-  6. What AI engines said, from Prefer's latest tracking run for the page's questions: the run's date and time, which engines got each question right, how many citations were official, and what the reader should check instead.
+  6. What AI engines said, from the content team's latest tracking run for the page's questions: the run's date and time, which engines got each question right, how many citations were official, and what the reader should check instead.
   7. "How do you check … yourself?": numbered steps on the exchange's own pages, each ending "Done when", including what to do before the official list is out.
   8. "Ask slash.markets": disclose first, use `<Fact>` for what the app covers, and show one prompt with the output captured in the app. The caption gives the date, the time and whether you were logged in with Kite. Show only output that matches the official source, and mark any cut line with […] (`compliance.md`, "slash.markets' own errors").
 - **No forecasts.** State the rule and its dates. Never say what to trade or where a price is going.
@@ -145,7 +145,7 @@ Rules page #27, `src/content/rules/nifty-expiry-day.mdx`, is the reference rules
 
 Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference explainer. It passed both content reviews (`quality-gates.md`, "Content review before sign-off") in four rounds and was frozen at commit `55acdc1`. An explainer teaches a market concept on real exchange data, then shows how to get an AI to do the work. Explainers live in `guides` (group `options-data`, `mcx` or `methods`), and `/new-guide` starts one from #21. They keep the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once". What differs:
 
-- **Questions from tracking.** `peopleAlsoAsk` and the `##` headings use Prefer's tracked prompts for the topic, in their words. Each gets a heading or an FAQ.
+- **Questions from tracking.** `peopleAlsoAsk` and the `##` headings use the content team's tracked prompts for the topic, in their words. Each gets a heading or an FAQ.
 - **At a glance.** Under the first `##`, a two-column table of what the official source shows: where it is, what it lists, units, time stamp, limits and reuse terms. Its header row gives the date you read it.
 - **One worked example on a named past date.**
   - Take it from the exchange's own record, such as that day's F&O results file. Quote a short excerpt, about seven rows, state its units and any conversion, and match it against the exchange's page.
@@ -155,7 +155,7 @@ Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference 
 - **Sections after the explainer's own questions, in this order:**
   1. "What can't … tell you?": the limits, with the one line a reader must not miss in a warning `Callout`. No trader-loss statistics (`compliance.md`).
   2. One technical question the worked example raises, answered with its working shown in a table (in #21, why call and put IVs differ at the same strike).
-  3. What AI engines said: as in the rules template, from Prefer's latest tracking run.
+  3. What AI engines said: as in the rules template, from the content team's latest tracking run.
   4. Can AI do it?
      - A bold answer that names slash.markets, as ours, when the app does the job.
      - A dated `Tiles` figure of the routes, slash.markets among them, with what each costs and returns.
@@ -172,11 +172,11 @@ Explainer #21, `src/content/guides/option-chain-analysis.mdx`, is the reference 
   - a `Compare` for a confusion between two sources or units;
   - a `Compare` for a change between two dates;
   - a `Tiles` for the routes.
-- **Evidence.** Keep the exchange files, page reads, scripts, AI answers and app captures outside the repo, for the stricter review. #21's are in Prefer's private handoffs folder.
+- **Evidence.** Keep the exchange files, page reads, scripts, AI answers and app captures outside the repo, for the stricter review. #21's are in the content team's private handoffs folder.
 
 ## The prompt-led guide template (frozen 8 Dec 2026)
 
-Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the reference. It passed both content reviews in their second round on 8 Dec 2026 and was frozen at commit `f6fb166`. A prompt-led guide teaches one job a trader does with AI on live data, as 3 to 5 numbered prompts, each checked against an exchange record. Its benchmark is Prefer's playbook chapters: their numbered plays, the reader's artifact and "Where this failed for us". Prompt-led guides live in `guides` (group `options-data`, `mcx` or `methods`), and `/new-guide` starts one from #19. They keep the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once", and the explainer template's questions from tracking and "Readings, not rules". What differs:
+Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the reference. It passed both content reviews in their second round on 8 Dec 2026 and was frozen at commit `f6fb166`. A prompt-led guide teaches one job a trader does with AI on live data, as 3 to 5 numbered prompts, each checked against an exchange record. Its benchmark is the content team's reference playbook chapters: their numbered plays, the reader's artifact and "Where this failed for us". Prompt-led guides live in `guides` (group `options-data`, `mcx` or `methods`), and `/new-guide` starts one from #19. They keep the guide template's top, question-shaped sections, single `PullQuote`, stand-alone FAQs and "state each point fully once", and the explainer template's questions from tracking and "Readings, not rules". What differs:
 
 - **The top ends with an outcome line:** what the reader will have by the end, such as "four prompts to run through a trading day, with the figure on NSE's page that each one should match".
 - **One named day, at two times.** Work the "today" question on a named trading day from the exchange's own records at two times: a timed read of its page, with the "As on" stamp, and that evening's results file. Show the same contract at both times in a `Compare` figure.
@@ -193,21 +193,21 @@ Prompt-led guide #19, `src/content/guides/nifty-open-interest-chart.mdx`, is the
   3. The "today" question on the named day, at two times (above).
   4. "N prompts that …": the `StepPath` and the cards.
   5. "What can't … tell you?": the limits, the readings (who reads them which way, and the opposite reading) and the `PullQuote`. No trader-loss statistics (`compliance.md`).
-  6. What AI engines said, from Prefer's latest tracking run, counted from the verbatim answers.
+  6. What AI engines said, from the content team's latest tracking run, counted from the verbatim answers.
   7. "Is there an AI tool for …?": a bold answer that names slash.markets, as ours; a dated `Tiles` figure of the routes, slash.markets among them, with what each costs and how it gets the baseline; a practice run on a file readers can still download; and one captured run in a named chat AI with a screenshot of what it drew.
   8. "Ask slash.markets": disclose first, `<Fact>` for what the app covers, its answers to the prompts checked against the exchange's file, and a `Compare` of its answer and the official figures. Show only output that matches; never its errors (`compliance.md`).
   9. "Where this failed for us": one first-person account of a mistake we made as testers, never one the app made, scoped to what the evidence shows, with the lesson in bold.
   10. "If your numbers don't match": named failure modes, each with its fix.
   11. "Your … routine": a timed checklist with "Done when" on every step, each step linked to its prompt card, plus a free path for a reader with no data tool. It is the reader's artifact.
 - **Figures.** Four: a `Compare` of one contract at two times, the routine's `StepPath`, the routes' `Tiles`, and a `Compare` of our app's answer and the official file. A screenshot of what a chat AI drew is evidence, not a numbered figure.
-- **Evidence.** As for explainers, plus the timed page reads, the measured run times and every app and chat-AI capture with its tries, outside the repo. #19's are in Prefer's private handoffs folder.
+- **Evidence.** As for explainers, plus the timed page reads, the measured run times and every app and chat-AI capture with its tries, outside the repo. #19's are in the content team's private handoffs folder.
 
 ## Drafts and sign-off (the publishing flow)
 
-1. **Prefer drafts.** Prefer opens a pull request adding the entry with `draft: true`. The commands in `.claude/commands/` (`/new-guide`, `/new-best`, `/new-rules`, `/new-compare`) start one from the current schema, and `/seo-check` reviews it.
+1. **The content team drafts.** It opens a pull request adding the entry with `draft: true`. The commands in `.claude/commands/` (`/new-guide`, `/new-best`, `/new-rules`, `/new-compare`) start one from the current schema, and `/seo-check` reviews it.
 2. **Preview.** Netlify builds a deploy preview with `SHOW_DRAFTS=true`. The draft shows there with a "Draft" banner and `noindex`, and it is listed on its hub with a "Draft" tag. A signed-off entry whose release date is still ahead shows there too, with a "Scheduled: goes live on <date>" banner and a "Scheduled for <date>" tag. Production never builds drafts, and the sitemap, RSS and llms.txt never list drafts or scheduled entries, even on previews.
-3. **Review.** Prefer runs its two content reviews and reviews against the sign-off checklist (`.claude/rules/quality-gates.md`), then Sahil reviews the preview.
-4. **Sign-off.** In the same pull request, add `signoff: { by: "Sahil", on: 2026-12-02 }`, set `draft: false`, and set `publishedAt` to the release date. Prefer or Madhan merge it, and production publishes it on that date.
+3. **Review.** The content team runs its two content reviews and reviews against the sign-off checklist (`.claude/rules/quality-gates.md`), then Sahil reviews the preview.
+4. **Sign-off.** In the same pull request, add `signoff: { by: "Sahil", on: 2026-12-02 }`, set `draft: false`, and set `publishedAt` to the release date. The content team or Madhan merge it, and production publishes it on that date.
 
 The build refuses `draft: false` without `signoff`. An entry also needs its hub to be live: the URL gate fails an article whose hub page isn't built.
 
@@ -239,6 +239,12 @@ Articles go live on their `publishedAt` date, not on the day they merge. That le
 - Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline shows the name, role and bio.
   - Exception for #1 and #2 (decided 4 Dec 2026, because Raunaq is unavailable): Sahil reviewed Raunaq's bio on PR #5, and Sahil's sign-off is enough to publish. Raunaq reads both articles when available.
 - A Person author's structured data uses the `@id` `https://slash.markets/about#<id>`, the same node as the founder in the Organization. The team author refers to the one Organization.
+
+## Core-page copy (use cases, works-with, FAQ)
+
+- **Facts in braces.** Text fields in `use-cases`, `works-with` and `faq.yaml` write product facts as `{data.delayMinutes}` or `{kite.access}`; `fillFacts()` in `src/lib/facts.ts` fills them when the page builds, and an unknown name fails the build. `{integrations.coming}` and `{integrations.live}` list the integrations by status.
+- **Real outputs only.** A prompt's `output` or `image` is a capture from the app, checked against the exchange's record, with a caption giving the date, the time and whether it was logged in with Kite (`compliance.md`). Until one exists, `needs` says what's missing: the page shows a placeholder, and production refuses it.
+- **Placeholders in pages.** Use `<Needs text="..." />` (`src/components/site/Needs.astro`) for anything the slash.markets team still has to give. Never write a guess in its place.
 
 ## Adding a collection
 

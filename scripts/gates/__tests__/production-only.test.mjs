@@ -16,4 +16,15 @@ describe("production-only gate", () => {
     const r = productionOnly(ctx({ showDrafts: true, registry: [{ ...EXAMPLE, status: "draft" }], pages: [page("/example", fixture("draft-page.html"))] }));
     expect(r.errors).toEqual([]);
   });
+
+  it("fails a placeholder left in a production build", () => {
+    const r = productionOnly(ctx({ registry: [EXAMPLE], pages: [page("/example", fixture("needs-page.html"))] }));
+    expect(r.errors).toEqual(["/example: 1 placeholder (data-needs) in the production build"]);
+  });
+
+  it("lists placeholders as warnings on deploy previews", () => {
+    const r = productionOnly(ctx({ showDrafts: true, registry: [EXAMPLE], pages: [page("/example", fixture("needs-page.html")), page("/other", fixture("page-pass.html"))] }));
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual(["/example: 1 placeholder to fill before it can go live"]);
+  });
 });

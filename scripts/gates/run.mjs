@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { PAGES } from "../../src/data/pages.ts";
 import { SITE } from "../../src/config/site.ts";
-import { ARTICLE_HUBS, fileToPath, frontmatter, listFiles, load, parseRedirects } from "./lib.mjs";
+import { ARTICLE_HUBS, PAGE_COLLECTIONS, fileToPath, frontmatter, listFiles, load, parseRedirects } from "./lib.mjs";
 import urls from "./urls.mjs";
 import meta from "./meta.mjs";
 import schema from "./schema.mjs";
@@ -65,7 +65,7 @@ const ctx = {
   site: SITE.url,
   showDrafts: process.env.SHOW_DRAFTS === "true",
   registry: PAGES,
-  collectionRoutes: ARTICLE_HUBS.map((c) => `/${c}/`),
+  collectionRoutes: [...ARTICLE_HUBS, ...PAGE_COLLECTIONS].map((c) => `/${c}/`),
   entries,
   facts: JSON.parse(readFileSync("src/data/facts.json", "utf8")),
   brandNames: [SITE.name],

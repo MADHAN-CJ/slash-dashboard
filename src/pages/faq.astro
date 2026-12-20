@@ -1,0 +1,62 @@
+---
+// /faq: questions grouped by topic (T30, 16 Dec 2026).
+// Questions and answers live in src/content/faq.yaml; answers fill their facts from facts.json. A question whose
+// answer is still missing shows a placeholder and stays out of the structured data.
+import { getCollection } from "astro:content";
+import Page from "../layouts/Page.astro";
+import Section from "../components/site/Section.astro";
+import FaqList from "../components/site/FaqList.astro";
+import LinkRows from "../components/site/LinkRows.astro";
+import CtaBand from "../components/site/CtaBand.astro";
+import { page, PAGES } from "../data/pages";
+import { builtPath, crumb, isBuilt, notBuilt } from "../lib/content";
+import { fillFacts as f } from "../lib/facts";
+import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
+
+const p = page("/faq");
+if (!isBuilt(p)) return notBuilt();
+const UPDATED = new Date("2026-12-16");
+const GROUPS = { "what-it-is": "What it is", "data-and-markets": "Data and markets", "safety-and-compliance": "Safety and compliance", "price-and-access": "Price and access" } as const;
+const all = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.order);
+const label = (href: string) => PAGES.find((x) => x.path === href)?.label ?? href;
+const items = all.map((e) => ({
+  id: e.id,
+  group: e.data.group,
+  q: e.data.q,
+  a: f(e.data.a),
+  needs: e.data.needs,
+  link: e.data.link && builtPath(e.data.link) ? { href: e.data.link, text: `More: ${label(e.data.link)}` } : undefined,
+}));
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const g = graph(
+  webPage({ path: p.path, name: p.title, description: p.description, crumbs: true, speakable: [".faqs .a"], modified: UPDATED }),
+  breadcrumbs(p.path, trail),
+  faqPage(p.path, items.filter((i) => !i.needs)),
+);
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="FAQ" h1={p.h1} sub={`${items.length} questions, each answered in two or three sentences, with a link to the page that covers it.`} date={{ label: "Updated", on: UPDATED }}>
+  <nav class="toc" aria-label="Topics">
+    {Object.entries(GROUPS).map(([id, name]) => <a href={`#${id}`}>{name}</a>)}
+  </nav>
+  {Object.entries(GROUPS).map(([id, name]) => (
+    <Section id={id} title={name}>
+      <FaqList faqs={items.filter((i) => i.group === id)} />
+    </Section>
+  ))}
+  <LinkRows
+    rows={[
+      { href: "/use-cases", title: "Use cases", desc: "Five jobs traders give slash.markets." },
+      { href: "/markets-covered", title: "Markets covered", desc: "Exchanges, instruments and the data delay." },
+      { href: "/security", title: "Security and data", desc: "Read-only access, and what is stored." },
+      { href: "/disclaimer", title: "Disclaimer", desc: "What slash.markets is and isn't, in full." },
+    ]}
+  />
+  <CtaBand title="Still have a question? Ask the app." />
+</Page>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
+  .toc a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--head); border-color: rgba(140, 184, 255, 0.45); }
+  .toc a:focus-visible { outline: 2px solid #8cb8ff; outline-offset: 2px; }
+</style>

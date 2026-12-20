@@ -1,0 +1,50 @@
+---
+// The frame for /disclaimer, /privacy and /terms (T30, 16 Dec 2026): kicker
+// "Legal", the H1, "Last updated", a contents list linking each heading, the approved text unchanged, and links
+// to the other two legal pages. Title, description, H1 and status come from the registry.
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Page from "./Page.astro";
+import Fact from "../components/Fact.astro";
+import { page, type PageEntry } from "../data/pages";
+import { builtPath, crumb } from "../lib/content";
+import { breadcrumbs, graph, webPage } from "../lib/graph";
+
+interface Props {
+  p: PageEntry;
+  entry: CollectionEntry<"legal">;
+}
+const { p, entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const updated = entry.data.lastUpdated;
+const toc = headings.filter((h) => h.depth === 2);
+const others = ["/disclaimer", "/privacy", "/terms"].filter((x) => x !== p.path && builtPath(x)).map((x) => page(x));
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, crumbs: true, modified: updated }), breadcrumbs(p.path, trail));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Legal" h1={p.h1} date={{ label: "Last updated", on: updated }} narrow>
+  {toc.length > 1 && (
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
+  )}
+  <div class="legal-text">
+    <Content components={{ Fact }} />
+  </div>
+  {others.length > 0 && (
+    <p class="also">Also read: {others.map((o, i) => <>{i > 0 && " · "}<a href={o.path}>{o.h1}</a></>)}</p>
+  )}
+</Page>
+
+<style>
+  .toc { margin: 28px 0 0; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel, var(--soft)); }
+  .toc p { margin: 0 0 8px; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .toc ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .toc a { color: var(--ink); }
+  .legal-text { margin-top: 12px; }
+  .legal-text :global(h2) { margin: 40px 0 8px; font: 500 22px/1.3 var(--font-sans); color: var(--head); scroll-margin-top: 16px; }
+  .legal-text :global(h3) { margin: 28px 0 6px; font: 500 18px/1.35 var(--font-sans); color: var(--head); }
+  .legal-text :global(p), .legal-text :global(li) { line-height: 1.7; color: var(--ink); }
+  .also { margin: 48px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+</style>

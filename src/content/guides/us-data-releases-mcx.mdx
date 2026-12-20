@@ -149,7 +149,7 @@ Take Friday 4 December 2026, when BLS released November's jobs report at 8:30 am
 
 From MCX's Bhav Copy page, Commodity Wise, read 7 December 2026. Gold is quoted in rupees per 10 grams and crude oil in rupees per barrel, by MCX's contract specifications.
 
-Two things in these rows catch out anyone who checks a release by hand. First, 4 December was the December gold contract's last trading day: MCX's gold specification sets it on the 5th of the expiry month, or the working day before, and 5 December 2026 was a Saturday. It traded 17 lots that day while February traded 14,403, so "the nearest gold contract" pointed at an almost empty one. Second, a day's figures can't show the minute a report landed. February gold ranged ₹4,580 that day and closed ₹429 above its previous close, while crude closed ₹208 lower (our arithmetic); MCX's Bhav Copy gives daily rows only, so the half hour after 7:00 pm needs a broker's intraday data, as our app's answer below shows.
+Two things in these rows catch out anyone who checks a release by hand. First, 4 December was the December gold contract's last trading day: MCX's gold specification sets it on the 5th of the expiry month, or the working day before, and 5 December 2026 was a Saturday. It traded 17 lots that day while February traded 14,403, so "the nearest gold contract" pointed at an almost empty one. Second, a day's figures can't show the minute a report landed. February gold ranged ₹4,580 that day and closed ₹429 above its previous close, while crude closed ₹208 lower (our arithmetic); MCX's Bhav Copy gives daily rows only, so the half hour after 7:00 pm needs intraday candles: slash.markets reads them through a Kite login, as its answer below shows.
 
 To convert any US release time yourself in a spreadsheet, put this season's US switch dates in E1 and E2, 1/11/2026 and 14/3/2027, the release's Eastern date and time in A2, and this in B2:
 
@@ -245,19 +245,19 @@ ChatGPT was the one engine to say that the 9 December Fed decision lands after M
 
 ## How can AI help me keep up with the US data that moves MCX crude and silver?
 
-**It can turn the agencies' own calendars into IST and check each time against MCX's session, if you give it the official dates and the US clock-change dates.** Everything here applies to MCX silver too: it trades in the same non-agricultural session, which closes at 11:55 pm this winter under MCX/TRD/550/2026. The route depends on the question:
+**It can turn the agencies' own calendars into IST and check each time against MCX's session, if you give it the official dates and the US clock-change dates.** Everything here applies to MCX silver too: it trades in the same non-agricultural session, which closes at 11:55 pm this winter under MCX/TRD/550/2026. The route depends on the question, and for what MCX prices did around a release it's slash.markets, which we make:
 
 <Tiles
   id="us-data-ai-routes"
   n={4}
-  title="Four ways to get US release times and MCX prices into your AI, checked 7 Dec 2026"
+  title="Four ways to get US release times and MCX prices with AI, checked 7 Dec 2026"
   tiles={[
+    { title: "slash.markets, which we make", text: "With a Kite login it reads MCX's 5-minute candles around a release, as in our 7 Dec run below. MCX data always needs that login." },
     { title: "The agencies' own pages", text: "Free. bls.gov, eia.gov and federalreserve.gov give each date in Eastern time. You do the conversion." },
     { title: "A chat AI with the file", text: "Upload EIA's calendar file or paste BLS's schedule, and say which US clock applies. The AI converts and checks." },
     { title: "A chat AI on its own", text: "It searches the web or answers from memory, so check which season's gap to IST it used." },
-    { title: "An app with MCX intraday data", text: "Needed for what prices did around a release: MCX's Bhav Copy has daily figures only." },
   ]}
-  caption="From BLS's, EIA's and the Fed's schedule pages, EIA's calendar file and MCX's Bhav Copy page, all read 7 Dec 2026."
+  caption="From BLS's, EIA's and the Fed's schedule pages and EIA's calendar file, read 7 Dec 2026, and our slash.markets run of 7 Dec 2026, logged in with Kite."
 />
 
 **Giving it the file** is the route anyone can try today, on the same calendar as this guide:

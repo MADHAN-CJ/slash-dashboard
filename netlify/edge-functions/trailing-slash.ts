@@ -9,6 +9,8 @@ export function withoutTrailingSlash(href: string): string | null {
   if (url.pathname === "/" || !url.pathname.endsWith("/")) return null;
   // /brand/ and /brand-guidelines/ are folders served as-is from public/, whose pages live at the slash URL.
   if (/^\/(brand|brand-guidelines)\/$/.test(url.pathname)) return null;
+  // /ingest/ is the PostHog proxy (netlify.toml): its API paths end in "/" (/ingest/e/, /ingest/flags/) and are POSTed.
+  if (url.pathname.startsWith("/ingest/")) return null;
   url.pathname = url.pathname.replace(/\/+$/, "") || "/";
   return url.href;
 }
@@ -20,5 +22,5 @@ export default function trailingSlash(request: Request): Response | undefined {
 
 export const config = {
   pattern: "^/.+/$",
-  excludedPattern: "^/(brand|brand-guidelines)/$",
+  excludedPattern: "^/(brand|brand-guidelines)/$|^/ingest/",
 };

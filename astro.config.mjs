@@ -38,6 +38,7 @@ export default defineConfig({
   env: {
     schema: {
       PUBLIC_GA4_ID: envField.string({ context: "client", access: "public", optional: true }),
+      PUBLIC_POSTHOG_KEY: envField.string({ context: "client", access: "public", optional: true }),
       PUBLIC_GSC_VERIFICATION: envField.string({ context: "client", access: "public", optional: true }),
       PUBLIC_BING_VERIFICATION: envField.string({ context: "client", access: "public", optional: true }),
       SHOW_DRAFTS: envField.boolean({ context: "server", access: "public", default: false }),

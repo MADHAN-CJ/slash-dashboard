@@ -1,5 +1,5 @@
 // schema gate: one JSON-LD graph per page, one Organization, a WebSite, no dangling @id, and the page's own nodes.
-import { collectionOf, isHub, urlOf, visibleText } from "./lib.mjs";
+import { collectionOf, isHub, urlOf, visibleText, isIndex, pageCollectionOf } from "./lib.mjs";
 
 const typesOf = (node) => [].concat(node["@type"] ?? []);
 
@@ -76,6 +76,20 @@ export default function schema(ctx) {
 
     // Hubs are CollectionPages. Articles have an Article with an author and the publisher; best lists and comparisons an ItemList.
     if (isHub(path) && ownNode && !typesOf(ownNode).includes("CollectionPage")) err("a hub's page node must be a CollectionPage");
+    // Core-page collections (T30): an index is a CollectionPage with an ItemList and breadcrumbs; a use case
+    // has breadcrumbs, a HowTo for its steps and a FAQPage; a works-with page has breadcrumbs.
+    if (isIndex(path)) {
+      if (ownNode && !typesOf(ownNode).includes("CollectionPage")) err("an index page's node must be a CollectionPage");
+      if (!has("ItemList")) err("an index page needs an ItemList node");
+      if (!crumbs) err("index pages show breadcrumbs");
+    }
+    const pageCollection = pageCollectionOf(path);
+    if (pageCollection && !crumbs) err("use-case and works-with pages show breadcrumbs");
+    if (pageCollection === "use-cases") {
+      if (!has("HowTo")) err("a use case needs a HowTo node for its steps");
+      if (!has("FAQPage")) err("a use case needs a FAQPage node");
+    }
+    if (path === "/faq" && !has("FAQPage")) err("/faq needs a FAQPage node");
     if (collection) {
       const article = graph.find((n) => typesOf(n).includes("Article"));
       if (!article) err("an article needs an Article node");

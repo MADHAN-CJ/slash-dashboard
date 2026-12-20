@@ -1,0 +1,18 @@
+---
+// A placeholder for a fact or capture the slash.markets team still has to give us. It shows on deploy previews
+// so reviewers see the gap, and the production-only gate fails any production page that still has one
+// (data-needs), so a placeholder can never ship (quality-gates.md).
+interface Props {
+  text: string;
+  inline?: boolean;
+}
+const { text, inline = false } = Astro.props;
+const Tag = inline ? "span" : "p";
+---
+<Tag class="needs" data-needs role="note"><strong>Placeholder.</strong> {text}</Tag>
+
+<style>
+  .needs { display: block; margin: 12px 0 0; padding: 12px 14px; border: 1px dashed rgba(242, 195, 139, 0.6); border-radius: 12px; background: rgba(242, 195, 139, 0.08); color: #f2c38b; font-size: 15px; line-height: 1.55; }
+  span.needs { display: inline; margin: 0; padding: 1px 6px; }
+  strong { font-weight: 600; }
+</style>

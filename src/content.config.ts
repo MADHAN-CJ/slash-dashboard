@@ -227,7 +227,8 @@ const authors = defineCollection({
     type: z.enum(["Person", "Organization"]),
     role: z.string(),
     sameAs: z.array(z.url()).default([]),
-    bio: z.string().max(300).optional(), // one line, shown under the byline
+    bio: z.string().max(300).optional(), // the full one-line bio the author approved; not shown on articles
+    credentials: z.string().max(200).optional(), // shown under the byline: the bio's facts without the name or role
   }),
 });
 

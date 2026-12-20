@@ -114,6 +114,8 @@ const g = graph(
         {reviewedOn && <span>Reviewed on <time datetime={isoDate(reviewedOn)}>{showDate(reviewedOn)}</time></span>}
       </p>
       <p class="byline">By <span class="author">{author.data.name}</span>{author.data.type === "Person" && <>, {author.data.role}</>}</p>
+      {/* The author's credentials, without the name or role the line above already gives. */}
+      {author.data.credentials && <p class="creds">{author.data.credentials}</p>}
       {/* One line: Astro keeps line breaks inside an expression as spaces, which would put one before each comma. */}
       {products.length > 0 && <p class="compared">Compared: {products.map((p, i) => <><a href={productUrl(p)}>{p.name}</a>{separator(i, products.length)}</>)}</p>}
     </div>
@@ -175,14 +177,6 @@ const g = graph(
       </section>
     )}
 
-    {/* The bio sits here, not under the byline, so the name and role aren't said twice in a row. */}
-    {author.data.bio && (
-      <aside class="about-author" aria-labelledby="about-author">
-        <p id="about-author" class="about-label">About the author</p>
-        <p class="about-bio">{author.data.bio}</p>
-      </aside>
-    )}
-
     {others.length > 0 && (
       <section class="related" aria-labelledby="related">
         <h2 id="related">Related</h2>
@@ -207,9 +201,7 @@ const g = graph(
   .meta-row p + p { margin-top: 6px; }
   .dates { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .author { color: var(--ink); font-weight: 500; }
-  .about-author { margin: 32px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
-  .about-label { margin: 0; font: 600 12px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky, var(--muted)); }
-  .about-bio { margin: 8px 0 0; line-height: 1.6; }
+  .creds { line-height: 1.6; }
   .takeaways { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
   .takeaways h2, .takeaways h3 { margin: 0 0 6px; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
   .takeaways ul { margin: 0; padding-left: 20px; color: var(--head); }

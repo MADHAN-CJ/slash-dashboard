@@ -21,7 +21,7 @@ Content lives in `src/content/` as Markdown with YAML frontmatter. The schemas l
 | `worksWith` | `src/content/works-with/` | `/works-with/<slug>` | Setup pages for integrations | `integration` (a published page needs its status in `facts.json` to be `live`), `seoTitle`, `answer`, `points`; `steps` or `stepsNeed`; optional `askFirst`, `troubleshooting`, `faqs` |
 | `legal` | `src/content/legal/` | `/privacy`, `/terms`, `/disclaimer` | Legal text, `.md` or `.mdx` (for `<Fact>`) | `lastUpdated`. The page's title, description, H1 and status come from the registry |
 | `faqs` | `src/content/faq.yaml` | `/faq` | The 12 to 15 site questions | `q` ends with "?"; `a` is 2 to 3 sentences; `order`, `group` (`what-it-is`, `data-and-markets`, `safety-and-compliance`, `price-and-access`), optional `link`, `home` and `needs` |
-| `authors` | `src/content/authors.json` | bylines | Authors, keyed by id | `name`, `type` (Person or Organization), `role`; optional `sameAs` and a one-line `bio` |
+| `authors` | `src/content/authors.json` | bylines | Authors, keyed by id | `name`, `type` (Person or Organization), `role`; optional `sameAs`, a one-line `bio` and a `credentials` line |
 
 **Where the 90-article list maps**
 - "Connect AI guide" and "Explainer" go to `guides`.
@@ -236,7 +236,7 @@ Articles go live on their `publishedAt` date, not on the day they merge. That le
 ## Authors
 
 - Articles are bylined to Raunaq Vaisoha (`author: raunaq`), starting with articles #1 and #2 (decided 28 Nov 2026). `markets-team` is the slash.markets team, for anything without a named author.
-- Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline under the title shows the name and role; the bio shows once, in an "About the author" box after the sources.
+- Real people get an `authors.json` entry with their `sameAs` profile links and a one-line `bio`, which they approve. The byline under the title shows the name and role, then one `credentials` line: the bio's facts without the name or role, so nothing is said twice. The full `bio` is kept in `authors.json` but not shown on articles.
   - Exception for #1 and #2 (decided 4 Dec 2026, because Raunaq is unavailable): Sahil reviewed Raunaq's bio on PR #5, and Sahil's sign-off is enough to publish. Raunaq reads both articles when available.
 - A Person author's structured data uses the `@id` `https://slash.markets/about#<id>`, the same node as the founder in the Organization. The team author refers to the one Organization.
 

@@ -1,0 +1,147 @@
+---
+// /how-it-works: the page AI engines read to explain slash.markets, in plain steps (T30, 20 Dec 2026).
+// Modelled on the structure tab's handover: short answer, the flow in 4 steps, one worked example, the data table,
+// the sandbox, the use cases, FAQ. Every product fact comes from facts.json; the worked example is the option chain
+// use case's PCR and max pain capture of 8 Dec 2026, checked against NSE's chain, read from that entry so it has one home.
+// The FAQ answers come from src/content/faq.yaml, so they match /faq word for word.
+import { getCollection, getEntry } from "astro:content";
+import Page from "../layouts/Page.astro";
+import AnswerPlate from "../components/site/AnswerPlate.astro";
+import Section from "../components/site/Section.astro";
+import PromptOutput from "../components/site/PromptOutput.astro";
+import DataTable from "../components/site/DataTable.astro";
+import CardGrid from "../components/site/CardGrid.astro";
+import FaqList from "../components/site/FaqList.astro";
+import LinkRows from "../components/site/LinkRows.astro";
+import CtaBand from "../components/site/CtaBand.astro";
+import { page } from "../data/pages";
+import { crumb, getPublished, isBuilt, notBuilt } from "../lib/content";
+import { facts, fillFacts as f } from "../lib/facts";
+import { accentOf, list } from "../lib/core-pages";
+import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
+
+const p = page("/how-it-works");
+if (!isBuilt(p)) return notBuilt();
+// The date this page was written, and last changed in substance.
+const WRITTEN = new Date("2026-12-20");
+const trail = [{ name: "Home", path: "/" }, crumb(p)];
+const tabs = list(facts.agent.answerTabs);
+
+// The flow, as numbered text: each step is a box in the diagram below.
+const flow = [
+  { title: "You ask", text: "Type a market question in plain words, the way you would ask a person: an expiry's open interest, an indicator on a timeframe, a watch on your position." },
+  { title: "slash.markets reads the data", text: f(`It reads Indian market data: ${list(facts.data.exchanges)} data delayed by {data.delayMinutes} minutes, or live data with a Kite login, which adds {kite.data}.`) },
+  { title: "Its agent runs Python next to the data", text: "The slash.markets agent writes Python code, which runs in a sandbox on slash.markets' own servers. The code can read market data and draw on charts." },
+  { title: "You get the answer", text: `Each answer comes in ${facts.agent.answerTabs.length} tabs, ${tabs}, with the time of its data, so you can check a figure against the exchange's own page.` },
+];
+
+// The worked example: one capture already checked against NSE, from the option chain use case.
+const optionChain = await getEntry("useCases", "option-chain");
+const example = optionChain?.data.prompts.find((x) => x.output && x.prompt.startsWith("PCR by OI"));
+
+const dataRows = [
+  ["Delay", f("Delayed by {data.delayMinutes} minutes"), facts.data.liveWithKite ? "Live" : f("Delayed by {data.delayMinutes} minutes")],
+  ["Markets", f(`${list(facts.data.exchanges)}, cash and F&O`), f("{kite.data}").replace(/^./, (c) => c.toUpperCase())],
+  ["What you need", "An account in the slash.markets app", f("The same, plus {kite.account} and a Kite login").replace(/^./, (c) => c.toUpperCase())],
+  ["Your account", "Nothing is read", f("It {kite.access}")],
+  ["Daily logout", "None", f("The Kite session ends at {kite.logout} each day; log in again")],
+];
+
+const useCases = (await getPublished("useCases")).sort((a, b) => a.data.order - b.data.order);
+
+const FAQ_IDS = ["what-is", "code", "delay", "trades", "free"];
+const faqEntries = (await getCollection("faqs")).filter((e) => FAQ_IDS.includes(e.id) && !e.data.needs).sort((a, b) => a.data.order - b.data.order);
+const faqs = faqEntries.map((e) => ({ q: e.data.q, a: f(e.data.a) }));
+
+const g = graph(webPage({ path: p.path, name: p.title, description: p.description, crumbs: true, speakable: [".short-answer p"], published: WRITTEN, modified: WRITTEN }), breadcrumbs(p.path, trail), faqPage(p.path, faqs));
+---
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="How it works" h1={p.h1} accent={accentOf(p.h1)} sub="You ask a market question in plain words. slash.markets reads the market data, its agent runs Python next to it, and you get an answer, a chart and the code." signup>
+  <AnswerPlate heading="What is slash.markets?" points={[f("{description}"), f(`Data: ${list(facts.data.exchanges)} delayed by {data.delayMinutes} minutes, or live with a Kite login.`), f("Read-only: with a Kite login it {kite.access}."), f("{access.price}.")]}>
+    <p>{f("slash.markets is a charting and analytics app for Indian markets. You ask a market question in plain words, and its agent writes and runs Python next to the market data, then answers in {agent.answerTabs} tabs.")}</p>
+    <p>It is for research and education. It gives no investment advice, never says what to buy or sell, and places no orders.</p>
+  </AnswerPlate>
+
+  <Section id="flow" eyebrow="The flow" title="From your question to an answer, in four steps">
+    <ol class="flow" aria-label="How slash.markets answers a question">
+      {flow.map((s, i) => (
+        <li id={`step-${i + 1}`}>
+          <span class="n" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  {example && (
+    <Section id="example" eyebrow="A worked example" title="One question, start to finish" lede="A question we asked in market hours, and the answer that came back. Each figure was checked against NSE's option chain at the same minute.">
+      <PromptOutput prompt={example.prompt} output={example.output} caption={example.caption} />
+    </Section>
+  )}
+
+  <Section id="data" eyebrow="The data" title="What it reads, with and without a Kite login">
+    <DataTable label="The data slash.markets reads, without and with a Kite login" head={["", "Without a login", "With a Kite login"]} rows={dataRows} note="From slash.markets' product facts. Data, calculations and alerts may contain errors, and alerts can be delayed. Check any figure you act on against the exchange's own page." />
+  </Section>
+
+  <Section id="sandbox" eyebrow="The sandbox" title="What its code can and can't do">
+    <div class="two">
+      <div>
+        <h3>It can</h3>
+        <ul>
+          <li>Read market data.</li>
+          <li>{`Compute indicators such as ${list(facts.analytics.indicators.slice(0, 4))}, and the option chain's ${list(facts.analytics.optionChain)}.`}</li>
+          <li>Draw on charts, with levels marked.</li>
+          <li>Show its code in the {facts.agent.answerTabs.at(-1)} tab.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>It can't</h3>
+        <ul>
+          <li>Place orders.</li>
+          <li>Reach the internet.</li>
+          <li>Say what to buy or sell, or where a price is going.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="more">slash.markets does not train AI models on market data. Its agent writes code to answer each question from the data.</p>
+  </Section>
+
+  {useCases.length > 0 && (
+    <Section id="use-cases" eyebrow="Use cases" title="What traders use it for">
+      <CardGrid cards={useCases.map((u, i) => ({ href: `/use-cases/${u.id}`, cat: `Use case ${i + 1}`, title: u.data.title, desc: f(u.data.job) }))} />
+    </Section>
+  )}
+
+  <Section id="faq" eyebrow="FAQ" title="Questions">
+    <FaqList faqs={faqs} />
+  </Section>
+
+  <LinkRows
+    rows={[
+      { href: "/markets-covered", title: "Markets covered", desc: "Exchanges, instruments and the data delay." },
+      { href: "/security", title: "Security and data", desc: "Read-only access, the sandbox and what is stored." },
+      { href: "/works-with", title: "Works with", desc: "Connections, live and coming." },
+      { href: "/guides", title: "Guides", desc: "Use AI with Indian market data, step by step." },
+      { href: "/faq", title: "FAQ", desc: "Short answers to common questions." },
+    ]}
+  />
+  <CtaBand title="Ask your first question" />
+</Page>
+
+<style>
+  .flow { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: none; }
+  .flow li { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel, var(--soft)); min-width: 0; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; top: 34px; right: -22px; width: 16px; height: 2px; background: var(--muted); }
+  .flow .n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line); font: 500 14px/1 var(--font-sans); color: var(--head); }
+  .flow h3 { margin: 12px 0 0; font: 500 18px/1.3 var(--font-serif); color: var(--head); }
+  .flow p { margin: 8px 0 0; line-height: 1.6; color: var(--ink); font-size: 15px; text-wrap: pretty; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 16px; }
+  .two h3 { margin: 0; font: 500 18px/1.3 var(--font-serif); color: var(--head); }
+  .two ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.7; color: var(--ink); }
+  .more { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .flow li:not(:last-child)::after { top: auto; bottom: -15px; right: auto; left: 33px; width: 2px; height: 10px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

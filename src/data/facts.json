@@ -13,7 +13,7 @@
     { "id": "kite", "name": "Kite", "status": "live" },
     { "id": "whatsapp", "name": "WhatsApp", "status": "coming" }
   ],
-  "company": { "legalName": null, "emails": { "hello": "hello@slash.markets", "privacy": "privacy@slash.markets" } },
+  "company": { "legalName": "Certus Innovations Pvt Ltd", "emails": { "hello": "hello@slash.markets", "privacy": "privacy@slash.markets" } },
   "founders": [
     { "id": "anil", "name": "Anil Dukkipatty", "sameAs": [] },
     { "id": "raunaq", "name": "Raunaq Vaisoha", "sameAs": ["https://www.linkedin.com/in/raunaq-vaisoha/"] }

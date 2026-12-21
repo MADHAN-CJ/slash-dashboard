@@ -62,5 +62,6 @@ faqs:
     a: "No. It shows open interest, PCR and max pain as numbers and readings, never what to buy or sell. slash.markets is not registered with SEBI as an investment adviser or research analyst."
 next: alerts
 publishedAt: 2026-12-16
-draft: true
+draft: false
+signoff: { by: "Mandar", on: 2026-12-21 }
 ---

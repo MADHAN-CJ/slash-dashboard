@@ -20,7 +20,8 @@ export default function productionOnly(ctx) {
   const registry = new Map(ctx.registry.map((e) => [e.path, e]));
   for (const page of ctx.pages) {
     if (isDraftPage(page.$)) errors.push(`${page.path}: a draft is in the production build`);
-    if (registry.get(page.path)?.status === "draft") errors.push(`${page.path}: the registry says "draft", but the page is in the production build`);
+    if (registry.get(page.path)?.status === "draft")
+      errors.push(`${page.path}: the registry says "draft", but the page is in the production build`);
     const n = needsCount(page.$);
     if (n) errors.push(`${page.path}: ${n} placeholder${n === 1 ? "" : "s"} (data-needs) in the production build`);
   }

@@ -48,9 +48,43 @@ export const hasId = ($, id) => $("[id]").filter((_, e) => $(e).attr("id") === i
 
 const SKIP = new Set(["script", "style", "noscript", "template"]);
 const BLOCK = new Set([
-  "address", "article", "aside", "blockquote", "br", "button", "dd", "div", "dl", "dt", "fieldset", "figcaption",
-  "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "label", "li", "main", "nav",
-  "ol", "option", "p", "pre", "section", "table", "td", "th", "tr", "ul",
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "br",
+  "button",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "hr",
+  "label",
+  "li",
+  "main",
+  "nav",
+  "ol",
+  "option",
+  "p",
+  "pre",
+  "section",
+  "table",
+  "td",
+  "th",
+  "tr",
+  "ul",
 ]);
 
 // The body's text as a reader sees it, split at block elements: no scripts or styles.
@@ -86,7 +120,8 @@ export const visibleText = ($) => visibleBlocks($).join(" ");
 export const sentences = (blocks) => blocks.flatMap((b) => b.split(/(?<=[.!?])\s+/)).filter(Boolean);
 
 // The page's title and meta description, plus its body sentences.
-export const pageSentences = ($) => sentences([$("head > title").text(), $('head > meta[name="description"]').attr("content") ?? "", ...visibleBlocks($)].filter(Boolean));
+export const pageSentences = ($) =>
+  sentences([$("head > title").text(), $('head > meta[name="description"]').attr("content") ?? "", ...visibleBlocks($)].filter(Boolean));
 
 // Drafts carry data-draft="true" on <html> (src/layouts/Base.astro). Production never builds them.
 export const isDraftPage = ($) => $("html").attr("data-draft") === "true";
@@ -134,7 +169,9 @@ export function copyText($) {
   $("[alt], [aria-label], [title], [placeholder]").each((_, e) => {
     for (const a of ["alt", "aria-label", "title", "placeholder"]) if ($(e).attr(a)) attrs.push($(e).attr(a));
   });
-  const metas = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]'].map((s) => $(s).attr("content") ?? "");
+  const metas = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]'].map(
+    (s) => $(s).attr("content") ?? "",
+  );
   return [$("head > title").text(), ...metas, visibleText($), ...attrs].join(" \n ");
 }
 

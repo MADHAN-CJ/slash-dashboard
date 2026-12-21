@@ -83,7 +83,7 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 ## CI: `.github/workflows/ci.yml`, on every pull request and on `main`
 
 1. `npm ci`
-2. `npm run check`, then `npm run format:check` (`prettier --check .`) and `npm run lint` (`eslint .`, with `eslint-plugin-astro`). Prettier formats the code at 140 columns. `.prettierignore` leaves out `.astro` files (Prettier moves whitespace in their templates, which changes every page's HTML; format them only with a visual check), content and docs (prose), `public/`, `design/`, `ops/` and the gate fixtures
+2. `npm run check`, then `npm run format:check` (`prettier --check .`) and `npm run lint` (`eslint .`, with `eslint-plugin-astro`). Prettier formats the code at 140 columns. `.astro` files are formatted with `prettier-plugin-astro`, except the 28 templates listed in `.prettierignore`: there the plugin wraps inline text onto new lines, which adds a visible space before punctuation after a link (format those by hand, with a visual check). `.prettierignore` also leaves out content and docs (prose), `public/`, `design/`, `ops/` and the gate fixtures
 3. `npm run test`: unit tests for `src/lib/` and the gate fixtures
 4. `npm run build` with `GATES_RATCHET=true`: the production build plus every gate, budgets included, and the warning ratchet. Then `npm run build:calendar`, the same as of every release date ahead, and `SHOW_DRAFTS=true npm run build` to check that drafts build too
 5. `npm run test:lighthouse`: Lighthouse CI on the pages above, using the budgets, right after the production build (a drafts build is `noindex`, which fails SEO).

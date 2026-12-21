@@ -38,21 +38,100 @@ const MANDAR_21_DEC = { by: "Mandar", on: "2026-12-21" };
 // /how-it-works and /about (20 Dec 2026): drafted by the content team from facts.json and published captures; /about keeps
 // placeholders for the founders' letter, Anil's card, the photos and the company name, which the slash.markets team gives.
 export const PAGES: PageEntry[] = [
-  { path: "/", title: "slash.markets · Search the market like the web", description: "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.", h1: "Search the market like the web", nav: "none", status: "live", signoff: RENAMED },
-  { path: "/how-it-works", title: "How it works: from question to answer \u00b7 slash.markets", description: "How slash.markets answers a market question: it reads Indian market data, runs Python in a sandbox next to it, and returns an answer, a chart and the code.", h1: "How slash.markets works: from your question to an answer", label: "How it works", nav: "header", status: "live", signoff: MANDAR_21_DEC },
-  { path: "/use-cases", title: "Use cases: option chain, alerts, briefs \u00b7 slash.markets", description: "Five jobs Indian traders give slash.markets: option chain analysis, alerts on a position, a pre-market brief, Python on market data and a chart check.", h1: "What traders use slash.markets for", label: "Use cases", nav: "header", status: "live", signoff: MANDAR_21_DEC },
-  { path: "/markets-covered", title: "Markets covered: NSE, BSE and MCX \u00b7 slash.markets", description: "The Indian markets slash.markets covers, what needs a Kite login, how delayed the data is without one, and the analytics, indicators and charts it supports.", h1: "Markets covered", label: "Markets covered", nav: "footer", status: "live", signoff: MANDAR_21_DEC },
-  { path: "/works-with", title: "Works with: connections, live and coming \u00b7 slash.markets", description: "The apps and accounts slash.markets connects to, each marked live or coming, with what each connection does and a setup page for those that are live.", h1: "What slash.markets works with", label: "Works with", nav: "footer", status: "live", signoff: MANDAR_21_DEC },
-  { path: "/security", title: "Security and data: read-only access \u00b7 slash.markets", description: "How slash.markets treats your account and data: read-only access through Kite, no orders, a sandbox with no internet, and no AI training on market data.", h1: "Security and data", label: "Security", nav: "both", status: "draft" },
-  { path: "/about", title: "About: the founders and the company \u00b7 slash.markets", description: "Who is behind slash.markets: its founders, Anil Dukkipatty and Raunaq Vaisoha, why they built it, the company that runs it and how to reach the team.", h1: "Who builds slash.markets", label: "About", nav: "footer", status: "draft" },
-  { path: "/faq", title: "FAQ: data, markets, safety and price \u00b7 slash.markets", description: "Short answers about slash.markets: what it is, which markets and data it uses, whether it is SEBI registered, whether it can place trades and what it costs.", h1: "Questions traders ask about slash.markets", label: "FAQ", nav: "both", status: "live", signoff: MANDAR_21_DEC },
+  {
+    path: "/",
+    title: "slash.markets · Search the market like the web",
+    description:
+      "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.",
+    h1: "Search the market like the web",
+    nav: "none",
+    status: "live",
+    signoff: RENAMED,
+  },
+  {
+    path: "/how-it-works",
+    title: "How it works: from question to answer \u00b7 slash.markets",
+    description:
+      "How slash.markets answers a market question: it reads Indian market data, runs Python in a sandbox next to it, and returns an answer, a chart and the code.",
+    h1: "How slash.markets works: from your question to an answer",
+    label: "How it works",
+    nav: "header",
+    status: "live",
+    signoff: MANDAR_21_DEC,
+  },
+  {
+    path: "/use-cases",
+    title: "Use cases: option chain, alerts, briefs \u00b7 slash.markets",
+    description:
+      "Five jobs Indian traders give slash.markets: option chain analysis, alerts on a position, a pre-market brief, Python on market data and a chart check.",
+    h1: "What traders use slash.markets for",
+    label: "Use cases",
+    nav: "header",
+    status: "live",
+    signoff: MANDAR_21_DEC,
+  },
+  {
+    path: "/markets-covered",
+    title: "Markets covered: NSE, BSE and MCX \u00b7 slash.markets",
+    description:
+      "The Indian markets slash.markets covers, what needs a Kite login, how delayed the data is without one, and the analytics, indicators and charts it supports.",
+    h1: "Markets covered",
+    label: "Markets covered",
+    nav: "footer",
+    status: "live",
+    signoff: MANDAR_21_DEC,
+  },
+  {
+    path: "/works-with",
+    title: "Works with: connections, live and coming \u00b7 slash.markets",
+    description:
+      "The apps and accounts slash.markets connects to, each marked live or coming, with what each connection does and a setup page for those that are live.",
+    h1: "What slash.markets works with",
+    label: "Works with",
+    nav: "footer",
+    status: "live",
+    signoff: MANDAR_21_DEC,
+  },
+  {
+    path: "/security",
+    title: "Security and data: read-only access \u00b7 slash.markets",
+    description:
+      "How slash.markets treats your account and data: read-only access through Kite, no orders, a sandbox with no internet, and no AI training on market data.",
+    h1: "Security and data",
+    label: "Security",
+    nav: "both",
+    status: "draft",
+  },
+  {
+    path: "/about",
+    title: "About: the founders and the company \u00b7 slash.markets",
+    description:
+      "Who is behind slash.markets: its founders, Anil Dukkipatty and Raunaq Vaisoha, why they built it, the company that runs it and how to reach the team.",
+    h1: "Who builds slash.markets",
+    label: "About",
+    nav: "footer",
+    status: "draft",
+  },
+  {
+    path: "/faq",
+    title: "FAQ: data, markets, safety and price \u00b7 slash.markets",
+    description:
+      "Short answers about slash.markets: what it is, which markets and data it uses, whether it is SEBI registered, whether it can place trades and what it costs.",
+    h1: "Questions traders ask about slash.markets",
+    label: "FAQ",
+    nav: "both",
+    status: "live",
+    signoff: MANDAR_21_DEC,
+  },
   {
     path: "/guides",
     title: "Guides for Indian traders who use AI · slash.markets",
-    description: "How to use AI with Indian market data: connect your AI to a data source, read option chains and open interest, follow MCX contracts and check your method.",
+    description:
+      "How to use AI with Indian market data: connect your AI to a data source, read option chains and open interest, follow MCX contracts and check your method.",
     h1: "Guides for traders who use AI",
     label: "Guides",
-    intro: "Connect your AI to Indian market data, then put it to work: read the option chain and open interest, follow MCX contracts and check your own method. Every example uses sample or past data, and shows its date.",
+    intro:
+      "Connect your AI to Indian market data, then put it to work: read the option chain and open interest, follow MCX contracts and check your own method. Every example uses sample or past data, and shows its date.",
     nav: "both",
     status: "live",
     signoff: SAHIL_28_NOV,
@@ -60,10 +139,12 @@ export const PAGES: PageEntry[] = [
   {
     path: "/best",
     title: "Best trading tools and apps in India · slash.markets",
-    description: "Ranked lists of trading tools and apps for Indian traders, with prices, limits and who each one suits. We rank products, never stocks.",
+    description:
+      "Ranked lists of trading tools and apps for Indian traders, with prices, limits and who each one suits. We rank products, never stocks.",
     h1: "Best tools for Indian traders",
     label: "Best lists",
-    intro: "Ranked lists of tools for Indian options and MCX traders: AI assistants, MCP servers, option chain tools and trading apps. Each list judges tools on one job and gives prices, limits and who each one suits. We rank products, never stocks.",
+    intro:
+      "Ranked lists of tools for Indian options and MCX traders: AI assistants, MCP servers, option chain tools and trading apps. Each list judges tools on one job and gives prices, limits and who each one suits. We rank products, never stocks.",
     note: "How we make these lists: we check every tool against its official pages and link the source for each price and feature. Each list shows the date we last reviewed it. We make slash.markets, so when it appears in a list we say so at the top, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
     status: "live",
@@ -72,10 +153,12 @@ export const PAGES: PageEntry[] = [
   {
     path: "/rules",
     title: "F&O and MCX rules: expiry, lot sizes, hours · slash.markets",
-    description: "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders, each checked against the official source and dated.",
+    description:
+      "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders, each checked against the official source and dated.",
     h1: "Indian market rules, checked and dated",
     label: "Rules",
-    intro: "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders. Each page is checked against the official source, links to it, and shows the date we checked. Rules change often, so look at that date before you rely on a page.",
+    intro:
+      "Expiry days, lot sizes and trading hours for NSE, BSE and MCX traders. Each page is checked against the official source, links to it, and shows the date we checked. Rules change often, so look at that date before you rely on a page.",
     nav: "footer",
     status: "live",
     signoff: SAHIL_10_DEC,
@@ -83,10 +166,12 @@ export const PAGES: PageEntry[] = [
   {
     path: "/compare",
     title: "Trading tool reviews and comparisons · slash.markets",
-    description: "Side-by-side comparisons, reviews and alternatives for trading tools Indian traders use. Every price and feature links its source and shows the date checked.",
+    description:
+      "Side-by-side comparisons, reviews and alternatives for trading tools Indian traders use. Every price and feature links its source and shows the date checked.",
     h1: "Trading tools compared",
     label: "Compare",
-    intro: "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and we stay accurate about every tool, including each one's real limits.",
+    intro:
+      "Tools Indian traders weigh up, side by side: what each does, what it costs, its limits and who it suits. Every price and feature links its official source and shows the date we checked it. We make slash.markets, so we say so wherever it appears, and we stay accurate about every tool, including each one's real limits.",
     nav: "footer",
     status: "live",
     signoff: HUBS_GO_LIVE,
@@ -94,7 +179,8 @@ export const PAGES: PageEntry[] = [
   {
     path: "/disclaimer",
     title: "Disclaimer · slash.markets",
-    description: "slash.markets is a charting and analytics application, not a SEBI-registered adviser. It gives no investment advice and places no orders.",
+    description:
+      "slash.markets is a charting and analytics application, not a SEBI-registered adviser. It gives no investment advice and places no orders.",
     h1: "Disclaimer",
     label: "Disclaimer",
     nav: "footer",
@@ -103,9 +189,36 @@ export const PAGES: PageEntry[] = [
     // about the AI agent changed on the content team's call, without waiting for Sahil; he reviews them on the PR #5 preview.
     signoff: SAHIL_28_NOV,
   },
-  { path: "/privacy", title: "Privacy Policy · slash.markets", description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023.", h1: "Privacy Policy", nav: "footer", status: "live", signoff: RENAMED },
-  { path: "/terms", title: "Terms of Use · slash.markets", description: "The terms for using the slash.markets website: what it is and is not, how you may use the market data it shows, and that trading decisions are yours.", h1: "Terms of Use", nav: "footer", status: "live", signoff: RENAMED },
-  { path: "/404", title: "Page not found · slash.markets", description: "This page does not exist. Go back to the slash.markets home page and try again.", h1: "Page not found", nav: "none", status: "live", noindex: true, signoff: RENAMED },
+  {
+    path: "/privacy",
+    title: "Privacy Policy · slash.markets",
+    description:
+      "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023.",
+    h1: "Privacy Policy",
+    nav: "footer",
+    status: "live",
+    signoff: RENAMED,
+  },
+  {
+    path: "/terms",
+    title: "Terms of Use · slash.markets",
+    description:
+      "The terms for using the slash.markets website: what it is and is not, how you may use the market data it shows, and that trading decisions are yours.",
+    h1: "Terms of Use",
+    nav: "footer",
+    status: "live",
+    signoff: RENAMED,
+  },
+  {
+    path: "/404",
+    title: "Page not found · slash.markets",
+    description: "This page does not exist. Go back to the slash.markets home page and try again.",
+    h1: "Page not found",
+    nav: "none",
+    status: "live",
+    noindex: true,
+    signoff: RENAMED,
+  },
 ];
 
 // The four article hubs. Each lists its collection and opens with the intro above.
@@ -114,8 +227,10 @@ export const HUB_PATHS = ["/guides", "/best", "/rules", "/compare"];
 // Fails the build at import time, like a schema error.
 for (const p of PAGES) {
   if (p.status === "live" && !p.signoff) throw new Error(`${p.path} is live without a compliance sign-off in src/data/pages.ts`);
-  if (p.status !== "planned" && (!p.title || !p.description || !p.h1)) throw new Error(`${p.path} needs the title, description and h1 from the content team before it can be built`);
-  if (p.status !== "planned" && HUB_PATHS.includes(p.path) && !p.intro) throw new Error(`${p.path} is a hub and needs its intro from the content team before it can be built`);
+  if (p.status !== "planned" && (!p.title || !p.description || !p.h1))
+    throw new Error(`${p.path} needs the title, description and h1 from the content team before it can be built`);
+  if (p.status !== "planned" && HUB_PATHS.includes(p.path) && !p.intro)
+    throw new Error(`${p.path} is a hub and needs its intro from the content team before it can be built`);
 }
 
 export const isPublic = (p: PageEntry, showDrafts: boolean) => p.status === "live" || (showDrafts && p.status === "draft");

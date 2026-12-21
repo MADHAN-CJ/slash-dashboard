@@ -5,6 +5,7 @@ interface Props {
 }
 const { items } = Astro.props;
 ---
+
 <dl class="strip">
   {items.map((i) => (
     <div>
@@ -15,8 +16,29 @@ const { items } = Astro.props;
 </dl>
 
 <style>
-  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin: 28px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--line); }
-  .strip div { padding: 16px 18px; background: var(--bg, #0f1114); }
-  dt { font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  dd { margin: 6px 0 0; color: var(--head); line-height: 1.45; }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    margin: 28px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .strip div {
+    padding: 16px 18px;
+    background: var(--bg, #0f1114);
+  }
+  dt {
+    font: 500 12px/1.4 var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--head);
+    line-height: 1.45;
+  }
 </style>

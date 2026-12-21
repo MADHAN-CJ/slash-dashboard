@@ -23,8 +23,11 @@ const rows: [string, string][] = [
   ["Takes", takes],
 ];
 ---
+
 <section class="pcard" id={anchor} aria-labelledby={`${anchor}-title`}>
-  <h3 class="pcard-title" id={`${anchor}-title`}><span class="pcard-n">Prompt {n}</span> {title}</h3>
+  <h3 class="pcard-title" id={`${anchor}-title`}>
+    <span class="pcard-n">Prompt {n}</span> {title}
+  </h3>
   <pre data-language="prompt"><code>{prompt}</code></pre>
   <dl class="pcard-rows">
     {rows.map(([label, text]) => (
@@ -38,12 +41,43 @@ const rows: [string, string][] = [
 
 <style>
   /* The same frame as Callout: a full subtle border, never a coloured side border (design-system.md). */
-  .pcard { margin: 28px 0; padding: 16px 18px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); scroll-margin-top: 90px; }
-  .pcard .pcard-title { margin: 0; font: 600 17px/1.4 var(--font-sans); color: var(--head); text-wrap: balance; }
-  .pcard-n { display: block; margin-bottom: 2px; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky, var(--muted)); }
-  .pcard :global(pre[data-language="prompt"]) { margin-top: 14px; }
-  .pcard-rows { margin: 14px 0 8px; }
-  .pcard-row { margin: 0 0 10px; }
-  .pcard-row dt { font-weight: 600; color: var(--head); }
-  .pcard-row dd { margin: 2px 0 0; color: var(--ink); }
+  .pcard {
+    margin: 28px 0;
+    padding: 16px 18px 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--soft);
+    scroll-margin-top: 90px;
+  }
+  .pcard .pcard-title {
+    margin: 0;
+    font: 600 17px/1.4 var(--font-sans);
+    color: var(--head);
+    text-wrap: balance;
+  }
+  .pcard-n {
+    display: block;
+    margin-bottom: 2px;
+    font: 600 13px/1.4 var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sky, var(--muted));
+  }
+  .pcard :global(pre[data-language="prompt"]) {
+    margin-top: 14px;
+  }
+  .pcard-rows {
+    margin: 14px 0 8px;
+  }
+  .pcard-row {
+    margin: 0 0 10px;
+  }
+  .pcard-row dt {
+    font-weight: 600;
+    color: var(--head);
+  }
+  .pcard-row dd {
+    margin: 2px 0 0;
+    color: var(--ink);
+  }
 </style>

@@ -96,15 +96,20 @@ export default function schema(ctx) {
       else {
         const a = article.author ?? {};
         const isOrgRef = Object.keys(a).length === 1 && a["@id"] === ORG;
-        if (!isOrgRef && !(typesOf(a).includes("Person") && a.name)) err("the Article's author must be a Person with a name, or a reference to the Organization");
+        if (!isOrgRef && !(typesOf(a).includes("Person") && a.name))
+          err("the Article's author must be a Person with a name, or a reference to the Organization");
         if (article.publisher?.["@id"] !== ORG) err(`the Article's publisher must be ${ORG}`);
       }
-      if ((collection === "best" || collection === "compare") && !has("ItemList")) err(`a ${collection === "best" ? "best list" : "comparison"} needs an ItemList node`);
+      if ((collection === "best" || collection === "compare") && !has("ItemList"))
+        err(`a ${collection === "best" ? "best list" : "comparison"} needs an ItemList node`);
     }
 
     // FAQ markup must match what the page shows.
     const text = visibleText($);
-    const squash = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+    const squash = (t) =>
+      String(t ?? "")
+        .replace(/\s+/g, " ")
+        .trim();
     for (const faq of graph.filter((n) => typesOf(n).includes("FAQPage"))) {
       for (const q of [].concat(faq.mainEntity ?? [])) {
         if (!text.includes(squash(q.name))) err(`FAQPage question "${q.name}" is not on the page`);

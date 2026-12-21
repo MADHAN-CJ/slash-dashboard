@@ -11,4 +11,5 @@ if (!isBuilt(p)) return notBuilt();
 const entry = await getEntry("legal", "terms");
 if (!entry) throw new Error("src/content/legal/terms.md is missing");
 ---
+
 <Legal p={p} entry={entry} />

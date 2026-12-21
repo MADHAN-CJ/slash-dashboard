@@ -21,26 +21,37 @@ src/content/
 *.md
 *.mdx
 
-# Astro components and pages: Prettier moves whitespace in their templates, which changes the HTML of every page
-# (the nav, the layouts and the ported homepage). Format them only with a visual check and Sunny's OK.
-*.astro
+# Astro templates where prettier-plugin-astro 1.1.2 would change the page text: it wraps inline text onto new lines, which
+# adds a visible space before punctuation after a link or tag ("Raunaq Vaisoha ,", "( NSE/FAOP/68747 )"). Every other
+# .astro file is formatted. Format these by hand, or with <!-- prettier-ignore --> on the inline text, with a visual check.
+src/components/SiteNav.astro
+src/components/article/ArticleLink.astro
+src/components/article/Compare.astro
+src/components/article/StepPath.astro
+src/components/seo/Seo.astro
+src/components/site/AnswerPlate.astro
+src/components/site/CtaBand.astro
+src/components/site/DataTable.astro
+src/components/site/FaqList.astro
+src/components/site/Footer.astro
+src/components/site/LinkRows.astro
+src/components/site/Needs.astro
+src/components/site/Steps.astro
+src/layouts/Article.astro
+src/layouts/Base.astro
+src/layouts/Hub.astro
+src/layouts/Legal.astro
+src/layouts/Page.astro
+src/pages/about.astro
+src/pages/faq.astro
+src/pages/how-it-works.astro
+src/pages/index.astro
+src/pages/markets-covered.astro
+src/pages/security.astro
+src/pages/use-cases/[slug].astro
+src/pages/use-cases/index.astro
+src/pages/works-with/[slug].astro
+src/pages/works-with/index.astro
 
 # Test inputs, kept exactly as written
 scripts/gates/__tests__/fixtures/
-
-# Changed by the open core-pages pull request (#14). Left unformatted so the two don't conflict: format them in a
-# follow-up once it merges, then delete this block.
-scripts/gates/__tests__/production-only.test.mjs
-scripts/gates/__tests__/schema.test.mjs
-scripts/gates/lib.mjs
-scripts/gates/production-only.mjs
-scripts/gates/schema.mjs
-src/content.config.ts
-src/data/facts.json
-src/data/pages.ts
-src/lib/content.ts
-src/lib/graph.ts
-
-# Changed by the open neutral-wording pull request (#16) next to the lines Prettier would rewrap. Format it in a
-# follow-up once #16 merges, then delete this block.
-src/lib/facts.ts

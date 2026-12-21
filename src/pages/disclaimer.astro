@@ -11,4 +11,5 @@ if (!isBuilt(p)) return notBuilt();
 const entry = await getEntry("legal", "disclaimer");
 if (!entry) throw new Error("src/content/legal/disclaimer.mdx is missing");
 ---
+
 <Legal p={p} entry={entry} />

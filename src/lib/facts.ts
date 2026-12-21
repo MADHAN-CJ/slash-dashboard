@@ -16,7 +16,11 @@ const Facts = z.object({
   kite: z.object({ account: z.string(), logout: z.string(), access: z.string().min(20), data: z.string().min(20) }),
   // indicators and charts: the founders' answers, added by the content team on 16 Dec 2026 (T30) for
   // /markets-covered; Anil or Raunaq to reconfirm. Anything else is computed in the Python sandbox.
-  analytics: z.object({ optionChain: z.array(z.string()).min(1), indicators: z.array(z.string()).min(1), charts: z.array(z.string()).min(1) }),
+  analytics: z.object({
+    optionChain: z.array(z.string()).min(1),
+    indicators: z.array(z.string()).min(1),
+    charts: z.array(z.string()).min(1),
+  }),
   // The tabs each answer in the app shows, seen on 3 Dec 2026 and confirmed by the content team:
   // "then shows the result in <Fact name="agent.answerTabs" /> tabs".
   agent: z.object({ answerTabs: z.array(z.string()).min(1) }),
@@ -42,7 +46,8 @@ export function factText(name: string): string {
     value = (value as Record<string, unknown>)[key];
   }
   if (typeof value === "string" || typeof value === "number") return String(value);
-  if (Array.isArray(value) && value.every((x) => typeof x === "string")) return value.length < 2 ? value.join("") : `${value.slice(0, -1).join(", ")} and ${value.at(-1)}`;
+  if (Array.isArray(value) && value.every((x) => typeof x === "string"))
+    return value.length < 2 ? value.join("") : `${value.slice(0, -1).join(", ")} and ${value.at(-1)}`;
   throw new Error(`fact "${name}" is not text, a number or a list of words`);
 }
 
@@ -51,8 +56,12 @@ export function factText(name: string): string {
 // Two names that aren't keys in facts.json: the integrations marked coming, and those marked live, as prose.
 const names = (status: "live" | "coming") => facts.integrations.filter((i) => i.status === status).map((i) => i.name);
 const prose = (v: string[]) => (v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} and ${v.at(-1)}`);
-const VIRTUAL: Record<string, () => string> = { "integrations.coming": () => prose(names("coming")), "integrations.live": () => prose(names("live")) };
-export const fillFacts = (text: string) => text.replace(/\{([a-zA-Z][\w.]*)\}/g, (_, name: string) => (VIRTUAL[name] ? VIRTUAL[name]() : factText(name)));
+const VIRTUAL: Record<string, () => string> = {
+  "integrations.coming": () => prose(names("coming")),
+  "integrations.live": () => prose(names("live")),
+};
+export const fillFacts = (text: string) =>
+  text.replace(/\{([a-zA-Z][\w.]*)\}/g, (_, name: string) => (VIRTUAL[name] ? VIRTUAL[name]() : factText(name)));
 
 // The integrations that are live, and those still coming, as prose.
 export const comingIntegrations = facts.integrations.filter((i) => i.status === "coming");

@@ -11,6 +11,7 @@ interface Props {
 const { cards, cols = 3, headingLevel = "h3" } = Astro.props;
 const H = headingLevel;
 ---
+
 <ul class="grid" style={`--cols:${cols}`}>
   {cards.map((c) => (
     <li class:list={["card", { link: !!c.href }]}>
@@ -28,18 +29,83 @@ const H = headingLevel;
 </ul>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
-  .card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel, var(--soft)); min-width: 0; }
-  .card.link:hover { border-color: rgba(140, 184, 255, 0.45); }
-  .cat { display: flex; align-items: center; gap: 8px; margin: 0; font: 500 12px/1.4 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .title { margin: 0; font: 500 19px/1.3 var(--font-sans); color: var(--head); text-wrap: balance; }
-  .title a { color: inherit; text-decoration: none; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel, var(--soft));
+    min-width: 0;
+  }
+  .card.link:hover {
+    border-color: rgba(140, 184, 255, 0.45);
+  }
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font: 500 12px/1.4 var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .title {
+    margin: 0;
+    font: 500 19px/1.3 var(--font-sans);
+    color: var(--head);
+    text-wrap: balance;
+  }
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
   /* The whole card is the link's target area; the link text stays the title. */
-  .title a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-  .title a:focus-visible { outline: none; }
-  .card:has(.title a:focus-visible) { outline: 2px solid #8cb8ff; outline-offset: 2px; }
-  .desc { margin: 0; color: var(--ink); line-height: 1.55; text-wrap: pretty; }
-  .meta { margin: auto 0 0; padding-top: 6px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr)); } }
-  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .card:has(.title a:focus-visible) {
+    outline: 2px solid #8cb8ff;
+    outline-offset: 2px;
+  }
+  .desc {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .meta {
+    margin: auto 0 0;
+    padding-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

@@ -1,7 +1,7 @@
 ---
 # T30, 16 Dec 2026: the content team's draft. Prompts 1 and 2 are real captures from slash.markets, from
-# /guides/options-trading-day-job and /guides/us-data-releases-mcx (7 Dec 2026). The brief's RSI and 20 EMA
-# prompt waits for a capture.
+# /guides/options-trading-day-job and /guides/us-data-releases-mcx (7 Dec 2026). Prompt 3 (RSI and 20 EMA) captured
+# 21 Dec 2026 at 11:11 IST, logged in with Kite: its 8 swing prices equal NSE's NIFTY BANK daily highs and lows.
 title: "Python on Indian market data: indicators and scans"
 seoTitle: "Python on NSE data with AI · slash.markets"
 description: "slash.markets writes and runs Python next to the market data, so it can compute indicators, scan candles and compare instruments, and show you the code."
@@ -39,8 +39,26 @@ prompts:
       […]
     caption: "An excerpt from the answer in slash.markets on 7 December 2026 at about 12:32 pm IST, logged in with Kite; […] marks our cuts. MCX data needs a Kite login."
     dataDate: 2026-12-04
+  # Captured 21 Dec 2026 at 11:11 IST. Each swing price equals NSE's NIFTY BANK daily high or low on its date
+  # (3, 4, 8, 14, 15, 16 and 17 Dec). NSE publishes no hourly bars, RSI or EMA, so those come from the Code tab.
   - prompt: "Calculate 14-period RSI and the 20 EMA on BANKNIFTY 1H for the last 30 days, and flag where RSI diverged from price."
-    needs: "A dated capture of this prompt's answer and chart in slash.markets, as the brief asks."
+    output: |-
+      BANKNIFTY spot, 1H bars, last 30 days. The data runs to 21 Dec 2026, 11:11 IST, with NSE open. The latest closed bar is the 09:15 bar.
+
+      Close: 63,236.2
+      RSI(14): 38.7. This is weak, but it is not oversold.
+      EMA(20): 63,681.7. Price is about 445 points below it, so the short-term trend is down.
+
+      I compared consecutive swing highs and swing lows. A swing is the extreme of a 7-bar window. I only counted a divergence when RSI differed by more than 1 point.
+
+      TYPE | SWING 1 | SWING 2 | PRICE | RSI
+      Bullish | 3 Dec 12:15 | 4 Dec 09:15 | Low 62,923.95 → 62,616.0 (lower low) | 40.2 → 51.8
+      Bearish | 4 Dec 10:15 | 8 Dec 10:15 | High 64,379.7 → 64,708.75 (higher high) | 62.6 → 59.9
+      Bearish | 14 Dec 09:15 | 15 Dec 09:15 | High 64,682.6 → 64,843.45 (higher high) | 54.8 → 52.6
+      Bullish | 16 Dec 12:15 | 17 Dec 09:15 | Low 63,070.8 → 62,860.15 (lower low) | 35.0 → 36.1
+      […]
+    caption: "An excerpt from the answer in slash.markets on 21 December 2026 at about 11:11 am IST, logged in with Kite; […] marks our cut. All eight swing prices equal NIFTY BANK's high or low for that day on NSE. NSE publishes no hourly bars, RSI or EMA; the Code tab shows how the answer worked them out."
+    dataDate: 2026-12-21
 limits:
   - "The sandbox can read market data and draw on charts. It cannot place orders or reach the internet."
   - "Indicators describe past prices. slash.markets shows the numbers and the code, never what to trade."
@@ -53,5 +71,6 @@ faqs:
     a: "Built in: {analytics.indicators}. Anything else can be written in Python and computed on the same data, and the code is shown so you can check it."
 next: check-my-study
 publishedAt: 2026-12-16
-draft: true
+draft: false
+signoff: { by: "Mandar", on: 2026-12-21 }
 ---

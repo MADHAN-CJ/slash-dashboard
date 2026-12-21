@@ -399,7 +399,7 @@ We build slash.markets, so this section is about our own product.
 [slash.markets](/) is a web app with its own AI agent. You ask a market question, and the agent writes and runs code next to the market data, then shows the result in <Fact name="agent.answerTabs" /> tabs. Where it differs from Kite MCP:
 
 - **No connector to set up.** Sign up at [app.slash.markets](https://app.slash.markets) and log in with Kite; there's no server address, config file or tool permission to manage.
-- **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, rather than leaving the maths to a chat.
+- **The chain, worked out.** It works out <Fact name="analytics.optionChain" /> from the option chain, as in the answer below, rather than leaving the maths to a chat.
 - **Charts of its own working.** Kite MCP's Kite view opens Kite's view-only screens, such as the option chain and charts. slash.markets charts what its code worked out, in the answer's Chart tab.
 - **Watching a condition you describe.** Kite MCP can set Kite price alerts and GTTs. In slash.markets, the AI writes the check in Python from your words, and slash.markets <Fact name="alerts.how" />, for up to <Fact name="alerts.lasts" />. Alerts can be delayed.
 
@@ -410,6 +410,29 @@ What to know before you sign up:
 - **A daily reconnect.** Kite logs everyone out at <Fact name="kite.logout" />, so you reconnect once each morning.
 - **Price.** <Fact name="access.price" />. For a part-time Nifty options trader on Zerodha, both routes cost ₹0 a month (our arithmetic): slash.markets for now, in its own app (its Claude connector is coming), or Kite MCP on Claude's free plan, which Anthropic says can add one custom connector.
 - **AI apps.** slash.markets connectors for Claude and ChatGPT are coming. For now, it runs in its own web app.
+
+```prompt
+For NIFTY's weekly expiry, show the top 3 call and put strikes by OI, change in OI since the open, PCR and max pain.
+```
+
+```output
+NIFTY weekly expiry 22 Dec 2026 (tomorrow). Data is as of 10:54 IST on 21 Dec, with the market open. […]
+
+CALLS
+25,600  […]
+26,000  […]
+25,700  […]
+
+PUTS
+25,600  […]
+25,500  […]
+25,000  […]
+
+PCR: 0.63. This covers only the ±20 strike window I fetched, not the whole chain. It is call-heavy.
+Max pain: 25,600 […]. This is also limited to the fetched strikes.
+```
+
+An excerpt from the answer in slash.markets, on live data through Kite, 21 Dec 2026 at about 10:54 IST; […] marks our cuts, among them the OI columns. Over the same 41 strikes, NSE's option chain as on 10:54:31 showed the same three call and three put strikes in the same order, a PCR of 0.625 and max pain at 25,600.
 
 Kite MCP is the route for what slash.markets doesn't do. It places orders once you approve them, and sets GTTs and Kite alerts that can place an order; slash.markets places no orders. It works inside the AI app you already use, where slash.markets' connectors are still coming. And a Kite alert acts on each tick, while a slash.markets watch checks every 1 or 5 minutes.
 

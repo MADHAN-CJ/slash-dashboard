@@ -35,7 +35,7 @@ const g = graph(webPage({ path: p.path, name: p.title, description: p.descriptio
   <AnswerPlate heading="What is slash.markets?">
     <p>{facts.description}</p>
     <p class="facts-line">
-      Company: {facts.company.legalName ?? <Needs inline text="The company name: Boundless91 Inc or Certus Innovations Pvt Ltd (onboarding answer 2.8, still to confirm)." />}
+      Company: {facts.company.legalName ?? <Needs inline text="The company name (company.legalName in facts.json)." />}
       {" · "}Contact: <a href={`mailto:${email}`}>{email}</a>
     </p>
   </AnswerPlate>

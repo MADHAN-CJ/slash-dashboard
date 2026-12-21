@@ -3,9 +3,21 @@
   "descriptionLocked": false,
   "access": { "status": "open", "price": "Free for now" },
   "data": { "delayMinutes": 15, "exchanges": ["NSE"], "liveWithKite": true },
-  "alerts": { "how": "checks your condition in market hours, every minute for a price and every 5 minutes for open interest or India VIX, and emails you once each time it becomes true, at most once every 15 minutes", "lasts": "30 days" },
-  "kite": { "account": "a free Zerodha account", "logout": "6 AM", "access": "reads your holdings and positions, and never places orders", "data": "all the market data Zerodha offers, BSE and MCX included" },
-  "analytics": { "optionChain": ["PCR", "max pain", "OI walls"], "indicators": ["EMA", "RSI", "MACD", "Bollinger Bands", "ATR", "VWAP", "open interest", "IV", "the greeks"], "charts": ["candle charts", "interactive charts with levels marked"] },
+  "alerts": {
+    "how": "checks your condition in market hours, every minute for a price and every 5 minutes for open interest or India VIX, and emails you once each time it becomes true, at most once every 15 minutes",
+    "lasts": "30 days"
+  },
+  "kite": {
+    "account": "a free Zerodha account",
+    "logout": "6 AM",
+    "access": "reads your holdings and positions, and never places orders",
+    "data": "all the market data Zerodha offers, BSE and MCX included"
+  },
+  "analytics": {
+    "optionChain": ["PCR", "max pain", "OI walls"],
+    "indicators": ["EMA", "RSI", "MACD", "Bollinger Bands", "ATR", "VWAP", "open interest", "IV", "the greeks"],
+    "charts": ["candle charts", "interactive charts with levels marked"]
+  },
   "agent": { "answerTabs": ["Answer", "Chart", "Code"] },
   "integrations": [
     { "id": "claude", "name": "Claude", "status": "coming" },
@@ -13,7 +25,10 @@
     { "id": "kite", "name": "Kite", "status": "live" },
     { "id": "whatsapp", "name": "WhatsApp", "status": "coming" }
   ],
-  "company": { "legalName": "Certus Innovations Pvt Ltd", "emails": { "hello": "hello@slash.markets", "privacy": "privacy@slash.markets" } },
+  "company": {
+    "legalName": "Certus Innovations Pvt Ltd",
+    "emails": { "hello": "hello@slash.markets", "privacy": "privacy@slash.markets" }
+  },
   "founders": [
     { "id": "anil", "name": "Anil Dukkipatty", "sameAs": [] },
     { "id": "raunaq", "name": "Raunaq Vaisoha", "sameAs": ["https://www.linkedin.com/in/raunaq-vaisoha/"] }

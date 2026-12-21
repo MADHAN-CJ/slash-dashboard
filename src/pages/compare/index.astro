@@ -7,4 +7,5 @@ const p = hubPage("compare");
 if (!isBuilt(p)) return notBuilt();
 const entries = newestFirst(await getPublished("compare"));
 ---
+
 <Hub p={p} collection="compare" sections={[{ entries }]} />

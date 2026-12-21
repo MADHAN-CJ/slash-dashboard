@@ -204,7 +204,7 @@ Branch: `astro-foundation`. One pull request.
 
 ## Phase 4: hardening (week 4 onward)
 
-- **CI.** Playwright, axe and Lighthouse CI: done 14 Dec 2026 (`site-technicals` PR), with the CSP checked in the browser too. The warning ratchet (`quality/baseline.json`), the `budgets` gate, Prettier and ESLint in CI: done 16 Dec 2026. Still to do: the waitlist-form check once a page has the form, and Prettier on `.astro` files (it changes their HTML whitespace, so it needs a visual check and Sunny's OK).
+- **CI.** Playwright, axe and Lighthouse CI: done 14 Dec 2026 (`site-technicals` PR), with the CSP checked in the browser too. The warning ratchet (`quality/baseline.json`), the `budgets` gate, Prettier and ESLint in CI: done 16 Dec 2026. Still to do: the waitlist-form check once a page has the form, and Prettier on the last 28 `.astro` templates. 26 were formatted on 21 Dec 2026 with no change to any page's text or look (Mandar's OK); the other 28 stay in `.prettierignore`, because the plugin would add a space before punctuation after links.
 - **Images and icons.**
   - Per-page social images. Articles have had their own since 4 Dec (`npm run og` draws them in Chrome; the files are committed). Core pages still need theirs. Either extend that script, or generate them at build time with satori and @resvg/resvg-js, which needs TTF or WOFF copies of the fonts (OFL; keep the licences).
   - PNG favicons, an apple-touch icon, and a 512 px PNG logo for the Organization schema: done 14 Dec 2026 (`npm run icons`), from the existing logo mark. Sunny to confirm the white background and padding.

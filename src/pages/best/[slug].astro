@@ -10,4 +10,5 @@ export async function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { entry } = Astro.props;
 ---
+
 <Article entry={entry} />

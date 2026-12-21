@@ -7,4 +7,5 @@ const p = hubPage("rules");
 if (!isBuilt(p)) return notBuilt();
 const entries = newestFirst(await getPublished("rules"));
 ---
+
 <Hub p={p} collection="rules" sections={[{ entries }]} />

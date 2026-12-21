@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import schema from "../schema.mjs";
 import { ctx, expectErrors, fixture, page } from "./helpers.mjs";
 
-const withGraph = (graph) => `<!doctype html><html lang="en"><head><script type="application/ld+json">${graph}</script></head><body><h1>Home</h1></body></html>`;
+const withGraph = (graph) =>
+  `<!doctype html><html lang="en"><head><script type="application/ld+json">${graph}</script></head><body><h1>Home</h1></body></html>`;
 
 describe("schema gate", () => {
   it("passes one graph with one Organization, a WebSite and the page's own node", () => {
@@ -69,10 +70,16 @@ describe("schema gate: articles and hubs", () => {
   });
 
   it("needs an ItemList on best lists and comparisons, breadcrumbs on articles, and a CollectionPage on hubs", () => {
-    const best = schema(ctx({ pages: [page("/best/example-guide", fixture("article-pass.html").replaceAll("/guides/example-guide", "/best/example-guide"))] }));
+    const best = schema(
+      ctx({
+        pages: [page("/best/example-guide", fixture("article-pass.html").replaceAll("/guides/example-guide", "/best/example-guide"))],
+      }),
+    );
     expect(best.errors).toEqual(["/best/example-guide: a best list needs an ItemList node"]);
     const noCrumbs = fixture("article-pass.html").replace(/<nav aria-label="Breadcrumb">[\s\S]*?<\/nav>/, "");
-    expectErrors(schema(ctx({ pages: [page("/guides/example-guide", noCrumbs)] })).errors, ["/guides/example-guide: articles and hubs show breadcrumbs"]);
+    expectErrors(schema(ctx({ pages: [page("/guides/example-guide", noCrumbs)] })).errors, [
+      "/guides/example-guide: articles and hubs show breadcrumbs",
+    ]);
     const hub = fixture("article-pass.html").replaceAll("/guides/example-guide", "/guides");
     expectErrors(schema(ctx({ pages: [page("/guides", hub)] })).errors, ["/guides: a hub's page node must be a CollectionPage"]);
     expect(schema(ctx({ pages: [page("/guides", hub.replace('"@type":"WebPage"', '"@type":"CollectionPage"'))] })).errors).toEqual([]);

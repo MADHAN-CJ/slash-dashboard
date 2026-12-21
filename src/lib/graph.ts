@@ -18,7 +18,12 @@ export const organization = (): Node => ({
   email: facts.company.emails.hello,
   ...(facts.company.legalName ? { legalName: facts.company.legalName } : {}),
   ...(facts.sameAs.length ? { sameAs: facts.sameAs } : {}),
-  founder: facts.founders.map((f) => ({ "@type": "Person", "@id": personId(f.id), name: f.name, ...(f.sameAs.length ? { sameAs: f.sameAs } : {}) })),
+  founder: facts.founders.map((f) => ({
+    "@type": "Person",
+    "@id": personId(f.id),
+    name: f.name,
+    ...(f.sameAs.length ? { sameAs: f.sameAs } : {}),
+  })),
 });
 
 // A person's node id. Founders and article authors share it, so engines see one person.
@@ -35,7 +40,16 @@ export const website = (): Node => ({
 
 // speakable: CSS selectors of the lines an assistant may read aloud (the short answer, FAQ answers).
 // modified: the date the page's facts were last checked or changed.
-export const webPage = (p: { path: string; name: string; description: string; type?: string; crumbs?: boolean; speakable?: string[]; modified?: Date; published?: Date }): Node => ({
+export const webPage = (p: {
+  path: string;
+  name: string;
+  description: string;
+  type?: string;
+  crumbs?: boolean;
+  speakable?: string[];
+  modified?: Date;
+  published?: Date;
+}): Node => ({
   "@type": p.type ?? "WebPage",
   "@id": `${abs(p.path)}#webpage`,
   url: abs(p.path),
@@ -66,7 +80,15 @@ export const breadcrumbs = (path: string, trail: { name: string; path: string }[
 // A Person author gets a full node; the Organization author is the one Organization, by reference.
 export type Author = { type: "Person"; id: string; name: string; jobTitle: string; sameAs: string[] } | { type: "Organization" };
 
-export const articleNode = (p: { path: string; headline: string; description: string; published: Date; modified?: Date; author: Author; image?: string }): Node => ({
+export const articleNode = (p: {
+  path: string;
+  headline: string;
+  description: string;
+  published: Date;
+  modified?: Date;
+  author: Author;
+  image?: string;
+}): Node => ({
   "@type": "Article",
   "@id": `${abs(p.path)}#article`,
   headline: p.headline,
@@ -75,7 +97,13 @@ export const articleNode = (p: { path: string; headline: string; description: st
   dateModified: (p.modified ?? p.published).toISOString(),
   author:
     p.author.type === "Person"
-      ? { "@type": "Person", "@id": personId(p.author.id), name: p.author.name, jobTitle: p.author.jobTitle, ...(p.author.sameAs.length ? { sameAs: p.author.sameAs } : {}) }
+      ? {
+          "@type": "Person",
+          "@id": personId(p.author.id),
+          name: p.author.name,
+          jobTitle: p.author.jobTitle,
+          ...(p.author.sameAs.length ? { sameAs: p.author.sameAs } : {}),
+        }
       : { "@id": ORG_ID },
   publisher: { "@id": ORG_ID },
   mainEntityOfPage: { "@id": `${abs(p.path)}#webpage` },
@@ -102,7 +130,15 @@ export const faqPage = (path: string, items: { q: string; a: string }[]): Node =
 });
 
 // An article figure that has a PNG twin (src/lib/figures.ts): the image, its words and its caption.
-export const imageObject = (p: { path: string; id: string; url: string; width: number; height: number; caption: string; description: string }): Node => ({
+export const imageObject = (p: {
+  path: string;
+  id: string;
+  url: string;
+  width: number;
+  height: number;
+  caption: string;
+  description: string;
+}): Node => ({
   "@type": "ImageObject",
   "@id": `${abs(p.path)}#${p.id}`,
   contentUrl: abs(p.url),

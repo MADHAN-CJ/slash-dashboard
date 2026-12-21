@@ -19,6 +19,7 @@ const { n, title, caption, id, tiles } = Astro.props;
 const end = (s: string) => (/[.?!:]$/.test(s) ? s : `${s}.`);
 const alt = [`Figure ${n}: ${end(title)}`, `${tiles.length} tiles.`, ...tiles.map((t) => `${t.title}: ${end(t.text)}`)].join(" ");
 ---
+
 <Figure n={n} title={title} caption={caption} id={id} alt={alt}>
   <ul class="tiles">
     {tiles.map((t) => (
@@ -31,10 +32,36 @@ const alt = [`Figure ${n}: ${end(title)}`, `${tiles.length} tiles.`, ...tiles.ma
 </Figure>
 
 <style>
-  .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
   /* Exactly four tiles: each column takes at least half the row, so at most two fit. */
-  .tiles:has(> .tile:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(max(180px, calc(50% - 5px)), 1fr)); }
-  .tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--warm); }
-  .tile-title { font-weight: 600; line-height: 1.4; color: var(--head); }
-  .tile-text { font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .tiles:has(> .tile:nth-child(4):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(max(180px, calc(50% - 5px)), 1fr));
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--warm);
+  }
+  .tile-title {
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--head);
+  }
+  .tile-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
 </style>

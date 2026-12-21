@@ -34,19 +34,49 @@ const faqs = d.faqs.map((x) => ({ q: x.q, a: f(x.a) }));
 const steps = d.steps.map((s) => ({ title: s.title, text: f(s.text) }));
 const rows = facts.integrations.map((i) => [i.name, i.status === "live" ? "Live" : "Coming"]);
 const g = graph(
-  webPage({ path, name: d.seoTitle, description: d.description, crumbs: true, published: d.publishedAt, modified: d.updatedAt ?? d.publishedAt, speakable: [".short-answer p"] }),
+  webPage({
+    path,
+    name: d.seoTitle,
+    description: d.description,
+    crumbs: true,
+    published: d.publishedAt,
+    modified: d.updatedAt ?? d.publishedAt,
+    speakable: [".short-answer p"],
+  }),
   breadcrumbs(path, trail),
-  ...(steps.length ? [howTo(path, `Set up slash.markets with ${name}`, steps.map((s) => ({ name: s.title, text: s.text })))] : []),
+  ...(steps.length
+    ? [
+        howTo(
+          path,
+          `Set up slash.markets with ${name}`,
+          steps.map((s) => ({ name: s.title, text: s.text })),
+        ),
+      ]
+    : []),
   ...(faqs.length ? [faqPage(path, faqs)] : []),
 );
 ---
-<Page seo={{ title: d.seoTitle, description: d.description, path, graph: g }} draft={d.draft} trail={trail} kicker="Works with" h1={d.title} sub={f(d.answer)}>
+
+<Page
+  seo={{ title: d.seoTitle, description: d.description, path, graph: g }}
+  draft={d.draft}
+  trail={trail}
+  kicker="Works with"
+  h1={d.title}
+  sub={f(d.answer)}
+>
   <AnswerPlate heading={live ? `Does slash.markets work with ${name}?` : `Is slash.markets coming to ${name}?`} points={d.points.map(f)}>
     <p>{f(d.answer)}</p>
   </AnswerPlate>
 
   <Section id="status" eyebrow="Status" title="Every connection, today">
-    <DataTable label="slash.markets connections and their status" head={["Connection", "Status"]} rows={rows} highlight={facts.integrations.findIndex((i) => i.id === d.integration)} note="From slash.markets' product facts." />
+    <DataTable
+      label="slash.markets connections and their status"
+      head={["Connection", "Status"]}
+      rows={rows}
+      highlight={facts.integrations.findIndex((i) => i.id === d.integration)}
+      note="From slash.markets' product facts."
+    />
   </Section>
 
   <Section id="setup" eyebrow="Setup" title={`Set up ${name}`}>
@@ -55,7 +85,13 @@ const g = graph(
 
   {d.askFirst.length > 0 && (
     <Section id="ask-first" eyebrow="Ask first" title="What to ask first">
-      <ol class="ask">{d.askFirst.map((q) => <li><code>{f(q)}</code></li>)}</ol>
+      <ol class="ask">
+        {d.askFirst.map((q) => (
+          <li>
+            <code>{f(q)}</code>
+          </li>
+        ))}
+      </ol>
     </Section>
   )}
 
@@ -90,10 +126,33 @@ const g = graph(
 </Page>
 
 <style>
-  .ask { display: grid; gap: 10px; margin: 24px 0 0; padding-left: 22px; }
-  .ask code { font: 400 15px/1.6 var(--font-sans); color: var(--head); }
-  .ts { display: grid; gap: 12px; margin: 24px 0 0; }
-  .ts div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
-  dt { font-weight: 500; color: var(--head); }
-  dd { margin: 6px 0 0; color: var(--ink); line-height: 1.6; }
+  .ask {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding-left: 22px;
+  }
+  .ask code {
+    font: 400 15px/1.6 var(--font-sans);
+    color: var(--head);
+  }
+  .ts {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+  }
+  .ts div {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  dt {
+    font-weight: 500;
+    color: var(--head);
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--ink);
+    line-height: 1.6;
+  }
 </style>

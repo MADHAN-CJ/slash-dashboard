@@ -2,7 +2,7 @@
 # T30, 16 Dec 2026: the content team's draft. Prompt 1 and its screenshot are real captures from slash.markets, from
 # /guides/options-trading-day-job (7 Dec 2026). Prompts 2 and 3 (20 Dec 2026) are the OI and VIX watches captured on
 # 8 Dec 2026 for /guides/option-position-alerts, in place of answer 5.5's "I'm long the NIFTY 24500 CE" prompt, which
-# was never run: they cover its OI and VIX conditions. Whether they stand in for it is decided at sign-off.
+# was never run: they cover its OI and VIX conditions. They stand in for it: kept at sign-off, 21 Dec 2026.
 title: "Alerts on your option position, by email"
 seoTitle: "AI alerts for Nifty options · slash.markets"
 description: "Tell slash.markets what to watch on your position, and it checks in market hours and emails you when your condition is met. Alerts can be delayed."
@@ -78,5 +78,6 @@ faqs:
     a: "No. slash.markets {kite.access}. An alert tells you to look; any order is yours to place with your broker."
 next: pre-market-brief
 publishedAt: 2026-12-16
-draft: true
+draft: false
+signoff: { by: "Mandar", on: 2026-12-21 }
 ---

@@ -1,7 +1,7 @@
 ---
 // /faq: questions grouped by topic (T30, 16 Dec 2026).
 // Questions and answers live in src/content/faq.yaml; answers fill their facts from facts.json. A question whose
-// answer is still missing shows a placeholder and stays out of the structured data.
+// answer is still missing (`needs`) is held back: it is left off the page until the answer is filled (21 Dec 2026).
 import { getCollection } from "astro:content";
 import Page from "../layouts/Page.astro";
 import Section from "../components/site/Section.astro";
@@ -9,7 +9,7 @@ import FaqList from "../components/site/FaqList.astro";
 import LinkRows from "../components/site/LinkRows.astro";
 import CtaBand from "../components/site/CtaBand.astro";
 import { page, PAGES } from "../data/pages";
-import { builtPath, crumb, isBuilt, notBuilt } from "../lib/content";
+import { builtPath, crumb, getPublished, isBuilt, notBuilt } from "../lib/content";
 import { fillFacts as f } from "../lib/facts";
 import { breadcrumbs, faqPage, graph, webPage } from "../lib/graph";
 
@@ -19,13 +19,16 @@ const UPDATED = new Date("2026-12-16");
 const GROUPS = { "what-it-is": "What it is", "data-and-markets": "Data and markets", "safety-and-compliance": "Safety and compliance", "price-and-access": "Price and access" } as const;
 const all = (await getCollection("faqs")).sort((a, b) => a.data.order - b.data.order);
 const label = (href: string) => PAGES.find((x) => x.path === href)?.label ?? href;
-const items = all.map((e) => ({
+// A "More" link to a use case shows only once that use case is built (builtPath checks the page registry only).
+const useCasePaths = new Set((await getPublished("useCases")).map((u) => `/use-cases/${u.id}`));
+const linkable = (href: string) => builtPath(href) && (!href.startsWith("/use-cases/") || useCasePaths.has(href));
+const items = all.filter((e) => !e.data.needs).map((e) => ({
   id: e.id,
   group: e.data.group,
   q: e.data.q,
   a: f(e.data.a),
   needs: e.data.needs,
-  link: e.data.link && builtPath(e.data.link) ? { href: e.data.link, text: `More: ${label(e.data.link)}` } : undefined,
+  link: e.data.link && linkable(e.data.link) ? { href: e.data.link, text: `More: ${label(e.data.link)}` } : undefined,
 }));
 const trail = [{ name: "Home", path: "/" }, crumb(p)];
 const g = graph(

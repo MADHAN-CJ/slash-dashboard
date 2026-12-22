@@ -43,8 +43,8 @@ prompts:
       […]
     caption: "An excerpt from the answer in slash.markets on 22 December 2026 at about 8:32 am IST, before the 9:15 open, logged in with Kite; […] marks our cuts. The six strikes and their OI equal NSE's option chain as read at 8:32:54 am, and PCR and max pain match it over the same 31 strikes. Spot and India VIX equal NSE's index data as read at 8:33:05 am."
     dataDate: 2026-12-21
-  # Captured 22 Dec 2026 at 08:35 IST, logged in with Kite. Both totals and all 8 rows equal NSE's option chain as read
-  # at 08:36:22 (OI, and change in OI for 21 Dec against 18 Dec), summed over the 17 strikes from 25,150 to 25,950.
+  # Captured 22 Dec 2026 at 08:35 IST, logged in with Kite. Each figure shown equals NSE's option chain as read at
+  # 08:36:22 (OI, and change in OI for 21 Dec against 18 Dec); the two totals are over the 17 strikes 25,150 to 25,950.
   - prompt: "What changed in NIFTY's open interest since yesterday's close, for this week's expiry? Give the time of your data."
     output: |-
       Call OI rose sharply and put OI fell over Monday's session. The data is Kite's, read at 08:36 IST on Tuesday 22 Dec, with the market closed. […]
@@ -55,7 +55,7 @@ prompts:
       Calls: +872,036 contracts
       Puts: −113,314 contracts
 
-      Biggest moves
+      […]
       STRIKE | TYPE | FRIDAY CLOSE | MONDAY CLOSE | CHANGE
       25,600 | Call | 59,892 | 237,190 | +177,298
       25,700 | Call | 70,330 | 195,561 | +125,231
@@ -66,7 +66,7 @@ prompts:
       25,900 | Call | 118,759 | 189,049 | +70,290
       25,800 | Put | 93,716 | 48,110 | −45,606
       […]
-    caption: "An excerpt from the answer in slash.markets on 22 December 2026 at about 8:35 am IST, before the 9:15 open, logged in with Kite; […] marks our cuts. Both totals and all eight rows equal NSE's option chain as read at 8:36:22 am."
+    caption: "An excerpt from the answer in slash.markets on 22 December 2026 at about 8:35 am IST, before the 9:15 open, logged in with Kite; […] marks our cuts. Each open interest figure shown equals NSE's option chain as read at 8:36:22 am."
     dataDate: 2026-12-21
 limits:
   - "The brief describes past and current data. It gives the levels traders watch, never a forecast or what to trade."

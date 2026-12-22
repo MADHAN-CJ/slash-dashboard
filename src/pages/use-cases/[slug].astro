@@ -31,7 +31,7 @@ const d = entry.data;
 const path = `/use-cases/${entry.id}`;
 const f = fillFacts;
 const index = page("/use-cases");
-const trail = [{ name: "Home", path: "/" }, crumb(index), { name: d.title.split(":")[0], path }];
+const trail = [{ name: "Home", path: "/" }, crumb(index), { name: d.title.split(": ")[0], path }];
 
 const [lead, ...rest] = d.prompts;
 const steps = useCaseSteps(lead.prompt);
@@ -54,7 +54,7 @@ const g = graph(
   breadcrumbs(path, trail),
   howTo(
     path,
-    `How to use slash.markets for ${d.title.split(":")[0].toLowerCase()}`,
+    `How to use slash.markets for ${d.title.split(": ")[0].toLowerCase()}`,
     steps.map((s) => ({ name: s.title, text: s.text })),
   ),
   faqPage(path, faqs),

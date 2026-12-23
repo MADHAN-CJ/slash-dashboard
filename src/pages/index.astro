@@ -5,6 +5,7 @@
 // The page writes the name as "/markets" (the user's decision, 23 Dec 2026; CLAUDE.md, hard rule 1). The title and the
 // share tags keep slash.markets, like every other page.
 import Seo from "../components/seo/Seo.astro";
+import SignedIn from "../components/SignedIn.astro";
 import { navLabel, page } from "../data/pages";
 import html from "../home/body.html?raw";
 import faq from "../home/faq.json";
@@ -33,6 +34,7 @@ const body = html.replace(/<!--links:(\w+)-->/g, (_, column: string) =>
 <link rel="preload" href="/home/fonts/TimelessSans-SansRegular.otf" as="font" crossorigin>
 <link rel="preload" href="/home-v3/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home-v3/home.css">
+<SignedIn />
 </head>
 <body set:html={body} />
 </html>

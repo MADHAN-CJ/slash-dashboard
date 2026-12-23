@@ -6,7 +6,8 @@
 //   - links: sign-in and sign-up go to the app, legal links to this site, plus the /disclaimer link every page needs;
 //   - paths: files are served from /home-v3/, fonts and the word mark from /home/ (the same files);
 //   - the Content Security Policy blocks inline handlers, so the search form's onsubmit moves to site.js;
-//   - left out: the review tools, the made-up signed-in account, and the FAQ's JSON-LD (index.astro builds it);
+//   - signed in: the header's "Open /markets" and avatar go to the app; SignedIn.astro shows them from the app's cookie;
+//   - left out: the review tools, the avatar's menu (it shows a made-up account), and the FAQ's JSON-LD (index.astro builds it);
 //   - the footer gets markers where index.astro lists the site's other pages;
 //   - comments and whitespace are stripped from the CSS and JS, and one large JPEG becomes WebP.
 // Every replacement must match, or the script stops: a changed mockup never ports silently wrong.
@@ -97,7 +98,12 @@ for (const [column, last] of [
   body = swap(body, last, `${last}<!--links:${column}-->`, 1);
 
 const $ = load(body, null, false);
-$(".nav-user").remove(); // a made-up account: the site can't see who is signed in to the app
+// The signed-in header (SignedIn.astro turns it on). The site knows only that someone is signed in and their initial, so
+// the avatar opens the app instead of the mockup's menu with a name, an email and a Kite status.
+$("#navmenu").remove();
+$(".nav-user .nav-btn").removeAttr("data-exit").attr("href", `${SITE.appUrl}/chat`);
+if ($("#navav").length !== 1) throw new Error("Expected one #navav");
+$("#navav").replaceWith(`<a class="nav-av" id="navav" href="${SITE.appUrl}/chat" aria-label="Your account"></a>`);
 $('script[type="application/ld+json"], script[src*="review.js"], script[src*="v2-user.js"]').remove();
 $("[src]").each((_, el) => {
   const src = $(el).attr("src");
@@ -136,7 +142,10 @@ save(
 // 3. Styles. tokens.css goes first, as in the mockup.
 const tokens = swap(readFileSync(join(from, "../../shared/tokens.css"), "utf8"), "../../assets/fonts/", "/home/fonts/", 5);
 const css = swap(read("v2.css"), "wallpaper-alert.jpg", "wallpaper-alert.webp");
-save("home.css", stripCss(`${tokens}\n${css}`));
+// The mockup's avatar is a <button> so its ring and letter size are the browser's own; here it's a link, so say them.
+const site =
+  "a.nav-av{border:2px outset buttonborder;font-size:13.3333px;font-weight:400;line-height:normal;text-decoration:none}a.nav-av:empty{display:none}";
+save("home.css", stripCss(`${tokens}\n${css}\n${site}`));
 
 // 4. Images and fonts.
 save("wallpaper-alert.webp", await sharp(join(from, "wallpaper-alert.jpg")).webp({ quality: 80 }).toBuffer());

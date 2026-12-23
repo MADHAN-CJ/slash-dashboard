@@ -1,0 +1,23 @@
+---
+// The signed-in header, on every page: goes in <head>. It sets data-state="in" on <html> and puts the visitor's initial
+// in #navav; each header's CSS then swaps Sign in and Sign up (.nav-out) for "Open /markets" and the avatar (.nav-user).
+---
+
+<script is:inline>
+  // app.slash.markets sets slash_signed_in=1 and slash_initial for .slash.markets
+  // (slash-kite-eve-agent, lib/client/signed-in-cookie.ts). Runs before the first paint, so Sign in never flashes, and
+  // again when the visitor comes back to this tab after signing in or out. Only what shows depends on it.
+  (function () {
+    function show() {
+      const inn = /(?:^|; )slash_signed_in=1(?:;|$)/.test(document.cookie);
+      const letter = /(?:^|; )slash_initial=([A-Z0-9])(?:;|$)/.exec(document.cookie);
+      const avatar = document.getElementById("navav");
+      document.documentElement.dataset.state = inn ? "in" : "open";
+      if (avatar) avatar.textContent = inn && letter ? letter[1] : "";
+    }
+    show();
+    document.addEventListener("DOMContentLoaded", show);
+    document.addEventListener("visibilitychange", show);
+    window.addEventListener("pageshow", show);
+  })();
+</script>

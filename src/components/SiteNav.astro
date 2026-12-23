@@ -137,7 +137,11 @@ const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
         </div>
       </details>
     )}
-    <a class="ghost" href={`${SITE.appUrl}/?auth=signin`}>Sign in</a><a class="btn" href={`${SITE.appUrl}/?auth=signup`}>Sign up</a>
+    <a class="ghost nav-out" href={`${SITE.appUrl}/?auth=signin`}>Sign in</a><a class="btn nav-out" href={`${SITE.appUrl}/?auth=signup`}>Sign up</a>
+    <div class="nav-user">
+      <a class="btn" href={`${SITE.appUrl}/chat`}>Open app</a>
+      <a class="av" id="navav" href={`${SITE.appUrl}/chat`} aria-label="Your account"></a>
+    </div>
   </div>
 </nav>
 
@@ -242,6 +246,50 @@ const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
   }
   :global(html[data-theme="v2"]) .site-nav .ghost:hover {
     background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Signed in to the app (SignedIn.astro): the homepage's two states, in this bar's style. The button says "Open app" because only the homepage writes "/markets" (CLAUDE.md, hard rule 1). */
+  .nav-user {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  :global(html[data-state="in"]) .nav-user {
+    display: flex;
+  }
+  :global(html[data-theme="v2"][data-state="in"]) .site-nav .nav-out {
+    display: none;
+  }
+  :global(html[data-theme="v2"]) .site-nav .av {
+    color: #f5f7fa;
+  }
+  .av {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    border: 2px outset buttonborder;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .av:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .av:focus-visible {
+    outline: 2px solid #8cb8ff;
+    outline-offset: 2px;
+  }
+  .av:empty {
+    display: none;
+  }
+  /* The smallest phones have no room for both; the button leads to the same place. */
+  @media (max-width: 359px) {
+    .av {
+      display: none;
+    }
   }
 
   /* The Resources menu and the phone menu, on every page. */

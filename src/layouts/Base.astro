@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import Seo from "../components/seo/Seo.astro";
+import SignedIn from "../components/SignedIn.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Footer from "../components/site/Footer.astro";
 import { PAGES, navLabel } from "../data/pages";
@@ -46,6 +47,7 @@ const footer = PAGES.filter((p) => isBuilt(p) && (p.nav === "footer" || p.nav ==
       </>
     )}
     <Seo {...seo} />
+    {v2 && <SignedIn />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

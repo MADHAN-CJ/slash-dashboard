@@ -47,7 +47,7 @@ ops/                  the waitlist's Google Apps Script backend
 docs/                 the site build plan and the starter code
 ```
 
-The homepage (`src/pages/index.astro`) is the old static page ported unchanged. Its CSS and scripts stay inline until the new Home replaces it.
+The homepage is generated from the design mockup (the markets-hero repo). `node scripts/port-home-v3.mjs ../markets-hero` writes `src/home/` and `public/home-v3/`; `src/pages/index.astro` adds the head. Change the mockup and re-run the script; never edit the output by hand.
 
 ## Gates and CI
 

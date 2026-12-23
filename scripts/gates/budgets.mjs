@@ -12,7 +12,9 @@ const KB = 1024;
 export const BUDGETS = { js: 15 * KB, jsTools: 60 * KB, css: 30 * KB, html: 150 * KB, image: 200 * KB };
 
 // Pages whose JavaScript isn't counted, each with its reason (quality-gates.md, "Exceptions").
-export const JS_EXEMPT = new Map([["/", "the ported homepage's legacy scripts, until the new Home replaces the page"]]);
+export const JS_EXEMPT = new Map([["/", "the homepage's animated demos (scripts/port-home-v3.mjs)"]]);
+// Pages with their own CSS budget, each with its reason.
+export const CSS_BUDGET = new Map([["/", { max: 55 * KB, reason: "the homepage's eleven animated sections, ported as designed" }]]);
 
 const RUNS = new Set(["", "text/javascript", "application/javascript", "module"]);
 const IMAGE = /\.(png|jpe?g|webp|avif|gif|svg|ico)$/i;
@@ -90,9 +92,10 @@ export default function budgets(ctx) {
       const big = m.biggestScript ? ` (largest file: /${m.biggestScript.file}, ${kb(m.biggestScript.size)})` : "";
       errors.push(`${page.path}: JavaScript is ${kb(m.js)} gzipped, over the ${kb(jsBudget)} budget${big}`);
     }
-    if (m.css > BUDGETS.css) {
+    const cssBudget = CSS_BUDGET.get(page.path)?.max ?? BUDGETS.css;
+    if (m.css > cssBudget) {
       const big = m.biggestSheet ? ` (largest file: /${m.biggestSheet.file}, ${kb(m.biggestSheet.size)})` : "";
-      errors.push(`${page.path}: CSS is ${kb(m.css)} gzipped, over the ${kb(BUDGETS.css)} budget${big}`);
+      errors.push(`${page.path}: CSS is ${kb(m.css)} gzipped, over the ${kb(cssBudget)} budget${big}`);
     }
     if (m.html > BUDGETS.html) errors.push(`${page.path}: the HTML is ${kb(m.html)}, over the ${kb(BUDGETS.html)} budget`);
   }

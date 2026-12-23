@@ -31,6 +31,24 @@ describe("compliance gate", () => {
   });
 });
 
+describe("compliance gate: the homepage's word mark", () => {
+  const html = (title, text) =>
+    `<!doctype html><html lang="en"><head><title>${title}</title></head><body><h1>Home</h1><p>${text}</p></body></html>`;
+
+  it("lets only the homepage write /markets in its copy", () => {
+    const copy = html("slash.markets", "What /markets does");
+    expect(compliance(ctx({ pages: [page("/", copy)] })).errors).toEqual([]);
+    expectErrors(compliance(ctx({ pages: [page("/example", copy)] })).errors, ['/example: writes the name as "/markets"']);
+  });
+
+  it("still checks the homepage's title, and slash markets anywhere", () => {
+    expectErrors(compliance(ctx({ pages: [page("/", html("/markets", "Home"))] })).errors, ["/ (title and share tags): writes the name"]);
+    expectErrors(compliance(ctx({ pages: [page("/", html("slash.markets", "slash markets"))] })).errors, [
+      '/: writes the name as "slash markets"',
+    ]);
+  });
+});
+
 describe("compliance gate: disclaimer link, coming integrations and placeholders", () => {
   const article = () => page("/guides/example-guide", fixture("article-pass.html"));
   const disclaimer = () => page("/disclaimer", HOME_HTML);

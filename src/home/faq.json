@@ -1,0 +1,42 @@
+[
+  {
+    "q": "What is /markets?",
+    "a": "/markets is market data and a Python runtime for AI agents. Your AI asks a question in plain English, /markets runs the code next to the data, and a short answer comes back with the code it used. It works inside Claude and ChatGPT."
+  },
+  {
+    "q": "Is /markets free?",
+    "a": "Yes, /markets is free."
+  },
+  {
+    "q": "Can /markets place trades?",
+    "a": "No. /markets is read-only. It reads market data, and it never places, changes or cancels an order or moves any money."
+  },
+  {
+    "q": "Is /markets financial advice?",
+    "a": "No. /markets is a charting and analytics application. It returns facts and calculations from market data, with no buy or sell calls, targets or forecasts. It is not a SEBI-registered investment adviser or research analyst, and every decision stays with you."
+  },
+  {
+    "q": "Which AI tools work with /markets?",
+    "a": "Claude and ChatGPT. You copy one setup message, paste it into a new chat in either one, and your AI sets /markets up on its own."
+  },
+  {
+    "q": "How do I install /markets?",
+    "a": "Copy the setup message in the Install section above and paste it into a new Claude or ChatGPT chat. Your AI reads the guide and sets /markets up. Then ask it a market question, such as whether Infosys is above 1,900."
+  },
+  {
+    "q": "Where does the data come from?",
+    "a": "NSE provides market data with a 15-minute delay. Sign in with Kite to get real-time market data through Kite."
+  },
+  {
+    "q": "What does /markets cover?",
+    "a": "NSE stocks, indices, futures and options, and commodities. Candles run from 5-minute to daily, with splits and bonuses already handled."
+  },
+  {
+    "q": "Do I need a Kite account?",
+    "a": "No, not to start. You only need to log in with Kite to get real-time data."
+  },
+  {
+    "q": "How is /markets different from a broker's API?",
+    "a": "A broker's API is built to place orders, and you write and host the code that uses it. /markets is built to answer questions: your AI writes and runs the analysis next to the data, and only a short answer comes back. It cannot place trades."
+  }
+]

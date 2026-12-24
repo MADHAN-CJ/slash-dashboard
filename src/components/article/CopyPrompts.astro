@@ -1,0 +1,55 @@
+---
+// A "Copy prompt" button under every prompt on the page: the prompt cards and the ```prompt blocks.
+// Put <CopyPrompts /> once in an .mdx entry whose readers run its prompts. The script adds the buttons, so
+// without JavaScript the page shows the prompts as text and no button that can't work. A small vanilla
+// script, as .claude/rules/design-system.md allows for new interaction.
+---
+
+<script>
+  const prompts = document.querySelectorAll<HTMLPreElement>('pre[data-language="prompt"]');
+  for (const pre of prompts) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-prompt";
+    button.textContent = "Copy prompt";
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.trim());
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select the text to copy";
+      }
+      setTimeout(() => (button.textContent = "Copy prompt"), 2000);
+    });
+    const row = document.createElement("div");
+    row.className = "copy-prompt-row";
+    row.setAttribute("aria-live", "polite");
+    row.append(button);
+    pre.after(row);
+  }
+</script>
+
+<style is:global>
+  .copy-prompt-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 12px;
+  }
+  .copy-prompt {
+    font: 500 14px/1 var(--font-sans);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  .copy-prompt:hover {
+    border-color: var(--muted);
+  }
+  .copy-prompt:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+  }
+</style>

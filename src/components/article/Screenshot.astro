@@ -5,6 +5,9 @@
 // Usage in .mdx (import the image in the entry):
 //   import k5 from "../../assets/guides/zerodha-kite-mcp/k5-which-tools.png";
 //   <Screenshot src={k5} alt="..." caption="Claude, 4 Dec 2026." />
+// `peek` shows only the top of a tall capture, faded, with a button that opens the whole of it, so a page of
+// many prompts keeps them close together. A small vanilla script adds the fade and the button, so without
+// JavaScript the whole capture shows (.claude/rules/design-system.md allows a small script for interaction).
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
@@ -13,13 +16,15 @@ interface Props {
   alt: string;
   caption: string;
   id?: string;
+  peek?: boolean;
 }
-const { src, alt, caption, id } = Astro.props;
+const { src, alt, caption, id, peek = false } = Astro.props;
 // Captures are taken at about 1.2x, so they display a little smaller than their pixel size and stay sharp.
 const width = Math.min(672, Math.round(src.width / 1.2));
 ---
 
-<figure class="shot" id={id}>
+<figure class="shot" id={id} data-peek={peek ? "" : undefined}>
+  <div class="shot-frame">
   <Image
     src={src}
     alt={alt}
@@ -31,8 +36,33 @@ const width = Math.min(672, Math.round(src.width / 1.2));
     loading="lazy"
     decoding="async"
   />
+  </div>
   <figcaption>{caption}</figcaption>
 </figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>("figure.shot[data-peek]")) {
+    const frame = fig.querySelector<HTMLElement>(".shot-frame");
+    if (!frame) continue;
+    fig.classList.add("is-peek");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "shot-more";
+    button.textContent = "Show the full answer";
+    button.setAttribute("aria-expanded", "false");
+    const toggle = () => {
+      const open = fig.classList.toggle("is-open");
+      button.textContent = open ? "Show less" : "Show the full answer";
+      button.setAttribute("aria-expanded", String(open));
+      if (!open) fig.scrollIntoView({ block: "nearest" });
+    };
+    button.addEventListener("click", toggle);
+    frame.addEventListener("click", () => {
+      if (!fig.classList.contains("is-open")) toggle();
+    });
+    frame.after(button);
+  }
+</script>
 
 <style>
   .shot {
@@ -44,6 +74,38 @@ const width = Math.min(672, Math.round(src.width / 1.2));
     height: auto;
     border: 1px solid var(--line);
     border-radius: 12px;
+  }
+  .shot-frame {
+    position: relative;
+  }
+  .is-peek:not(.is-open) .shot-frame {
+    max-height: 300px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 12px;
+  }
+  .is-peek:not(.is-open) .shot-frame::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg, #fff));
+    pointer-events: none;
+  }
+  .shot :global(.shot-more) {
+    display: block;
+    margin: 10px auto 0;
+    font: 500 14px/1 var(--font-sans);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  .shot :global(.shot-more:hover) {
+    border-color: var(--muted);
   }
   figcaption {
     margin-top: 10px;

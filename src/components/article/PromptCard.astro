@@ -4,6 +4,9 @@
 // The prompt renders as the site's prompt bubble (Article.astro styles pre[data-language="prompt"]); the four
 // lines under it are plain text, so put links in the paragraph around the card. Server-rendered, no client
 // JavaScript. The anchor is `prompt-<n>` unless `id` is given, so other text can link to "#prompt-2".
+// `compact` keeps only "Done when" in view and puts "Check it against" and "If it goes wrong" under a
+// "How to check the answer" line the reader opens; `takes` can then be left out when the article says the
+// time once, for all its prompts (e.g. in a PromptIndex).
 interface Props {
   n: number;
   title: string;
@@ -11,17 +14,21 @@ interface Props {
   check: string;
   done: string;
   wrong: string;
-  takes: string;
+  takes?: string;
   id?: string;
+  compact?: boolean;
 }
-const { n, title, prompt, check, done, wrong, takes, id } = Astro.props;
+const { n, title, prompt, check, done, wrong, takes, id, compact = false } = Astro.props;
 const anchor = id ?? `prompt-${n}`;
-const rows: [string, string][] = [
+const all: [string, string | undefined][] = [
   ["Check it against", check],
   ["Done when", done],
   ["If it goes wrong", wrong],
   ["Takes", takes],
 ];
+const rows = all.filter((r): r is [string, string] => Boolean(r[1]));
+const shown = compact ? rows.filter(([l]) => l === "Done when") : rows;
+const folded = compact ? rows.filter(([l]) => l !== "Done when") : [];
 ---
 
 <section class="pcard" id={anchor} aria-labelledby={`${anchor}-title`}>
@@ -30,13 +37,28 @@ const rows: [string, string][] = [
   </h3>
   <pre data-language="prompt"><code>{prompt}</code></pre>
   <dl class="pcard-rows">
-    {rows.map(([label, text]) => (
+    {shown.map(([label, text]) => (
       <div class="pcard-row">
         <dt>{label}</dt>
         <dd>{text}</dd>
       </div>
     ))}
   </dl>
+  {
+    folded.length > 0 && (
+      <details class="pcard-more">
+        <summary>How to check the answer</summary>
+        <dl class="pcard-rows">
+          {folded.map(([label, text]) => (
+            <div class="pcard-row">
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    )
+  }
 </section>
 
 <style>
@@ -75,6 +97,18 @@ const rows: [string, string][] = [
   .pcard-row dt {
     font-weight: 600;
     color: var(--head);
+  }
+  .pcard-more {
+    margin: 0 0 12px;
+  }
+  .pcard-more summary {
+    cursor: pointer;
+    width: fit-content;
+    font-size: 15px;
+    color: var(--sky, var(--ink));
+  }
+  .pcard-more .pcard-rows {
+    margin-top: 10px;
   }
   .pcard-row dd {
     margin: 2px 0 0;

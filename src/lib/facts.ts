@@ -7,7 +7,15 @@ const Facts = z.object({
   access: z.object({ status: z.enum(["waitlist", "open"]), price: z.string() }),
   // delayMinutes and exchanges describe the free delayed feed. liveWithKite: a Kite login gives live data,
   // so copy may call data live (or real-time) only for readers who log in with Kite (compliance.md, Claims).
-  data: z.object({ delayMinutes: z.number().int().positive(), exchanges: z.array(z.string()).min(1), liveWithKite: z.boolean() }),
+  // pastOptionPrices: prices of option contracts that have expired, which a backtest needs. Kite serves only
+  // contracts still trading. "coming": from NSE directly (Sahil, 24 Dec 2026). Reads in
+  // a sentence: "Past option prices from NSE are <Fact name="data.pastOptionPrices" /> to slash.markets".
+  data: z.object({
+    delayMinutes: z.number().int().positive(),
+    exchanges: z.array(z.string()).min(1),
+    liveWithKite: z.boolean(),
+    pastOptionPrices: z.enum(["live", "coming"]),
+  }),
   // Seen in the app on 3 and 4 Dec 2026 (the watch set-up, the Watchers view, the account panel and the
   // option chain answers) and confirmed by the content team. Each value reads inside a sentence:
   // "slash.markets <Fact name="alerts.how" />". Copy that mentions alerts also says they can be delayed.

@@ -2,7 +2,7 @@
   "description": "slash.markets gives your AI live Indian market data, option chain analytics, charts and a Python sandbox, so it can answer any NSE, BSE or MCX question from real data and watch the market for you.",
   "descriptionLocked": false,
   "access": { "status": "open", "price": "Free for now" },
-  "data": { "delayMinutes": 15, "exchanges": ["NSE"], "liveWithKite": true },
+  "data": { "delayMinutes": 15, "exchanges": ["NSE"], "liveWithKite": true, "pastOptionPrices": "coming" },
   "alerts": {
     "how": "checks your condition in market hours, every minute for a price and every 5 minutes for open interest or India VIX, and emails you once each time it becomes true, at most once every 15 minutes",
     "lasts": "30 days"

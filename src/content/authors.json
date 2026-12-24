@@ -11,5 +11,11 @@
     "sameAs": ["https://www.linkedin.com/in/raunaq-vaisoha/"],
     "bio": "Raunaq Vaisoha is co-founder and CEO of slash.markets. He previously worked at NSE, running the exchange's innovation experiments, and was named in Entrepreneur India's 35 Under 35.",
     "credentials": "Previously at NSE, running the exchange's innovation experiments. Named in Entrepreneur India's 35 Under 35."
+  },
+  "nitin": {
+    "name": "Nitin Joshi",
+    "type": "Person",
+    "role": "who runs joshiQuant, a YouTube channel and community on systematic trading",
+    "sameAs": ["https://joshiquant.in", "https://www.youtube.com/@joshiquant"]
   }
 }

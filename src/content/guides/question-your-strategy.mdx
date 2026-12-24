@@ -1,0 +1,329 @@
+---
+title: "Question your strategy before you trade it: Nitin Joshi's method"
+seoTitle: "Test a trading idea on data before you trade it"
+description: "Nitin Joshi's loop for testing a trading idea on data, worked on an intraday Nifty strangle in seven prompts we ran in slash.markets on 23 and 24 Dec 2026."
+answer: "Turn what you notice into a number, build a rule around it, check the number where the rule depends on it, then note what breaks and change one thing. slash.markets, which we make, ran seven such checks on a Nifty strangle on 23 and 24 Dec 2026."
+keyTakeaways:
+  - "Nitin Joshi's loop has four steps: the number, the rule, the check and what breaks. Keep going round until an answer kills the idea or new answers stop changing the rule."
+  - "On 23 Dec 2026, the Nifty options trading at about ₹25 sat about 1.6 to 1.7% from spot for the 29 Dec expiry, and about 3% for 5 Jan."
+  - "From 9:20 to 15:15, Nifty reached the 29 Dec strike distance in 28 of 737 sessions (3.8%), and the 5 Jan distance once, on 4 June 2024."
+  - "A 25% stop on the 29 Dec strikes was only 42 to 47 Nifty points away, and Nifty reached at least one of those levels in 729 of 737 sessions. In this example the stop decides the result."
+  - "These checks use Nifty's price history and one day's option prices. They show whether the idea's assumptions hold, not whether it makes or loses money."
+peopleAlsoAsk:
+  - "How do you test a trading strategy idea before you trade it?"
+  - "What is Nitin Joshi's loop for testing a strategy?"
+  - "How far is a 25% stop on a far out-of-the-money Nifty option?"
+  - "Who is Nitin Joshi?"
+publishedAt: 2026-12-24
+author: nitin
+group: methods
+useCase: python
+sources:
+  - name: "Nitin Joshi's session on time-based strangles, on YouTube"
+    url: "https://youtu.be/tzdI-8SxqKk"
+  - name: "joshiquant.in"
+    url: "https://joshiquant.in"
+faqs:
+  - q: "What is Nitin Joshi's loop for testing a strategy?"
+    a: "It has four steps. Turn what you notice into a number, such as Nifty's average daily move. Turn the number into a rule that bets on it. Check the number where the rule depends on it, such as after your entry time or at your stop. Then write down what breaks and change one thing. Go round again until an answer kills the idea or new answers stop changing the rule."
+  - q: "How far is a 25% stop on a far out-of-the-money Nifty option?"
+    a: "Often only a few dozen Nifty points. On 23 Dec 2026, the 29 Dec expiry's call and put trading at about ₹25 had deltas of about 0.12, so a 25% rise in premium, about ₹5, needed a Nifty move of only 42 to 47 points. From 9:20 to 15:15, Nifty moved that far on one side or the other in 729 of 737 sessions from Dec 2023 to Dec 2026."
+  - q: "Can these prompts tell me if a strangle makes money?"
+    a: "No. They use Nifty's price history and one day of option prices, so they show how far Nifty moves against your strikes and stops, not what the options would have paid. Treat a strategy as unproven until it has been tested on option prices, with costs and slippage."
+draft: false
+signoff: { by: "Mandar", on: 2026-12-24 }
+---
+
+import CopyPrompts from "../../components/article/CopyPrompts.astro";
+import step1 from "../../assets/guides/question-your-strategy/step1-daily-moves-10-years.jpg";
+import step2a from "../../assets/guides/question-your-strategy/step2-moves-after-920.jpg";
+import step2b from "../../assets/guides/question-your-strategy/step2-moves-by-entry-time.jpg";
+import step3 from "../../assets/guides/question-your-strategy/step3-strikes-near-25.jpg";
+import step4 from "../../assets/guides/question-your-strategy/step4-how-often-strikes-reached.jpg";
+import step5 from "../../assets/guides/question-your-strategy/step5-stop-distance.jpg";
+import step6 from "../../assets/guides/question-your-strategy/step6-gap-days.jpg";
+import step7 from "../../assets/guides/question-your-strategy/step7-weakest-assumptions.jpg";
+import nitin from "../../assets/guides/question-your-strategy/nitin-joshi.jpg";
+import PersonCard from "../../components/article/PersonCard.astro";
+import PromptIndex from "../../components/article/PromptIndex.astro";
+import PromptCard from "../../components/article/question-your-strategy/PromptCard.astro";
+import Screenshot from "../../components/article/question-your-strategy/Screenshot.astro";
+
+export const promptTitles = [
+  "See how much Nifty moves in a day",
+  "Measure how far Nifty moves after 9:20",
+  "Find the strikes trading at about ₹25, this week and next",
+  "Count how often Nifty moved as far as those strikes",
+  "Work out how small a move hits your stop",
+  "Check what happens on gap days",
+  "Find where the idea is weakest",
+];
+
+export const sessionUrl = "https://youtu.be/tzdI-8SxqKk";
+
+export const nitinLinks = [
+  { label: "YouTube", href: "https://www.youtube.com/@joshiquant" },
+  { label: "Instagram", href: "https://www.instagram.com/joshiquant" },
+  { label: "Telegram", href: "https://t.me/joshiquant" },
+  { label: "joshiquant.in", href: "https://joshiquant.in" },
+];
+
+**To test a trading idea before you trade it, ask one question the idea depends on, check the answer on data, and let that answer tell you what to ask next.** Nitin Joshi of [joshiQuant](https://www.youtube.com/@joshiquant) walked through this in a [slash.markets session on time-based strangles](https://youtu.be/tzdI-8SxqKk) on 19 December 2026. Most of us test a strategy once, usually on the question that makes it look good. Nitin keeps asking. Here we run his method on the strangle from that session: sell a Nifty call and put at 9:20, put a 25% stop on each leg, and close both by 15:15. The strategy is only there to be questioned, so swap in your own. We build slash.markets, and we ran all seven prompts in it. You'll leave with those seven, plus three more for starting on an idea of your own. There are more like this in our [guides for traders who use AI](/guides).
+
+<PersonCard variant="strip" photo={nitin} name="Nitin Joshi" brand="joshiQuant" href="#who-is-nitin-joshi" links={[{ label: "Watch the session", href: sessionUrl }, ...nitinLinks]} />
+
+<PromptIndex items={promptTitles.map((title, i) => ({ n: i + 1, title }))} title="The seven prompts">
+Run them in order in the same chat, because each one leans on the answer before it. Each took us two or three minutes. Click one to jump to it and see how to check its answer.
+</PromptIndex>
+
+## What is Nitin Joshi's loop for testing a strategy?
+
+**Four steps, on repeat: the number, the rule, the check and what breaks.** This is how Nitin built his strangle in the session, and each step shows what he did.
+
+<StepPath
+  id="question-your-strategy-loop"
+  n={1}
+  title="Nitin Joshi's loop, with his own strangle as the example"
+  steps={[
+    { label: "The number", note: "Write down what you notice as a number. Nitin: an average Nifty day moves about half a percent, roughly 125 points." },
+    { label: "The rule", note: "Build a trade that bets on that number. Nitin: at 9:20, sell a call and a put trading at about ₹25, well outside that move, with a 25% stop on each leg." },
+    { label: "The check", note: "Test the number where the trade depends on it: after 9:20, at the strikes and at the stop." },
+    { label: "What breaks", note: "List the weak spots and change one thing. Nitin worried about margin and sudden spikes, so he looked at next week's expiry next to this week's." },
+  ]}
+  outcome="Run the check again on the new rule. Stop when an answer kills the idea, or when new answers stop changing the rule."
+  caption="Method: Nitin Joshi, joshiQuant, in his slash.markets session of 19 Dec 2026."
+/>
+
+Nitin starts on paper. He writes down what he's noticed, reads it back, and only then checks it on data. Strategies, as he put it in the session, are something "you can just search on YouTube". The skill is building one.
+
+<Callout title="From Nitin">
+Don't get stuck on ₹25. "It can be 30, it can be 40, it can be 10, it can be 15 also," he said. Use your own number and let the checks show you what it costs.
+</Callout>
+
+## Seven prompts that question a Nifty strangle
+
+**Each prompt asks one question about the strangle, and each answer feeds the next.** So run them in order, in one chat. Your numbers will be different from ours, since the market has moved.
+
+<PromptCard
+  n={1}
+  title={promptTitles[0]}
+  prompt={`I'm looking at an example strategy: an intraday Nifty strangle. Sell a call and a put at 9:20, with a 25% stop on each leg, and close both by 15:15. First, using Nifty daily candles for the last 10 years, show the % of green and red days, and the average and median absolute open-to-close move and high-to-low range, in points and %. Split by year.`}
+  check={`NSE's historical data for the Nifty 50 index: the open, high, low and close for a few days you pick.`}
+  done={`It says which dates it covered, and a full year has about 245 to 250 sessions.`}
+  wrong={`A year is missing or short. Ask which date the data starts on and how many sessions each year has.`}
+  compact
+/>
+
+Selling a strangle is a bet that Nifty stays in a range, so start with the range before you think about strikes. Look at how much the years differ. One average can hide a quiet year and a wild one.
+
+<Screenshot
+  peek
+  src={step1}
+  alt="slash.markets' answer to prompt 1: a table of Nifty 50 daily candles by year from 16 December 2016 to 24 December 2026, with the share of green and red days, and the average and median open-to-close move and high-to-low range in points and per cent."
+  caption="slash.markets, 24 December 2026 at about 7:50 pm IST, logged in with Kite: its answer to prompt 1. […] marks our cut."
+/>
+
+<PromptCard
+  n={2}
+  title={promptTitles[1]}
+  prompt={`For every session in the last 3 years, take Nifty's 9:20 price. What were the highest and lowest points it reached before 15:15, in % from that price? Show the median and 90th percentile each way, by year.`}
+  check={`NSE's historical data for the Nifty 50 index, for a day you pick, against the answer's high and low after 9:20.`}
+  done={`It says how it took the 9:20 price and which bars it read, and leaves out today's unfinished session.`}
+  wrong={`It measures from the open instead of 9:20. Name the entry time and the exit time in the prompt.`}
+  compact
+/>
+
+You don't sit through the whole day's range, only what's left after you enter, so measure from 9:20. On 23 December, the median day moved about 0.3% each way after 9:20, and one day in ten moved 1% or more.
+
+<Screenshot
+  peek
+  src={step2a}
+  alt="slash.markets' answer to prompt 2: the median and 90th percentile of Nifty's highest and lowest points between 9:20 and 15:15, in per cent from the 9:20 price, by year from December 2023 to December 2026."
+  caption="slash.markets, 23 December 2026 at about 1:15 pm IST, logged in with Kite: its answer to prompt 2."
+/>
+
+Then, in the same chat, try other entry times:
+
+```prompt
+Repeat that for 9:16, 9:30, 10:00 and 11:00. How much movement is usually left after each entry time?
+```
+
+Enter later and there's less movement left, but usually less premium too, and these numbers don't show premium.
+
+<Screenshot
+  peek
+  src={step2b}
+  alt="slash.markets' answer to the follow-up: Nifty's median and 90th percentile move after entries at 9:16, 9:20, 9:30, 10:00 and 11:00, for all sessions and by year."
+  caption="slash.markets, 23 December 2026 at about 1:18 pm IST, logged in with Kite: its answer to the follow-up on entry times."
+/>
+
+<PromptCard
+  n={3}
+  title={promptTitles[2]}
+  prompt={`For Nifty's current and next weekly expiry, find the call and put closest to ₹25 without going above it. Compare strikes, distance from spot in points and %, IV, delta, bid-ask spread and combined premium for one lot.`}
+  check={`NSE's option chain for both expiries, at the same minute, for each strike's last price, bid and ask.`}
+  done={`Each strike's price matches the chain within a few paise, and it gives spot and the time of its data.`}
+  wrong={`It picks a strike above ₹25, or reads only the strikes near spot. Say "without going above it" and ask how many strikes it searched.`}
+  compact
+/>
+
+Run this one in market hours, after 9:20 and not on an expiry day. For about the same premium, next week's strikes sat roughly twice as far away. At 1:20 pm on 23 December, with Nifty at 25,457, the 29 Dec 25,900 call and 25,050 put were 1.74% and 1.60% from spot. The 5 Jan 26,300 call and 24,700 put were 3.31% and 2.97% away.
+
+<Screenshot
+  peek
+  src={step3}
+  alt="slash.markets' answer to prompt 3: a table comparing the Nifty call and put closest to ₹25 for the 29 December and 5 January expiries, with strike, last price, distance from spot, IV, delta, bid and ask, spread and open interest, and the combined premium for one lot."
+  caption="slash.markets, 23 December 2026 at 1:20 pm IST, logged in with Kite: its answer to prompt 3. […] marks our cut."
+/>
+
+<PromptCard
+  n={4}
+  title={promptTitles[3]}
+  prompt={`Take those distances in %. In the 9:20 to 15:15 data, how often did Nifty move that far on either side? Show it by year.`}
+  check={`NSE's historical data for the Nifty 50 index, on one or two of the days it counts.`}
+  done={`It counts each side and either side, by year, and names the biggest days it found.`}
+  wrong={`It counts closes beyond the level instead of touches. Ask whether Nifty touched the level at any point.`}
+  compact
+/>
+
+This holds today's strikes up against past days. It's rough, because volatility on those days wasn't what it is now. Nifty moved as far as the 29 Dec strikes on 28 of 737 sessions, and as far as the 5 Jan strikes just once, on the 2024 election result day.
+
+<Screenshot
+  peek
+  src={step4}
+  alt="slash.markets' answer to prompt 4: how often Nifty moved from its 9:20 price as far as each expiry's strikes before 15:15, up, down, either side and both, by year from 2024 to 2026."
+  caption="slash.markets, 23 December 2026 at about 1:23 pm IST, logged in with Kite: its answer to prompt 4."
+/>
+
+<PromptCard
+  n={5}
+  title={promptTitles[4]}
+  prompt={`If I sold those strikes with a 25% stop on each leg, roughly how far would Nifty have to move to hit each stop, using delta? How often has it moved that far after 9:20?`}
+  check={`Your own sum: 25% of the premium divided by the delta from step 3.`}
+  done={`Its points match your sum, and it says delta is only a rough guide.`}
+  wrong={`It reads the stop as a 25% move in Nifty. Say the stop is on the option's price.`}
+  compact
+/>
+
+Your stop is on the option's price, but it's Nifty that moves, so you need the stop in Nifty points. Here a 25% stop was 42 to 47 points away for 29 Dec and 63 to 71 points for 5 Jan. An ordinary day moves that much. Try 50% or 100% and compare.
+
+<Screenshot
+  peek
+  src={step5}
+  alt="slash.markets' answer to prompt 5: for each of the four legs, the premium rise a 25% stop needs and the Nifty move that makes it by delta, then how often Nifty moved that far after 9:20, each side, either and both, by year."
+  caption="slash.markets, 23 December 2026 at about 1:26 pm IST, logged in with Kite: its answer to prompt 5."
+/>
+
+<PromptCard
+  n={6}
+  title={promptTitles[5]}
+  prompt={`How often did Nifty open more than 0.5% away from the previous close in the last 3 years? Show the average gap size on those days and the 5 biggest each way. Then compare the 9:20 to 15:15 moves on those gap days with the other days.`}
+  check={`NSE's historical data for the Nifty 50 index: the open and the previous close on its biggest gap days.`}
+  done={`Its five biggest gaps each way match NSE's opens and closes.`}
+  wrong={`It takes the open from the first minute's trade rather than the day's official open. Ask which open it used.`}
+  compact
+/>
+
+Averages tell you about normal days, and big losses usually come on the other kind. Nifty opened more than 0.5% away from the previous close on 140 of 743 sessions, and it moved more after 9:20 on those days. If you're out by 15:15, the gap has already happened by the time you enter. Hold overnight and the gap is your risk.
+
+<Screenshot
+  peek
+  src={step6}
+  alt="slash.markets' answer to prompt 6: how often Nifty opened more than 0.5% from the previous close, the average and median gap up and down, the five biggest gaps each way, and Nifty's moves after 9:20 on gap days against other days."
+  caption="slash.markets, 23 December 2026 at about 1:29 pm IST, logged in with Kite: its answer to prompt 6."
+/>
+
+<PromptCard
+  n={7}
+  title={promptTitles[6]}
+  prompt={`Based on everything above, what are the three weakest assumptions in this idea? For each, what data would prove me wrong?`}
+  check={`The answers above: each weakness should rest on a figure you've already seen.`}
+  done={`Each weakness names a test you could run, and you know which ones need past option prices.`}
+  wrong={`It lists generic risks of option selling. Ask it to tie each one to a figure from this chat.`}
+  compact
+/>
+
+This is where you question the whole idea, with every answer in front of you. Pick one weakness, turn it into your next question, and go round the loop again. For this strangle, you could split step 5's count into calm and busy years right away.
+
+<Screenshot
+  peek
+  src={step7}
+  alt="slash.markets' answer to prompt 7: three weak assumptions in the example strangle, each with the data that would prove it wrong, and an overall summary."
+  caption="slash.markets, 23 December 2026 at about 1:32 pm IST, logged in with Kite: its answer to prompt 7."
+/>
+
+## What did the example run find?
+
+**In this example, the stop decided the result.** Nifty rarely got near the strikes, but it hit the stops almost every day.
+
+<Compare
+  id="question-your-strategy-this-week-next-week"
+  n={2}
+  title="This week's and next week's strikes at about ₹25, as the example run found them"
+  left={{ title: "29 Dec expiry", note: "25,900 call and 25,050 put", items: ["1.74% and 1.60% from spot", "Strike distance reached in 28 of 737 sessions (3.8%)", "25% stop 42 to 47 Nifty points away", "At least one stop level reached in 729 of 737 sessions"] }}
+  right={{ title: "5 Jan expiry", note: "26,300 call and 24,700 put", items: ["3.31% and 2.97% from spot", "Strike distance reached in 1 of 737 sessions (0.1%)", "25% stop 63 to 71 Nifty points away", "At least one stop level reached in 701 of 737 sessions"] }}
+  caption="slash.markets' answers to prompts 3 to 5, 23 Dec 2026, logged in with Kite: Nifty 50 one-minute data, 26 Dec 2023 to 22 Dec 2026."
+/>
+
+<PullQuote>If an ordinary day can reach your stop, the stop is running your strategy.</PullQuote>
+
+## What do these prompts settle, and what's left to test?
+
+**They tell you whether the idea's assumptions hold up on Nifty's real moves, so you know if it's worth taking further and what to fix first.** Here, a few minutes with the data showed that the stop was the problem.
+
+<Callout title="What's left to test">
+These checks can't tell you what the strangle would have made or lost. That needs a backtest: the same rules run on past option prices, with costs and slippage, looking at the worst stretches as well as the total. Past option prices from NSE are <Fact name="data.pastOptionPrices" /> to slash.markets. So a rule that gets through these checks is worth backtesting, but it isn't proven yet.
+</Callout>
+
+Whatever you find goes back into the loop. If one year went badly, ask what Nifty did differently that year.
+
+## How do you test your own strategy idea with this loop?
+
+**Write the idea down, list what has to be true for it to work, and check each of those on data.** The strangle was just the example.
+
+1. **The number.** Fill in your idea and ask:
+
+   ```prompt
+   My idea is: [describe it in one or two lines]. What has to be true about the market for this to work? List each condition as something you can measure.
+   ```
+
+   Done when every condition is a number you could look up.
+
+2. **The check.** Ask:
+
+   ```prompt
+   Check the first condition on historical data, split by year.
+   ```
+
+   Done when you can say, for each year, whether the condition held.
+
+3. **What breaks.** Ask:
+
+   ```prompt
+   Given that answer, what is the next question I should ask before I trust this idea?
+   ```
+
+   Done when you've changed one thing in your rule, or written down why you won't.
+
+4. **Go round again.** Done when an answer kills the idea, or a new answer no longer changes the rule.
+
+## If your numbers don't match ours
+
+- **Your strikes differ.** Option prices move all day. Run prompt 3 at the time you'd trade, and carry its distances into prompts 4 and 5.
+- **Your session counts differ by a few.** Some answers leave out today's unfinished session or a year with only a few sessions. Ask which dates it covered.
+- **Your stop distance looks too small.** Check it's the option's price that rises 25%, and that the delta is from the same minute as the premium.
+- **Your gap days differ.** Check which open it used and whether the gap is measured from the previous close.
+
+## Who is Nitin Joshi?
+
+**Nitin Joshi runs joshiQuant, a YouTube channel and community on systematic trading, options strategies and risk.** The full session this guide comes from is [on YouTube](https://youtu.be/tzdI-8SxqKk).
+
+<PersonCard photo={nitin} name="Nitin Joshi" brand="joshiQuant" quote="Trade with a system. Think in probabilities." links={nitinLinks}>
+He wants traders to decide with data, probabilities and rules instead of hunches.
+</PersonCard>
+
+## Can slash.markets run these checks?
+
+**Yes. We make slash.markets, and it ran all seven prompts above.** Its AI agent answers by writing and running code on the data, and shows the result in <Fact name="agent.answerTabs" /> tabs. It reads market data once you log in with Kite, which needs <Fact name="kite.account" />. <Fact name="access.price" />. Sign up at [app.slash.markets](https://app.slash.markets).
+
+<CopyPrompts />

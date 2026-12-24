@@ -99,7 +99,8 @@ export const articleNode = (p: {
     p.author.type === "Person"
       ? {
           "@type": "Person",
-          "@id": personId(p.author.id),
+          // The About page describes only the founders, so any other author is a node of the article.
+          "@id": facts.founders.map((f) => f.id).includes(p.author.id) ? personId(p.author.id) : `${abs(p.path)}#author`,
           name: p.author.name,
           jobTitle: p.author.jobTitle,
           ...(p.author.sameAs.length ? { sameAs: p.author.sameAs } : {}),

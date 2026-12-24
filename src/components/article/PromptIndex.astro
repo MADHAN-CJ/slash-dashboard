@@ -1,0 +1,102 @@
+---
+// The prompts of a prompt-led guide at a glance: one line per prompt card, each linking to its card
+// (`#prompt-<n>`), and a "Copy all" button. Put it near the top, so a reader can see every prompt and
+// copy them without scrolling. Pass the same titles the cards use. The button is added by a small
+// vanilla script and copies every prompt card on the page, numbered; without JavaScript there's no
+// button, only the list (.claude/rules/design-system.md allows a small script for new interaction).
+interface Item {
+  n: number;
+  title: string;
+}
+interface Props {
+  items: Item[];
+  title?: string;
+}
+const { items, title = `The ${items.length} prompts` } = Astro.props;
+---
+
+<nav class="pindex" aria-label={title}>
+  <p class="pindex-title">{title}</p>
+  <div class="pindex-note">
+    <slot />
+  </div>
+  <ol>
+    {items.map((i) => (
+      <li>
+        <a href={`#prompt-${i.n}`}>{i.title}</a>
+      </li>
+    ))}
+  </ol>
+  <div class="pindex-copy" aria-live="polite" data-label={`Copy all ${items.length}`}></div>
+</nav>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>(".pindex-copy")) {
+    const label = box.dataset.label ?? "Copy all";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-prompt";
+    button.textContent = label;
+    button.addEventListener("click", async () => {
+      const cards = document.querySelectorAll<HTMLElement>(".pcard");
+      const text = [...cards]
+        .map((card, i) => {
+          const pre = card.querySelector<HTMLPreElement>('pre[data-language="prompt"]');
+          return pre ? `${i + 1}. ${pre.innerText.trim()}` : "";
+        })
+        .filter(Boolean)
+        .join("\n\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select the prompts to copy";
+      }
+      setTimeout(() => (button.textContent = label), 2000);
+    });
+    box.append(button);
+  }
+</script>
+
+<style>
+  .pindex {
+    margin: 24px 0 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--soft);
+  }
+  .pindex-title {
+    margin: 0;
+    font: 600 13px/1.4 var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .pindex-note {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .pindex-note :global(p) {
+    margin: 0;
+  }
+  ol {
+    margin: 10px 0 0;
+    padding-left: 22px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+  .pindex-copy {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+  .pindex-copy:empty {
+    display: none;
+  }
+</style>

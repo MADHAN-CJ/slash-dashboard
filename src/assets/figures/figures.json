@@ -471,6 +471,22 @@
     "alt": "Figure 1: A pre-market routine, before 9:00 am. 5 steps. 1. Read the last close: Nifty and India VIX. NSE's daily index file. 2. Read the nearest expiry's open interest. Ask slash.markets, which we make, and ask which strikes it counted; NSE's F&O results file is the record. The largest call and put OI, where OI changed most, PCR beside the day before's, days to expiry. 3. Read the flows, the ban list and the day's events. NSE's provisional FII and DII figures, the ban file for today's date, and the release and results calendars. 4. Read GIFT Nifty against Nifty futures. NSE IX's quote for the nearest expiry, not the spot close. 5. Write your levels and hand them over. To a slash.markets watch or a broker alert. Alerts can be delayed. Untested before the open: we haven't set a watch before 9:00 am. Result: The last session's figures from four NSE records, the day's scheduled releases, and two to four conditions, each with a tool watching it, before 9:00 am.",
     "page": "/guides/pre-market-routine"
   },
+  "question-your-strategy-loop": {
+    "hash": "7b313ab496f6",
+    "n": 1,
+    "title": "Nitin Joshi's loop, with his own strangle as the example",
+    "caption": "Method: Nitin Joshi, joshiQuant, in his slash.markets session of 19 Dec 2026.",
+    "alt": "Figure 1: Nitin Joshi's loop, with his own strangle as the example. 4 steps. 1. The number. Write down what you notice as a number. Nitin: an average Nifty day moves about half a percent, roughly 125 points. 2. The rule. Build a trade that bets on that number. Nitin: at 9:20, sell a call and a put trading at about ₹25, well outside that move, with a 25% stop on each leg. 3. The check. Test the number where the trade depends on it: after 9:20, at the strikes and at the stop. 4. What breaks. List the weak spots and change one thing. Nitin worried about margin and sudden spikes, so he looked at next week's expiry next to this week's. Result: Run the check again on the new rule. Stop when an answer kills the idea, or when new answers stop changing the rule.",
+    "page": "/guides/question-your-strategy"
+  },
+  "question-your-strategy-this-week-next-week": {
+    "hash": "d58fdc8b545a",
+    "n": 2,
+    "title": "This week's and next week's strikes at about ₹25, as the example run found them",
+    "caption": "slash.markets' answers to prompts 3 to 5, 23 Dec 2026, logged in with Kite: Nifty 50 one-minute data, 26 Dec 2023 to 22 Dec 2026.",
+    "alt": "Figure 2: This week's and next week's strikes at about ₹25, as the example run found them. Two columns. 29 Dec expiry (25,900 call and 25,050 put): 1.74% and 1.60% from spot. Strike distance reached in 28 of 737 sessions (3.8%). 25% stop 42 to 47 Nifty points away. At least one stop level reached in 729 of 737 sessions. 5 Jan expiry (26,300 call and 24,700 put): 3.31% and 2.97% from spot. Strike distance reached in 1 of 737 sessions (0.1%). 25% stop 63 to 71 Nifty points away. At least one stop level reached in 701 of 737 sessions.",
+    "page": "/guides/question-your-strategy"
+  },
   "sensex-2026-holiday-shifts": {
     "hash": "f8f9c2ff73b9",
     "n": 2,

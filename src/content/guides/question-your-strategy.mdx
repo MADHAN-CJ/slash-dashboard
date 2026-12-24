@@ -14,7 +14,7 @@ peopleAlsoAsk:
   - "What is Nitin Joshi's loop for testing a strategy?"
   - "How far is a 25% stop on a far out-of-the-money Nifty option?"
   - "Who is Nitin Joshi?"
-publishedAt: 2027-01-05
+publishedAt: 2026-12-24
 author: nitin
 group: methods
 useCase: python
@@ -30,7 +30,8 @@ faqs:
     a: "Often only a few dozen Nifty points. On 23 Dec 2026, the 29 Dec expiry's call and put trading at about ₹25 had deltas of about 0.12, so a 25% rise in premium, about ₹5, needed a Nifty move of only 42 to 47 points. From 9:20 to 15:15, Nifty moved that far on one side or the other in 729 of 737 sessions from Dec 2023 to Dec 2026."
   - q: "Can these prompts tell me if a strangle makes money?"
     a: "No. They use Nifty's price history and one day of option prices, so they show how far Nifty moves against your strikes and stops, not what the options would have paid. Treat a strategy as unproven until it has been tested on option prices, with costs and slippage."
-draft: true
+draft: false
+signoff: { by: "Mandar", on: 2026-12-24 }
 ---
 
 import CopyPrompts from "../../components/article/CopyPrompts.astro";
@@ -45,6 +46,8 @@ import step7 from "../../assets/guides/question-your-strategy/step7-weakest-assu
 import nitin from "../../assets/guides/question-your-strategy/nitin-joshi.jpg";
 import PersonCard from "../../components/article/PersonCard.astro";
 import PromptIndex from "../../components/article/PromptIndex.astro";
+import PromptCard from "../../components/article/question-your-strategy/PromptCard.astro";
+import Screenshot from "../../components/article/question-your-strategy/Screenshot.astro";
 
 export const promptTitles = [
   "See how much Nifty moves in a day",

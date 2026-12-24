@@ -17,15 +17,15 @@ const { items, title = `The ${items.length} prompts` } = Astro.props;
 
 <nav class="pindex" aria-label={title}>
   <p class="pindex-title">{title}</p>
-  <div class="pindex-note"><slot /></div>
+  <div class="pindex-note">
+    <slot />
+  </div>
   <ol>
-    {
-      items.map((i) => (
-        <li>
-          <a href={`#prompt-${i.n}`}>{i.title}</a>
-        </li>
-      ))
-    }
+    {items.map((i) => (
+      <li>
+        <a href={`#prompt-${i.n}`}>{i.title}</a>
+      </li>
+    ))}
   </ol>
   <div class="pindex-copy" aria-live="polite" data-label={`Copy all ${items.length}`}></div>
 </nav>

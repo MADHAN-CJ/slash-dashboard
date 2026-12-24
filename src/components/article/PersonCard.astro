@@ -28,38 +28,25 @@ const { photo, name, brand, links, variant = "card", quote, href, kicker = "Meth
 const size = variant === "strip" ? 56 : 96;
 ---
 
-{
-  variant === "strip" ? (
-    <aside class="person strip" aria-label={`${kicker} ${name}`}>
-      <Image src={photo} alt={`${name} of ${brand}`} width={size} height={size} widths={[size, size * 2]} sizes={`${size}px`} format="webp" quality={85} loading="eager" />
-      <div class="who">
-        <p class="kicker">{kicker}</p>
-        <p class="name">
-          {href ? <a href={href}>{name}</a> : name}
-          <span class="brand">{brand}</span>
-        </p>
-        <p class="links">
-          {links.map((l) => (
-            <a href={l.href} rel="noopener">
-              {l.label}
-            </a>
-          ))}
-        </p>
-      </div>
-    </aside>
-  ) : (
-    <aside class="person card" aria-label={`About ${name}`}>
-      <div class="top">
-        <Image src={photo} alt={`${name} of ${brand}`} width={size} height={size} widths={[size, size * 2]} sizes={`${size}px`} format="webp" quality={85} loading="lazy" />
-        <p class="name">
-          {name}
-          <span class="brand">{brand}</span>
-        </p>
-      </div>
-      <div class="bio">
-        <slot />
-      </div>
-      {quote && <p class="quote">{quote}</p>}
+{variant === "strip" ? (
+  <aside class="person strip" aria-label={`${kicker} ${name}`}>
+    <Image
+      src={photo}
+      alt={`${name} of ${brand}`}
+      width={size}
+      height={size}
+      widths={[size, size * 2]}
+      sizes={`${size}px`}
+      format="webp"
+      quality={85}
+      loading="eager"
+    />
+    <div class="who">
+      <p class="kicker">{kicker}</p>
+      <p class="name">
+        {href ? <a href={href}>{name}</a> : name}
+        <span class="brand">{brand}</span>
+      </p>
       <p class="links">
         {links.map((l) => (
           <a href={l.href} rel="noopener">
@@ -67,9 +54,40 @@ const size = variant === "strip" ? 56 : 96;
           </a>
         ))}
       </p>
-    </aside>
-  )
-}
+    </div>
+  </aside>
+) : (
+  <aside class="person card" aria-label={`About ${name}`}>
+    <div class="top">
+      <Image
+        src={photo}
+        alt={`${name} of ${brand}`}
+        width={size}
+        height={size}
+        widths={[size, size * 2]}
+        sizes={`${size}px`}
+        format="webp"
+        quality={85}
+        loading="lazy"
+      />
+      <p class="name">
+        {name}
+        <span class="brand">{brand}</span>
+      </p>
+    </div>
+    <div class="bio">
+      <slot />
+    </div>
+    {quote && <p class="quote">{quote}</p>}
+    <p class="links">
+      {links.map((l) => (
+        <a href={l.href} rel="noopener">
+          {l.label}
+        </a>
+      ))}
+    </p>
+  </aside>
+)}
 
 <style>
   .person {

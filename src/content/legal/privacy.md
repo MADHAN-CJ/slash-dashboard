@@ -1,10 +1,14 @@
 ---
 title: "Privacy Policy"
 description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023."
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-24
 ---
 
 slash.markets is operated by Certus Innovations Pvt Ltd (“we”, “us”). This policy explains how we handle personal data collected on this website, in line with India’s Digital Personal Data Protection Act, 2023.
+
+## This website and the app
+
+This policy covers this website only. When you create an account at app.slash.markets, connect your Zerodha account there, or use slash.markets through an AI assistant, the [app’s Privacy Policy](https://app.slash.markets/privacy) applies. It explains what the app collects, who receives it, how long we keep it and how to have it deleted.
 
 ## What we collect
 

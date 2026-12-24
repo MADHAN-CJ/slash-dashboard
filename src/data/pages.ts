@@ -22,6 +22,8 @@ const CARRIED_OVER = { by: "carried over unchanged from the old site", on: "2026
 const RENAMED = CARRIED_OVER;
 // Sahil's sign-off on /disclaimer and /guides, relayed by the content team on 28 Nov 2026.
 const SAHIL_28_NOV = { by: "Sahil", on: "2026-11-28" };
+// Sahil's sign-off on the /privacy, /terms and /disclaimer changes of 24 Dec 2026, relayed by Madhan the same day.
+const SAHIL_24_DEC = { by: "Sahil", on: "2026-12-24" };
 // The /rules hub went live with the four launch rules pages: Sahil's review of 9 Dec 2026, recorded by the content team on 10 Dec.
 const SAHIL_10_DEC = { by: "Sahil", on: "2026-12-10" };
 // /compare and /best go live with their first articles: /compare with kite-mcp-vs-dhan-mcp (19 Dec 2026), /best with
@@ -187,7 +189,7 @@ export const PAGES: PageEntry[] = [
     status: "live",
     // The content team's text, signed off on 28 Nov. On 4 Dec the market data sentence, this description and the lines
     // about the AI agent changed on the content team's call, without waiting for Sahil; he reviews them on the PR #5 preview.
-    signoff: SAHIL_28_NOV,
+    signoff: SAHIL_24_DEC,
   },
   {
     path: "/privacy",
@@ -197,7 +199,7 @@ export const PAGES: PageEntry[] = [
     h1: "Privacy Policy",
     nav: "footer",
     status: "live",
-    signoff: RENAMED,
+    signoff: SAHIL_24_DEC,
   },
   {
     path: "/terms",
@@ -207,7 +209,7 @@ export const PAGES: PageEntry[] = [
     h1: "Terms of Use",
     nav: "footer",
     status: "live",
-    signoff: RENAMED,
+    signoff: SAHIL_24_DEC,
   },
   {
     path: "/404",

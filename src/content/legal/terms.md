@@ -1,10 +1,12 @@
 ---
 title: "Terms of Use"
 description: "The terms for using the slash.markets website: what it is and is not, how you may use the market data it shows, and that trading decisions are yours."
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-24
 ---
 
 This website is operated by Certus Innovations Pvt Ltd. By using it, you agree to these terms.
+
+These terms cover this website only. When you create an account at app.slash.markets or use slash.markets through an AI assistant, the [app’s Terms of Service](https://app.slash.markets/terms) apply.
 
 ## What slash.markets is
 

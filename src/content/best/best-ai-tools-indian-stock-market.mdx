@@ -209,7 +209,7 @@ Add `https://mcp.dhan.co/mcp` to your AI app, and first check that Profile, then
 
 **Price:** free; Pro is US$20 a month, or US$17 a month billed yearly (US$200 up front), and Anthropic's page says its prices don't include tax. At RBI's reference rate of ₹91.9857 to the US dollar (1 pm, 16 December 2026), that is ₹1,839.71 or ₹1,563.76 a month before tax (our arithmetic).
 
-With no market feed of its own, Claude earns its place as the host: Anthropic's help page says custom connectors work on every plan, and "Free users are limited to one custom connector", so a free account holds Kite MCP or NSE's live server, not both, and a second server needs Pro. Its free plan can also "Search the web, create files, and run code". Given four of NSE's F&O results files on 7 December 2026, on our Team plan, Claude (Sonnet 5.5) worked out PCR and max pain in code, and all of its figures agreed with our script. Anthropic lists scheduled tasks on paid plans only, so it marks no on watching.
+With no market feed of its own, Claude earns its place as the host: Anthropic's help page says custom connectors work on every plan, and "Free users are limited to one custom connector", so a free account holds Kite MCP or NSE's live server, not both, and a second server needs Pro. Its free plan can also "Search the web, create files, and run code". Given four of NSE's F&O results files on 7 December 2026, on our Team plan, Claude (Sonnet 5.5) worked out PCR and max pain in code, and all of its figures matched ours. Anthropic lists scheduled tasks on paid plans only, so it marks no on watching.
 
 Start on the free plan: Pro buys a second server and scheduled tasks.
 
@@ -239,7 +239,7 @@ Open NSE's option chain, download the CSV, and upload it with your question, so 
 
 **Price:** free. We give no price for Pro.
 
-Perplexity's changelog of 14 August 2025 said every user got Indian market data on its Finance pages, including "Live stock prices for BSE & NSE equities", and said screening and price alerts for India were coming soon. We haven't seen those alerts live, so watching marks a no. It lists no option chain or MCX contract, and no page we saved shows it working out PCR or max pain, so option maths marks a no too. A changelog post in March 2026 said Pro, Max and Enterprise subscribers "can now connect" Perplexity to MCP servers. We read both posts on 9 December 2026, and we haven't tested it.
+Perplexity's changelog of 14 August 2025 said every user got Indian market data on its Finance pages, including "Live stock prices for BSE & NSE equities", and said screening and price alerts for India were coming soon. We haven't seen those alerts live, so watching marks a no. It lists no option chain or MCX contract, and no page we read shows it working out PCR or max pain, so option maths marks a no too. A changelog post in March 2026 said Pro, Max and Enterprise subscribers "can now connect" Perplexity to MCP servers. We read both posts on 9 December 2026, and we haven't tested it.
 
 Test it on Reliance Industries: ask for the last price and its time, and open NSE's quote page for RELIANCE in the same minute: it passes if its time is within 2 minutes of NSE's and its price within 0.1% of NSE's.
 
@@ -316,7 +316,7 @@ Ask any engine for the time of its data, and compare it with NSE's page before y
   Add the server to Claude instead.
 - **Claude won't take a second connector:** that's the free plan's limit (entry 4).
   Pick Kite MCP for options or NSE's live server for prices, or move to Pro.
-- **Kite MCP says Invalid session:** its FAQ says the session has expired. A session lasts "Up to seven days from login", but the same FAQ says "you must log in again when Kite access expires", and our 9 December 2026 log noted the Kite session "ends 6 AM".
+- **Kite MCP says Invalid session:** its FAQ says the session has expired. A session lasts "Up to seven days from login", but the same FAQ says "you must log in again when Kite access expires", and on 9 December 2026 our Kite session was due to end at 6 AM.
   Open the connector and sign in again on Kite's page.
 - **slash.markets shows delayed data, or a watch has paused:** your Kite login ended at <Fact name="kite.logout" />, as entry 1 says.
   Log in with Kite again.
@@ -340,7 +340,7 @@ Ask any engine for the time of its data, and compare it with NSE's page before y
 Read on 15 December 2026 and re-checked on 16 December 2026, except where a note says otherwise.
 
 - Zerodha: [Kite MCP product page](https://zerodha.com/products/mcp/), still saying read-only; Kite MCP docs: [FAQ](https://mcp.kite.trade/reference/faq/), [tools](https://mcp.kite.trade/reference/tools/), [examples](https://mcp.kite.trade/reference/examples/) and [order approvals](https://mcp.kite.trade/reference/order-approvals/); Kite Connect docs: [alerts](https://kite.trade/docs/connect/v3/alerts/) and [market quotes and instruments](https://kite.trade/docs/connect/v3/market-quotes/).
-- Dhan: the [DhanHQ docs home](https://docs.dhanhq.co/) (its MCP subpages now open this page; the MCP market data page was read on 9 Dec 2026); Dhan Support on [API subscription plans](https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/).
+- Dhan: the [DhanHQ docs home](https://docs.dhanhq.co/) (the MCP market data page was read on 9 Dec 2026); Dhan Support on [API subscription plans](https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/).
 - NSE: [market data for your AI](https://www.nseindia.in/nse-mcp), and the [option chain](https://www.nseindia.com/option-chain) and [indices](https://www.nseindia.com/market-data/live-market-indices) pages our tests of 8 and 9 Dec 2026 were checked against.
 - Anthropic: [Claude pricing](https://claude.com/pricing), [custom connectors using remote MCP](https://support.claude.com/en/articles/11175166) and [use connectors](https://support.claude.com/en/articles/11176164) (tool permissions; phone apps).
 - OpenAI: [ChatGPT pricing](https://chatgpt.com/pricing), [Business pricing](https://chatgpt.com/business/pricing), and help pages on [custom MCP servers](https://help.openai.com/en/articles/12584461), [scheduled tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) and [Finances](https://help.openai.com/en/articles/20001222-finances-in-chatgpt).

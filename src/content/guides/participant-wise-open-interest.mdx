@@ -59,7 +59,7 @@ sources:
     note: "16 Jul 2020. Scripts that download or scrape data from NSE's website are not permitted. Read 13 Dec 2026"
   - name: "BSE: Participant wise Trading Volume/Open Interest Data"
     url: "https://www.bseindia.com/markets/Derivatives/DeriReports/DeriMarketDisclosures_pg"
-    note: "BSE's own table for its equity derivatives, and its note that Client covers every category other than FII/FPI, DII and Proprietary. Text read from the page's script, 13 Dec 2026"
+    note: "BSE's own table for its equity derivatives, and its note that Client covers every category other than FII/FPI, DII and Proprietary. Read 13 Dec 2026"
   - name: "SEBI (Foreign Portfolio Investors) Regulations, 2019, amended up to 7 July 2026"
     url: "https://www.sebi.gov.in/legal/regulations/jul-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-july-07-2026-_102902.html"
     note: "Regulation 2(1)(j) defines a foreign portfolio investor as a person registered under Chapter II. Read 13 Dec 2026"
@@ -279,14 +279,14 @@ NSE doesn't publish its method, but the pattern fits: in 28 of the 29 files we c
 
 ## What did AI engines say about participant wise open interest?
 
-**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; on the data question, Gemini, the only one to give figures for a real day, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and store the answers with their links. Our run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
+**Asked how to read FII positions, four of the five engines gave the net as longs minus shorts; on the data question, Gemini, the only one to give figures for a real day, reversed every put net, and it put publication "typically by 7:00 PM IST", close to the 7:02 pm median of the 29 days we timed, though 8 came after 7:15 pm.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week. Our run of 13 December 2026 at 10:53 am IST held two questions on participant-wise open interest:
 
 | Question | Where they agreed | What went wrong |
 |---|---|---|
 | What is participant wise open interest, and how do I read FII positions? | Four of the five gave the net as long minus short; Gemini gave a long-to-short ratio instead. Four said FII futures shorts can be hedges | Gemini stated a rule: "When FIIs and Pros are heavily net long while Clients are heavily net short, the market typically trends upward". Perplexity read a level as a change: "FII net long: FIIs are adding bullish exposure" |
 | participant wise open interest data | All five sent readers to NSE's file or its report name | Gemini's table for 11 December had every index futures figure right but all eight put nets reversed, index and stock: Client +4,21,600 in index puts where the file gives -4,21,600. Gemini put publication "typically by 7:00 PM IST". Google AI Mode's NSE link was the file for 12 October 2026 |
 
-Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links stored with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links we stored with the 10 answers, 17 went to nseindia.com, nseindia.in or bseindia.com addresses, not counting one ChatGPT link to www.nse.in, and none to SEBI.
+Gemini's index futures, call and stock futures figures matched NSE's file to the contract; the NiftyTrader link it gave for them quotes two of the same reversed nets, FIIs' -82,413 and Pro's -44,824 in stock puts (we read only that quoted text, not NiftyTrader's table), and NiftyTrader's page also gives the 7 pm time. Perplexity said "SEBI also points to this NSE report", but none of the 10 links we counted with its answer was a SEBI page; 8 were NSE's own participant-wise files. Of the 68 links we counted with the 10 answers, 17 went to nseindia.com, nseindia.in or bseindia.com addresses, not counting one ChatGPT link to www.nse.in, and none to SEBI.
 
 ## Can AI read participant wise open interest for me?
 
@@ -347,7 +347,7 @@ The chain is the view the participant file lacks: the file tells you FIIs held 1
 
 ## Where this failed for us
 
-Our first draft told you to skip the title row when you import NSE's file. When we checked that tip on 15 December, it broke the rebuild: every row moved up one, so P5 showed Pro's -5929 instead of FIIs' -82750, and P7 summed to -74632, not 0. The zero check in step 4 is what gave it away. **Before you trust a figure, read the group name in column A of its row.**
+Skipping the title row when you import NSE's file breaks the rebuild: every row moves up one, so P5 shows Pro's -5929 instead of FIIs' -82750, and P7 sums to -74632, not 0. The zero check in step 4 gives it away. **Before you trust a figure, read the group name in column A of its row.**
 
 ## If your numbers don't match
 

@@ -134,7 +134,7 @@ Our arithmetic on NSE's F&O results files for each day before. The 23 November e
 
 ## What is Nifty's put call ratio today?
 
-**It depends on when you look, so any answer needs a time: on 8 December 2026, the 15 December expiry's PCR by OI was 0.93 before the open, 1.02 at 10 am, 0.97 by 2:44 pm and 0.90 at the close, counting every strike.** We read NSE's option chain for that expiry through the day, downloaded it each time, and took the close from that evening's results file:
+**It depends on when you look, so any answer needs a time: on 8 December 2026, the 15 December expiry's PCR by OI was 0.93 before the open, 1.02 at 10 am, 0.97 by 2:44 pm and 0.90 at the close, counting every strike.** We read NSE's option chain for that expiry through the day, and took the close from that evening's results file:
 
 | 8 Dec 2026, 15 Dec expiry | Nifty | PCR by OI | PCR by volume | Max pain, and the next-best strike |
 |---|---|---|---|---|
@@ -216,7 +216,7 @@ It ended the day near where it started, 0.90 against 0.93, after rising to 1.02 
 
 ## What did AI engines say about PCR and max pain?
 
-**All five gave the right max pain method, but they disagreed on what a high PCR is, none quoted a real figure, and none cited NSE.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer. In the run of Sunday 6 December 2026 at 11:11 am IST, three questions were on this topic:
+**All five gave the right max pain method, but they disagreed on what a high PCR is, none quoted a real figure, and none cited NSE.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask. In our run of Sunday 6 December 2026 at 11:11 am IST, three questions were on this topic:
 
 | Question | What they said | What went wrong |
 |---|---|---|
@@ -296,7 +296,7 @@ It can also watch the inputs for you, such as a strike's open interest or a pric
 
 ## Where this failed for us
 
-**Our first script for this page counted the wrong week on an expiry day.** It took the nearest expiry in each day's results file. On Tuesday 1 December, an expiry day, that was the contract that had expired that afternoon, so it reported a PCR of 0.77 for a chain nobody could trade any more. The expiry that mattered by that evening, 8 December's, stood at 0.90. **Name the expiry date in every prompt, never "this week's expiry".**
+**Taking the nearest expiry counts the wrong week on an expiry day.** On Tuesday 1 December, an expiry day, the nearest expiry in that day's results file was the contract that had expired that afternoon, with a PCR of 0.77 for a chain nobody could trade any more. The expiry that mattered by that evening, 8 December's, stood at 0.90. **Name the expiry date in every prompt, never "this week's expiry".**
 
 ## If your PCR or max pain doesn't match
 

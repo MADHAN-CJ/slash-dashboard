@@ -563,7 +563,7 @@
     "hash": "903b9d3189a5",
     "n": 3,
     "title": "Routes to the 2027 dates in IST and to what moved on the night, checked 7 Dec 2026",
-    "caption": "From BLS's and EIA's schedule pages, EIA's calendar file and the Fed's FOMC calendar, all read 7 Dec 2026, our chat AI run that day, and our slash.markets capture that day, logged in with Kite.",
+    "caption": "From BLS's and EIA's schedule pages, EIA's calendar file and the Fed's FOMC calendar, all read 7 Dec 2026, our chat AI run that day, and our slash.markets run that day, logged in with Kite.",
     "alt": "Figure 3: Routes to the 2027 dates in IST and to what moved on the night, checked 7 Dec 2026. 5 tiles. slash.markets, ours: the night: Free for now. Logged in with Kite, it reads MCX's 5-minute candles: what a release did to gold and crude. We didn't test it on building the calendar. BLS's schedule pages: Free. CPI and jobs dates to December 2027, in Eastern time; the calendar is updated as needed. EIA's schedule and file: Free. Every Wednesday with its exceptions, and wpsr-calendar.json is a direct download. The Fed's FOMC calendar: Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release. A chat AI with the file: Your chat plan; our run used Claude on a Team plan. Give it the file and the US clock-change dates; our run matched every row.",
     "page": "/guides/us-economic-calendar-ist"
   },

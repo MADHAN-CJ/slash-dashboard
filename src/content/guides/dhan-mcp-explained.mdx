@@ -22,7 +22,7 @@ checkedOn: 2026-12-16
 sources:
   - name: "DhanHQ docs: home page"
     url: "https://docs.dhanhq.co/"
-    note: "Dhan MCP connects your live account to trade, manage your portfolio, fetch market data, set alerts and calculate margins; per-session consent; the apps it names; Dhan Skills and Dhan Cloud. Its MCP subpages opened only this home page on 16 Dec 2026. Read 16 Dec 2026"
+    note: "Dhan MCP connects your live account to trade, manage your portfolio, fetch market data, set alerts and calculate margins; per-session consent; the apps it names; Dhan Skills and Dhan Cloud. Read 16 Dec 2026"
   - name: "Dhan Support: API subscription plans"
     url: "https://dhan.co/support/platforms/dhanhq-api/what-are-the-available-api-subscription-plans-and-how-can-i-subscribe-to-them/"
     note: "the free Trading API, the Data API at ₹499 plus GST and the Pro Traders API at ₹999 plus GST, and what each includes; read 28 Nov and 16 Dec 2026"
@@ -85,26 +85,26 @@ sources:
     note: "codex mcp add with --url for a remote server; read 16 Dec 2026"
 faqs:
   - q: "What is the Dhan MCP server URL?"
-    a: "It's https://mcp.dhan.co/mcp, the same in every AI app. It's a remote server: you paste the address into your app as a custom connector, then sign in on Dhan's own page, so there's nothing to download. Dhan's docs home describes a per-session permission model with explicit consent. Dhan's detailed MCP pages opened only that docs home when we checked on 16 December 2026, so check the address in your app's connector list."
+    a: "It's https://mcp.dhan.co/mcp, the same in every AI app. It's a remote server: you paste the address into your app as a custom connector, then sign in on Dhan's own page, so there's nothing to download. Dhan's docs home describes a per-session permission model with explicit consent. Dhan's own setup steps are unverified as of 16 December 2026, so check the address in your app's connector list."
   - q: "Is Dhan MCP free?"
     a: "Connecting it and placing orders cost nothing: Dhan's support team says orders through Dhan MCP need no Data API, and its Trading API is free. Live quotes and option chains need the Data API, at ₹499 plus GST a month, renewed every 30 days, which comes to ₹588.82 with GST at 18% (our arithmetic). The Pro Traders API costs ₹999 plus GST. The offer that made the Data API free after a set number of trades has been discontinued."
   - q: "How do I connect Dhan to Claude?"
-    a: "Open Claude's settings, then Connectors (Plugins in Claude's December 2026 apps), add a custom connector with the URL https://mcp.dhan.co/mcp and sign in on Dhan's page. On Team and Enterprise plans an Owner or Primary Owner adds it first, in Organization settings, then Connectors. Anthropic says a Free account can add one custom connector. Dhan's own installation page opened only its docs home on 16 December 2026, and we didn't run these steps."
+    a: "Open Claude's settings, then Connectors (Plugins in Claude's December 2026 apps), add a custom connector with the URL https://mcp.dhan.co/mcp and sign in on Dhan's page. On Team and Enterprise plans an Owner or Primary Owner adds it first, in Organization settings, then Connectors. Anthropic says a Free account can add one custom connector. Dhan's own setup steps are unverified as of 16 December 2026, and we didn't run these steps."
   - q: "Can Dhan MCP place orders on my account?"
     a: "Yes, and they are real orders: Dhan's docs home says the server connects your live Dhan account to trade, and its support team says those orders need no Data API. If you only want to read, ask your AI which Dhan tools it has and block the ones that place, modify or cancel orders in your app's connector permissions, or remove the connector when you're not using it. Then check the Dhan app's order book."
   - q: "Does Dhan MCP need the Data API?"
     a: "For live quotes and option chains, yes. Dhan's plans page puts real-time prices, market depth and option chain data in the Data API, at ₹499 plus GST a month, while order placement, positions, statements, and portfolio and funds sit in the free Trading API. Dhan's support team also says orders through Dhan MCP need no Data API. So you can read your account and trade without it, but not see live prices."
   - q: "Does Dhan MCP work with ChatGPT?"
-    a: "OpenAI's help page lists custom MCP servers for ChatGPT Business and Enterprise/Edu, on the web. An admin or owner adds the server from Plugins, with the URL https://mcp.dhan.co/mcp, and you then sign in on Dhan's page; OpenAI says you no longer need to turn on Developer Mode first. Dhan's own ChatGPT steps opened only its docs home on 16 December 2026, and we haven't tested Dhan MCP in ChatGPT."
+    a: "OpenAI's help page lists custom MCP servers for ChatGPT Business and Enterprise/Edu, on the web. An admin or owner adds the server from Plugins, with the URL https://mcp.dhan.co/mcp, and you then sign in on Dhan's page; OpenAI says you no longer need to turn on Developer Mode first. Dhan's own ChatGPT steps are unverified as of 16 December 2026, and we haven't tested Dhan MCP in ChatGPT."
   - q: "Can Dhan MCP set alerts on F&O or MCX?"
-    a: "Dhan's docs home says Dhan MCP can set alerts, but the alerts page that said which instruments they cover opened only that home page on 16 December 2026. Check in your app before you rely on one for an option or an MCX contract. slash.markets, which we make, can watch an option, or an MCX contract with a free Zerodha login, and emails you when your condition becomes true. Alerts can be delayed."
+    a: "Dhan's docs home says Dhan MCP can set alerts, but which instruments they cover is unverified as of 16 December 2026. Check in your app before you rely on one for an option or an MCX contract. slash.markets, which we make, can watch an option, or an MCX contract with a free Zerodha login, and emails you when your condition becomes true. Alerts can be delayed."
   - q: "Should I use a community Dhan MCP server?"
     a: "Use the official one, which you sign in to on Dhan's own page. A server that runs on your computer needs a Dhan API access token, which Dhan's support pages say stays valid for 24 hours. Until it expires, anything that can read that token can call Dhan's APIs as you, orders included. A GitHub search on 16 December 2026 found 25 repositories called Dhan MCP or similar, none from Dhan's own account."
 draft: false
 signoff: { by: "Sahil", on: 2026-12-10 }
 ---
 
-**Dhan MCP is Dhan's official MCP server: add `https://mcp.dhan.co/mcp` to your AI app, sign in on Dhan's page, and your AI can read your portfolio and place real orders, while live market data needs Dhan's paid Data API.** This guide is for Dhan traders using Claude, ChatGPT, Cursor or Codex. It covers what Dhan says the server does, what it costs, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation on 28 November and 4 December 2026, and re-checked every Dhan fact on 16 December: Dhan's detailed MCP pages then opened only its docs home page, so this version keeps only what Dhan's pages still say that day. We didn't connect Dhan MCP for this guide. We build slash.markets, a web app where an AI agent answers market questions. For working out the option chain and watching an option or an MCX contract, it's our pick, with no Data API needed; the section near the end says why, and where Dhan MCP does better. It's one of our [guides to connecting your AI](/guides).
+**Dhan MCP is Dhan's official MCP server: add `https://mcp.dhan.co/mcp` to your AI app, sign in on Dhan's page, and your AI can read your portfolio and place real orders, while live market data needs Dhan's paid Data API.** This guide is for Dhan traders using Claude, ChatGPT, Cursor or Codex. It covers what Dhan says the server does, what it costs, the setup in each app, how Dhan MCP differs from Dhan Skills and Dhan Cloud, and what to check before an AI places a real order. We read Dhan's documentation on 28 November and 4 December 2026, and its docs home page and support pages again on 16 December; this guide keeps to what those pages said that day. We didn't connect Dhan MCP for this guide. We build slash.markets, a web app where an AI agent answers market questions. For working out the option chain and watching an option or an MCX contract, it's our pick, with no Data API needed; the section near the end says why, and where Dhan MCP does better. It's one of our [guides to connecting your AI](/guides).
 
 ## What is Dhan MCP?
 
@@ -129,7 +129,7 @@ Dhan's docs home says the server "connects your live Dhan account" to any MCP ap
 
 ## What can Dhan MCP do?
 
-**Dhan's docs home lists five jobs: trade, manage your portfolio, fetch market data, set alerts and calculate margins.** Live market data is the one Dhan's plans page puts behind the paid Data API. Dhan's MCP tool pages, which named each tool, opened only the docs home page when we checked on 16 December 2026, so this table keeps what Dhan's pages still say.
+**Dhan's docs home lists five jobs: trade, manage your portfolio, fetch market data, set alerts and calculate margins.** Live market data is the one Dhan's plans page puts behind the paid Data API. This table keeps to what Dhan's docs home and support pages said on 16 December 2026; the server's full tool list is unverified.
 
 | Job | What Dhan's pages say | Data API? | Ask it |
 |---|---|---|---|
@@ -176,7 +176,7 @@ To see exactly what your connection offers, ask your AI "What tools do you have 
 
 ## How do I set up Dhan MCP in Claude?
 
-**Add a custom connector, then sign in to Dhan.** Dhan's installation page opened only its docs home page on 16 December 2026, so these steps follow Anthropic's help article, read that day. We didn't run them for Dhan.
+**Add a custom connector, then sign in to Dhan.** These steps follow Anthropic's help article, read on 16 December 2026. We didn't run them for Dhan.
 
 1. **Open Claude's settings, then Connectors.** In Claude's December 2026 apps, open Plugins instead. On Team and Enterprise plans, an Owner or Primary Owner first adds the connector for everyone, in Organization settings, then Connectors.
 2. **Add a custom connector with the URL `https://mcp.dhan.co/mcp`.**
@@ -196,7 +196,7 @@ Then start Claude Code, enter `/mcp`, pick dhan and sign in to Dhan in your brow
 
 **The address is the same in every app: `https://mcp.dhan.co/mcp`.**
 
-Dhan's own steps for these apps opened only its docs home page on 16 December 2026. These come from each app's own documentation, read that day, and we haven't tested them with Dhan.
+These steps come from each app's own documentation, read on 16 December 2026, and we haven't tested them with Dhan.
 
 **ChatGPT.** OpenAI's help page lists custom MCP servers for ChatGPT Business and Enterprise/Edu, on the web, and on a Business workspace only admins and owners can add one. Add the server from Plugins with the address above; OpenAI says "You don't need to turn on Developer Mode first". Then sign in with Dhan.
 
@@ -244,7 +244,7 @@ Dhan's support pages describe a static IP requirement for orders placed through 
 
 ## What Dhan MCP can't do yet
 
-**Dhan's pages that still load list few limits; the tool pages that described the rest opened only the docs home page on 16 December 2026.** What we can still say:
+**Dhan's docs home and support pages list few limits, and the limits of each MCP tool are unverified as of 16 December 2026.** What we can say:
 
 - **No live data without the Data API.** Real-time prices, market depth and option chain data sit in the ₹499-a-month Data API, not the free Trading API.
 - **No analysis of its own.** Dhan describes the server as fetching data and acting on your account. It doesn't say it works out PCR, max pain or indicators, so your AI has to compute them.

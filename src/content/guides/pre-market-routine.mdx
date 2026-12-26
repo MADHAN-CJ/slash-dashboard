@@ -54,7 +54,7 @@ sources:
     note: "F&O securities: 218 stocks, time stamp 14-Dec-2026 09:08:50. Read 14 Dec 2026 at 1:42 pm IST"
   - name: "NSE: option chain"
     url: "https://www.nseindia.com/option-chain"
-    note: "OI and change in OI in contracts, as our option chain guide read it on 5 Dec 2026. Read again on 8 Dec 2026, as on 9:59:59 am IST, to check slash.markets' answer"
+    note: "OI and change in OI in contracts. Read 5 Dec 2026, and again 8 Dec 2026, as on 9:59:59 am IST"
   - name: "NSE: live indices, 14 December 2026"
     url: "https://www.nseindia.com/market-data/live-market-indices"
     note: "Nifty 50 opened at 25,989.15 against a previous close of 25,921.80; India VIX opened at 14.85. Read 14 Dec 2026 at 1:45 pm IST"
@@ -78,7 +78,7 @@ sources:
     note: "MoSPI's calendar of CPI release dates, not checked for this guide"
   - name: "Office of the Economic Adviser, DPIIT"
     url: "https://eaindustry.nic.in/"
-    note: "WPI press releases and its Advance Release Calendar. Read 16 Dec 2026"
+    note: "WPI press releases; the site links to its Advance Release Calendar. Read 16 Dec 2026"
   - name: "NSE: NSE International Exchange unveils a new identity for GIFT Nifty"
     url: "https://www.nseindia.com/static/resources/nse-international-exchange-unveils-a-new-identity-for-gift-nifty"
     note: "Nifty derivatives moved from the Singapore Exchange to NSE IX, dollar-denominated. Read 14 Dec 2026"
@@ -167,7 +167,7 @@ The F&O file counts units; we divided by Nifty's lot size of 65, and the formula
 
 The routine leans on the changes more than on the two largest strikes. The put-call ratio doubled in a day, from Thursday's 0.61, as put open interest for the expiry rose by 13,07,861 contracts and call open interest fell by 6,25,699. The routine reads no direction into that (our [PCR and max pain guide](/guides/nifty-pcr-max-pain) sets out how traders read the ratio, both ways); it uses the jump to find where contracts moved. Call open interest at 26,000 fell by 93,480 contracts, about 37% of Thursday's, and put open interest rose most at 25,600, by 90,000: those strikes become conditions below. The 15 December contracts expire on Tuesday, so on Monday they had two sessions left; our [Nifty expiry day page](/rules/nifty-expiry-day) has the rule. The ban file limits what you can trade: NSE's page says derivatives in a listed security may be traded "only to decrease their positions". SAIL was on Friday's list and stayed on Monday's.
 
-We read the ban file too quickly ourselves the first time. We printed its first five lines, saw four names and noted that SAIL had dropped off; the fifth name was on line six. **Count the names in the file against the number on its last line before you note who's in or out.**
+A quick look at Monday's ban file can miss a name: its first five lines show only four, and SAIL, the fifth, is on line six. **Count the names in the file against the number on its last line before you note who's in or out.**
 
 To rebuild the open interest figures yourself:
 
@@ -186,7 +186,7 @@ To rebuild the open interest figures yourself:
 =SUMIFS(X:X,H:H,"NIFTY",J:J,"2026-12-15",M:M,"PE")/65
 ```
 
-Done when the first gives 1.2277, the put-call ratio; the second 252404, the contracts at the largest call; and the third 27000, its strike. Swap CE for PE in the second and third for the puts: 181634 at 25000. The fourth to seventh give the calls' largest fall, -93480 at 26000, and the puts' largest rise, 90000 at 25600; swap MINIFS and MAXIFS for the other direction. The last two give the puts' total, 3343088 contracts, and the day's change, 1307861; with CE, 2722995 and -625699. A script that mimics these formulas checked each answer; we haven't run them in a spreadsheet app. On [Thursday's file](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261210_F_0000.csv.zip), the first gives 0.6078. On a phone, read NSE's option chain for the expiry instead: its OI and CHNG IN OI columns count contracts, and its Total row gives each side's OI for the ratio, as our [option chain guide](/guides/option-chain-analysis) shows. The formulas need a laptop once; save the sheet as a template and paste each new file into it. The index closes are one row each in [NSE's index file for 11 December](https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv): Nifty 50 and India VIX, in the Closing Index Value column.
+Done when the first gives 1.2277, the put-call ratio; the second 252404, the contracts at the largest call; and the third 27000, its strike. Swap CE for PE in the second and third for the puts: 181634 at 25000. The fourth to seventh give the calls' largest fall, -93480 at 26000, and the puts' largest rise, 90000 at 25600; swap MINIFS and MAXIFS for the other direction. The last two give the puts' total, 3343088 contracts, and the day's change, 1307861; with CE, 2722995 and -625699. We checked each answer, but haven't run the formulas in a spreadsheet app. On [Thursday's file](https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261210_F_0000.csv.zip), the first gives 0.6078. On a phone, read NSE's option chain for the expiry instead: its OI and CHNG IN OI columns count contracts, and its Total row gives each side's OI for the ratio, as our [option chain guide](/guides/option-chain-analysis) shows. The formulas need a laptop once; save the sheet as a template and paste each new file into it. The index closes are one row each in [NSE's index file for 11 December](https://nsearchives.nseindia.com/content/indices/ind_close_all_11122026.csv): Nifty 50 and India VIX, in the Closing Index Value column.
 
 On 13 December, Google AI Mode told a trader to list the "Highest Call OI (resistance) and Put OI (support) strikes", reading the largest open interest as a level. The opposite reading: every open contract has a buyer and a seller, so a large figure at 27,000 says many contracts are open there and leaves out who sold them and why, as our [option chain guide](/guides/option-chain-analysis) shows.
 
@@ -245,7 +245,7 @@ For an options trader, the pre-open only shows Nifty's indicative open (options 
 
 ## What did AI engines say about pre-market analysis?
 
-**All five engines answered, three gave Friday's Nifty close correctly, and two gave outdated morning times; three offered levels or a direction for the day, which a records-only routine leaves out.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week and store the answers with their links. Our run of 13 December 2026 at 10:53 am IST, a Sunday, had two questions on the morning check:
+**All five engines answered, three gave Friday's Nifty close correctly, and two gave outdated morning times; three offered levels or a direction for the day, which a records-only routine leaves out.** We put traders' questions to ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity each week. Our run of 13 December 2026 at 10:53 am IST, a Sunday, had two questions on the morning check:
 
 | Question | Where they agreed | What went wrong |
 |---|---|---|

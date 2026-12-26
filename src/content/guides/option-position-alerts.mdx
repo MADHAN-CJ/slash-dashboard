@@ -36,7 +36,7 @@ sources:
     note: "India VIX measures the market's expectation of volatility over the near term, from Nifty option order books, over the next 30 calendar days. Read 8 Dec 2026"
   - name: "NSE: option chain (equity derivatives)"
     url: "https://www.nseindia.com/option-chain"
-    note: "Nifty 15 Dec 2026 expiry, as on 08-Dec-2026 09:59:59, 14:34:29, 14:45:35 and 15:45:00 IST among other reads; CSVs downloaded each time. Read 8 Dec 2026"
+    note: "Nifty 15 Dec 2026 expiry, as on 08-Dec-2026 09:59:59, 14:34:29, 14:45:35 and 15:45:00 IST among other reads. Read 8 Dec 2026"
   - name: "NSE: F&O results file, 8 December 2026"
     url: "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261208_F_0000.csv.zip"
     note: "The NIFTY 15 Dec 2026 25,900 put at the 8 Dec close: 26,80,535 units or 41,239 contracts, last price ₹139.85. Read 8 Dec 2026"
@@ -156,7 +156,7 @@ From NSE's option chain downloads as on 09:59:59, 14:34:29 and 14:45:35 IST, its
   caption="From NSE's option chain download for the 15 Dec 2026 expiry as on 08-Dec-2026 09:59:59 IST and its F&O results file for 8 Dec 2026, both read 8 Dec 2026. Contracts; the file's units divided by 65."
 />
 
-The OI watch had nothing to catch: every reading after we set it, ours and NSE's, was above its base. Why that base was our mistake is the subject of "Where this failed for us" near the end. NSE's figures give India VIX's open, and its high for the day, as 14.96, the same as the previous close; it was down to 14.11 by the time we set the watch, rose 2.2% to 14.42 at the last check, against a trigger 5% up, and closed at 14.43. The day before, it had swung 12% from its low to its high within the session. To size a trigger, look at how far the number moves in an ordinary stretch: the put's open interest moved between 40,674 and 41,299 contracts from 2:34 to 2:44 pm. Set the level outside that range, at a point you'd act on.
+The OI watch had nothing to catch: every reading after we set it, ours and NSE's, was above its base. Why that base matters is the subject of "Where this failed for us" near the end. NSE's figures give India VIX's open, and its high for the day, as 14.96, the same as the previous close; it was down to 14.11 by the time we set the watch, rose 2.2% to 14.42 at the last check, against a trigger 5% up, and closed at 14.43. The day before, it had swung 12% from its low to its high within the session. To size a trigger, look at how far the number moves in an ordinary stretch: the put's open interest moved between 40,674 and 41,299 contracts from 2:34 to 2:44 pm. Set the level outside that range, at a point you'd act on.
 
 ## Three alert prompts to set in the morning
 
@@ -220,7 +220,7 @@ Cards 2 and 3 say "from now", as we did, and "Where this failed for us" shows wh
 
 ## What did AI engines say about Nifty option alerts?
 
-**None described an alert on a trader's own open position, none named a tool that alerts on India VIX, and two still gave Thursday as Nifty's weekly expiry.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer. In the run of Sunday 6 December 2026 at 11:11 am IST, four questions were about alerts:
+**None described an alert on a trader's own open position, none named a tool that alerts on India VIX, and two still gave Thursday as Nifty's weekly expiry.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask. In our run of Sunday 6 December 2026 at 11:11 am IST, four questions were about alerts:
 
 | Question | What they said | What went wrong |
 |---|---|---|
@@ -275,7 +275,7 @@ Its base fits NSE's figures, in units: 38,653 contracts at about 10:14 am sits b
 
 ## Where this failed for us
 
-**We set the OI watch "from now", and by 10:14 am "now" had nearly doubled.** At that moment the 25,900 put held 38,653 contracts, after adding 18,542 since the previous close, so even a 10% fall would have left 34,787, about 1.7 times that close. The watch could tell us about a collapse in that strike's open interest, not about part of the morning's build-up being closed. **Set the base at the previous close, or at a level you'd act on, and make the app name it before you leave.**
+**The OI watch was set "from now", and by 10:14 am "now" had nearly doubled.** At that moment the 25,900 put held 38,653 contracts, after adding 18,542 since the previous close, so even a 10% fall would have left 34,787, about 1.7 times that close. The watch could tell us about a collapse in that strike's open interest, not about part of the morning's build-up being closed. **Set the base at the previous close, or at a level you'd act on, and make the app name it before you leave.**
 
 ## If your alert fires too often, or never
 

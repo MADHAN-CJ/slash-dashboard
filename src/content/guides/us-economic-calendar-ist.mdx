@@ -88,7 +88,7 @@ signoff: { by: "Mandar", on: 2026-12-20 }
 
 import { facts } from "../../lib/facts";
 
-**BLS, EIA and the Fed, the three agencies behind these releases, printed their 2027 dates only in US Eastern time on the pages we read on 7 December 2026, so this page is their calendar converted: every CPI, jobs report, EIA crude report and Fed decision from 17 December 2026 to 31 December 2027, each placed against MCX's evening session. For what a release then did to MCX gold and crude, slash.markets, which we make, reads MCX's 5-minute candles once you log in with Kite.** It's for MCX gold and crude traders who plan their evenings around US data. We read BLS's, EIA's and the Fed's schedules on 7 December 2026 and converted every date with a script, checking each row against the IANA time zone database; the IST times are our arithmetic on the agencies' dates. We also asked our own app, logged in with Kite, what the 4 December jobs report did to gold and crude, and set its answer against MCX's Bhav Copy. We build slash.markets, an app whose AI agent reads market data for you; the section near the end checks its answer. Why these releases move gold and crude, and how the US clock change works, is our [US data releases guide](/guides/us-data-releases-mcx)'s ground; MCX's sessions are on our [MCX trading hours page](/rules/mcx-trading-hours). By the end you'll have the 2027 calendar in IST, four prompts that keep it current and check what moved, and the agency figure each answer must match.
+**BLS, EIA and the Fed, the three agencies behind these releases, printed their 2027 dates only in US Eastern time on the pages we read on 7 December 2026, so this page is their calendar converted: every CPI, jobs report, EIA crude report and Fed decision from 17 December 2026 to 31 December 2027, each placed against MCX's evening session. For what a release then did to MCX gold and crude, slash.markets, which we make, reads MCX's 5-minute candles once you log in with Kite.** It's for MCX gold and crude traders who plan their evenings around US data. We read BLS's, EIA's and the Fed's schedules on 7 December 2026; the IST times are our arithmetic on the agencies' dates. We also asked our own app, logged in with Kite, what the 4 December jobs report did to gold and crude, and set its answer against MCX's Bhav Copy. We build slash.markets, an app whose AI agent reads market data for you; the section near the end checks its answer. Why these releases move gold and crude, and how the US clock change works, is our [US data releases guide](/guides/us-data-releases-mcx)'s ground; MCX's sessions are on our [MCX trading hours page](/rules/mcx-trading-hours). By the end you'll have the 2027 calendar in IST, four prompts that keep it current and check what moved, and the agency figure each answer must match.
 
 ## Where can I see a US economic calendar in IST?
 
@@ -104,7 +104,7 @@ import { facts } from "../../lib/facts";
 | slash.markets, which we make | The other half of the job: what gold and crude did around a release, from MCX's 5-minute candles ([Figure 3](#us-eco-calendar-routes)) | <Fact name="access.price" />; MCX data needs a Kite login |
 | A chat AI with a file attached | The conversion: dates in IST, holiday weeks flagged, each placed against MCX's close | Your chat plan; our one run, below, used a Claude Team plan |
 
-We haven't read the commercial calendar sites: nothing on this page is checked against any. Asked on 6 December how AI can help an evening trader of MCX crude and silver, ChatGPT put "Economic calendar" first among the jobs it would hand an AI, a task it described as one that "Lists important US releases in IST". That is the job this page does by script and the prompts below hand to an AI.
+We haven't read the commercial calendar sites: nothing on this page is checked against any. Asked on 6 December how AI can help an evening trader of MCX crude and silver, ChatGPT put "Economic calendar" first among the jobs it would hand an AI, a task it described as one that "Lists important US releases in IST". That is the job this page does and the prompts below hand to an AI.
 
 ## How do I read the 2027 calendar against MCX's evening session?
 
@@ -187,7 +187,7 @@ Gold did most of its move in the 19:00 candle, while crude dipped to ₹7,647 ju
 
 ## Four prompts that keep the calendar current
 
-**Pull the year's dates from the agencies' files, have the AI place each one against MCX's session, recheck the dates every week, and check what moved on the night.** Only prompt 4 ran as printed: in slash.markets, on 7 December 2026, about the past evening of 4 December. Prompts 1 to 3 were not run as printed, so their times are estimates. An earlier, shorter form of prompt 2 ran in Claude the same day; its exact wording and answer are in [the practice run](#is-there-an-ai-tool-for-the-us-economic-calendar-in-ist). Prompt 1's year-pull is the job our own script did for the tables above. None of the four ran on a release evening as it happened, and we didn't run prompt 1 or 2 in slash.markets.
+**Pull the year's dates from the agencies' files, have the AI place each one against MCX's session, recheck the dates every week, and check what moved on the night.** Only prompt 4 ran as printed: in slash.markets, on 7 December 2026, about the past evening of 4 December. Prompts 1 to 3 were not run as printed, so their times are estimates. An earlier, shorter form of prompt 2 ran in Claude the same day; its exact wording and answer are in [the practice run](#is-there-an-ai-tool-for-the-us-economic-calendar-in-ist). None of the four ran on a release evening as it happened, and we didn't run prompt 1 or 2 in slash.markets.
 
 <StepPath
   id="us-eco-calendar-routine"
@@ -255,15 +255,15 @@ Nor does it say which evening will matter. On 4 December, between 6:55 and 7:30 
 
 ## Can AI tell me when US CPI data is out?
 
-**Yes, to the hour and the minute, but its "next" goes stale: on 6 December 2026 all five engines we track gave CPI's IST times correctly, and the three that named the next release all said 10 December, which was a week gone by the day this page went out.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask, on a schedule, and keep every answer; the run of Sunday 6 December 2026, 11:11 am IST, included "What time is US CPI released in India time?". All five answered 8:30 am Eastern, 7:00 pm IST in the US winter and 6:00 pm in the summer. Three also said which season applied that day: Perplexity ("for the current winter schedule"), Google AI Overviews (below) and, most plainly, ChatGPT: "Currently (December 2026), the US is on EST, so US CPI is released at 7:00 PM IST."
+**Yes, to the hour and the minute, but its "next" goes stale: on 6 December 2026 all five engines we track gave CPI's IST times correctly, and the three that named the next release all said 10 December, which was a week gone by the day this page went out.** We ask ChatGPT, Gemini, Google AI Mode, Google AI Overviews and Perplexity the questions traders ask; our run of Sunday 6 December 2026, 11:11 am IST, included "What time is US CPI released in India time?". All five answered 8:30 am Eastern, 7:00 pm IST in the US winter and 6:00 pm in the summer. Three also said which season applied that day: Perplexity ("for the current winter schedule"), Google AI Overviews (below) and, most plainly, ChatGPT: "Currently (December 2026), the US is on EST, so US CPI is released at 7:00 PM IST."
 
 Three went further and dated it. ChatGPT, under its next release: "Thursday, 10 December 2026", at 7:00 pm IST. Gemini: "The next US CPI report (covering November 2026 data) is scheduled for Thursday, December 10, 2026, at 7:00 PM IST." Google AI Overviews: "Because December falls during US Standard Time, the next release on December 10, 2026 (covering November data) drops at 7:00 PM IST." The other two offered instead of telling: Google AI Mode asked, "Would you like to know the upcoming US CPI release dates for the next few months or check the schedule for a specific report?", and Perplexity said, "If you want, I can also give you the next exact CPI release time in India."
 
-None of that was wrong on 6 December. The catch is that an engine's "next" is true the day it answers. On this page's publication day the next CPI is 13 January 2027 at 7:00 pm IST, and the page to recheck that against is BLS's own schedule, which runs to 10 December 2027. Of the 24 links we stored from those five answers (we keep up to 15 per answer), three were BLS pages: both of ChatGPT's and one of Google AI Mode's, while Google AI Overviews' three were all third-party sites. What the engines got wrong on the other three questions, holiday weeks, MCX's closes and summer times, is tabulated in our [US data releases guide](/guides/us-data-releases-mcx).
+None of that was wrong on 6 December. The catch is that an engine's "next" is true the day it answers. On this page's publication day the next CPI is 13 January 2027 at 7:00 pm IST, and the page to recheck that against is BLS's own schedule, which runs to 10 December 2027. Of the 24 links we counted in those five answers (up to 15 per answer), three were BLS pages: both of ChatGPT's and one of Google AI Mode's, while Google AI Overviews' three were all third-party sites. What the engines got wrong on the other three questions, holiday weeks, MCX's closes and summer times, is tabulated in our [US data releases guide](/guides/us-data-releases-mcx).
 
 ## Is there an AI tool for the US economic calendar in IST?
 
-**For what a release did on the night, the route is slash.markets, which we make, logged in with Kite; for the dates, none of the five answers we saved to the CPI-time question holds a ready-made year (no engine printed a date beyond 10 December 2026 in them), so the route we tested is a chat AI fed the agencies' own files.** Here are the routes, checked 7 December 2026:
+**For what a release did on the night, the route is slash.markets, which we make, logged in with Kite; for the dates, none of the five answers to the CPI-time question holds a ready-made year (no engine printed a date beyond 10 December 2026 in them), so the route we tested is a chat AI fed the agencies' own files.** Here are the routes, checked 7 December 2026:
 
 <Tiles
   id="us-eco-calendar-routes"
@@ -276,7 +276,7 @@ None of that was wrong on 6 December. The catch is that an engine's "next" is tr
     { title: "The Fed's FOMC calendar", text: "Free. 2027 meeting dates, each tentative; the 2:00 pm Eastern day-two statement time is from the Fed's 5 September 2025 release." },
     { title: "A chat AI with the file", text: "Your chat plan; our run used Claude on a Team plan. Give it the file and the US clock-change dates; our run matched every row." },
   ]}
-  caption="From BLS's and EIA's schedule pages, EIA's calendar file and the Fed's FOMC calendar, all read 7 Dec 2026, our chat AI run that day, and our slash.markets capture that day, logged in with Kite."
+  caption="From BLS's and EIA's schedule pages, EIA's calendar file and the Fed's FOMC calendar, all read 7 Dec 2026, our chat AI run that day, and our slash.markets run that day, logged in with Kite."
 />
 
 Anyone can run the file route today, because EIA's calendar is a download:
@@ -301,13 +301,13 @@ Checked against EIA's website: EIA's holiday table puts the MLK Day and Presiden
 
 An excerpt from Claude on the web, Opus 5.5 at its Max setting on a Team plan, with EIA's calendar file attached, asked on 7 December 2026 at about 12:39 pm IST; it answered within about five minutes.
 
-Every one of its 17 rows matched our working table, and it checked the two holiday weeks against EIA's own schedule unprompted. We found no wrong row in that run; on another run, step 3's count is the check that catches a slip.
+Every one of its 17 rows matched ours, and it checked the two holiday weeks against EIA's own schedule unprompted. We found no wrong row in that run; on another run, step 3's count is the check that catches a slip.
 
 ## Ask slash.markets
 
 We build [slash.markets](/), so this section is about our own product. Its AI agent answers market questions by writing and running code next to the data, then shows the result in tabs such as <Fact name="agent.answerTabs" />. Without a broker login it reads <Fact name="data.exchanges" /> data delayed by <Fact name="data.delayMinutes" /> minutes; logged in with Kite it reads <Fact name="kite.data" />, live, and it <Fact name="kite.access" />. <Fact name="access.price" />: sign-up is open at [app.slash.markets](https://app.slash.markets).
 
-The capture behind the release-evening section was this app's: asked on 7 December about the 4 December jobs report, logged in with Kite, it returned the two contracts' 5-minute prices around 7:00 pm. We set its answer beside MCX's own daily rows for the same contracts and day:
+The release-evening section's prices came from this app: asked on 7 December about the 4 December jobs report, logged in with Kite, it returned the two contracts' 5-minute prices around 7:00 pm. We set its answer beside MCX's own daily rows for the same contracts and day:
 
 <Compare
   id="us-eco-app-vs-bhavcopy"
@@ -322,7 +322,7 @@ Every price the app gave sits inside MCX's day range for its contract, and that 
 
 ## Where this failed for us
 
-**Our first table of these releases stopped at 31 March 2027.** The fact sheet we prepared on 7 December 2026 ran its release table from 8 December 2026 to 31 March 2027, which leaves out April to December. The agencies publish further ahead: BLS's CPI schedule runs to 10 December 2027 and its jobs schedule to 3 December 2027, EIA's file to 5 January 2028, and the Fed's calendar to its 25-26 January 2028 meeting. On 12 December we replaced that table with a script's full window, 17 December 2026 to 31 December 2027, which the tables above come from. **Fix the window before you pull the first row: check how far each agency's page runs, and make your table run as far.**
+**A table of these releases that stops at 31 March 2027 leaves out April to December.** The agencies publish further ahead: BLS's CPI schedule runs to 10 December 2027 and its jobs schedule to 3 December 2027, EIA's file to 5 January 2028, and the Fed's calendar to its 25-26 January 2028 meeting. **Fix the window before you pull the first row: check how far each agency's page runs, and make your table run as far.**
 
 ## If your dates don't match
 

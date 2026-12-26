@@ -25,7 +25,7 @@ const placed = new Set([...cols.flatMap((c) => c.paths), ...LEGAL, "/"]);
 const extra = PAGES.filter((p) => !placed.has(p.path) && (p.nav === "footer" || p.nav === "both")).map((p) => p.path);
 const columns = [
   { label: "Product", links: cols[0].paths.map(reg) },
-  { label: "Use cases", links: useCases.map((u) => ({ href: `/use-cases/${u.id}`, text: u.data.title.split(":")[0] })) },
+  { label: "Use cases", links: useCases.map((u) => ({ href: `/use-cases/${u.id}`, text: u.data.title.split(": ")[0] })) },
   { label: "Resources", links: cols[1].paths.map(reg) },
   { label: "Company", links: [...cols[2].paths, ...extra].map(reg) },
 ]

@@ -27,7 +27,7 @@ const clean = (groups: { label: string; items: (Item | undefined)[] }[]): Group[
   groups.map((g) => ({ label: g.label, items: g.items.filter((i): i is Item => i !== undefined) })).filter((g) => g.items.length > 0);
 
 // A guide's title up to its colon: "Zerodha Kite MCP explained", not the whole H1.
-const short = (title: string) => title.split(":")[0].trim();
+const short = (title: string) => title.split(": ")[0].trim();
 const guides = newestFirst(await getPublished("guides"));
 const featured = guides[0];
 const latest: Item[] = guides.slice(1, 4).map((g) => ({ t: short(g.data.title), href: articlePath("guides", g.id) }));
@@ -48,7 +48,7 @@ const menus: Menu[] = [
           reg("/works-with", "Connections, live and coming"),
         ],
       },
-      { label: "Use cases", items: useCases.map((u) => ({ t: u.data.title.split(":")[0], href: `/use-cases/${u.id}` })) },
+      { label: "Use cases", items: useCases.map((u) => ({ t: u.data.title.split(": ")[0], href: `/use-cases/${u.id}` })) },
     ]),
   },
   {

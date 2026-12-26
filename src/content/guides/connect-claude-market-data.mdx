@@ -105,7 +105,7 @@ faqs:
   - q: "Can I use NSE's MCP with Claude's free plan?"
     a: "Probably, but the two vendors disagree. Anthropic's help page says free accounts can add one custom connector, while NSE's page lists Claude's Pro, Max, Team and Enterprise plans. On a free account, add the live server, https://mcp.nseindia.in/cmmkt/mcp, as your one connector; the history server would be a second connector, which needs a paid plan. We tested only a Team workspace, where an Owner added both servers for everyone."
   - q: "Does NSE's MCP work with ChatGPT?"
-    a: "Yes, on paid ChatGPT plans, NSE's page says, and OpenAI's help page lists custom MCP servers for Business, Enterprise and Edu. On 16 December 2026 OpenAI said you add a server from Plugins, with no Developer Mode first. Add each NSE server with no sign-in, then turn both on in a new chat. We couldn't test it on our free ChatGPT account; our ChatGPT guide covers what it does without a connector."
+    a: "Yes, on paid ChatGPT plans, NSE's page says, and OpenAI's help page lists custom MCP servers for Business, Enterprise and Edu. On 16 December 2026 OpenAI said you add a server from Plugins, with no Developer Mode first. Add each NSE server with no sign-in, then turn both on in a new chat. We haven't tested it in ChatGPT; our ChatGPT guide covers what it does without a connector."
   - q: "Kite MCP or Dhan MCP: which should I connect to Claude?"
     a: "The one for the broker you trade with, since each reads only its own broker's account. The data differs too: Kite MCP's quotes, option chains included, come free with a Zerodha account, while Dhan's live quotes and option chains need its Data API, ₹499 plus taxes a month. Both can place orders, Kite's after you approve each one, so block the order tools if you only want to read."
 draft: false
@@ -180,7 +180,7 @@ Using the NSE connectors, where is Nifty 50 right now? Give the time of your dat
   caption="Claude's answer and NSE's Market Watch (indices) page, read within a minute of each other on 9 Dec 2026, and NSE's MCP page, read the same day. The 1.20-point gap is our arithmetic."
 />
 
-Claude called the figure live; NSE's own page says the server's intraday data is delayed by 1 to 3 minutes, and has no tick-by-tick or order book data. Our first try, with a prompt that reached Claude garbled, gave 25,923.25 at 11:17 against NSE's 25,926.65: the same story, 3.40 points apart.
+Claude called the figure live; NSE's own page says the server's intraday data is delayed by 1 to 3 minutes, and has no tick-by-tick or order book data.
 
 ## Is there an MCP server for the Indian stock market?
 
@@ -195,7 +195,7 @@ Claude called the figure live; NSE's own page says the server's intraday data is
 | Upstox | `https://mcp.upstox.com/mcp` | Upstox, once a day | Holdings, orders, positions, mutual funds, funds and profile | None: read-only |
 | FYERS | `https://mcp.fyers.in/mcp` | FYERS | Quotes, market depth with open interest, option chains, watchlists and alerts | None, but it edits watchlists and price alerts |
 
-We connected NSE's two servers and Kite MCP ourselves on 9 December 2026; the other rows come from each broker's own page, read that day. Kite's docs list BSE and MCX instruments beside NSE's, but we queried only an NSE option. Groww runs a server at `mcp.groww.in`, but its announcement page returned an error on 8 and 9 December, so we couldn't check what it offers. Angel One's developer docs listed no MCP server.
+We connected NSE's two servers and Kite MCP ourselves on 9 December 2026; the other rows come from each broker's own page, read that day. Kite's docs list BSE and MCX instruments beside NSE's, but we queried only an NSE option. Groww runs a server at `mcp.groww.in`; what it offers is unverified. Angel One's developer docs listed no MCP server.
 
 NSE's two servers are the only ones with no account behind them, so they're the safest first connection. NSE's page sets the terms: the data is for "information and learning", not real-time trading, investment advice or commercial products. The same page warns that old prices are not adjusted for splits or bonus issues, so ask Claude to check corporate actions when you compare long periods.
 
@@ -215,7 +215,7 @@ No, they can't. Both NSE connectors you have cover the cash market and indices o
 […]
 ```
 
-Claude on the web with NSE's connectors, 9 Dec 2026 at about 11:20 am IST; […] marks our cut. It called no data tool. The cut line offered to read NSE's option chain page in our browser, through another connector this workspace has; we didn't take it up.
+Claude on the web with NSE's connectors, 9 Dec 2026 at about 11:20 am IST; […] marks our cut. It called no data tool.
 
 Then we connected Kite MCP, in five steps:
 

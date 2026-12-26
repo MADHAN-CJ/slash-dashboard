@@ -36,7 +36,6 @@ const robots = noindex || SHOW_DRAFTS ? "noindex, nofollow" : "index, follow, ma
 {PUBLIC_BING_VERIFICATION && <meta name="msvalidate.01" content={PUBLIC_BING_VERIFICATION} />}
 <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
 <script type="application/ld+json" is:inline set:html={serialize(graph)} />
-{PUBLIC_GA4_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GA4_ID}`}></script>}
 {PUBLIC_GA4_ID && (
   <script is:inline define:vars={{ id: PUBLIC_GA4_ID }}>
     window.dataLayer = window.dataLayer || [];
@@ -46,6 +45,17 @@ const robots = noindex || SHOW_DRAFTS ? "noindex, nofollow" : "index, follow, ma
     const ai = /(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)/;
     const ref = document.referrer;
     if (ai.test(ref)) gtag("event", "ai_referral", { ai_source: new URL(ref).hostname });
+    // gtag.js loads after the page has loaded, when the browser is idle, so it no longer competes with the page for
+    // the main thread (T32, 21 Dec 2026). The calls above wait in dataLayer and are sent once it arrives.
+    const loadGtag = () => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+    };
+    const whenIdle = () => ("requestIdleCallback" in window ? requestIdleCallback(loadGtag, { timeout: 3000 }) : setTimeout(loadGtag, 1));
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle, { once: true });
   </script>
 )}
 {PUBLIC_POSTHOG_KEY && (

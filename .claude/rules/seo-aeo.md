@@ -52,7 +52,9 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 
 - **`/sitemap.xml`** (`src/pages/sitemap.xml.ts`) is built from the same registry and collections that build the pages.
   - Only released articles and indexable pages appear in it: no drafts, no article whose release date is ahead, and no `noindex` page, even on deploy previews. The same goes for llms.txt and RSS.
-  - `lastmod` comes from `updatedAt`, then `publishedAt`; rules pages use `checkedOn`.
+  - `lastmod` comes from `updatedAt`, then `publishedAt`; rules pages use `checkedOn`; legal pages use `lastUpdated`.
+  - Use cases and works-with pages use `updatedAt`, or else the later of `publishedAt` and the last commit to their entry file. Other registry pages use the last commit to their own `.astro` file (and `/faq` to `faq.yaml`), as the day it reached the branch in India (`src/lib/lastmod.ts`). A page that lists entries (a hub, `/use-cases`, `/works-with`) also counts the newest date it shows. Shared files (layouts, components, `facts.json`, the registry) don't count.
+  - Never the build date. Without the full git history (a shallow clone), those pages get no `lastmod`.
 - **`/robots.txt`** (`src/pages/robots.txt.ts`) allows everything and names the AI crawlers explicitly in their own allow groups.
   - It also points to the sitemap.
   - To hide a page, use `noindex`, never `Disallow`: a disallowed page can still be indexed, because crawlers cannot see its noindex.
@@ -60,7 +62,7 @@ Every page renders `<Seo>` exactly once. Pages never write their own title, cano
 - **`/llms.txt`** lists, in plain Markdown:
   - the one-line description;
   - the compliance line;
-  - every live core page and use case;
+  - every live core page, use case and works-with page;
   - every published article with its `answer`.
 - **`/rss.xml`** is one feed for all four article hubs.
 

@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
 description: "How slash.markets handles personal data collected on this website, in line with India's Digital Personal Data Protection Act, 2023."
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-28
 ---
 
 slash.markets is operated by Certus Innovations Pvt Ltd (“we”, “us”). This policy explains how we handle personal data collected on this website, in line with India’s Digital Personal Data Protection Act, 2023.
@@ -16,7 +16,7 @@ We also use Google Analytics and PostHog on this website, as described below.
 
 We use Google Analytics to see how people use this website. It records the pages you visit, the site that sent you here, whether you joined the waitlist, your device and browser, and your approximate location, which Google works out from your IP address. It sets cookies so it can recognise a return visit. Google explains [how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites). You can block Google Analytics in your browser settings or with Google’s [opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 
-We also use PostHog, a product analytics service, for the same purpose. It records the pages you visit and leave, the links and buttons you click, the site that sent you here, whether you joined the waitlist, your device and browser, and your approximate location, which PostHog works out from your IP address. It does not record what you type, and it does not record your screen. It stores a random identifier in your browser (a cookie and local storage) so it can recognise a return visit. The data is held by PostHog in the United States, under [PostHog’s privacy policy](https://posthog.com/privacy). You can block it in your browser settings or with a content blocker.
+We also use PostHog, a product analytics service, for the same purpose. It records the pages you visit and leave, the links and buttons you click, the site that sent you here, whether you joined the waitlist, your device and browser, and your approximate location, which PostHog works out from your IP address. It does not record what you type, and it does not record your screen. It stores a random identifier in your browser (a cookie and local storage) so it can recognise a return visit. Our application at app.slash.markets reads the same identifier, so if you later create an account there, your earlier visits to this website, including the link that brought you here, are linked to that account. The data is held by PostHog in the United States, under [PostHog’s privacy policy](https://posthog.com/privacy). You can block it in your browser settings or with a content blocker.
 
 ## Why we use it
 

@@ -63,6 +63,12 @@ const robots = noindex || SHOW_DRAFTS ? "noindex, nofollow" : "index, follow, ma
       defaults: "2025-05-24",
       // Visitors are anonymous here (no login on this site): no person profile until something identifies them.
       person_profiles: "identified_only",
+      // One visitor across slash.markets and app.slash.markets: the id sits in a cookie on .slash.markets (and in
+      // localStorage), and the app reads the same cookie, so a visit here and a later sign-up there are one person.
+      // These are posthog-js defaults today; they are spelled out so an upgrade cannot change them quietly.
+      persistence: "localStorage+cookie",
+      cross_subdomain_cookie: true,
+      cookieWinsOnConflict: true,
       // A marketing site: pageviews, page leaves and clicks (autocapture never records what is typed into a field).
       autocapture: true,
       capture_pageview: true,

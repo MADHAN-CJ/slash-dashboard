@@ -71,8 +71,7 @@ const menus: Menu[] = [
   },
 ].filter((m) => m.groups.length > 0);
 const hasProduct = menus.some((m) => m.label === "Product");
-const CONNECT =
-  "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=%2Fmarkets&connectorUrl=https%3A%2F%2Fmcp.slash.markets%2F";
+const CONNECT = SITE.claudeDirectoryUrl;
 const chevron = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>';
 ---
 <nav class="site-nav" aria-label="Main">

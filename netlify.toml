@@ -50,6 +50,58 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# The homepage's fonts and pictures (scripts/port-home-v3.mjs). Their names carry no hash, so give a file a new name when
+# it changes. Its scripts and stylesheet aren't here: they keep Netlify's default and are checked on every visit.
+[[headers]]
+  for = "/home-v3/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/win/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/desk.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/infosys.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/kite-logo.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/wallpaper-alert.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/wallpaper-alert-slash.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/wallpaper-build.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/home-v3/wallpaper-build-light.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/brand/*"
   [headers.values]

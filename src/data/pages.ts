@@ -39,15 +39,14 @@ const MANDAR_21_DEC = { by: "Mandar", on: "2026-12-21" };
 // placeholders for the founders' letter, Anil's card, the photos and the company name, which the slash.markets team gives.
 
 // The new homepage's copy and claims, as in the design mockup.
-const HOME_V3 = { by: "Madhan", on: "2026-12-23" };
+const HOME_V3 = { by: "Madhan", on: "2026-12-28" };
 export const PAGES: PageEntry[] = [
   {
     path: "/",
-    title: "slash.markets · Ask, set alerts and build dashboards",
+    title: "slash.markets: ask about Indian markets in Claude or ChatGPT",
     description:
-      "Ask about Indian markets in plain English, get alerts that message you, and build dashboards with Claude or ChatGPT. Read-only. Data is delayed 15 minutes.",
-    // The long and the short headline: the page shows one, by width.
-    h1: "Ask about Indian markets. Get alerts. Build dashboards. Ask the market anything.",
+      "Ask about Indian markets in plain English, set alerts and build dashboards with Claude or ChatGPT. Read-only. Data is delayed 15 minutes.",
+    h1: "Ask the market. Get alerts. Build dashboards.",
     nav: "none",
     status: "live",
     signoff: HOME_V3,

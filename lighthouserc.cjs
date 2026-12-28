@@ -27,10 +27,9 @@ module.exports = {
     assert: {
       assertMatrix: [
         { matchingUrlPattern: "^http://localhost:\\d+/.+", assertions: budgets("error") },
-        // The ported homepage (exact path /): layout shift and accessibility warn instead of failing, until the new
-        // Home replaces it. Its hero script resizes the hero after load (CLS about 0.82 on mobile, 14 Dec 2026),
-        // and its faint labels fail colour contrast (accessibility 0.94). Both are Sunny's design, kept unchanged
-        // by design-system.md, like the page's JS budget exemption. Speed and SEO still fail the build.
+        // The homepage (exact path /, scripts/port-home-v3.mjs): layout shift and accessibility warn instead of
+        // failing, because its faint labels fail colour contrast. They are the design's, kept unchanged, like the
+        // page's JS budget exemption. Speed and SEO still fail the build.
         { matchingUrlPattern: "^http://localhost:\\d+/$", assertions: budgets("warn") },
       ],
     },

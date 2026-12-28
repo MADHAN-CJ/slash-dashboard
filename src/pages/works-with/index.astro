@@ -17,6 +17,8 @@ if (!isBuilt(p)) return notBuilt();
 const pages = new Map<string, Awaited<ReturnType<typeof getPublished<"worksWith">>>[number]>((await getPublished("worksWith")).map((e) => [e.data.integration, e]));
 const trail = [{ name: "Home", path: "/" }, crumb(p)];
 const WHAT: Record<string, string> = {
+  claude: "Ask market questions from a Claude chat. Read-only: it places no orders.",
+  chatgpt: "Ask market questions from a ChatGPT chat. Read-only: it places no orders.",
   kite: "Log in with {kite.account} for live data, {kite.data}. It {kite.access}.",
 };
 const cards = facts.integrations.map((i) => {
@@ -33,7 +35,7 @@ const cards = facts.integrations.map((i) => {
 const items = cards.filter((c) => c.href).map((c) => ({ name: c.title, url: absUrl(c.href!) }));
 const g = graph(webPage({ path: p.path, name: p.title, description: p.description, type: "CollectionPage", crumbs: true }), breadcrumbs(p.path, trail), itemList(p.path, p.h1, items));
 ---
-<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Works with" h1={p.h1} sub={f("Each connection, marked live or coming. Today you ask the slash.markets agent in its web app; a Kite login makes the data live. Connections to {integrations.coming} are coming.")}>
+<Page seo={{ title: p.title, description: p.description, path: p.path, graph: g }} draft={p.status === "draft"} trail={trail} kicker="Works with" h1={p.h1} sub={f("Each connection, marked live or coming. Ask from Claude or ChatGPT, or ask the slash.markets agent in its web app; a Kite login makes the data live. A connection to {integrations.coming} is coming.")}>
   <Section id="connections" title="Connections">
     <CardGrid cols={2} cards={cards} />
   </Section>

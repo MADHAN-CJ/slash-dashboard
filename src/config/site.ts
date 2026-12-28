@@ -6,10 +6,11 @@ export const SITE = {
   lang: "en",
   ogLocale: "en_IN",
   appUrl: "https://app.slash.markets",
+  claudeDirectoryUrl: "https://claude.ai/directory/slash-markets", // our listing in Claude; the homepage's "Open Claude" has the same link
   waitlistEndpoint: "https://script.google.com/macros/s/AKfycbwSZiOdsnn9nk83jMygXsKNbQFwKw7EVOz3bHYTeqVkpPy1cZgSTS_xlauvz0J3SBrk/exec",
   defaultOgImage: "/og/default.jpg",
-  logo: "/assets/icons/markets-logomark.svg", // the browser icon; `npm run icons` draws the files below from it
+  logo: "/favicon.svg", // the browser icon, from the design mockup (scripts/port-home-v3.mjs); `npm run icons` draws the .ico and logoPng from it
   favicon: "/favicon.ico", // 16, 32 and 48 px, for browsers and crawlers that ask for /favicon.ico
-  appleTouchIcon: "/apple-touch-icon.png", // 180 px on white
+  appleTouchIcon: "/apple-touch-icon.png", // 180 px, from the design mockup
   logoPng: { url: "/logo-512.png", width: 512, height: 512 }, // the Organization logo in structured data
 } as const;

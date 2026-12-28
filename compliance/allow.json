@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "path": "/",
+    "phrase": "buy or sell calls",
+    "reason": "The FAQ says slash.markets gives none: \"with no buy or sell calls, targets or forecasts\"",
+    "approvedBy": "Madhan",
+    "date": "2026-12-23"
+  },
+  {
+    "path": "/",
+    "phrase": "win rate",
+    "reason": "A label on a made-up dashboard in the homepage demo, marked sample data; not a claim about slash.markets",
+    "approvedBy": "Madhan",
+    "date": "2026-12-23"
+  }
+]

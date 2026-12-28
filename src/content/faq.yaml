@@ -27,7 +27,7 @@ ai-apps:
   order: 4
   group: what-it-is
   q: "Which AI apps work with slash.markets?"
-  a: "Today you ask the slash.markets agent in its own web app. Connections to {integrations.coming} are coming, and each will get a setup page when it is live."
+  a: "Claude and ChatGPT. You can also ask the slash.markets agent in its own web app. A connection to {integrations.coming} is coming."
   link: /works-with
 delay:
   order: 5

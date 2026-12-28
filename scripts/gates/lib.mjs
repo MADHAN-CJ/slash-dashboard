@@ -169,10 +169,15 @@ export function copyText($) {
   $("[alt], [aria-label], [title], [placeholder]").each((_, e) => {
     for (const a of ["alt", "aria-label", "title", "placeholder"]) if ($(e).attr(a)) attrs.push($(e).attr(a));
   });
+  return [headText($), visibleText($), ...attrs].join(" \n ");
+}
+
+// The title, description and share tags: what search results and shared links show.
+export function headText($) {
   const metas = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]'].map(
     (s) => $(s).attr("content") ?? "",
   );
-  return [$("head > title").text(), ...metas, visibleText($), ...attrs].join(" \n ");
+  return [$("head > title").text(), ...metas].join(" \n ");
 }
 
 // public/_redirects lines: "from to status". Comments and blank lines are skipped.

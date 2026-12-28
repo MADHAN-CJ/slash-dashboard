@@ -39,16 +39,19 @@ const HUBS_GO_LIVE = { by: "the content team, with the team's yes to comparison 
 const MANDAR_21_DEC = { by: "Mandar", on: "2026-12-21" };
 // /how-it-works and /about (20 Dec 2026): drafted by the content team from facts.json and published captures; /about keeps
 // placeholders for the founders' letter, Anil's card, the photos and the company name, which the slash.markets team gives.
+
+// The new homepage's copy and claims, as in the design mockup.
+const HOME_V3 = { by: "Madhan", on: "2026-12-28" };
 export const PAGES: PageEntry[] = [
   {
     path: "/",
-    title: "slash.markets · Search the market like the web",
+    title: "slash.markets: ask about Indian markets in Claude or ChatGPT",
     description:
-      "slash.markets is a charting platform you can search. Ask about a stock, a level or an indicator, here or from your AI agent, and get a chart back.",
-    h1: "Search the market like the web",
+      "Ask about Indian markets in plain English, set alerts and build dashboards with Claude or ChatGPT. Read-only. Data is delayed 15 minutes.",
+    h1: "Ask the market. Get alerts. Build dashboards.",
     nav: "none",
     status: "live",
-    signoff: RENAMED,
+    signoff: HOME_V3,
   },
   {
     path: "/how-it-works",

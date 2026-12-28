@@ -1,4 +1,4 @@
-// Draws the raster icons from the logo mark (SITE.logo, public/assets/icons/markets-logomark.svg) in Chrome, and
+// Draws the raster icons from the logo mark (SITE.logo, public/favicon.svg) in Chrome, and
 // writes them to public/. Run it after the logo mark changes, and commit what it writes; the Netlify build never
 // runs it.
 //
@@ -6,8 +6,8 @@
 //
 // - favicon.ico: 16, 32 and 48 px on a transparent background, for browsers and crawlers that ask for
 //   /favicon.ico (the SVG stays the main icon; Google wants a multiple of 48 px).
-// - apple-touch-icon.png: 180 px, on white. iOS needs an opaque icon, and the mark is drawn for light backgrounds.
 // - logo-512.png: 512 px, on white, the Organization logo in the structured data (src/lib/graph.ts).
+// The SVG and apple-touch-icon.png come from the design mockup (scripts/port-home-v3.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { browser, root } from "./lib.mjs";
@@ -59,8 +59,7 @@ try {
   for (const size of [16, 32, 48]) small.push({ size, png: await draw(size, 1) });
   const out = {
     "favicon.ico": ico(small),
-    "apple-touch-icon.png": await draw(180, 0.78, "#ffffff"),
-    "logo-512.png": await draw(512, 0.78, "#ffffff"),
+    "logo-512.png": await draw(512, 0.9, "#ffffff"),
   };
   for (const [name, data] of Object.entries(out)) {
     writeFileSync(join(root, "public", name), data);

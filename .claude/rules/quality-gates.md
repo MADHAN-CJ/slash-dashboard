@@ -55,8 +55,8 @@ The sign-off and SEO-limit rules are also enforced earlier, by the schemas in `s
 - **JavaScript:**
   - content pages, hubs and core pages: 15 KB gzipped at most;
   - `/tools` pages: 60 KB at most;
-  - the homepage's current legacy scripts are exempt until the new Home replaces them.
-- **CSS:** 30 KB gzipped at most. HTML: 150 KB raw at most.
+  - the homepage's animated demos are exempt.
+- **CSS:** 30 KB gzipped at most; the homepage 55 KB (`CSS_BUDGET` in `scripts/gates/budgets.mjs`). HTML: 150 KB raw at most.
 - **Images:** no new image in `dist/` over 200 KB.
 - **Lighthouse (mobile)**, measured on `/`, `/guides`, one guide, one use case and `/faq` (`lighthouserc.cjs`; the use case and `/faq` join when they are built):
   - LCP under 2.5 s, CLS under 0.1, TBT under 200 ms;
@@ -106,7 +106,9 @@ Each one names the page, the rule and the reason, and goes when the page is fixe
 |---|---|---|---|
 | `/` | axe `color-contrast` | `tests/e2e/pages.e2e.ts` | The ported homepage's faint labels and inactive tabs (12 elements, such as `#bidbrk`, `.opt`, `.lab2`) are below 4.5:1. Sunny's design; the new Home replaces the page |
 | `/` | Lighthouse CLS and accessibility warn instead of failing | `lighthouserc.cjs` | The hero script resizes the hero after load (CLS about 0.82 on mobile, 14 Dec 2026), plus the contrast above. Speed and SEO still fail the build |
-| `/` | JavaScript budget | `JS_EXEMPT` in `scripts/gates/budgets.mjs` | The homepage's legacy scripts, until the new Home |
+| `/` | JavaScript budget | `JS_EXEMPT` in `scripts/gates/budgets.mjs` | The homepage's animated demos, ported as designed (`scripts/port-home-v3.mjs`) |
+| `/` | CSS budget of 55 KB | `CSS_BUDGET` in `scripts/gates/budgets.mjs` | The homepage's eleven animated sections, ported as designed |
+| `/` | The "/markets" word mark in copy | `WORD_MARK_EXEMPT` in `scripts/gates/compliance.mjs` | The user's decision, 23 Dec 2026. The title, description and share tags are still checked |
 
 **Branch protection on `main`** (Madhan sets it): pull requests only, the CI checks above must pass, and one approving review.
 

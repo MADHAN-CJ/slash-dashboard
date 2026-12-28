@@ -98,7 +98,7 @@ Core pages share one structure, in the v2 look. Sunny reviews them on the deploy
 ## JavaScript
 
 - **No JavaScript by default.** Content pages, hubs and core pages ship no client scripts apart from analytics.
-- **Homepage scripts.** The current homepage's scripts stay inline and unchanged until Sunny's new Home replaces the page.
+- **Homepage scripts.** They come from the design mockup through `scripts/port-home-v3.mjs`. Never edit `public/home-v3/` or `src/home/` by hand.
 - **New interaction** (mobile menu, popups) is a small vanilla `<script>` in its component.
   - No React, Vue or Svelte.
   - No WebGL in the shared header or footer.

@@ -8,7 +8,7 @@
 //   Structured data may keep "slash markets" as an alternateName.
 // Banned-phrase exceptions live in compliance/allow.json ({ path, phrase, reason, approvedBy, date }); only Sahil approves them.
 // The single words "tips", "signals" and "recommendation(s)" are the compliance-words gate (a warning).
-import { collectionOf, copyText, escapeRe, pageSentences } from "./lib.mjs";
+import { collectionOf, copyText, escapeRe, headText, pageSentences } from "./lib.mjs";
 
 export const BANNED = [
   "stock tips",
@@ -36,6 +36,9 @@ export const PLACEHOLDERS = [/\bTODO\b/, /\bTBD\b/, /\blorem\b/i, /\[copy\]/i];
 // "/markets" on its own: not "slash.markets", and not a path such as "/markets-covered".
 export const WORD_MARK = /(?<![\w.])\/markets(?![\w-])/;
 export const WRONG_NAME = /\bslash\s+markets\b/i;
+// Pages that write the name as "/markets", each with its reason. Only the page's own copy and structured data are exempt:
+// its title, description and share tags are still checked.
+export const WORD_MARK_EXEMPT = new Map([["/", "the new homepage keeps the design's wording (the user's decision, 23 Dec 2026)"]]);
 const SOON = /\b(coming|soon)\b/i;
 
 export default function compliance(ctx) {
@@ -78,15 +81,18 @@ export default function compliance(ctx) {
   }
 
   // The name is written slash.markets: in the copy, og:site_name, structured data, llms.txt and RSS.
-  const naming = (where, text, { copy }) => {
-    if (WORD_MARK.test(text)) errors.push(`${where}: writes the name as "/markets"; write slash.markets (CLAUDE.md, hard rule 1)`);
+  const naming = (where, text, { copy, wordMark = false }) => {
+    if (!wordMark && WORD_MARK.test(text))
+      errors.push(`${where}: writes the name as "/markets"; write slash.markets (CLAUDE.md, hard rule 1)`);
     const wrong = copy && text.match(WRONG_NAME);
     if (wrong) errors.push(`${where}: writes the name as "${wrong[0]}"; write slash.markets (CLAUDE.md, hard rule 1)`);
   };
   for (const page of ctx.pages) {
-    naming(page.path, copyText(page.$), { copy: true });
+    const wordMark = WORD_MARK_EXEMPT.has(page.path);
+    naming(page.path, copyText(page.$), { copy: true, wordMark });
+    if (wordMark) naming(`${page.path} (title and share tags)`, headText(page.$), { copy: true });
     naming(`${page.path} (og:site_name)`, page.$('meta[property="og:site_name"]').attr("content") ?? "", { copy: true });
-    naming(`${page.path} (structured data)`, page.$('script[type="application/ld+json"]').text(), { copy: false });
+    naming(`${page.path} (structured data)`, page.$('script[type="application/ld+json"]').text(), { copy: false, wordMark });
   }
   if (ctx.llms) naming("/llms.txt", ctx.llms, { copy: true });
   if (ctx.rss) naming("/rss.xml", ctx.rss, { copy: true });
